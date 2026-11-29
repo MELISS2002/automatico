@@ -1,5 +1,155 @@
 [
   {
+    "title": "Candidiasis: hábitos de higiene y alimentación para prevenir molestias",
+    "slug": "candidiasis-habitos-higiene-prevencion-natural",
+    "date": "2026-11-28",
+    "author": "ROSA EMILY",
+    "excerpt": "La candidiasis requiere diagnóstico médico, pero ciertos hábitos de higiene, ropa adecuada y alimentación pueden ayudar a prevenir recurrencias. Conoce medidas prácticas.",
+    "htmlPath": "/posts/candidiasis-habitos-higiene-prevencion-natural/index.html",
+    "thumbnail": "/posts/candidiasis-habitos-higiene-prevencion-natural/imagen1.jpg",
+    "category": "salud"
+  },
+  {
+    "title": "Urticaria: hábitos y alimentación para cuidar la piel ante brotes",
+    "slug": "urticaria-piel-habitos-alimentacion-cuidado",
+    "date": "2026-11-28",
+    "author": "ROSA EMILY",
+    "excerpt": "La urticaria puede aparecer por alergias, estrés o irritantes. Conoce hábitos de cuidado, alimentos a vigilar y cuándo buscar atención médica.",
+    "htmlPath": "/posts/urticaria-piel-habitos-alimentacion-cuidado/index.html",
+    "thumbnail": "/posts/urticaria-piel-habitos-alimentacion-cuidado/imagen1.jpg",
+    "category": "salud"
+  },
+  {
+    "title": "Migraña: hábitos y alimentación para prevenir y aliviar molestias",
+    "slug": "migrana-habitos-alimentacion-prevencion-natural",
+    "date": "2026-11-28",
+    "author": "ROSA EMILY",
+    "excerpt": "La migraña puede mejorar con hábitos regulares, hidratación, sueño y ciertos cuidados alimentarios. Conoce recomendaciones prácticas para prevenir crisis.",
+    "htmlPath": "/posts/migrana-habitos-alimentacion-prevencion-natural/index.html",
+    "thumbnail": "/posts/migrana-habitos-alimentacion-prevencion-natural/imagen1.jpg",
+    "category": "salud"
+  },
+  {
+    "title": "Menopausia: hábitos y alimentación para acompañar el bienestar natural",
+    "slug": "menopausia-habitos-alimentacion-bienestar-natural",
+    "date": "2026-11-28",
+    "author": "ROSA EMILY",
+    "excerpt": "La menopausia trae cambios físicos y emocionales. Una alimentación equilibrada, ejercicio y hábitos saludables pueden ayudar a vivir esta etapa con mayor bienestar.",
+    "htmlPath": "/posts/menopausia-habitos-alimentacion-bienestar-natural/index.html",
+    "thumbnail": "/posts/menopausia-habitos-alimentacion-bienestar-natural/imagen1.jpg",
+    "category": "salud"
+  },
+  {
+    "title": "Hipertensión: hábitos y alimentación para apoyar el control de la presión arterial",
+    "slug": "hipertension-habitos-alimentacion-control-natural",
+    "date": "2026-11-28",
+    "author": "ROSA EMILY",
+    "excerpt": "Reducir sal, comer mejor, moverte y controlar el estrés ayuda a cuidar la presión arterial. Conoce hábitos prácticos para complementar el tratamiento de la hipertensión.",
+    "htmlPath": "/posts/hipertension-habitos-alimentacion-control-natural/index.html",
+    "thumbnail": "/posts/hipertension-habitos-alimentacion-control-natural/imagen1.jpg",
+    "category": "salud"
+  },
+  {
+    "title": "Cuidado del hígado: hábitos y alimentación para apoyar la salud hepática",
+    "slug": "hepatitis-cuidado-higado-habitos-alimentacion",
+    "date": "2026-11-28",
+    "author": "ROSA EMILY",
+    "excerpt": "El hígado necesita cuidados diarios: alimentación equilibrada, evitar alcohol y controles médicos. Conoce hábitos prácticos para apoyar la salud hepática.",
+    "htmlPath": "/posts/hepatitis-cuidado-higado-habitos-alimentacion/index.html",
+    "thumbnail": "/posts/hepatitis-cuidado-higado-habitos-alimentacion/imagen1.jpg",
+    "category": "salud"
+  },
+  {
+    "title": "Hemorroides: hábitos y alimentación para prevenir molestias y cuidar la digestión",
+    "slug": "hemorroides-habitos-alimentacion-prevencion",
+    "date": "2026-11-28",
+    "author": "ROSA EMILY",
+    "excerpt": "La fibra, el agua, el movimiento y evitar el estreñimiento pueden ayudar a prevenir molestias por hemorroides. Conoce recomendaciones prácticas y seguras.",
+    "htmlPath": "/posts/hemorroides-habitos-alimentacion-prevencion/index.html",
+    "thumbnail": "/posts/hemorroides-habitos-alimentacion-prevencion/imagen1.jpg",
+    "category": "salud"
+  },
+  {
+    "title": "Eczema: hábitos y alimentación para cuidar la piel sensible",
+    "slug": "eczema-piel-habitos-alimentacion-cuidado-natural",
+    "date": "2026-11-28",
+    "author": "ROSA EMILY",
+    "excerpt": "La piel con eczema necesita cuidados suaves, hidratación y evitar irritantes. Conoce hábitos prácticos y alimentos que pueden acompañar el cuidado de la piel.",
+    "htmlPath": "/posts/eczema-piel-habitos-alimentacion-cuidado-natural/index.html",
+    "thumbnail": "/posts/eczema-piel-habitos-alimentacion-cuidado-natural/imagen1.jpg",
+    "category": "salud"
+  },
+  {
+    "title": "Diabetes: alimentación y hábitos naturales para apoyar el control diario",
+    "slug": "diabetes-alimentacion-habitos-naturales-cuidado",
+    "date": "2026-11-28",
+    "author": "ROSA EMILY",
+    "excerpt": "Una alimentación equilibrada, actividad física y controles médicos son claves en la diabetes. Conoce hábitos prácticos y alimentos que pueden apoyar el cuidado.",
+    "htmlPath": "/posts/diabetes-alimentacion-habitos-naturales-cuidado/index.html",
+    "thumbnail": "/posts/diabetes-alimentacion-habitos-naturales-cuidado/imagen1.jpg",
+    "category": "salud"
+  },
+  {
+    "title": "Cistitis: hábitos, hidratación y alimentación para cuidar las vías urinarias",
+    "slug": "cistitis-habitos-hidratacion-alimentacion",
+    "date": "2026-11-28",
+    "author": "ROSA EMILY",
+    "excerpt": "Beber agua, cuidar la higiene y algunos alimentos pueden ayudar a prevenir molestias urinarias. Conoce hábitos prácticos y cuándo consultar ante una cistitis.",
+    "htmlPath": "/posts/cistitis-habitos-hidratacion-alimentacion/index.html",
+    "thumbnail": "/posts/cistitis-habitos-hidratacion-alimentacion/imagen1.jpg",
+    "category": "salud"
+  },
+  {
+    "title": "Salud visual y alimentación: hábitos para cuidar los ojos y prevenir el desgaste",
+    "slug": "cataratas-salud-visual-alimentacion-habitos",
+    "date": "2026-11-28",
+    "author": "ROSA EMILY",
+    "excerpt": "Una alimentación rica en nutrientes, controles oculares y hábitos saludables pueden ayudar a cuidar la vista. Conoce recomendaciones prácticas para la salud visual.",
+    "htmlPath": "/posts/cataratas-salud-visual-alimentacion-habitos/index.html",
+    "thumbnail": "/posts/cataratas-salud-visual-alimentacion-habitos/imagen1.jpg",
+    "category": "salud"
+  },
+  {
+    "title": "Bronquitis crónica: hábitos y alimentación para cuidar las vías respiratorias",
+    "slug": "bronquitis-cronica-habitos-alimentacion-cuidado",
+    "date": "2026-11-28",
+    "author": "ROSA EMILY",
+    "excerpt": "La bronquitis crónica requiere seguimiento médico. Conoce hábitos, alimentos y cuidados prácticos que pueden ayudar a aliviar molestias y proteger tu respiración.",
+    "htmlPath": "/posts/bronquitis-cronica-habitos-alimentacion-cuidado/index.html",
+    "thumbnail": "/posts/bronquitis-cronica-habitos-alimentacion-cuidado/imagen1.jpg",
+    "category": "salud"
+  },
+  {
+    "title": "Asma bronquial: hábitos y alimentación que pueden apoyar el cuidado respiratorio",
+    "slug": "asma-bronquial-habitos-alimentacion-apoyo",
+    "date": "2026-11-28",
+    "author": "ROSA EMILY",
+    "excerpt": "El asma requiere control médico, pero ciertos hábitos, alimentos y cuidados del entorno pueden ayudar a reducir molestias. Conoce recomendaciones prácticas y seguras.",
+    "htmlPath": "/posts/asma-bronquial-habitos-alimentacion-apoyo/index.html",
+    "thumbnail": "/posts/asma-bronquial-habitos-alimentacion-apoyo/imagen1.jpg",
+    "category": "salud"
+  },
+  {
+    "title": "Alimentos y hábitos naturales para acompañar el cuidado de las alergias",
+    "slug": "alimentos-habitos-para-alergias-respiratorias",
+    "date": "2026-11-28",
+    "author": "ROSA EMILY",
+    "excerpt": "Algunas medidas de alimentación, higiene y hábitos diarios pueden ayudar a reducir molestias en personas con alergias. Conoce recomendaciones prácticas y cuándo consultar.",
+    "htmlPath": "/posts/alimentos-habitos-para-alergias-respiratorias/index.html",
+    "thumbnail": "/posts/alimentos-habitos-para-alergias-respiratorias/imagen1.jpg",
+    "category": "salud"
+  },
+  {
+    "title": "Alimentación y hábitos naturales para cuidar la piel con acné",
+    "slug": "alimentacion-habitos-piel-con-acne",
+    "date": "2026-11-28",
+    "author": "ROSA EMILY",
+    "excerpt": "Una alimentación equilibrada, higiene suave y algunos hábitos tradicionales pueden ayudar a cuidar la piel con acné. Conoce recomendaciones prácticas y seguras.",
+    "htmlPath": "/posts/alimentacion-habitos-piel-con-acne/index.html",
+    "thumbnail": "/posts/alimentacion-habitos-piel-con-acne/imagen1.jpg",
+    "category": "salud"
+  },
+  {
     "slug": "alimentos-habitos-aliviar-estrenimiento-naturalmente",
     "title": "Alimentos y hábitos para aliviar el estreñimiento de forma natural",
     "excerpt": "La fibra, el agua, el movimiento y ciertos alimentos tradicionales pueden ayudar a mejorar el tránsito intestinal. Conoce recomendaciones prácticas y seguras para el día a día.",
