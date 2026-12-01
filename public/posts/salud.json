@@ -1,5 +1,50 @@
 [
   {
+    "slug": "dolor-garganta-faringitis-cuidados-practicos",
+    "title": "Dolor de garganta y faringitis: cuidados prácticos para aliviar y prevenir molestias",
+    "excerpt": "El dolor de garganta puede deberse a irritación o infección. Conoce medidas caseras seguras, hábitos de prevención y señales para acudir al profesional de salud.",
+    "author": "ROSA EMILY",
+    "date": "2026-11-30",
+    "htmlPath": "/posts/dolor-garganta-faringitis-cuidados-practicos/index.html",
+    "thumbnail": "/posts/dolor-garganta-faringitis-cuidados-practicos/imagen1.jpg"
+  },
+  {
+    "slug": "gripe-prevencion-cuidados-casa",
+    "title": "Gripe: cómo prevenirla y cuidarte en casa con medidas prácticas",
+    "excerpt": "La gripe puede causar fiebre, malestar y cansancio. Aprende cómo prevenir contagios, aliviar síntomas en casa y reconocer cuándo acudir al médico.",
+    "author": "ROSA EMILY",
+    "date": "2026-11-30",
+    "htmlPath": "/posts/gripe-prevencion-cuidados-casa/index.html",
+    "thumbnail": "/posts/gripe-prevencion-cuidados-casa/imagen1.jpg"
+  },
+  {
+    "slug": "varices-habitos-mejorar-circulacion-piernas",
+    "title": "Varices: hábitos prácticos para mejorar la circulación en las piernas",
+    "excerpt": "Las varices pueden causar pesadez, dolor y cansancio en las piernas. Descubre hábitos diarios, alimentación y cuidados para favorecer la circulación.",
+    "author": "ROSA EMILY",
+    "date": "2026-11-30",
+    "htmlPath": "/posts/varices-habitos-mejorar-circulacion-piernas/index.html",
+    "thumbnail": "/posts/varices-habitos-mejorar-circulacion-piernas/imagen1.jpg"
+  },
+  {
+    "slug": "dolor-lumbar-habitos-postura-cuidar-espalda",
+    "title": "Dolor lumbar: hábitos posturales y cuidados prácticos para proteger la espalda",
+    "excerpt": "El dolor de espalda baja es frecuente, pero muchos casos se pueden prevenir. Aprende posturas correctas, ejercicios suaves y hábitos diarios para cuidar tu columna.",
+    "author": "ROSA EMILY",
+    "date": "2026-11-30",
+    "htmlPath": "/posts/dolor-lumbar-habitos-postura-cuidar-espalda/index.html",
+    "thumbnail": "/posts/dolor-lumbar-habitos-postura-cuidar-espalda/imagen1.jpg"
+  },
+  {
+    "slug": "insomnio-habitos-alimentacion-dormir-mejor",
+    "title": "Insomnio: hábitos y alimentación para dormir mejor de forma natural",
+    "excerpt": "El insomnio afecta la energía, el ánimo y la concentración. Conoce hábitos prácticos de higiene del sueño y alimentos que pueden favorecer un descanso reparador.",
+    "author": "ROSA EMILY",
+    "date": "2026-11-30",
+    "htmlPath": "/posts/insomnio-habitos-alimentacion-dormir-mejor/index.html",
+    "thumbnail": "/posts/insomnio-habitos-alimentacion-dormir-mejor/imagen1.jpg"
+  },
+  {
     "title": "Candidiasis: hábitos de higiene y alimentación para prevenir molestias",
     "slug": "candidiasis-habitos-higiene-prevencion-natural",
     "date": "2026-11-28",
