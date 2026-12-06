@@ -6,6 +6,130 @@ const PER_PAGE = 28;              // items per listing page (grid)
 const HOME_ITEMS = 14;            // per home module
 const SLIDER_ITEMS = 10;          // recommendation slides
 
+// ------------- Reproductores (URLs de películas y series) -------------
+// Mismas fuentes que https://pelislatinohd.pages.dev/ : se construyen con los
+// ids que el catálogo YA trae (IMDb para películas, TMDB para series), así que
+// no se hace ninguna petición de red para montar el selector.
+// Comprobado en vivo: vidsrc.sh responde 200 en película y en episodio;
+// embed69 responde 200 en película (en series devuelve {"error":"No folders found"}).
+
+// Contexto de un título del catálogo.
+function cvCtx(item) {
+  if (!item || !item.slug) return null;
+  // En este catálogo las películas llevan IMDb (tt…) en `embeddedId` y su id
+  // TMDB en `tmdb`; las series llevan el id TMDB en `embeddedId`.
+  const ext = String(item.externalId || item.embeddedId || "").trim();
+  const ids = {
+    imdb: /^tt\d+$/i.test(ext) ? ext : "",
+    tmdb: String(item.tmdb || (/^\d+$/.test(ext) ? ext : "") || "").trim(),
+  };
+  if (item.type === "series") {
+    return {
+      slug: item.slug,
+      tipo: "series",
+      temporada: item.temporada || 1,
+      episodio: item.episodio || 1,
+      ...ids,
+    };
+  }
+  return { slug: item.slug, tipo: "movie", ...ids };
+}
+
+// Atributos data-* del botón que abre el selector de servidores.
+function cvAttrs(ctx, nombre) {
+  if (!ctx) return "";
+  return [
+    `data-cv-slug="${esc(ctx.slug)}"`,
+    `data-cv-tipo="${esc(ctx.tipo || "movie")}"`,
+    ctx.temporada != null ? `data-cv-temporada="${esc(ctx.temporada)}"` : "",
+    ctx.episodio != null ? `data-cv-episodio="${esc(ctx.episodio)}"` : "",
+    ctx.imdb ? `data-cv-imdb="${esc(ctx.imdb)}"` : "",
+    ctx.tmdb ? `data-cv-tmdb="${esc(ctx.tmdb)}"` : "",
+    nombre ? `data-cv-nombre="${esc(nombre)}"` : "",
+  ].filter(Boolean).join(" ");
+}
+
+// Selector de servidores abierto (para cambiar de pestaña sin recargar).
+let cvEstado = null;
+
+// Pinta las pestañas de idioma y los servidores del idioma activo.
+function cvPintar(wrap, grupos, nombre) {
+  const activo = cvEstado.idioma || (grupos[0] && grupos[0].idioma);
+  cvEstado.idioma = activo;
+  const grupo = grupos.find((g) => g.idioma === activo) || grupos[0];
+
+  const tabs = grupos
+    .map((g) => `<button type="button" class="cv-tab${g.idioma === activo ? " activo" : ""}" data-cv-idioma="${esc(g.idioma)}">${esc(g.idioma)}</button>`)
+    .join("");
+
+  const servidores = grupo.servidores
+    .map((s) => `<button type="button" class="cv-srv" data-cv-url="${esc(s.url)}" data-cv-nombre="${esc(nombre + " · " + s.nombre)}"><span class="cv-play">&#9654;</span>${esc(s.nombre)}</button>`)
+    .join("");
+
+  wrap.innerHTML = `
+    <div class="cv-caja">
+      <div class="cv-idiomas">${tabs}</div>
+      <div class="cv-servidores">${servidores}</div>
+    </div>`;
+}
+
+// Reproductores directos. Devuelve una lista de {nombre, url} o vacía.
+function cvDirectos(ctx) {
+  if (!ctx) return [];
+  const imdb = String(ctx.imdb || "").trim();
+  const tmdb = String(ctx.tmdb || "").trim();
+  const esEpisodio = ctx.tipo === "series" && ctx.temporada != null && ctx.episodio != null;
+  const salida = [];
+
+  if (esEpisodio) {
+    if (/^\d+$/.test(tmdb)) {
+      salida.push({
+        nombre: "VidSrc (Español)",
+        url: `https://vidsrc.sh/embed/tv?tmdb=${encodeURIComponent(tmdb)}` +
+             `&season=${encodeURIComponent(ctx.temporada)}` +
+             `&episode=${encodeURIComponent(ctx.episodio)}&ds_lang=es`,
+      });
+    }
+    return salida;
+  }
+
+  if (/^tt\d+$/.test(imdb)) {
+    salida.push({
+      nombre: "VidSrc (Español)",
+      url: `https://vidsrc.sh/embed/movie?imdb=${encodeURIComponent(imdb)}&ds_lang=es`,
+    });
+    salida.push({
+      nombre: "Embed69",
+      url: `https://embed69.org/f/${encodeURIComponent(imdb)}/`,
+    });
+  }
+  return salida;
+}
+
+// Abre el selector de servidores dentro del slot del reproductor.
+function cvAbrir(wrap, ctx, nombre) {
+  if (!wrap || !ctx || !ctx.slug) return;
+  wrap.classList.add("active");
+
+  const directos = cvDirectos(ctx);
+  if (!directos.length) {
+    wrap.innerHTML = `<div class="cv-caja"><p class="cv-nota cv-error">Este título no tiene identificadores para los reproductores.</p></div>`;
+    return;
+  }
+  const grupos = [{ idioma: "Español", servidores: directos }];
+  cvEstado = { wrap, ctx, nombre: nombre || "", grupos, idioma: "Español", directos };
+  cvPintar(wrap, grupos, nombre || "");
+}
+
+// Pone un servidor concreto en el iframe.
+function cvReproducir(wrap, url, nombre) {
+  if (!wrap || !url) return;
+  wrap.classList.add("active");
+  wrap.innerHTML = `<iframe src="${esc(url)}" allowfullscreen scrolling="no" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" title="${esc(nombre || "")}"></iframe>`;
+  if (nombre) wrap.setAttribute("data-name", nombre);
+  wrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
 const el = (html) => {
   const t = document.createElement("template");
   t.innerHTML = html.trim();
@@ -141,8 +265,19 @@ function episodeHomeCard(ep) {
     : routeUrl("episodios/");
   const label = `T${ep.season} E${ep.episode}`;
   const poster = serie ? serie.poster : null;
+  const ctx = serie
+    ? cvCtx({
+        slug: serie.slug,
+        type: "series",
+        temporada: ep.season,
+        episodio: ep.episode,
+        externalId: serie.externalId,
+        embeddedId: serie.embeddedId,
+        tmdb: serie.tmdb,
+      })
+    : null;
   return `
-  <div class="episode-card" data-src="${esc(ep.embedded)}" data-name="${esc(ep.serie)} - ${label}">
+  <div class="episode-card" ${cvAttrs(ctx, `${ep.serie} - ${label}`)}>
     ${poster ? `<img fetchpriority="high" decoding="async" src="${esc(poster)}" alt="" style="width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:6px;margin-bottom:8px;"/>` : ""}
     <div class="ep-title">${esc(ep.serie)}</div>
     <div class="ep-meta">${esc(ep.title)} &middot; <b>${label}</b></div>
@@ -317,16 +452,7 @@ function renderHome() {
 
   root.innerHTML = html;
   initSlider();
-  bindRecentEpisodes();
   adMount();
-}
-
-function bindRecentEpisodes() {
-  root.querySelectorAll(".episode-card[data-src]").forEach((card) => {
-    card.addEventListener("click", () => {
-      openPlayer(card.dataset.src, card.dataset.name);
-    });
-  });
 }
 
 // ------------- Listing (paged grid) -------------
@@ -412,7 +538,6 @@ function renderEpisodesPage(pageStr) {
     <p class="count-results">${eps.length} episodios</p>
     ${grid}
     ${pagination(eps.length, p, "/episodios")}`;
-  bindRecentEpisodes();
 }
 
 // ------------- Tag pages -------------
@@ -596,12 +721,8 @@ function renderDetail(type, slug) {
       ${item.tmdbRating ? `<div class="rating-box"><span class="rb-val">★ ${item.tmdbRating.toFixed(1)}</span><span class="rb-label">TMDb</span>${item.tmdbVotes ? `<span class="rb-votes">${esc(Number(item.tmdbVotes).toLocaleString("es"))} votos</span>` : ""}</div>` : ""}
     </div>` : "";
 
-  const embedUrl = item.type === "movie"
-    ? `https://playpaste.link/player/embed.php?id=${encodeURIComponent(item.embeddedId)}`
-    : null;
-
   const playBtn = item.type === "movie"
-    ? `<button class="play-btn" data-player="player-${item.slug}" data-src="${esc(embedUrl)}"><span class="fas fa-play"></span> Reproducir</button>`
+    ? `<button class="play-btn" ${cvAttrs(cvCtx(item), item.title)} data-cv-player="player-${item.slug}"><span class="fas fa-play"></span> Reproducir</button>`
     : "";
 
   const episodeSection = item.type === "series" && item.episodes && item.episodes.length
@@ -658,10 +779,9 @@ function renderDetail(type, slug) {
   const btn = root.querySelector(".play-btn");
   if (btn) {
     btn.addEventListener("click", () => {
-      const wrap = document.getElementById(btn.dataset.player);
+      const wrap = document.getElementById(btn.dataset.cvPlayer);
       if (!wrap) return;
-      wrap.classList.add("active");
-      wrap.innerHTML = `<iframe src="${btn.dataset.src}" allowfullscreen scrolling="no" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture"></iframe>`;
+      cvAbrir(wrap, cvCtx(item), item.title);
     });
   }
   bindSeasonAccordion();
@@ -713,7 +833,7 @@ function renderEpisodes(show) {
         ${seasons.map((s, i) => {
           const eps = bySeason[s].map((ep) => `
             <li>
-              <a href="javascript:void(0)" data-src="${esc(ep.embedded)}" data-name="${esc(show.title)} - T${ep.season} E${ep.episode}">
+              <a href="javascript:void(0)" ${cvAttrs(cvCtx({ slug: show.slug, type: "series", temporada: ep.season, episodio: ep.episode, externalId: show.externalId, embeddedId: show.embeddedId, tmdb: show.tmdb }), `${show.title} - T${ep.season} E${ep.episode}`)}>
                 <span class="num">T${ep.season} E${ep.episode}</span>
                 <span class="episode-title">${esc(ep.title || `Episodio ${ep.episode}`)}</span>
                 ${ep.date ? `<span class="ep-date">${esc(ep.date)}</span>` : ""}
@@ -746,31 +866,53 @@ function bindSeasonAccordion() {
   });
 }
 
-function openPlayer(src, name) {
-  // Use the dedicated slot (already rendered after the detail header for series).
-  // Never jump to the top of the page.
-  let wrap = document.getElementById("show-player");
-  if (!wrap) {
-    // fallback: create the slot right after the detail header, not at page top
-    const head = root.querySelector(".detail-head");
-    wrap = document.createElement("div");
-    wrap.className = "player-wrap active";
-    wrap.id = "show-player";
-    if (head && head.parentElement) head.after(wrap);
-    else root.insertBefore(wrap, root.firstChild);
+// Delegación de clics del selector de servidores. Va en document (no en root)
+// porque el selector se pinta dentro de .player-wrap, que está fuera del
+// contenedor que se reemplaza en cada navegación.
+document.addEventListener("click", (e) => {
+  // pestaña de idioma
+  const tab = e.target.closest(".cv-tab[data-cv-idioma]");
+  if (tab && cvEstado && cvEstado.grupos) {
+    cvEstado.idioma = tab.dataset.cvIdioma;
+    cvPintar(cvEstado.wrap, cvEstado.grupos, cvEstado.nombre);
+    return;
   }
-  wrap.classList.add("active");
-  wrap.innerHTML = `<iframe src="${src}" allowfullscreen scrolling="no" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture"></iframe>`;
-  if (name) wrap.setAttribute("data-name", name);
-  wrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
-
-// delegate clicks (episodes list, recent episode cards)
-root.addEventListener("click", (e) => {
-  const epLink = e.target.closest(".episodes-list a[data-src]");
-  if (epLink) { openPlayer(epLink.dataset.src, epLink.dataset.name); return; }
-  const epCard = e.target.closest(".episode-card[data-src]");
-  if (epCard) { openPlayer(epCard.dataset.src, epCard.dataset.name); return; }
+  // servidor concreto
+  const srv = e.target.closest(".cv-srv[data-cv-url]");
+  if (srv && cvEstado) {
+    cvReproducir(cvEstado.wrap, srv.dataset.cvUrl, srv.dataset.cvNombre);
+    return;
+  }
+  // botón que abre el selector (Reproducir, episodios, tarjetas de portada)
+  const abrir = e.target.closest("[data-cv-slug]");
+  if (abrir) {
+    let wrap =
+      document.getElementById(abrir.dataset.cvPlayer) ||
+      abrir.closest(".player-wrap") ||
+      document.getElementById("show-player");
+    if (!wrap) {
+      // Sin slot en esta vista (p. ej. tarjetas de episodios del inicio):
+      // se crea uno junto a la cabecera de la ficha, nunca al principio.
+      wrap = document.createElement("div");
+      wrap.className = "player-wrap";
+      wrap.id = "show-player";
+      const head = root.querySelector(".detail-head");
+      if (head) head.after(wrap);
+      else root.insertBefore(wrap, root.firstChild);
+    }
+    cvAbrir(
+      wrap,
+      {
+        slug: abrir.dataset.cvSlug,
+        tipo: abrir.dataset.cvTipo || "movie",
+        temporada: abrir.dataset.cvTemporada,
+        episodio: abrir.dataset.cvEpisodio,
+        imdb: abrir.dataset.cvImdb || "",
+        tmdb: abrir.dataset.cvTmdb || "",
+      },
+      abrir.dataset.cvNombre || ""
+    );
+  }
 });
 
 // Internal clean-route navigation. The static host only serves real files

@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "updated": "2026-11-03",
+  "notice": "Fuentes del reproductor: los reproductores de ev.pelislatinohd.com, que se resuelven con los ids que el catálogo ya trae. Este sitio no aloja ni transmite vídeo.",
+  "sources": [
+    {
+      "id": "vidsrc-es",
+      "name": "VidSrc (Español)",
+      "kind": "embed",
+      "enabled": true,
+      "order": 1,
+      "appliesTo": [
+        "movie",
+        "series"
+      ],
+      "url": "https://vidsrc.sh/embed/movie?imdb={imdb}&ds_lang=es",
+      "episodeUrl": "https://vidsrc.sh/embed/tv?tmdb={tmdb}&season={season}&episode={episode}&ds_lang=es",
+      "note": "RESPALDO de ev.pelislatinohd.com (otra vez en línea). El reproductor público de ese sitio acaba publicando este embed; se resuelve con el id que ya trae el catálogo, sin consultar a nadie. Películas por IMDb (externalId) y episodios por TMDB: en el catálogo las películas llevan IMDb y las series TMDB. Cubre los 7.207 títulos del catálogo."
+    },
+    {
+      "id": "embed69",
+      "name": "Embed69",
+      "kind": "embed",
+      "enabled": true,
+      "order": 2,
+      "appliesTo": [
+        "movie"
+      ],
+      "url": "https://embed69.org/f/{imdb}/",
+      "note": "Segundo respaldo de ev.pelislatinohd.com, también por id de IMDb. Solo películas: con series devuelve un error de \"no encontrado\"."
+    },
+    {
+      "id": "trailer-embed",
+      "name": "Tráiler",
+      "kind": "embed",
+      "order": 5,
+      "appliesTo": [
+        "movie",
+        "series"
+      ],
+      "url": "https://www.youtube-nocookie.com/embed/{trailerKey}?rel=0&hl=es&modestbranding=1&color=white"
+    },
+    {
+      "id": "trailer",
+      "name": "Buscar tráiler en YouTube",
+      "kind": "link",
+      "icon": "▶",
+      "primary": true,
+      "order": 10,
+      "appliesTo": [
+        "movie",
+        "series"
+      ],
+      "url": "https://www.youtube.com/results?search_query={query}%20tr%C3%A1iler%20espa%C3%B1ol"
+    },
+    {
+      "id": "justwatch",
+      "name": "Dónde verlo (JustWatch)",
+      "kind": "link",
+      "order": 20,
+      "appliesTo": [
+        "movie",
+        "series"
+      ],
+      "url": "https://www.justwatch.com/es/buscar?q={query}"
+    },
+    {
+      "id": "tmdb",
+      "name": "Ficha en TMDB",
+      "kind": "link",
+      "order": 30,
+      "appliesTo": [
+        "movie",
+        "series"
+      ],
+      "url": "https://www.themoviedb.org/{media}/{tmdb}"
+    },
+    {
+      "id": "imdb",
+      "name": "Ficha en IMDb",
+      "kind": "link",
+      "order": 40,
+      "appliesTo": [
+        "movie",
+        "series"
+      ],
+      "url": "https://www.imdb.com/title/{imdb}/"
+    }
+  ],
+  "providers": [
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "url": "https://www.netflix.com/search?q={query}"
+    },
+    {
+      "id": "prime-video",
+      "name": "Prime Video",
+      "url": "https://www.primevideo.com/search/ref=atv_nb_sr?phrase={query}"
+    },
+    {
+      "id": "disney-plus",
+      "name": "Disney+",
+      "url": "https://www.disneyplus.com/es-419/search?q={query}"
+    },
+    {
+      "id": "max",
+      "name": "Max",
+      "url": "https://play.max.com/search?q={query}"
+    },
+    {
+      "id": "apple-tv",
+      "name": "Apple TV",
+      "url": "https://tv.apple.com/search?term={query}"
+    },
+    {
+      "id": "paramount-plus",
+      "name": "Paramount+",
+      "url": "https://www.paramountplus.com/search/?q={query}"
+    },
+    {
+      "id": "crunchyroll",
+      "name": "Crunchyroll",
+      "url": "https://www.crunchyroll.com/search?q={query}"
+    }
+  ],
+  "tmdb": {
+    "enrich": "scripts/enrich-tmdb.mjs",
+    "region": "PE",
+    "language": "es-ES"
+  }
+}

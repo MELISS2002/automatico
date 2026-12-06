@@ -68,10 +68,15 @@ function backdropUrl(p) {
 }
 function embedUrl(id) {
   const clean = String(id || "").trim();
-  return clean ? `https://playpaste.link/player/embed.php?id=${encodeURIComponent(clean)}` : null;
+  if (!clean) return null;
+  // Mismas fuentes que https://pelislatinohd.pages.dev/ : películas por IMDb,
+  // series por TMDB (el episodio concreto se construye en embedUrlEp).
+  return /^tt\d+$/i.test(clean)
+    ? `https://vidsrc.sh/embed/movie?imdb=${encodeURIComponent(clean)}&ds_lang=es`
+    : `https://vidsrc.sh/embed/movie?tmdb=${encodeURIComponent(clean)}&ds_lang=es`;
 }
 function embedUrlEp(id, se, ep) {
-  return `https://playpaste.link/player/embed.php?id=${encodeURIComponent(String(id))}&se=${encodeURIComponent(String(se))}&ep=${encodeURIComponent(String(ep))}`;
+  return `https://vidsrc.sh/embed/tv?tmdb=${encodeURIComponent(String(id))}&season=${encodeURIComponent(String(se))}&episode=${encodeURIComponent(String(ep))}&ds_lang=es`;
 }
 
 // Synopsis from WP post content: the real text lives in `content.rendered`
