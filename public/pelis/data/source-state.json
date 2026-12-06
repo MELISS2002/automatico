@@ -1,0 +1,11 @@
+{
+  "source": "https://pelislatinohd.pages.dev/data/catalog.json",
+  "sourceGeneratedAt": "2026-11-16T22:01:55.711Z",
+  "contentHash": "ad17cf8060c886cb36cb932c1ef8c50178f44bf2d79115850d3f1e6c78a20bca",
+  "syncedAt": "2026-12-06T05:56:25.273Z",
+  "total": {
+    "movies": 7207,
+    "series": 404,
+    "episodes": 7386
+  }
+}

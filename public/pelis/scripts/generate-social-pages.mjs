@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -6,6 +6,12 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const catalog = JSON.parse(readFileSync(join(ROOT, "data/catalog.json"), "utf8"));
 const template = readFileSync(join(ROOT, "index.html"), "utf8");
 const origin = process.env.SITE_ORIGIN || "https://automatico.pages.dev";
+
+// Este generador solo produce metas Open Graph/Twitter. Las paginas de detalle
+// publicadas llevan ademas JSON-LD, canonical y bloque <noscript> (ver
+// generate-detail-pages.mjs), asi que por defecto NO se pisan las existentes:
+// solo se crean las que faltan. Con --all se reescriben todas con este formato
+// simple (perderias el SEO enriquecido).
 
 const esc = (value) => String(value ?? "")
   .replaceAll("&", "&amp;")
@@ -20,6 +26,8 @@ const truncate = (value, max = 240) => {
 };
 
 const items = [...(catalog.movies || []), ...(catalog.series || [])];
+const TODAS = process.argv.includes("--all") || process.env.PELIS_PAGES_ALL === "1";
+let saltadas = 0;
 
 for (const item of items) {
   const title = item.title || "UltimoLive";
@@ -30,6 +38,11 @@ for (const item of items) {
   const type = item.type === "movie" ? "video.movie" : "video.tv_show";
   const url = `${origin}/detalle/${item.type}/${item.slug}/`;
   const folder = join(ROOT, "detalle", item.type, item.slug);
+
+  if (!TODAS && existsSync(join(folder, "index.html"))) {
+    saltadas++;
+    continue;
+  }
 
   mkdirSync(folder, { recursive: true });
 
@@ -98,4 +111,4 @@ for (const sec of SECTIONS) {
   writeFileSync(join(folder, "index.html"), page);
 }
 
-console.log(`[social-pages] Generated ${items.length} detail pages + ${SECTIONS.length} section pages.`);
+console.log(`[social-pages] Generated ${items.length - saltadas} detail pages (${saltadas} respetadas) + ${SECTIONS.length} section pages.`);
