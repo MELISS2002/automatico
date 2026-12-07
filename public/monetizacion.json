@@ -1,0 +1,40 @@
+{
+  "_nota": "Configuracion de monetizacion y trafico del blog UltimoLive. Editar aqui, el codigo no se toca.",
+  "adsense": {
+    "enabled": true,
+    "client": "ca-pub-5634091835281348",
+    "slots": {
+      "articulo": "",
+      "final": ""
+    },
+    "_slots_nota": "Pega aqui los data-ad-slot de AdSense (Anuncios > Por unidad > anuncio de display). Si quedan vacios NO se muestra publicidad de Google; solo promos internas (cero riesgo de politica)."
+  },
+  "promos": [
+    {
+      "enabled": true,
+      "titulo": "Películas y series gratis",
+      "texto": "Miles de títulos, estrenos y clásicos en español. Sin registro.",
+      "url": "/pelis/",
+      "cta": "Entrar al catálogo"
+    },
+    {
+      "enabled": true,
+      "titulo": "Lo último del día",
+      "texto": "Titulares, resultados y transmisiones en vivo, actualizados a diario.",
+      "url": "/",
+      "cta": "Ver portada"
+    }
+  ],
+  "afiliados": {
+    "enabled": false,
+    "aviso": "Enlaces de afiliado: si compras a través de ellos, UltimoLive puede recibir una comisión sin costo extra para ti.",
+    "items": []
+  },
+  "redes": {
+    "facebook": "https://www.facebook.com/622950457559033",
+    "telegram": ""
+  },
+  "relacionadas": {
+    "max": 3
+  }
+}

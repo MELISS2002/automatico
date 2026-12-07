@@ -95,6 +95,23 @@ function Inject-Metadata {
     # Correr fix-og-localize manualmente solo como mantenimiento batch puntual.
 }
 
+function Inject-Monetizacion {
+    Write-Step "Inyectando monetizacion + enlazado interno (monetizacion.py)..."
+    & $python (Join-Path $public "monetizacion.py") --lote 2>&1 | Out-String | Write-Host
+    # Idempotente: si el post ya tiene el bloque, no duplica. Config en public/monetizacion.json
+}
+
+function Distribuir {
+    # Despues del push: Facebook + Telegram + IndexNow (espera a que Cloudflare sirva el post).
+    Write-Step "Distribuyendo contenido (Facebook / Telegram / IndexNow)..." -color Magenta
+    $bot = Join-Path $base "scripts\bot_distribucion.ps1"
+    if (Test-Path $bot) {
+        & powershell -NoProfile -ExecutionPolicy Bypass -File $bot 2>&1 | Out-String | Write-Host
+    } else {
+        Write-Host "!! Falta scripts\bot_distribucion.ps1 (sin distribucion)." -ForegroundColor Yellow
+    }
+}
+
 function Commit-Quirurgico {
     Write-Step "Commit QUIRURGICO (solo posts de este lote + JSON + sitemap/robots + lote)..."
     $lote = @()
@@ -155,5 +172,9 @@ Generate-Lote $solo
 $ok = Verify-Lote $solo
 if (-not $ok) { Write-Host "Detenido por verificacion. No se hara commit." -ForegroundColor Red; exit 1 }
 Inject-Metadata
-if (-not $solo) { $null = Commit-Quirurgico }
+Inject-Monetizacion
+if (-not $solo) {
+    $desplegado = Commit-Quirurgico
+    if ($desplegado) { Distribuir } else { Write-Host "Sin push: se omite la distribucion." -ForegroundColor Yellow }
+}
 Write-Host "`n=== LISTO ===" -ForegroundColor Green
