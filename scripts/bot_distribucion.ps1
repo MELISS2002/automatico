@@ -26,6 +26,7 @@ param(
     [switch]$SinFacebook,
     [switch]$SinTelegram,
     [switch]$SinIndexNow,
+    [double]$ProgramarHoras = 3,
     [int]$EsperaSegundos = 12,
     [int]$IntentosHttp = 8
 )
@@ -143,7 +144,8 @@ if (-not $SinFacebook) {
     if ((Test-Path $fbScript) -and (Test-Path "C:\Users\dza\AppData\Local\Cline\fb_token.txt")) {
         $argsFb = @($fbScript)
         if ($Slugs) { $argsFb += @("--slugs", $Slugs) }
-        Log "Facebook: publicando lote..."
+        if ($ProgramarHoras -gt 0) { $argsFb += @("--programar-horas", [string]$ProgramarHoras) }
+        Log "Facebook: publicando lote (espaciado $ProgramarHoras h)..."
         $salida = & python @argsFb 2>&1 | Out-String
         Log ($salida.Trim())
     } else {
