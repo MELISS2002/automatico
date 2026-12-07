@@ -71,7 +71,7 @@ def _marcar_publicado(url):
         f.write(url + "\n")
 
 
-def postear_articulo(entrada, categoria):
+def postear_articulo(entrada, categoria, programar=None):
     """
     Publica un artículo en la Página de Facebook.
 
@@ -104,25 +104,41 @@ def postear_articulo(entrada, categoria):
     else:
         mensaje = f"📰 {title}\n{url}\n\n👉 Síguenos para más noticias del Perú.\n{hashtags}"
 
-    data = urllib.parse.urlencode({
-        "message": mensaje,
-        "link": url,
-        "access_token": token,
-    }).encode()
-
-    req = urllib.request.Request(
-        f"https://graph.facebook.com/{GRAPH_VERSION}/{PAGE_ID}/feed",
-        data=data, method="POST",
-    )
+    # programar = timestamp unix para publicacion diferida (Facebook scheduler).
+    # Publicar 5 notas seguidas baja el alcance; espaciarlas mejora el reparto.
+    def _enviar(programar_ts=None):
+        campos = {
+            "message": mensaje,
+            "link": url,
+            "access_token": token,
+        }
+        if programar_ts:
+            campos["published"] = "false"
+            campos["scheduled_publish_time"] = str(int(programar_ts))
+        cuerpo = urllib.parse.urlencode(campos).encode()
+        req = urllib.request.Request(
+            f"https://graph.facebook.com/{GRAPH_VERSION}/{PAGE_ID}/feed",
+            data=cuerpo, method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            r.read().decode()
 
     ultimo_error = None
     for intento in range(1, REINTENTOS + 1):
         try:
-            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-                r.read().decode()
+            try:
+                _enviar(programar)
+            except urllib.error.HTTPError as e:
+                # Si la pagina no permite programar, publicar ya mismo (no perder la nota).
+                if programar:
+                    cuerpo = e.read().decode(errors="replace")
+                    print(f"⚠️  Programacion rechazada ({e.code}); publicando de inmediato. {cuerpo[:120]}")
+                    _enviar(None)
+                else:
+                    raise
             _marcar_publicado(url)
-            _log(f"OK {url}")
-            print(f"✅ Publicado en Facebook: {title}")
+            _log(f"OK {url}" + (f" (programado {programar})" if programar else ""))
+            print(f"✅ Publicado en Facebook: {title}" + (" (programado)" if programar else ""))
             return True
         except urllib.error.HTTPError as e:
             cuerpo = e.read().decode(errors="replace")
@@ -161,7 +177,7 @@ def cargar_entradas():
     return entradas
 
 
-def publicar_pendientes(solo_hoy=True, slugs=None, limite=None, dry_run=False):
+def publicar_pendientes(solo_hoy=True, slugs=None, limite=None, dry_run=False, programar_horas=0):
     """Publica en Facebook los artículos pendientes del dia (por defecto solo HOY).
 
     Antes publicaba TODOS los articulos de los JSON (140+) de una: eso
@@ -191,16 +207,23 @@ def publicar_pendientes(solo_hoy=True, slugs=None, limite=None, dry_run=False):
     print(f"📋 {len(entradas)} artículo(s) a publicar "
           f"({hoy}, slugs={slugs or 'todos del dia'}, dry_run={dry_run}).")
     publicados = fallidos = ya_estaban = 0
+    base_prog = datetime.datetime.now() + datetime.timedelta(minutes=45)
     for entrada in entradas:
         url = f"{BASE_URL}/posts/{entrada.get('slug', '')}/"
         if _ya_publicado(url):
             ya_estaban += 1
             print(f"⏭️  Ya publicado: {url}")
             continue
+        programar_ts = None
+        if programar_horas:
+            programar_ts = (base_prog + datetime.timedelta(hours=programar_horas * publicados)).timestamp()
         if dry_run:
-            print(f"🧪 DRY-RUN: {entrada.get('title', '')} -> {url}")
+            extra = ""
+            if programar_ts:
+                extra = " [programado " + datetime.datetime.fromtimestamp(programar_ts).strftime("%H:%M") + "]"
+            print(f"🧪 DRY-RUN: {entrada.get('title', '')} -> {url}{extra}")
             continue
-        if postear_articulo(entrada, entrada.get("_categoria", "home")):
+        if postear_articulo(entrada, entrada.get("_categoria", "home"), programar=programar_ts):
             publicados += 1
         else:
             fallidos += 1
@@ -220,6 +243,8 @@ if __name__ == "__main__":
     ap.add_argument("--slugs", help="slugs especificos separados por coma")
     ap.add_argument("--limit", type=int, help="maximo de articulos a procesar")
     ap.add_argument("--dry-run", action="store_true", help="no publica, solo lista")
+    ap.add_argument("--programar-horas", type=float, default=0,
+                    help="espacia las publicaciones N horas (Facebook scheduler); 0 = inmediato")
     args = ap.parse_args()
 
     print("🤖 PUBLICADOR DE ARTÍCULOS EN FACEBOOK")
@@ -229,5 +254,6 @@ if __name__ == "__main__":
         slugs=args.slugs,
         limite=args.limit,
         dry_run=args.dry_run,
+        programar_horas=args.programar_horas,
     )
     raise SystemExit(0 if ok else 1)

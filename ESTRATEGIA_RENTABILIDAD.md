@@ -14,6 +14,8 @@ Fecha: 2026-12-07 · Sitio: https://automatico.pages.dev · Repo: `automatico-ma
 | Monetización + enlazado interno en cada nota | ✅ nuevo | `public/monetizacion.py` + `public/monetizacion.json` |
 | Sitemap, robots, OG, JSON-LD, barra de compartir | ✅ | `public/sitemap.xml`, `inject-share-meta.py` |
 | IndexNow (Bing/Yandex) | ✅ clave publicada | `public/640c4de2706a5923bebb6cf7547ebff6.txt` |
+| Lote diario automático desde RSS Perú | ✅ nuevo | `scripts/preparar_lote_hoy.cjs` |
+| Tarea programada diaria 07:00 | ✅ registrada | Programador: `UltimoLive_Diario_Auto` |
 
 El embudo queda así:
 
@@ -94,21 +96,44 @@ Cada nota ahora empuja a `/pelis/` y a la portada, y enlaza 3 notas relacionadas
 ### 4.5 Video corto (opcional, alto retorno)
 Reutilizar la nota del día en un Short/Reel de 25-40 s (imagen + 3 frases + CTA al link en bio). Se puede generar con `fal-ai` (voz + imágenes) y publicar en YouTube Shorts, TikTok y Reels. Empezar con 1/día solo si hay tiempo; no antes de estabilizar FB.
 
-## 5. Automatización (bot diario)
+## 5. Automatización (bot diario, sin intervención)
+
+Programador de tareas de Windows → **UltimoLive_Diario_Auto**, todos los días 07:00
+(`Solo interactivo`: necesita la sesión abierta por Chrome/DeepSeek).
 
 ```
-_correr_diario.bat
-  1. viralapp/publicar_viral.ps1        (feed /viral)
-  2. public/publicar_diario.ps1
-       ├─ crear_lote_v2.py              (notas con DeepSeek local)
-       ├─ chequear_lote.py              (control de calidad)
-       ├─ inject-share-meta.py          (OG + barra compartir)
-       ├─ monetizacion.py --lote        (promos + relacionadas + AdSense)   ← NUEVO
-       ├─ commit quirúrgico + push
-       └─ scripts/bot_distribucion.ps1  (FB + Telegram + IndexNow)          ← NUEVO
+scripts\rutina_diaria_auto.ps1
+  ├─ deepseek-stack.ps1                 (levanta Chrome :9222 + API :8765 si está caído)
+  ├─ preparar_lote_hoy.cjs              (RSS Perú → 5 notas reales + imágenes JPEG)   ← NUEVO
+  │     · descarta temas ya publicados (slug/parafraseo) y notas de otros países
+  │     · descarga og:image/cuerpo, valida dimensiones con ffprobe y convierte a JPEG
+  │     · si no logra 3+ notas válidas NO escribe lote y aborta (nunca repite)
+  └─ public\publicar_diario.ps1
+        ├─ crear_lote_v2.py             (redacción con DeepSeek local)
+        ├─ chequear_lote.py             (control de calidad: 0 pollinations, imgs locales)
+        ├─ inject-share-meta.py         (OG + barra compartir)
+        ├─ monetizacion.py --lote       (promos + relacionadas + AdSense)           ← NUEVO
+        ├─ commit quirúrgico + push
+        └─ scripts\bot_distribucion.ps1 (Facebook + Telegram + IndexNow)            ← NUEVO
 ```
 
-Logs: `%LOCALAPPDATA%\Temp\opencode\bot_distribucion.log` y `publicar_diario.log`.
+Comandos útiles:
+
+```powershell
+# ejecutar el ciclo completo ahora (prueba)
+powershell -ExecutionPolicy Bypass -File scripts\rutina_diaria_auto.ps1
+
+# solo armar el lote del día y ver qué notas saldrían
+node scripts\preparar_lote_hoy.cjs --dry-run
+
+# desactivar el bot diario
+schtasks /delete /tn "UltimoLive_Diario_Auto" /f
+
+# distribuir un lote ya publicado (sin volver a redactar)
+powershell -ExecutionPolicy Bypass -File scripts\bot_distribucion.ps1
+```
+
+Logs: `%LOCALAPPDATA%\Temp\opencode\rutina_auto.log`, `publicar_diario.log` y `bot_distribucion.log`.
 
 ## 6. Métricas y metas (30 / 60 / 90 días)
 

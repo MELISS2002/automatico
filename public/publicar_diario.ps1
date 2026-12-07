@@ -1,4 +1,4 @@
-# publicar_diario.ps1 - Orquestador diario del blog automatico (UltimoLive, automatico.pages.dev)
+﻿# publicar_diario.ps1 - Orquestador diario del blog automatico (UltimoLive, automatico.pages.dev)
 # Moderno: DeepSeek LOCAL (:8765) + imagenes REALES locales (sin Selenium, sin pollinations).
 #
 # FLUJO:
@@ -124,7 +124,7 @@ function Commit-Quirurgico {
     Set-Location $base
     foreach ($p in $paths) {
         $guarded = $p -replace '"', ''
-        & git add -- "$guarded" 2>&1 | Out-Null
+        & git add -- "$guarded" 2>$null | Out-Null
     }
     # items limpiados del lote que ya no existen como carpeta -> pueden quedar sin seguimiento; los omitimos.
     $staged = @(git diff --cached --name-only)
@@ -133,13 +133,13 @@ function Commit-Quirurgico {
         return $false
     }
     $msg = "Articulos diarios $(Get-Date -Format yyyy-MM-dd) ($($staged.Count) archivos)"
-    & git add -u -- $paths 2>&1 | Out-Null   # actualiza borrados/renombrados dentro de lo seleccionado
-    & git commit -m $msg -q
+    & git add -u -- $paths 2>$null | Out-Null   # actualiza borrados/renombrados dentro de lo seleccionado
+    & git commit -m $msg -q 2>$null
     if ($LASTEXITCODE -ne 0) { Write-Host "commit fallo"; return $false }
     # push con reintento (GitHub "Empty reply" es temporal)
     for ($i = 1; $i -le 4; $i++) {
         Write-Step "Push intento $i/4..."
-        & git push 2>&1 | Out-Null
+        & git push 2>$null | Out-Null
         if ($LASTEXITCODE -eq 0) { Write-Step "Push OK" -color Green; return $true }
         Start-Sleep -Seconds 8
     }
@@ -153,7 +153,7 @@ function Check-Tools {
     }
 }
 
-# ── MAIN ───────────────────────────────────────────────────────────────────
+# â”€â”€ MAIN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 $solo = $null; $auto = $false
 if ($args -contains "--solo") { $solo = $args[$args.IndexOf("--solo") + 1] }
 if ($args -contains "--auto") { $auto = $true }

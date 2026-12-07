@@ -213,6 +213,20 @@ def _insertar_adsense_head(html, cfg):
     return html
 
 
+# Puntos donde puede terminar el cuerpo de la nota. Los posts nuevos que genera
+# DeepSeek cierran con </main> en lugar de </article> (visto 2026-12-07).
+FINES = ("</article>", "</main>", "<footer", "</body>")
+
+
+def _fin_contenido(html):
+    """Devuelve (marca, posicion) del cierre del cuerpo del articulo."""
+    for marca in FINES:
+        i = html.find(marca)
+        if i != -1:
+            return marca, i
+    return None, -1
+
+
 def enriquecer(slug, cat, cfg, catalogo, dry_run=False):
     ruta = os.path.join(POSTS_DIR, slug, "index.html")
     if not os.path.isfile(ruta):
@@ -221,10 +235,18 @@ def enriquecer(slug, cat, cfg, catalogo, dry_run=False):
         html = f.read()
 
     bloque = construir_bloque(slug, cat, cfg, catalogo)
+    marca_fin, i_fin = _fin_contenido(html)
+    if i_fin == -1:
+        return f"sin punto de insercion {slug}"
+
     if MARCA in html:
         # Ya enriquecido: refrescar bloque si cambio la config o las relacionadas.
-        patron = re.compile(re.escape(MARCA) + r".*?(?=</article>)", re.S)
-        nuevo = patron.sub(bloque, html, count=1)
+        i_ini = html.find(MARCA)
+        if i_ini > i_fin:
+            # bloque perdido al final: limpiarlo y volver a insertar
+            html = html[:i_ini]
+            i_fin = _fin_contenido(html)[1]
+        nuevo = html[:i_ini] + bloque + html[i_fin:] if i_ini <= i_fin else html
         if nuevo == html:
             return f"sin cambios {slug}"
         if dry_run:
@@ -233,16 +255,13 @@ def enriquecer(slug, cat, cfg, catalogo, dry_run=False):
             f.write(nuevo)
         return f"actualizado {slug}"
 
-    nuevo = bloque + "</article>" if "</article>" in html else None
-    if nuevo is None:
-        return f"sin </article> {slug}"
-    html = html.replace("</article>", bloque + "</article>", 1)
+    html = html[:i_fin] + bloque + html[i_fin:]
     html = _insertar_adsense_head(html, cfg)
     if dry_run:
-        return f"DRY-RUN agregaria {slug} (+{len(bloque)} bytes)"
+        return f"DRY-RUN agregaria {slug} (+{len(bloque)} bytes, cierre {marca_fin})"
     with open(ruta, "w", encoding="utf-8") as f:
         f.write(html)
-    return f"ok {slug} (+{len(bloque)} bytes)"
+    return f"ok {slug} (+{len(bloque)} bytes, cierre {marca_fin})"
 
 
 def slugs_del_lote():
@@ -298,7 +317,7 @@ def main():
             continue
         resultado = enriquecer(slug, entrada["_cat"], cfg, catalogo, args.dry_run)
         print(f"  {resultado}")
-        if resultado.startswith("falta") or resultado.startswith("sin </article>"):
+        if resultado.startswith("falta") or resultado.startswith("sin punto"):
             errores += 1
     print(f"\nResumen: {len(vistos)} posts procesados, {errores} con problemas.")
     return 0 if errores == 0 else 1

@@ -36,7 +36,15 @@ os.environ.setdefault("PYTHONIOENCODING", "utf-8")
 
 from auto1 import (extract_val, extract_between, extraer_bloques,
                    actualizar_json, JSON_FILES, POSTS_DIR, limpiar_texto,
-                   tema_a_slug, conectar_chrome, preguntar_deepseek)
+                   tema_a_slug, conectar_chrome, preguntar_deepseek, DEEPSEEK_URL)
+
+try:
+    from selenium.webdriver.common.by import By
+    from selenium.webdriver.support.ui import WebDriverWait
+    from selenium.webdriver.support import expected_conditions as EC
+    _SELENIUM_OK = True
+except Exception:  # pragma: no cover
+    _SELENIUM_OK = False
 
 API_URL = os.environ.get("DEEPSEEK_URL", "http://127.0.0.1:8765/v1/chat/completions")
 MODEL = os.environ.get("MODEL_OVERRIDE", "deepseek-web")
@@ -178,6 +186,26 @@ def guardar(respuesta, art):
         return None, "JSON duplicado (slug ya existe)"
     return {"title": title, "html_path": p, "imgs_copiadas": n_copy}, None
 
+def nueva_conversacion(driver):
+    """Abre un chat limpio en DeepSeek.
+
+    Sin esto el modelo arrastra el articulo anterior y mezcla temas
+    (visto 2026-12-07: la nota del hospital de Chincha salio titulada
+    "Dengue en Chincha"). Se intenta siempre; si falla, se sigue igual.
+    """
+    if not _SELENIUM_OK:
+        return False
+    try:
+        driver.get(DEEPSEEK_URL)
+        WebDriverWait(driver, 25).until(EC.presence_of_element_located((By.XPATH, "//textarea")))
+        time.sleep(2)
+        print("[chat] conversacion nueva lista", flush=True)
+        return True
+    except Exception as e:
+        print(f"[chat] aviso: no se pudo abrir chat nuevo ({e}); se continua", flush=True)
+        return False
+
+
 def main():
     solo = None
     if "--slug" in sys.argv:
@@ -195,6 +223,12 @@ def main():
         ok_final = False
         for intento in (1, 2):
             try:
+                # Chat limpio por articulo: evita que el modelo mezcle la nota anterior.
+                try:
+                    if BACKEND == "selenium":
+                        nueva_conversacion(get_driver())
+                except Exception as e:
+                    print(f"[chat] aviso: {e}", flush=True)
                 print(f"[intento {intento}] preguntando a DeepSeek...", flush=True)
                 resp = call_api(build_prompt(art["tema"], art.get("nota", "")))
                 print(f"[intento {intento}] respuesta {len(resp)} chars", flush=True)
