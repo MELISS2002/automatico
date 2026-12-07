@@ -136,12 +136,25 @@ function Commit-Quirurgico {
     & git add -u -- $paths 2>$null | Out-Null   # actualiza borrados/renombrados dentro de lo seleccionado
     & git commit -m $msg -q 2>$null
     if ($LASTEXITCODE -ne 0) { Write-Host "commit fallo"; return $false }
-    # push con reintento (GitHub "Empty reply" es temporal)
+    # push con reintento (GitHub "Empty reply" es temporal) y sincronizacion:
+    # el workflow "Auto: sitemap actualizado" avanza origin/main y rechaza el push;
+    # en ese caso se rebasa y, si el unico conflicto es sitemap.xml, se resuelve
+    # con la version local (que ya incluye los posts nuevos).
     for ($i = 1; $i -le 4; $i++) {
         Write-Step "Push intento $i/4..."
         & git push 2>$null | Out-Null
         if ($LASTEXITCODE -eq 0) { Write-Step "Push OK" -color Green; return $true }
-        Start-Sleep -Seconds 8
+        & git fetch origin 2>$null | Out-Null
+        & git rebase --autostash origin/main 2>$null | Out-Null
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host "  remoto avanzo: resolviendo sitemap con la version local..." -ForegroundColor Yellow
+            & git checkout --theirs -- public/sitemap.xml 2>$null | Out-Null
+            & git add -- public/sitemap.xml 2>$null | Out-Null
+            $env:GIT_EDITOR = "true"
+            & git rebase --continue 2>$null | Out-Null
+            if ($LASTEXITCODE -ne 0) { & git rebase --abort 2>$null | Out-Null; break }
+        }
+        Start-Sleep -Seconds 5
     }
     Write-Host "!! Push fallo tras 4 intentos. Revisar red/GitHub." -ForegroundColor Red
     return $false
