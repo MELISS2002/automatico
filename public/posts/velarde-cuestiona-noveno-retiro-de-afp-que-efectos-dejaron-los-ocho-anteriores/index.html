@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velarde cuestiona un noveno retiro de AFP y advierte que los ocho anteriores ya vaciaron la mayoría de cuentas</title>
+<style>
+  :root {
+    --azul: #0b2b5b;
+    --azul-claro: #1d4e89;
+    --rojo: #b3122f;
+    --gris: #f4f6f8;
+    --texto: #1c1c1c;
+    --borde: #dfe4ea;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--texto);
+    background: #ffffff;
+    line-height: 1.7;
+  }
+  .contenedor { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  header.noticia {
+    border-bottom: 4px solid var(--azul);
+    background: var(--gris);
+    padding-bottom: 24px;
+  }
+  .barra-superior {
+    background: var(--azul);
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 8px 0;
+  }
+  .barra-superior .contenedor { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+  .categoria {
+    display: inline-block;
+    background: var(--rojo);
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    margin: 24px 0 14px;
+  }
+  h1 {
+    font-size: 2.1rem;
+    line-height: 1.25;
+    color: var(--azul);
+    margin-bottom: 14px;
+  }
+  .bajada {
+    font-size: 1.15rem;
+    color: #444;
+    border-left: 4px solid var(--rojo);
+    padding-left: 16px;
+    margin-bottom: 18px;
+  }
+  .firma {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    color: #666;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+  figure.destacada { margin: 0; }
+  figure.destacada img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-bottom: 4px solid var(--azul);
+  }
+  figcaption {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12.5px;
+    color: #666;
+    padding: 10px 20px;
+    background: var(--gris);
+    border-bottom: 1px solid var(--borde);
+  }
+  article { padding: 34px 0 10px; }
+  article p { margin-bottom: 20px; font-size: 1.06rem; }
+  article h2 {
+    font-size: 1.45rem;
+    color: var(--azul);
+    margin: 36px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--borde);
+  }
+  article h3 {
+    font-size: 1.15rem;
+    color: var(--azul-claro);
+    margin: 26px 0 12px;
+  }
+  .dato-clave {
+    background: var(--gris);
+    border-left: 6px solid var(--rojo);
+    padding: 20px 22px;
+    margin: 28px 0;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .dato-clave h4 {
+    font-size: 12.5px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--rojo);
+    margin-bottom: 10px;
+  }
+  .dato-clave p { font-size: 0.98rem; margin-bottom: 10px; line-height: 1.6; }
+  .dato-clave p:last-child { margin-bottom: 0; }
+  .cita {
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--azul);
+    border-left: 5px solid var(--azul-claro);
+    padding: 6px 0 6px 22px;
+    margin: 30px 0;
+    line-height: 1.5;
+  }
+  .cita span {
+    display: block;
+    font-family: Arial, Helvetica, sans-serif;
+    font-style: normal;
+    font-size: 13px;
+    color: #666;
+    margin-top: 10px;
+    letter-spacing: 0.4px;
+  }
+  .lista-efectos { margin: 0 0 24px 0; padding-left: 0; list-style: none; }
+  .lista-efectos li {
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    font-size: 1rem;
+  }
+  .lista-efectos li strong { color: var(--azul); display: block; margin-bottom: 4px; font-family: Arial, Helvetica, sans-serif; font-size: 0.95rem; }
+  .ficha {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin: 28px 0;
+  }
+  .ficha .celda {
+    background: var(--azul);
+    color: #fff;
+    padding: 20px;
+    border-radius: 6px;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .ficha .celda .numero { font-size: 1.9rem; font-weight: bold; display: block; line-height: 1.1; }
+  .ficha .celda .etiqueta { font-size: 12.5px; letter-spacing: 0.6px; text-transform: uppercase; opacity: 0.85; margin-top: 8px; display: block; }
+  figure.secundaria { margin: 30px 0; }
+  figure.secundaria img { width: 100%; height: auto; display: block; border-radius: 6px; }
+  .etiquetas { display: flex; flex-wrap: wrap; gap: 8px; margin: 34px 0 10px; }
+  .etiquetas span {
+    background: var(--gris);
+    border: 1px solid var(--borde);
+    color: var(--azul);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 20px;
+  }
+  footer.pie {
+    background: var(--azul);
+    color: #dbe4f0;
+    margin-top: 40px;
+    padding: 28px 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13.5px;
+  }
+  footer.pie .contenedor { display: flex; flex-direction: column; gap: 6px; }
+  footer.pie strong { color: #fff; }
+  @media (max-width: 640px) {
+    h1 { font-size: 1.55rem; }
+    .bajada { font-size: 1.02rem; }
+    article p { font-size: 1rem; }
+    .cita { font-size: 1.12rem; }
+  }
+</style>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="UltimoLive">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Velarde cuestiona un noveno retiro de AFP y advierte que los ocho anteriores ya vaciaron la mayoría de cuentas">
+    <meta property="og:description" content="El presidente del BCRP, Julio Velarde, sostuvo ante la Comisión de Economía del Senado que un nuevo retiro de fondos de las AFP no resolvería los problemas económicos de la población y tendría un bene">
+    <meta property="og:url" content="https://automatico.pages.dev/posts/velarde-cuestiona-noveno-retiro-de-afp-que-efectos-dejaron-los-ocho-anteriores/">
+    <meta property="og:image" content="https://automatico.pages.dev/posts/velarde-cuestiona-noveno-retiro-de-afp-que-efectos-dejaron-los-ocho-anteriores/imagen1.jpg">
+    <meta property="article:published_time" content="2026-12-08T12:00:00Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Velarde cuestiona un noveno retiro de AFP y advierte que los ocho anteriores ya vaciaron la mayoría de cuentas">
+    <meta name="twitter:description" content="El presidente del BCRP, Julio Velarde, sostuvo ante la Comisión de Economía del Senado que un nuevo retiro de fondos de las AFP no resolvería los problemas económicos de la población y tendría un bene">
+    <meta name="twitter:image" content="https://automatico.pages.dev/posts/velarde-cuestiona-noveno-retiro-de-afp-que-efectos-dejaron-los-ocho-anteriores/imagen1.jpg">
+    <link rel="canonical" href="https://automatico.pages.dev/posts/velarde-cuestiona-noveno-retiro-de-afp-que-efectos-dejaron-los-ocho-anteriores/">
+<meta name="google-adsense-account" content="ca-pub-5634091835281348"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5634091835281348" crossorigin="anonymous"></script></head>
+<body>
+
+<header class="noticia">
+  <div class="barra-superior">
+    <div class="contenedor">
+      <span>Economía</span>
+      <span>Pensiones y AFP</span>
+    </div>
+  </div>
+  <figure class="destacada">
+    <img src="imagen1.jpg" alt="Julio Velarde, presidente del Banco Central de Reserva, durante su exposición ante la Comisión de Economía del Senado">
+    <figcaption>Julio Velarde, presidente del BCRP, expuso ante la Comisión de Economía del Senado sobre la sostenibilidad del sistema de pensiones. (Foto: imagen1.jpg)</figcaption>
+  </figure>
+  <div class="contenedor">
+    <span class="categoria">Actualidad</span>
+    <h1>Velarde cuestiona un noveno retiro de AFP y advierte que los ocho anteriores ya vaciaron la mayoría de cuentas</h1>
+    <p class="bajada">El presidente del BCRP sostuvo que una nueva liberación de fondos no resolvería los problemas económicos de la población y que el beneficio sería muy limitado. Ante el Senado, alertó que la caída de la tasa de fecundidad hace insostenible un sistema de reparto en el país.</p>
+    <div class="firma">
+      <span>Por Redacción Economía</span>
+      <span>Huancayo, 08 de diciembre de 2026</span>
+    </div>
+  </div>
+</header>
+
+<main class="contenedor">
+  <article>
+
+    <p>El debate sobre un eventual noveno retiro de los fondos de las Administradoras de Fondos de Pensiones (AFP) sumó una nueva voz crítica. El presidente del Banco Central de Reserva del Perú (BCRP), Julio Velarde, cuestionó la posibilidad de aprobar una nueva liberación de recursos y sostuvo que esta medida no resolvería los problemas económicos de la población, además de que su impacto real sería reducido.</p>
+
+    <p>Durante su exposición ante la Comisión de Economía del Senado, el funcionario explicó que la situación demográfica del país representa un desafío de fondo para la sostenibilidad del sistema de pensiones, un factor que, a su juicio, debe pesar más que la urgencia de corto plazo que suele acompañar a este tipo de propuestas.</p>
+
+    <div class="dato-clave">
+      <h4>Lo que dijo Velarde ante el Senado</h4>
+      <p>Un nuevo retiro de fondos de las AFP no resolvería los problemas económicos de la población.</p>
+      <p>El beneficio sería muy limitado y llegaría únicamente a algunos afiliados que aún cuentan con recursos en sus cuentas individuales.</p>
+      <p>El único camino viable son las cuentas individuales, frente a un sistema de reparto que difícilmente podría sostenerse en el tiempo.</p>
+    </div>
+
+    <h2>El problema demográfico detrás de la advertencia</h2>
+
+    <p>Velarde detalló que la situación demográfica del país constituye un desafío estructural para cualquier modelo previsional. Indicó que para sostener a la población se requiere una tasa de fecundidad de dos hijos por mujer; sin embargo, en el Perú esta se encuentra por debajo de 1.7, y en Lima llega a 1.28.</p>
+
+    <p>En ese escenario, señaló que un sistema de reparto difícilmente podría sostenerse en el tiempo, debido a la reducción de la población joven que tendría que financiar las pensiones de un número creciente de adultos mayores. La ecuación, explicó, se vuelve cada vez más difícil de equilibrar conforme la pirámide poblacional se invierte.</p>
+
+    <div class="ficha">
+      <div class="celda">
+        <span class="numero">2.0</span>
+        <span class="etiqueta">Tasa de fecundidad necesaria para sostener a la población</span>
+      </div>
+      <div class="celda">
+        <span class="numero">&lt; 1.7</span>
+        <span class="etiqueta">Tasa de fecundidad actual en el Perú</span>
+      </div>
+      <div class="celda">
+        <span class="numero">1.28</span>
+        <span class="etiqueta">Tasa de fecundidad en Lima</span>
+      </div>
+    </div>
+
+    <p>El presidente del BCRP fue enfático al describir las consecuencias de esta tendencia. "Es dramático pensar que los pensionistas van a ser mantenidos por sus hijos (...); el único camino son las cuentas individuales", añadió durante su intervención, en la que dejó claro que el diseño de un sistema de reparto choca con una realidad demográfica que no permite sostenerlo.</p>
+
+    <p class="cita">"Es dramático pensar que los pensionistas van a ser mantenidos por sus hijos (...); el único camino son las cuentas individuales".<span>Julio Velarde, presidente del BCRP, ante la Comisión de Economía del Senado</span></p>
+
+    <h2>¿Quiénes todavía tienen fondos en sus cuentas?</h2>
+
+    <p>Uno de los puntos centrales de la argumentación de Velarde fue el perfil de los afiliados que aún conservan recursos en sus cuentas individuales. Según explicó, estos se concentran principalmente en Lima y perciben remuneraciones superiores a dos sueldos mínimos, mientras que la mayoría de los afiliados ya realizó retiros de sus cuentas.</p>
+
+    <p>Esta descripción es clave para entender su conclusión sobre un eventual noveno retiro: el universo de beneficiarios potenciales sería reducido y estaría compuesto, en buena medida, por trabajadores con ingresos por encima del promedio, por lo que el efecto redistributivo o de alivio económico sería menor al que se pregona.</p>
+
+    <div class="dato-clave">
+      <h4>Perfil de quienes aún tienen fondos previsionales</h4>
+      <p>Se concentran principalmente en Lima.</p>
+      <p>Perciben remuneraciones superiores a dos sueldos mínimos.</p>
+      <p>La mayoría de los afiliados ya realizó retiros de sus cuentas individuales.</p>
+    </div>
+
+    <h2>Los efectos de los ocho retiros anteriores</h2>
+
+    <p>La advertencia de Velarde se produce después de ocho procesos de liberación de fondos aprobados en los últimos años, mecanismo que permitió a millones de afiliados acceder a parte de sus ahorros previsionales en distintos contextos de necesidad económica. El funcionario no presentó nuevas cifras sobre esos procesos, pero su diagnóstico apunta a una consecuencia directa: el vaciamiento progresivo de las cuentas individuales.</p>
+
+    <p>Ese vaciamiento tiene varias aristas que explican por qué el presidente del BCRP califica como equivocado plantear una nueva liberación de fondos. En primer lugar, reduce el saldo disponible para financiar la pensión futura de cada afiliado. En segundo lugar, concentra los recursos remanentes en un grupo cada vez más pequeño de trabajadores. Y, en tercer lugar, debilita la lógica de ahorro individual sobre la que se sostiene el sistema.</p>
+
+    <ul class="lista-efectos">
+      <li><strong>Menor saldo para la jubilación</strong> Cada retiro reduce el monto acumulado que el afiliado tendrá disponible al momento de pensionarse, lo que puede traducirse en pensiones más bajas en el futuro.</li>
+      <li><strong>Concentración de los fondos restantes</strong> Los recursos que quedan en el sistema se concentran en afiliados de Lima con remuneraciones superiores a dos sueldos mínimos, según describió Velarde.</li>
+      <li><strong>Menor cobertura efectiva</strong> La mayoría de los afiliados ya retiró parte o la totalidad de sus fondos, por lo que el beneficio de una nueva medida sería limitado en términos de población alcanzada.</li>
+      <li><strong>Presión sobre el debate previsional</strong> Cada nueva liberación posterga la discusión de fondo sobre cómo construir un sistema sostenible en un contexto de caída de la tasa de fecundidad.</li>
+    </ul>
+
+    <h2>El Niño y el argumento del alivio económico</h2>
+
+    <p>Uno de los aspectos que Velarde abordó de manera específica fue el uso de un nuevo retiro como medida de apoyo frente al impacto del fenómeno de El Niño. Al respecto, consideró equivocado plantear una nueva liberación de fondos bajo ese argumento, pues el beneficio sería muy limitado y llegaría únicamente a algunos afiliados que aún cuentan con recursos en sus cuentas individuales.</p>
+
+    <p>La posición del presidente del BCRP apunta a que las políticas de alivio frente a un choque climático deben evaluarse por su capacidad de llegar a la población efectivamente afectada, y no por la disponibilidad de fondos acumulados en cuentas individuales que, en la mayoría de los casos, ya fueron retirados en procesos anteriores.</p>
+
+    <h2>El debate de fondo: reparto versus cuentas individuales</h2>
+
+    <p>Más allá del noveno retiro, la intervención de Velarde reinstala una discusión estructural sobre el modelo previsional peruano. Su conclusión fue clara: frente a una tasa de fecundidad por debajo de 1.7 a nivel nacional y de 1.28 en Lima, un sistema de reparto difícilmente podría sostenerse en el tiempo, debido a la reducción de la población joven que tendría que financiar las pensiones de un número creciente de adultos mayores.</p>
+
+    <p>Por ello, sostuvo que el único camino son las cuentas individuales, un planteamiento que contrasta con las propuestas que buscan ampliar la liberación de fondos o avanzar hacia esquemas colectivos de financiamiento. La advertencia del titular del BCRP deja abierta la pregunta sobre cómo se financiará la vejez de una población que envejece mientras la base de cotizantes jóvenes se reduce.</p>
+
+    <p>El debate, en todo caso, seguirá en el Congreso y en la opinión pública. Lo que Velarde dejó sentado ante la Comisión de Economía del Senado es que un nuevo retiro no resuelve los problemas económicos de la población y que, tras ocho procesos anteriores, el margen de acción sobre las cuentas individuales es cada vez más estrecho.</p>
+
+    <div class="etiquetas">
+      <span>Julio Velarde</span>
+      <span>BCRP</span>
+      <span>AFP</span>
+      <span>Retiro de fondos</span>
+      <span>Sistema de pensiones</span>
+      <span>Senado</span>
+      <span>Tasa de fecundidad</span>
+    </div>
+
+  <!-- ul-monetizacion-v2 --><style id="ul-mon-v2">
+.ul-promo,.ul-relacionadas,.ul-afiliados,.ul-siguenos{font-family:Arial,Helvetica,sans-serif;margin:34px 0 0;padding:0}
+.ul-promo{border:1px solid #e1e4e8;border-left:5px solid #b3121b;border-radius:10px;padding:16px 18px;background:#fbfbfc}
+.ul-promo .ul-kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#b3121b;font-weight:bold;margin:0 0 10px}
+.ul-promo a.ul-card{display:block;text-decoration:none;color:#1c1f23;padding:10px 0;border-top:1px solid #eceef1}
+.ul-promo a.ul-card:first-of-type{border-top:0}
+.ul-promo a.ul-card strong{display:block;font-size:17px;color:#7d0c13;margin-bottom:3px}
+.ul-promo a.ul-card span{display:block;font-size:14px;color:#4a5058;line-height:1.5}
+.ul-promo a.ul-card em{display:inline-block;margin-top:6px;font-style:normal;font-size:13px;font-weight:bold;color:#b3121b}
+.ul-relacionadas h2,.ul-afiliados h2{font-size:20px;color:#1c1f23;border-bottom:3px solid #b3121b;padding-bottom:8px;margin:26px 0 14px}
+.ul-relacionadas ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ul-relacionadas li a{display:flex;gap:12px;text-decoration:none;color:#1c1f23;align-items:flex-start}
+.ul-relacionadas li img{width:104px;height:70px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#eceef1}
+.ul-relacionadas li b{display:block;font-size:16px;line-height:1.35;color:#7d0c13}
+.ul-relacionadas li small{display:block;color:#4a5058;font-size:13px;line-height:1.45;margin-top:4px}
+.ul-afiliados .ul-aviso{font-size:12px;color:#6b7280;background:#f4f5f7;border-radius:8px;padding:8px 12px;margin:0 0 12px}
+.ul-afiliados a{display:block;border:1px solid #e1e4e8;border-radius:8px;padding:10px 12px;margin-bottom:10px;text-decoration:none;color:#1c1f23}
+.ul-afiliados a strong{color:#7d0c13}
+.ul-siguenos{background:#7d0c13;color:#fff;border-radius:10px;padding:16px 18px;text-align:center}
+.ul-siguenos p{margin:0 0 10px;font-size:15px}
+.ul-siguenos a{display:inline-block;background:#fff;color:#7d0c13;font-weight:bold;padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px}
+.ul-ad{margin:26px 0 0;text-align:center;min-height:0}
+@media(max-width:520px){.ul-relacionadas li img{width:86px;height:60px}}
+</style><aside class="ul-promo" aria-label="Contenido recomendado"><p class="ul-kicker">Más en UltimoLive</p><a class="ul-card" href="/pelis/"><strong>Películas y series gratis</strong><span>Miles de títulos, estrenos y clásicos en español. Sin registro.</span><em>Entrar al catálogo →</em></a><a class="ul-card" href="/"><strong>Lo último del día</strong><span>Titulares, resultados y transmisiones en vivo, actualizados a diario.</span><em>Ver portada →</em></a></aside><section class="ul-relacionadas" aria-label="Notas relacionadas"><h2>Sigue leyendo</h2><ul><li><a href="/posts/inversion-privada-creceria-69-en-2027-pese-a-los-riesgos-economicos-y/"><img src="/posts/inversion-privada-creceria-69-en-2027-pese-a-los-riesgos-economicos-y/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Inversión privada crecería 6,9% en 2027 pese a los riesgos económicos y climáticos, según la Asociación Autom…</b><small>La economía peruana podría expandirse 4,2% en 2027 en un escenario sin El Niño, aunque un evento climático extraordinar…</small></span></a></li><li><a href="/posts/inversion-privada-creceria-69-en-2027-pero-el-nino-amenaza-el-avance-de-la/"><img src="/posts/inversion-privada-creceria-69-en-2027-pero-el-nino-amenaza-el-avance-de-la/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Inversión privada crecería 6.9% en 2027, pero El Niño amenaza el avance de la economía peruana</b><small>Proyecciones apuntan a que la inversión privada en Perú crecería 6.9% en 2027, aunque el fenómeno El Niño y otros facto…</small></span></a></li><li><a href="/posts/precio-del-dolar-en-peru-hoy-martes-8-de-diciembre-cual-es-el-tipo-de-cambio/"><img src="/posts/precio-del-dolar-en-peru-hoy-martes-8-de-diciembre-cual-es-el-tipo-de-cambio/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Precio del dólar en Perú hoy, martes 8 de diciembre: cuál es el tipo de cambio del día</b><small>Consulta cómo se mueve el tipo de cambio este martes 8 de diciembre en Perú. Revisa la referencia de compra y venta y q…</small></span></a></li></ul></section><section class="ul-siguenos"><p>Recibe las noticias del día antes que nadie.</p><a href="https://www.facebook.com/622950457559033" target="_blank" rel="noopener">Seguir en Facebook</a></section></article>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <span><strong>Autor:</strong> Redacción Economía</span>
+    <span><strong>Fecha de publicación:</strong> 08 de diciembre de 2026, 16:55 h</span>
+    <span><strong>Fuente:</strong> Gestión</span>
+  </div>
+</footer>
+
+<footer style="text-align:center;padding:20px 10px;font-size:0.85em;color:#777;border-top:1px solid #ddd;margin-top:30px"><p>Autor: ROSA EMILY | Fecha: 2026-12-08</p></footer>
+<div class="ultimolive-share">
+<style>
+.ultimolive-share{max-width:960px;margin:24px auto;padding:0 20px;font-family:Arial,Helvetica,sans-serif}
+.ultimolive-share .share-label{margin:0 0 10px;font-size:13px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.5px}
+.share-row{display:flex;flex-wrap:wrap;gap:8px}
+.share-row a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:24px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:opacity .15s}
+.share-row a:hover{opacity:.85}
+.share-wa{background:#25D366}.share-fb{background:#1877F2}.share-tw{background:#111}.share-tg{background:#0088cc}
+.back-portal{display:inline-block;margin-top:14px;font-size:13px;color:#00843d;text-decoration:none;font-weight:600}
+</style>
+<p class="share-label">Comparte este articulo</p>
+<div class="share-row">
+<a class="share-wa" href="https://wa.me/?text=Velarde%20cuestiona%20un%20noveno%20retiro%20de%20AFP%20y%20advierte%20que%20los%20ocho%20anteriores%20ya%20vaciaron%20la%20mayor%C3%ADa%20de%20cuentas%20https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fvelarde-cuestiona-noveno-retiro-de-afp-que-efectos-dejaron-los-ocho-anteriores%2F" target="_blank" rel="noopener">WhatsApp</a>
+<a class="share-fb" href="https://www.facebook.com/dialog/share?app_id=2290800501460325&display=popup&href=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fvelarde-cuestiona-noveno-retiro-de-afp-que-efectos-dejaron-los-ocho-anteriores%2F&redirect_uri=https%3A%2F%2Fwww.facebook.com%2F" target="_blank" rel="noopener">Facebook</a>
+<a class="share-tw" href="https://twitter.com/intent/tweet?text=Velarde%20cuestiona%20un%20noveno%20retiro%20de%20AFP%20y%20advierte%20que%20los%20ocho%20anteriores%20ya%20vaciaron%20la%20mayor%C3%ADa%20de%20cuentas&url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fvelarde-cuestiona-noveno-retiro-de-afp-que-efectos-dejaron-los-ocho-anteriores%2F" target="_blank" rel="noopener">X</a>
+<a class="share-tg" href="https://t.me/share/url?url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fvelarde-cuestiona-noveno-retiro-de-afp-que-efectos-dejaron-los-ocho-anteriores%2F&text=Velarde%20cuestiona%20un%20noveno%20retiro%20de%20AFP%20y%20advierte%20que%20los%20ocho%20anteriores%20ya%20vaciaron%20la%20mayor%C3%ADa%20de%20cuentas" target="_blank" rel="noopener">Telegram</a>
+</div>
+<a class="back-portal" href="https://automatico.pages.dev/">Volver al portal</a>
+</div>
+</body>
+</html>
