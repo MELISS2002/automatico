@@ -132,8 +132,11 @@ def call_api_curl(prompt):
     p = os.path.join(HERE, "_lote_body.json")
     with open(p, "w", encoding="utf-8") as f:
         f.write(body)
+    session = f"ultimolive-{int(time.time()*1000)}-{os.getpid()}"
     r = subprocess.run(["curl.exe", "-s", "-m", "570", "-X", "POST", API_URL,
-                        "-H", "Content-Type: application/json", "--data", "@" + p],
+                        "-H", "Content-Type: application/json",
+                        "-H", f"X-Agent-Session: {session}",
+                        "--data", "@" + p],
                        capture_output=True, timeout=590)
     if r.returncode != 0:
         raise RuntimeError(f"curl rc={r.returncode}")
