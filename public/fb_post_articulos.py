@@ -85,6 +85,7 @@ def postear_articulo(entrada, categoria, programar=None):
     title = entrada.get("title", "") or slug
     excerpt = (entrada.get("excerpt") or "").strip()
     url = f"{BASE_URL}/posts/{slug}/"
+    url_share = url + "?utm_source=facebook&utm_medium=social&utm_campaign=diario"
 
     if _ya_publicado(url):
         print(f"⏭️  Ya publicado en Facebook: {url}")
@@ -100,16 +101,16 @@ def postear_articulo(entrada, categoria, programar=None):
         "gana": "#Economia #UltimoLive",
     }.get(categoria, "#NoticiasDelPeru #UltimoLive")
     if excerpt:
-        mensaje = f"{excerpt}\n\n{title}\n{url}\n\n👉 Lee la nota completa y compártela. Síguenos para más noticias del Perú.\n{hashtags}"
+        mensaje = f"{excerpt}\n\n{title}\n{url_share}\n\nLee la nota completa y compartela. Siguenos para mas noticias del Peru.\n{hashtags}"
     else:
-        mensaje = f"📰 {title}\n{url}\n\n👉 Síguenos para más noticias del Perú.\n{hashtags}"
+        mensaje = f"{title}\n{url_share}\n\nSiguenos para mas noticias del Peru.\n{hashtags}"
 
     # programar = timestamp unix para publicacion diferida (Facebook scheduler).
     # Publicar 5 notas seguidas baja el alcance; espaciarlas mejora el reparto.
     def _enviar(programar_ts=None):
         campos = {
             "message": mensaje,
-            "link": url,
+            "link": url_share,
             "access_token": token,
         }
         if programar_ts:
