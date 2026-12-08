@@ -46,14 +46,42 @@ try:
 except Exception:  # pragma: no cover
     _SELENIUM_OK = False
 
-API_URL = os.environ.get("DEEPSEEK_URL", "http://127.0.0.1:8765/v1/chat/completions")
-MODEL = os.environ.get("MODEL_OVERRIDE", "deepseek-web")
-LOTE = os.path.join(HERE, "lote_diario.json")
+def _ds_api_activa(url):
+    try:
+        import urllib.request as _ur
+        health = url.replace("/v1/chat/completions", "/health").replace("/v1/messages", "/health")
+        req = _ur.Request(health, headers={"User-Agent": "Mozilla/5.0"})
+        r = _ur.urlopen(req, timeout=4)
+        return 200 <= r.status < 300
+    except Exception:
+        return False
 
-# Backend de generacion: "selenium" (directo a chat.deepseek.com via Chrome 9222)
-# o "api" (curl al proxy local). Selenium es el metodo que el usuario valido
-# como funcional para prompts grandes.
-BACKEND = os.environ.get("DEEPSEEK_BACKEND", "selenium")
+# Backend de generacion:
+# - "api": curl al proxy OpenAI-compatible (FreeDeepseekAPI 9655 o proxy 8765)
+# - "selenium": directo a chat.deepseek.com via Chrome 9222 (fallback manual)
+# Si no se fuerza por env, prefiere FreeDeepseekAPI (9655) si esta vivo.
+BACKEND = os.environ.get("DEEPSEEK_BACKEND")
+API_URL = os.environ.get("DEEPSEEK_URL")
+MODEL = os.environ.get("MODEL_OVERRIDE")
+
+if not BACKEND:
+    if not API_URL and _ds_api_activa("http://127.0.0.1:9655/health"):
+        BACKEND = "api"
+        API_URL = "http://127.0.0.1:9655/v1/chat/completions"
+        MODEL = MODEL or "deepseek-chat"
+    elif not API_URL and _ds_api_activa("http://127.0.0.1:8765/health"):
+        BACKEND = "api"
+        API_URL = "http://127.0.0.1:8765/v1/chat/completions"
+        MODEL = MODEL or "deepseek-web"
+    else:
+        BACKEND = "selenium"
+        API_URL = API_URL or "http://127.0.0.1:8765/v1/chat/completions"
+        MODEL = MODEL or "deepseek-web"
+else:
+    API_URL = API_URL or ("http://127.0.0.1:9655/v1/chat/completions" if BACKEND == "api" else "http://127.0.0.1:8765/v1/chat/completions")
+    MODEL = MODEL or ("deepseek-chat" if "9655" in API_URL else "deepseek-web")
+
+LOTE = os.path.join(HERE, "lote_diario.json")
 _DRIVER = None
 
 def get_driver():
