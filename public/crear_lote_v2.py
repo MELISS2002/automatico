@@ -150,12 +150,20 @@ def guardar(respuesta, art):
     if not html.strip().startswith("<!DOCTYPE html>") and not html.strip().startswith("<html"):
         html = f"<!DOCTYPE html>\n<html lang=\"es\">\n<head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>{title}</title></head>\n<body>\n{html}\n</body>\n</html>"
 
-    # sincronizar title con el <title> del HTML si este es mejor
+    # sincronizar title: usar el mejor y forzarlo en HTML + JSON para que
+    # inject-share-meta / OG / Facebook no muestren un titular distinto.
     t = re.search(r"<title>(.*?)</title>", html, re.S)
     if t:
         tn = t.group(1).strip()
         if tn and (len(tn) > len(title) or not title):
             title = tn
+    if not title:
+        title = tema[:60]
+    # Forzar el mismo titulo en el HTML (evita JSON!=<title>!=og:title)
+    if re.search(r"<title>.*?</title>", html, re.S):
+        html = re.sub(r"<title>.*?</title>", f"<title>{title}</title>", html, count=1, flags=re.S)
+    else:
+        html = html.replace("<head>", f"<head><title>{title}</title>", 1)
     if not excerpt:
         excerpt = "Noticia: " + tema[:120]
     if "<footer>" not in html and "</body>" in html:

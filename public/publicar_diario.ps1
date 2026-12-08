@@ -101,6 +101,12 @@ function Inject-Monetizacion {
     # Idempotente: si el post ya tiene el bloque, no duplica. Config en public/monetizacion.json
 }
 
+function Actualizar-Sitemap {
+    Write-Step "Regenerando sitemap.xml y robots.txt..."
+    & $python (Join-Path $base "scripts\generate_sitemap.py") 2>&1 | Out-String | Write-Host
+    if ($LASTEXITCODE -ne 0) { Write-Host "!! Sitemap no se pudo regenerar (se mantiene el anterior)." -ForegroundColor Yellow }
+}
+
 function Distribuir {
     # Despues del push: Facebook + Telegram + IndexNow (espera a que Cloudflare sirva el post).
     Write-Step "Distribuyendo contenido (Facebook / Telegram / IndexNow)..." -color Magenta
@@ -149,7 +155,9 @@ function Commit-Quirurgico {
         if ($LASTEXITCODE -ne 0) {
             Write-Host "  remoto avanzo: resolviendo sitemap con la version local..." -ForegroundColor Yellow
             & git checkout --theirs -- public/sitemap.xml 2>$null | Out-Null
-            & git add -- public/sitemap.xml 2>$null | Out-Null
+            # regenerar por si el remoto trajo cambios de catalogo
+            & $python (Join-Path $base "scripts\generate_sitemap.py") 2>$null | Out-Null
+            & git add -- public/sitemap.xml public/robots.txt 2>$null | Out-Null
             $env:GIT_EDITOR = "true"
             & git rebase --continue 2>$null | Out-Null
             if ($LASTEXITCODE -ne 0) { & git rebase --abort 2>$null | Out-Null; break }
@@ -186,6 +194,7 @@ $ok = Verify-Lote $solo
 if (-not $ok) { Write-Host "Detenido por verificacion. No se hara commit." -ForegroundColor Red; exit 1 }
 Inject-Metadata
 Inject-Monetizacion
+Actualizar-Sitemap
 if (-not $solo) {
     $desplegado = Commit-Quirurgico
     if ($desplegado) { Distribuir } else { Write-Host "Sin push: se omite la distribucion." -ForegroundColor Yellow }
