@@ -1,22 +1,3 @@
-# Pelis (catalogo de peliculas/series) integrado bajo /pelis
-/peliculas /pelis/index.html 200
-/peliculas/* /pelis/index.html 200
-/series /pelis/index.html 200
-/series/* /pelis/index.html 200
-/animes /pelis/index.html 200
-/animes/* /pelis/index.html 200
-/tendencias /pelis/index.html 200
-/tendencias/* /pelis/index.html 200
-/episodios /pelis/index.html 200
-/episodios/* /pelis/index.html 200
-/genero/* /pelis/genero/:splat 200
-/pais/* /pelis/pais/:splat 200
-/tag/* /pelis/tag/:splat 200
-/imdb /pelis/imdb/index.html 200
-/imdb/* /pelis/imdb/index.html 200
-/legal/* /pelis/legal/:splat 200
-/detalle/* /pelis/detalle/:splat 200
-
 # AI agent catalog (well-known + root)
 /.well-known/ai-catalog.json /ai-catalog.json 200
 

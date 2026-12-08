@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import DOMPurify from 'dompurify';
 import NewsGrid from './components/NewsGrid';
@@ -31,7 +31,6 @@ const estimateReadTime = (html) => {
 };
 
 function App() {
-  const [currentStream, setCurrentStream] = useState(null);
   const [news, setNews] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedArticle, setSelectedArticle] = useState(null);
@@ -39,7 +38,6 @@ function App() {
   const [readTime, setReadTime] = useState(0);
   const [readingProgress, setReadingProgress] = useState(0);
   const [showTopBtn, setShowTopBtn] = useState(false);
-  const streamPlayerRef = useRef(null);
 
   // Metadatos SEO dinámicos
   const pageTitle = selectedArticle ? `${selectedArticle.title} | UltimoLive` : 'UltimoLive - Noticias deportivas, resultados y transmisiones en vivo';
@@ -61,24 +59,6 @@ function App() {
       }
     };
     loadNews();
-  }, []);
-
-  // Manejar mensajes del iframe de la agenda
-  useEffect(() => {
-    const handleMessage = (event) => {
-      if (event.data.type === 'LOAD_STREAM') {
-        setCurrentStream(event.data.url);
-        setTimeout(() => {
-          streamPlayerRef.current?.scrollIntoView({
-            behavior: 'smooth',
-            block: 'center'
-          });
-        }, 300);
-      }
-    };
-
-    window.addEventListener('message', handleMessage);
-    return () => window.removeEventListener('message', handleMessage);
   }, []);
 
   // Progreso de lectura + boton volver arriba
@@ -209,26 +189,6 @@ function App() {
           </div>
         ) : (
           <>
-            {/* Banner de descarga */}
-            <div className="download-banner">
-              <div className="banner-content">
-                <div className="banner-text">
-                  <div>
-                    <h3>Descarga nuestra App</h3>
-                    <p>Disfruta de todos los partidos en HD, sin cortes y con la mejor calidad.</p>
-                  </div>
-                </div>
-                <a
-                  href="https://raw.githubusercontent.com/belkaperu/json/main/app.apk"
-                  className="download-button"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Descargar ahora
-                </a>
-              </div>
-            </div>
-
             {/* Hero: artículo destacado */}
             {isLoading ? (
               <div className="skeleton skeleton-hero"></div>
@@ -249,35 +209,16 @@ function App() {
               </article>
             ) : null}
 
-            {/* Agenda + Streams — arriba, justo después del hero */}
+            {/* Agenda deportiva (solo referencia de horarios y canales) */}
             <section className="live-section">
               <div className="live-panel">
                 <h3>Agenda deportiva</h3>
                 <div className="agenda-container">
                   <iframe
-                    src="/agenda.html"
+                    src="/agenda"
                     title="Agenda Deportiva"
                     loading="lazy"
                   />
-                </div>
-              </div>
-              <div className="live-panel" ref={streamPlayerRef}>
-                <h3>Transmisiones en vivo</h3>
-                <div className="stream-player">
-                  {currentStream ? (
-                    <iframe
-                      src={currentStream}
-                      title="Stream en vivo"
-                      allowFullScreen
-                      frameBorder="0"
-                      className="stream-iframe"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className="placeholder">
-                      <p>Selecciona un partido de la agenda para comenzar a disfrutar del juego</p>
-                    </div>
-                  )}
                 </div>
               </div>
             </section>
@@ -309,11 +250,6 @@ function App() {
                 <h3>Salud Natural</h3>
                 <p>Guías de bienestar y remedios naturales respaldados por información clara.</p>
                 <span className="read-more">Explorar la sección</span>
-              </a>
-              <a className="banner-card" href="/peliculas">
-                <h3>Películas y Series</h3>
-                <p>Catálogo completo de películas, series y animes en Latino. Miles de títulos.</p>
-                <span className="read-more">Explorar catálogo</span>
               </a>
             </section>
           </>

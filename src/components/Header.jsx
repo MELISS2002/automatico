@@ -40,8 +40,7 @@ function Header() {
   const navItems = [
     { to: '/', label: 'Inicio', end: true },
     { to: '/gana', label: 'Gana' },
-    { to: '/salud', label: 'Salud' },
-    { to: '/peliculas', label: 'Películas', external: true }
+    { to: '/salud', label: 'Salud' }
   ];
 
   return (

@@ -1,247 +1,281 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Partidos y Canales deportivos online</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/luxon/2.1.1/luxon.min.js"></script>
-    <style>
-        .title-agenda {
-            background-color: #8baf1c;
-            color: white;
-            padding: 10px;
-            border-radius: 5px;
-            font-weight: bold;
-            margin: 20px 0;
-            text-align: center;
-            font-size: 1.25rem;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        .submenu {
-            display: none;
-        }
-        .toggle-submenu {
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        .toggle-submenu:hover {
-            background-color: #f9fafb;
-        }
-        .play-icon {
-            margin-right: 8px;
-            font-size: 12px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda deportiva</title>
+  <style>
+    :root {
+      --ink: #111827;
+      --ink-2: #4b5563;
+      --line: #e5e7eb;
+      --bg: #ffffff;
+      --soft: #f9fafb;
+      --accent: #8baf1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0.75rem;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Archivo', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .agenda-titulo {
+      margin: 0 0 0.35rem;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+    .agenda-nota {
+      margin: 0 0 0.9rem;
+      font-size: 0.72rem;
+      color: var(--ink-2);
+    }
+    .agenda-lista {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .evento {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.6rem 0.7rem;
+      background: var(--soft);
+    }
+    .evento-fila {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .evento-hora {
+      flex: 0 0 auto;
+      min-width: 52px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0.25rem 0.35rem;
+    }
+    .evento-bandera {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex: 0 0 auto;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+    .evento-desc {
+      font-weight: 600;
+      font-size: 0.82rem;
+      margin: 0;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .evento-canales {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin: 0.45rem 0 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .canal {
+      font-size: 0.7rem;
+      color: var(--ink-2);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.15rem 0.5rem;
+      white-space: nowrap;
+    }
+    .sin-canales { font-size: 0.72rem; color: #9ca3af; font-style: italic; }
+    .estado { font-size: 0.8rem; color: var(--ink-2); padding: 0.5rem 0; }
+    .estado.error { color: #b91c1c; }
+  </style>
 </head>
-<body class="bg-gray-100">
-    <main class="p-4 max-w-5xl mx-auto">
-  
-        <div class="title-agenda">Cargando agenda deportiva...</div>
-        <ul class="menu space-y-2"></ul>
-    </main>
+<body>
+  <h2 class="agenda-titulo" id="titulo">Agenda deportiva</h2>
+  <p class="agenda-nota">Horarios y canales de TV, solo como referencia. Esta agenda no reproduce ni enlaza transmisiones.</p>
+  <div class="estado" id="estado">Cargando agenda...</div>
+  <ul class="agenda-lista" id="lista"></ul>
 
-    <script>
-        // --------------------------------------------------------------
-        // VARIABLE GLOBAL para la base de imágenes (se llena desde config.js)
-        // --------------------------------------------------------------
-        let IMAGE_BASE_URL = "https://img.agenda18.com"; // valor por defecto
-        let openSubmenu = null;
+  <script>
+    (function () {
+      'use strict';
 
-        // --------------------------------------------------------------
-        // CONVERSIÓN HORARIA (igual a la original con Luxon)
-        // --------------------------------------------------------------
-        function convertToUserTimeZone(utcHour) {
-            const DateTime = luxon.DateTime;
-            const utcDateTime = DateTime.fromISO(utcHour, { zone: "America/Lima" });
-            const localDateTime = utcDateTime.toLocal();
-            return localDateTime.toFormat("HH:mm");
+      var IMAGEN_BASE = 'https://img.agenda18.com';
+      var IMAGEN_DEFECTO = IMAGEN_BASE + '/uploads/sin_imagen_d36205f0e8.png';
+      var CONFIG_URL = 'https://futbollibregol.pe/js/config.js?v=1.12';
+      var RESPALDO_URL = 'https://raw.githubusercontent.com/belkaperu/json/main/agenda_combinada.json';
+      var TIEMPO_LIMITE = 9000;
+
+      var estado = document.getElementById('estado');
+      var lista = document.getElementById('lista');
+      var titulo = document.getElementById('titulo');
+
+      function pedir(url, comoTexto) {
+        var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var temporizador = ctrl ? setTimeout(function () { ctrl.abort(); }, TIEMPO_LIMITE) : null;
+        return fetch(url, ctrl ? { signal: ctrl.signal } : undefined)
+          .then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return comoTexto ? r.text() : r.json();
+          })
+          .finally(function () { if (temporizador) clearTimeout(temporizador); });
+      }
+
+      function escapar(texto) {
+        return String(texto == null ? '' : texto)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function fechaLarga(valor) {
+        var dia = String(valor || '').slice(0, 10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(dia)) return '';
+        var d = new Date(dia + 'T12:00:00-05:00');
+        if (isNaN(d.getTime())) return '';
+        return d.toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long' });
+      }
+
+      function horaLimite(valor) {
+        var hora = String(valor || '').slice(0, 5);
+        return /^\d{2}:\d{2}$/.test(hora) ? hora : '99:99';
+      }
+
+      function horaLocal(item) {
+        var hora = String(item.attributes.diary_hour || '').slice(0, 5);
+        if (!/^\d{2}:\d{2}$/.test(hora)) return hora;
+        var dia = String(item.attributes.date_diary || '').slice(0, 10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(dia)) {
+          dia = new Date().toISOString().slice(0, 10);
         }
+        var d = new Date(dia + 'T' + hora + ':00-05:00');
+        if (isNaN(d.getTime())) return hora;
+        return d.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', hour12: false });
+      }
 
-        // --------------------------------------------------------------
-        // TRANSFORMACIÓN DE URL: igual que el primer script
-        // (reemplaza eventos.html?r por repro.html?r)
-        // --------------------------------------------------------------
-        function transformarUrlOriginal(url) {
-            if (!url) return "/star-plus";
-            return url.replace(/(\/embed\/)?\/?eventos\.html\?r/, "/repro.html?r");
-        }
+      function bandera(item) {
+        try {
+          var url = item.attributes.country.data.attributes.image.data.attributes.url;
+          if (url) return IMAGEN_BASE + url;
+        } catch (e) { /* sin bandera */ }
+        return IMAGEN_DEFECTO;
+      }
 
-        // --------------------------------------------------------------
-        // FUNCIÓN QUE ENVÍA EL STREAM AL PADRE (postMessage)
-        // --------------------------------------------------------------
-        function loadStream(url) {
-            window.parent.postMessage({
-                type: 'LOAD_STREAM',
-                url: url
-            }, '*');
-        }
-
-        // --------------------------------------------------------------
-        // CARGA DE CONFIG Y AGENDA (exactamente como en el segundo script)
-        // --------------------------------------------------------------
-        async function cargarConfigYAgenda() {
-            try {
-                const response = await fetch("https://futbollibregol.pe/js/config.js?v=1.12");
-                const textoConfig = await response.text();
-                const match = textoConfig.match(/export\s+const\s+AGENDA_URL\s*=\s*"([^"]+)"/);
-                if (match && match[1]) {
-                    const agendaUrl = match[1];
-                    const urlObj = new URL(agendaUrl);
-                    const dominio = urlObj.hostname;
-                    IMAGE_BASE_URL = `https://img.${dominio}`;
-                    console.log("Config cargada. Imágenes desde:", IMAGE_BASE_URL);
-                    await obtenerAgendaDesdeUrl(agendaUrl);
-                } else {
-                    console.warn("No se encontró AGENDA_URL. Usando respaldo.");
-                    await cargarRespaldo();
-                }
-            } catch (error) {
-                console.error("Error cargando config.js:", error);
-                await cargarRespaldo();
-            }
-        }
-
-        async function obtenerAgendaDesdeUrl(agendaUrl) {
-            try {
-                const response = await fetch(agendaUrl);
-                const result = await response.json();
-                if (result.data && result.data.length > 0) {
-                    let dateCompleted = moment(result.data[0].attributes.date_diary).format("LL");
-                    $(".title-agenda").html("Agenda Deportiva " + dateCompleted);
-                    processAgendaData(result.data);
-                } else {
-                    $(".title-agenda").html("No hay agenda en la URL primaria.");
-                    await cargarRespaldo();
-                }
-            } catch (error) {
-                console.error("Error con agenda primaria:", error);
-                await cargarRespaldo();
-            }
-        }
-
-        async function cargarRespaldo() {
-            const backupUrl = "https://raw.githubusercontent.com/belkaperu/json/main/agenda_combinada.json";
-            try {
-                const response = await fetch(backupUrl);
-                const result = await response.json();
-                if (result.data && result.data.length > 0) {
-                    let dateCompleted = moment(result.data[0].attributes.date_diary).format("LL");
-                    $(".title-agenda").html("Agenda Deportiva " + dateCompleted + " (respaldo)");
-                    processAgendaData(result.data);
-                } else {
-                    $(".title-agenda").html("No hay agenda disponible.");
-                }
-            } catch (error) {
-                console.error("Error cargando respaldo:", error);
-                $(".title-agenda").html("Error al cargar la agenda.");
-            }
-        }
-
-        // --------------------------------------------------------------
-        // RENDERIZADO DE LA AGENDA (con diseño moderno, ícono ▶ y postMessage)
-        // --------------------------------------------------------------
-        function processAgendaData(data) {
-            data.sort((a, b) => {
-                return moment(a.attributes.diary_hour, "HH:mm").diff(moment(b.attributes.diary_hour, "HH:mm"));
-            });
-
-            let html = "";
-            $.each(data, function (key, value) {
-                // Construir imagen con dominio dinámico (igual al segundo script)
-                let imageUrl = "https://img.agenda18.com/uploads/sin_imagen_d36205f0e8.png";
-                if (value.attributes.country && value.attributes.country.data &&
-                    value.attributes.country.data.attributes &&
-                    value.attributes.country.data.attributes.image &&
-                    value.attributes.country.data.attributes.image.data &&
-                    value.attributes.country.data.attributes.image.data.attributes &&
-                    value.attributes.country.data.attributes.image.data.attributes.url) {
-                    imageUrl = `${IMAGE_BASE_URL}${value.attributes.country.data.attributes.image.data.attributes.url}`;
-                }
-
-                let description = value.attributes.diary_description.replace(/^.*?:\s*/, "").trim();
-
-                html += '<li class="pl-2 hover:bg-gray-50 rounded-lg border border-gray-200 mb-2 bg-white shadow-sm">';
-                html += '<div class="flex items-center cursor-pointer justify-between toggle-submenu p-3 rounded-md">';
-                html += '<div class="flex items-center flex-wrap gap-2">';
-                html += '<time class="text-center font-bold text-black bg-gray-100 rounded-lg px-3 py-2 min-w-[70px] shadow-inner">' + convertToUserTimeZone(value.attributes.diary_hour) + '</time>';
-                html += '<img src="' + imageUrl + '" class="ml-1 object-cover h-7 w-7 rounded-full border border-gray-300 bg-white" alt="logo" onerror="this.onerror=null; this.src=\'https://img.agenda18.com/uploads/sin_imagen_d36205f0e8.png\';">';
-                html += '<span class="flex-1 ml-3 text-left font-bold text-gray-800 text-md md:text-lg">' + description + '</span>';
-                html += '</div>';
-                html += '<svg class="w-5 h-5 text-gray-500 transform transition-transform duration-200 submenu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>';
-                html += '</div>';
-                
-                html += '<ul class="submenu ml-4 md:ml-12 rounded-lg divide-y divide-gray-200 bg-gray-50 mt-1 mb-1 hidden">';
-                
-                if (value.attributes.embeds && value.attributes.embeds.data && value.attributes.embeds.data.length) {
-                    $.each(value.attributes.embeds.data, function (i, embed) {
-                        if (embed) {
-                            var url_complete = embed.attributes.embed_iframe ? 
-                                transformarUrlOriginal(embed.attributes.embed_iframe) :
-                                "/star-plus";
-                            var embedName = embed.attributes.embed_name || "Canal";
-                            
-                            html += '<li class="w-full py-2 px-3 hover:bg-gray-100 transition rounded-md">';
-                            html += '<a href="#" onclick="event.preventDefault(); loadStream(\'' + url_complete.replace(/'/g, "\\'") + '\');" class="text-sm md:text-base text-gray-700 hover:text-green-700 font-medium flex items-center">';
-                            html += '<span class="play-icon">▶</span>';
-                            html += embedName;
-                            html += '</a></li>';
-                        }
-                    });
-                } else {
-                    html += '<li class="py-2 px-3 text-gray-500 text-sm italic">📡 Sin enlaces disponibles</li>';
-                }
-                html += '</ul></li>';
-            });
-
-            $(".menu").html(html);
-
-            // Comportamiento de submenús (solo uno abierto a la vez)
-            $(".toggle-submenu").off("click").on("click", function(e) {
-                e.preventDefault();
-                const $submenu = $(this).next("ul.submenu");
-                const $icon = $(this).find(".submenu-icon");
-                
-                if (openSubmenu && openSubmenu[0] !== $submenu[0]) {
-                    openSubmenu.slideUp(180);
-                    openSubmenu.prev(".toggle-submenu").find(".submenu-icon").css("transform", "rotate(0deg)");
-                }
-                
-                if ($submenu.is(":visible")) {
-                    $submenu.slideUp(180);
-                    $icon.css("transform", "rotate(0deg)");
-                    openSubmenu = null;
-                } else {
-                    $submenu.slideDown(200);
-                    $icon.css("transform", "rotate(180deg)");
-                    openSubmenu = $submenu;
-                }
-            });
-        }
-
-        function refrescarAgenda() {
-            cargarConfigYAgenda();
-        }
-
-        // --------------------------------------------------------------
-        // INICIALIZACIÓN
-        // --------------------------------------------------------------
-        $(document).ready(function () {
-            cargarConfigYAgenda();
-            setInterval(refrescarAgenda, 60000);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-
-            // Cerrar submenú si se hace clic fuera
-            $(document).on("click", function(e) {
-                if (!$(e.target).closest(".toggle-submenu").length && openSubmenu) {
-                    openSubmenu.slideUp(180);
-                    openSubmenu.prev(".toggle-submenu").find(".submenu-icon").css("transform", "rotate(0deg)");
-                    openSubmenu = null;
-                }
-            });
+      function canales(item) {
+        var embeds = (item.attributes.embeds && item.attributes.embeds.data) || [];
+        var vistos = {};
+        var nombres = [];
+        embeds.forEach(function (embed) {
+          if (!embed || !embed.attributes) return;
+          var nombre = String(embed.attributes.embed_name || '').trim();
+          if (!nombre || vistos[nombre.toLowerCase()]) return;
+          vistos[nombre.toLowerCase()] = true;
+          nombres.push(nombre);
         });
-    </script>
+        return nombres;
+      }
+
+      function renderizar(data) {
+        if (!Array.isArray(data) || !data.length) {
+          estado.textContent = 'No hay agenda disponible por ahora.';
+          estado.className = 'estado';
+          return;
+        }
+
+        var primero = data[0];
+        var fecha = fechaLarga(primero && primero.attributes && primero.attributes.date_diary);
+        titulo.textContent = fecha ? 'Agenda deportiva — ' + fecha : 'Agenda deportiva';
+
+        var ordenados = data.slice().sort(function (a, b) {
+          return horaLimite(a.attributes.diary_hour).localeCompare(horaLimite(b.attributes.diary_hour));
+        });
+
+        var html = '';
+        ordenados.forEach(function (item) {
+          var attrs = item.attributes || {};
+          var descripcion = String(attrs.diary_description || '')
+            .replace(/^.*?:\s*/, '')
+            .trim() || 'Partido por confirmar';
+
+          var nombres = canales(item);
+          var canalesHtml = nombres.length
+            ? '<ul class="evento-canales">' + nombres.map(function (n) {
+                return '<li class="canal">' + escapar(n) + '</li>';
+              }).join('') + '</ul>'
+            : '<p class="sin-canales">Canales por confirmar</p>';
+
+          html += '<li class="evento">';
+          html += '<div class="evento-fila">';
+          html += '<span class="evento-hora">' + escapar(horaLocal(item)) + '</span>';
+          html += '<img class="evento-bandera" src="' + escapar(bandera(item)) + '" alt="">';
+          html += '<p class="evento-desc">' + escapar(descripcion) + '</p>';
+          html += '</div>';
+          html += canalesHtml;
+          html += '</li>';
+        });
+
+        lista.innerHTML = html;
+        estado.textContent = '';
+        estado.style.display = 'none';
+      }
+
+      function fallo(motivo) {
+        console.error('[agenda]', motivo);
+        estado.textContent = 'No se pudo cargar la agenda. Intenta de nuevo más tarde.';
+        estado.className = 'estado error';
+      }
+
+      function cargar() {
+        pedir(RESPALDO_URL, false)
+          .then(function (datos) {
+            var data = (datos && datos.data) || (Array.isArray(datos) ? datos : []);
+            if (data.length) {
+              renderizar(data);
+              return;
+            }
+            return cargarDesdeConfig();
+          })
+          .catch(function () { return cargarDesdeConfig(); });
+      }
+
+      function cargarDesdeConfig() {
+        return pedir(CONFIG_URL, true)
+          .then(function (texto) {
+            var match = texto.match(/export\s+const\s+AGENDA_URL\s*=\s*["']([^"']+)["']/);
+            if (!match) { fallo('sin AGENDA_URL'); return; }
+            var agendaUrl = match[1];
+            try {
+              var host = new URL(agendaUrl).hostname;
+              if (host) IMAGEN_BASE = 'https://img.' + host;
+            } catch (e) { /* usa el dominio por defecto */ }
+            return pedir(agendaUrl, false)
+              .then(function (datos) {
+                var data = (datos && datos.data) || [];
+                if (data.length) renderizar(data);
+                else fallo('agenda vacía');
+              })
+              .catch(fallo);
+          })
+          .catch(fallo);
+      }
+
+      cargar();
+      setInterval(cargar, 60000);
+    })();
+  </script>
 </body>
 </html>

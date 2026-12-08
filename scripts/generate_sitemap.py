@@ -1,40 +1,26 @@
 #!/usr/bin/env python3
-"""Genera sitemap.xml y robots.txt con todas las URLs del sitio."""
+"""Genera sitemap.xml y robots.txt con todas las URLs del sitio.
+
+Nota: el catalogo de peliculas/series ya no forma parte del sitio publicado
+(public/pelis se excluye del deploy), asi que el sitemap solo lista la portada,
+las secciones fijas y los articulos de public/posts.
+"""
 import os
 from datetime import datetime, timezone
 
-BASE = "https://automatico.pages.dev"
+BASE = "https://ultimolive.pages.dev"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-import json
-CATALOG_PATH = os.path.join(ROOT, "public", "pelis", "data", "catalog.json")
 POSTS_DIR = os.path.join(ROOT, "public", "posts")
 
-
-def detail_urls():
-    urls = []
-    if os.path.exists(CATALOG_PATH):
-        cat = json.load(open(CATALOG_PATH, encoding="utf-8"))
-        for it in cat.get("movies", []) + cat.get("series", []):
-            urls.append((f"{BASE}/detalle/{it['type']}/{it['slug']}/", 0.7))
-        for g in cat.get("genresList", []):
-            if g.get("count", 0) >= 1:
-                urls.append((f"{BASE}/genero/{g['slug']}/", 0.6))
-        for c in cat.get("countriesList", []):
-            if c.get("count", 0) >= 1:
-                urls.append((f"{BASE}/pais/{c['slug']}/", 0.6))
-        for tag in cat.get("tags", {}):
-            urls.append((f"{BASE}/tag/{tag}/", 0.6))
-
-
-
-    return urls
+# Articulos del catalogo de peliculas/series: no se publican en el sitio nuevo,
+# asi que tampoco entran al sitemap.
+EXCLUDE_PREFIXES = ("mejores-peliculas-", "mejores-series-")
 
 
 MAIN_ROUTES = [
     ("/", 1.0),
     ("/gana", 0.8),
     ("/salud", 0.8),
-    ("/pelis/", 0.9),
     ("/about", 0.4),
     ("/contact", 0.4),
     ("/terms", 0.3),
@@ -48,6 +34,7 @@ def post_slugs():
     return sorted(
         name for name in os.listdir(POSTS_DIR)
         if os.path.isfile(os.path.join(POSTS_DIR, name, "index.html"))
+        and not any(name.startswith(prefix) for prefix in EXCLUDE_PREFIXES)
     )
 
 
@@ -57,11 +44,8 @@ def build_sitemap():
     for path, prio in MAIN_ROUTES:
         urls.append((BASE + path, prio, today))
     for slug in post_slugs():
-        urls.append((f"{BASE}/posts/{slug}/index.html", 0.8, today))
-    for loc, prio in detail_urls():
-        urls.append((loc, prio, today))
+        urls.append((f"{BASE}/posts/{slug}/", 0.8, today))
     return urls
-
 
 
 def write_sitemap(urls):
@@ -88,7 +72,7 @@ def write_robots():
         "User-agent: *",
         "Allow: /",
         "",
-        "Sitemap: https://automatico.pages.dev/sitemap.xml",
+        f"Sitemap: {BASE}/sitemap.xml",
         "",
     ])
     with open(path, "w", encoding="utf-8") as f:

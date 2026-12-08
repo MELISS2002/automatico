@@ -212,7 +212,7 @@ img { max-width: 100%; display: block; }
 .read-more:hover::after { transform: translateX(3px); }
 
 /* ===== Agenda + Stream (2 col) ===== */
-.live-section { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin: 2rem 0 0.5rem; }
+.live-section { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin: 2rem 0 0.5rem; }
 .live-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; min-width: 0; }
 .live-panel h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-2); margin: 0 0 1rem; display: flex; align-items: center; gap: 0.5rem; }
 .live-panel h3::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }

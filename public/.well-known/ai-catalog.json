@@ -2,15 +2,15 @@
   "specVersion": "1.0",
   "host": {
     "displayName": "UltimoLive",
-    "documentationUrl": "https://automatico.pages.dev/",
-    "logoUrl": "https://automatico.pages.dev/vite.svg"
+    "documentationUrl": "https://ultimolive.pages.dev/",
+    "logoUrl": "https://ultimolive.pages.dev/vite.svg"
   },
   "entries": [
     {
       "identifier": "urn:air:ultimolive:site:catalog",
       "displayName": "UltimoLive Catalog",
       "type": "text/html",
-      "url": "https://automatico.pages.dev/",
+      "url": "https://ultimolive.pages.dev/",
       "description": "Catálogo de películas y series con fichas, géneros y países.",
       "tags": ["movies", "series", "catalog", "streaming"],
       "capabilities": ["BrowseCatalog", "SearchTitles", "ViewDetails"],
@@ -25,7 +25,7 @@
       "identifier": "urn:air:ultimolive:site:sitemap",
       "displayName": "UltimoLive Sitemap",
       "type": "application/xml",
-      "url": "https://automatico.pages.dev/sitemap.xml",
+      "url": "https://ultimolive.pages.dev/sitemap.xml",
       "description": "Mapa del sitio con todas las URLs indexables.",
       "tags": ["sitemap", "seo"],
       "capabilities": ["CrawlSite"],

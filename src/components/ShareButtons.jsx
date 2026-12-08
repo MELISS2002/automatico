@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './ShareButtons.css';
 
-const SITE = 'https://automatico.pages.dev';
+const SITE = 'https://ultimolive.pages.dev';
 // TODO: reemplazar con el App ID de la app de Facebook de UltimoLive
 // (developers.facebook.com -> Crear aplicacion -> tipo Consumidor -> ID de aplicacion)
 // Con un app_id ajeno el dialogo abre sin destinos ("no hay feed") y no deja publicar.
