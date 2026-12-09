@@ -14,6 +14,8 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.common.exceptions import TimeoutException, NoSuchElementException
 
+from fb_post_articulos import postear_articulo
+
 # ============================================
 # CONFIGURACIÓN
 # ============================================
@@ -353,7 +355,7 @@ THUMBNAIL: (URL de miniatura usando https://image.pollinations.ai/prompt/descrip
         return False
 
     print("✅ JSON actualizado correctamente.")
-    return True
+    return nueva_entrada
 
 def extract_val(text, key):
     pattern = rf"{re.escape(key)}\s*(.*?)(?:\n|$)"
@@ -461,6 +463,10 @@ def main():
     if exito:
         print("\n🎉 Artículo creado con éxito.")
         git_commit_and_push(f"Nuevo artículo: {tema[:50]}")
+        try:
+            postear_articulo(exito, categoria)
+        except Exception as e:
+            print(f"⚠️  No se pudo publicar en Facebook: {e}")
     else:
         print("\n❌ No se pudo completar la creación del artículo.")
 

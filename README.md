@@ -20,6 +20,7 @@ Sitio web de noticias deportivas, resultados y transmisiones en vivo, desplegado
 │   │   └── <slug>/index.html
 │   ├── auto.py             # Publicador automático (Selenium + DeepSeek)
 │   ├── auto1.py            # Versión batch del publicador
+│   ├── fb_post_articulos.py # Publicador de artículos en Facebook (Graph API)
 │   ├── agenda.html         # Calendario deportivo (iframe en el home)
 │   ├── sitemap.xml         # Generado por scripts/generate_sitemap.py
 │   └── robots.txt
@@ -48,6 +49,32 @@ python public/auto1.py --file titulos.txt
 ```
 
 El script genera el HTML del artículo con DeepSeek, lo guarda en `public/posts/<slug>/`, actualiza el JSON correspondiente, **regenera el sitemap** y hace `git push`. Cloudflare Pages despliega automáticamente.
+
+## 📘 Publicar en Facebook
+
+Cada vez que `auto.py` o `auto1.py` crea un artículo nuevo y lo sube a GitHub, también intenta publicarlo en la **Página de Facebook de UltimoLive** (`PAGE_ID = 622950457559033`) mediante Facebook Graph API (`/v19.0/{page_id}/feed`).
+
+También puedes publicar solo los artículos que aún no estén en Facebook:
+
+```bash
+# Publica todos los artículos nuevos de home.json, salud.json y gana.json
+python public/fb_post_articulos.py
+```
+
+### Cómo funciona
+- Lee los artículos de `public/posts/{home,salud,gana}.json`.
+- Construye el enlace `https://automatico.pages.dev/posts/<slug>/` y lo publica con el extracto + título.
+- Evita duplicados: lleva un registro de los enlaces ya publicados en `C:/Users/dza/AppData/Local/Cline/fb_articulos_posted.txt` y deja un registro en `fb_articulos_post_log.txt`.
+- Reintenta automáticamente ante fallos temporales (rate-limit, red).
+
+### Requisitos
+Necesitas un **token de acceso de Página** de Facebook con el permiso `pages_manage_posts`, guardado en:
+```
+C:/Users/dza/AppData/Local/Cline/fb_token.txt
+```
+Es el mismo token y misma Página que usan los scripts existentes `fb_post_all.py` / `fb_post_2026.py` (fuera del repo). Si el token expira, renuévalo desde las herramientas de desarrollador de Facebook y reemplaza el contenido de `fb_token.txt`.
+
+> ⚠️ El enlace del artículo debe estar ya desplegado en Cloudflare Pages (después del `git push`) para que Facebook pueda abrirlo al compartirlo.
 
 ## 🔧 Desarrollo local
 

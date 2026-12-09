@@ -15,6 +15,8 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.common.exceptions import TimeoutException, NoSuchElementException
 
+from fb_post_articulos import postear_articulo
+
 # ============================================
 # CONFIGURACIÓN
 # ============================================
@@ -465,7 +467,7 @@ THUMBNAIL: (URL de miniatura usando https://image.pollinations.ai/prompt/descrip
         return False
 
     print("✅ JSON actualizado correctamente.")
-    return True
+    return nueva_entrada
 
 def regenerar_sitemap():
     """Regenera sitemap.xml y robots.txt para que el artículo nuevo quede indexable."""
@@ -609,6 +611,10 @@ def main():
                 temas_existentes.add(clave_tema)
                 print(f"✅ Artículo {i} creado con éxito.")
                 git_commit_and_push(f"Nuevo artículo: {titulo[:50]}")
+                try:
+                    postear_articulo(exito, cat)
+                except Exception as e:
+                    print(f"⚠️  No se pudo publicar en Facebook: {e}")
             else:
                 fallidos += 1
                 print(f"❌ Artículo {i} falló.")
