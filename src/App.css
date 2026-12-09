@@ -101,6 +101,16 @@ img { max-width: 100%; display: block; }
 }
 
 /* ===== Banner descarga (sin emojis) ===== */
+/* El banner vive en el Layout: se muestra en todas las paginas del sitio.
+   .app-banner lo alinea con el ancho del contenido (.main-content). */
+.app-banner {
+  max-width: 1200px;
+  width: 100%;
+  margin: 1.25rem auto 0;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+}
+.app-banner .download-banner { margin-bottom: 0; }
 .download-banner {
   background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
   border-radius: var(--radius);
