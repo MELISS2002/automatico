@@ -189,6 +189,26 @@ function App() {
           </div>
         ) : (
           <>
+            {/* Banner de descarga de la app */}
+            <div className="download-banner">
+              <div className="banner-content">
+                <div className="banner-text">
+                  <div>
+                    <h3>Descarga nuestra App</h3>
+                    <p>Disfruta de todos los partidos en HD, sin cortes y con la mejor calidad.</p>
+                  </div>
+                </div>
+                <a
+                  href="https://raw.githubusercontent.com/belkaperu/json/main/app.apk"
+                  className="download-button"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Descargar ahora
+                </a>
+              </div>
+            </div>
+
             {/* Hero: artículo destacado */}
             {isLoading ? (
               <div className="skeleton skeleton-hero"></div>
