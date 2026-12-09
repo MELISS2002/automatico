@@ -1,0 +1,182 @@
+"""
+Publica peliculas del catalogo en la Pagina de Facebook (Graph API).
+
+Formato del mensaje (igual al que usa Ibra a mano):
+
+    Titulo de la pelicula:
+    Sinopsis completa... https://automatico.pages.dev/detalle/movie/<slug>/
+
+- Elige las peliculas mejor valoradas que aun NO esten en fb_posted.txt.
+- Marca cada URL publicada para no repetirla nunca.
+- Log en fb_pelis_log.txt.
+
+Uso:
+    python fb_post_pelis.py                 # 10 peliculas (por defecto)
+    python fb_post_pelis.py --limit 20      # 20 peliculas
+    python fb_post_pelis.py --limit 5 --dry-run   # solo muestra, no publica
+"""
+
+import argparse
+import html
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+CATALOG_CANDIDATES = [
+    r"C:\Users\dza\Documents\automatico-main\public\pelis\data\catalog.json",
+    r"C:\Users\dza\Desktop\automatico-main\public\pelis\data\catalog.json",
+]
+TOKEN_FILE = r"C:\Users\dza\AppData\Local\Cline\fb_token.txt"
+PAGE_ID = "622950457559033"
+GRAPH_VERSION = "v19.0"
+BASE_URL = "https://automatico.pages.dev"
+DONE_FILE = r"C:\Users\dza\AppData\Local\Cline\fb_posted.txt"
+LOG_FILE = r"C:\Users\dza\AppData\Local\Cline\fb_pelis_log.txt"
+DELAY = 4
+TIMEOUT = 40
+
+
+def catalog_path():
+    for p in CATALOG_CANDIDATES:
+        if os.path.exists(p):
+            return p
+    raise SystemExit("No encuentro catalog.json")
+
+
+def log(msg):
+    line = "%s %s" % (time.strftime("%Y-%m-%d %H:%M:%S"), msg)
+    with open(LOG_FILE, "a", encoding="utf-8") as f:
+        f.write(line + "\n")
+    print(line)
+
+
+def cargar_publicadas():
+    if not os.path.exists(DONE_FILE):
+        return set()
+    with open(DONE_FILE, encoding="utf-8") as f:
+        return {line.strip() for line in f if line.strip()}
+
+
+def marcar_publicada(url):
+    with open(DONE_FILE, "a", encoding="utf-8") as f:
+        f.write(url + "\n")
+
+
+def seleccionar(limit, recientes=False):
+    with open(catalog_path(), encoding="utf-8") as f:
+        cat = json.load(f)
+
+    done = cargar_publicadas()
+    pendientes = []
+    for m in cat.get("movies", []):
+        slug = (m.get("slug") or "").strip()
+        synopsis = html.unescape(m.get("synopsis") or "").strip()
+        title = html.unescape(m.get("title") or "").strip()
+        if not slug or not title or not synopsis:
+            continue
+        url = "%s/detalle/movie/%s/" % (BASE_URL, slug)
+        if url in done:
+            continue
+        pendientes.append({
+            "title": title,
+            "synopsis": synopsis,
+            "url": url,
+            "rating": m.get("rating") or 0,
+            "votes": m.get("imdbVotes") or 0,
+            "year": m.get("year") or 0,
+        })
+
+    if recientes:
+        # Estrenos primero (año), y dentro del año lo que ya tenga nota/votos.
+        pendientes.sort(
+            key=lambda x: (x["year"], 1 if x["rating"] else 0, x["rating"], x["votes"]),
+            reverse=True,
+        )
+    else:
+        # Calidad primero: las mejor valoradas (solo titulos con nota real), luego votos.
+        pendientes.sort(
+            key=lambda x: (1 if x["rating"] else 0, x["rating"], x["votes"], x["year"]),
+            reverse=True,
+        )
+    return pendientes[:limit]
+
+
+def postear(token, peli):
+    # El enlace del texto lleva utm (asi Facebook NO lo borra del mensaje y ademas
+    # genera la tarjeta con el poster); el parametro link va limpio.
+    url_fb = peli["url"] + "?utm_source=facebook&utm_medium=social"
+    mensaje = "%s:\n%s %s" % (peli["title"], peli["synopsis"], url_fb)
+    data = urllib.parse.urlencode({
+        "message": mensaje,
+        "link": peli["url"],
+        "access_token": token,
+    }).encode("utf-8")
+
+    for intento in (1, 2):
+        req = urllib.request.Request(
+            "https://graph.facebook.com/%s/%s/feed" % (GRAPH_VERSION, PAGE_ID),
+            data=data, method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                r.read()
+            return True, None
+        except urllib.error.HTTPError as e:
+            cuerpo = e.read().decode("utf-8", errors="replace")
+            if e.code in (400, 403):
+                return False, "HTTP %d %s" % (e.code, cuerpo[:300])
+            time.sleep(10)
+            ultimo = "HTTP %d %s" % (e.code, cuerpo[:300])
+        except Exception as e:  # red, timeout
+            time.sleep(10)
+            ultimo = str(e)
+    return False, ultimo
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--limit", type=int, default=10)
+    ap.add_argument("--recent", action="store_true", help="priorizar estrenos (año) en vez de mejor valoradas")
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+
+    token = open(TOKEN_FILE, encoding="utf-8").read().strip()
+    items = seleccionar(args.limit, recientes=args.recent)
+
+    if not items:
+        print("No hay peliculas pendientes.")
+        return
+
+    print("Pendientes elegidas (%d):" % len(items))
+    for i, p in enumerate(items, 1):
+        print("  %2d. [%s] %s  (rating=%s)" % (i, p["year"], p["title"][:58], p["rating"]))
+
+    if args.dry_run:
+        print("\n--dry-run: no se publico nada.")
+        return
+
+    ok = 0
+    fail = 0
+    for i, p in enumerate(items, 1):
+        exito, error = postear(token, p)
+        if exito:
+            ok += 1
+            marcar_publicada(p["url"])
+            log("OK %d/%d %s -> %s" % (i, len(items), p["title"], p["url"]))
+        else:
+            fail += 1
+            log("FAIL %d/%d %s :: %s" % (i, len(items), p["title"], error))
+        time.sleep(DELAY)
+
+    log("RESUMEN: publicados=%d fallidos=%d" % (ok, fail))
+
+
+if __name__ == "__main__":
+    main()
