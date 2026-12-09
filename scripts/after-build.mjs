@@ -25,6 +25,7 @@ const KEEP_FILES = new Set([
   'ads.txt',
   'agenda.html',
   'ai-catalog.json',
+  'app-banner.js',
   'dd.webp',
   'index.html',
   'llms.txt',
@@ -112,6 +113,31 @@ for (const nombre of ['home.json', 'gana.json', 'salud.json']) {
   rutasNormalizadas++;
 }
 
+// Banner de la app en TODAS las paginas estaticas (articulos, catalogo de pelis,
+// agenda...). El SPA de noticias ya lo pinta desde React, asi que se salta
+// dist/index.html. Idempotente: si la pagina ya tiene el <script>, no se toca.
+const BANNER_TAG = '<script defer src="/app-banner.js"></script>';
+let paginasConBanner = 0;
+async function inyectarBanner(dir, esRaiz) {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      await inyectarBanner(full, false);
+      continue;
+    }
+    if (!entry.name.endsWith('.html')) continue;
+    if (esRaiz && entry.name === 'index.html') continue; // SPA: banner via React
+    const original = await readFile(full, 'utf8');
+    if (original.includes('app-banner.js')) continue;
+    const i = original.lastIndexOf('</body>');
+    if (i === -1) continue;
+    const nuevo = original.slice(0, i) + BANNER_TAG + '\n' + original.slice(i);
+    await writeFile(full, nuevo, 'utf8');
+    paginasConBanner++;
+  }
+}
+await inyectarBanner(dist, true);
+
 // Resumen
 let peso = 0;
 let archivos = 0;
@@ -130,5 +156,6 @@ await medir(dist);
 console.log(
   `[after-build] ${removidos} restos fuera | ${listiclesFuera} articulos de catalogo | ` +
   `${articulosLimpiados} articulos sin promo de pelis | ${rutasNormalizadas} JSON normalizados | ` +
+  `${paginasConBanner} paginas con banner de la app | ` +
   `${(peso / 1024 / 1024).toFixed(1)} MB en ${archivos} archivos`
 );

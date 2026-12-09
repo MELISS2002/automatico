@@ -22,7 +22,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Fallo el build de Vite' }
 
 Write-Host "== 2/4 Limpieza de dist ==" -ForegroundColor Cyan
 $keep = @(
-  'ads.txt', 'agenda.html', 'ai-catalog.json', 'dd.webp', 'index.html', 'llms.txt',
+  'ads.txt', 'agenda.html', 'ai-catalog.json', 'app-banner.js', 'dd.webp', 'index.html', 'llms.txt',
   'robots.txt', 'sitemap.xml', 'vite.svg', 'viral.json', '_redirects',
   '640c4de2706a5923bebb6cf7547ebff6.txt'
 )
