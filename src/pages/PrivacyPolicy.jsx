@@ -63,7 +63,7 @@ const PrivacyPolicy = () => {
 
       <center><h1>¡Gracias por tu confianza!</h1></center>
 
-      <Link to="/" className="back-link">Volver al inicio</Link>
+      <Link to="/inicio" className="back-link">Volver al inicio</Link>
     </div>
   );
 };

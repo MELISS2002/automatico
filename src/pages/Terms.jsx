@@ -47,7 +47,7 @@ const Terms = () => (
 
     <center><h1>Gracias por leer nuestros Términos de Servicio</h1></center>
 
-    <Link to="/" className="back-link">Volver al inicio</Link>
+    <Link to="/inicio" className="back-link">Volver al inicio</Link>
   </div>
 );
 

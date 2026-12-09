@@ -88,10 +88,12 @@ async function limpiarArticulos(dir) {
     }
     if (entry.name !== 'index.html') continue;
     const original = await readFile(full, 'utf8');
-    if (!/ul-promo|\/pelis\/|repro\.html/.test(original)) continue;
+    if (!/ul-promo|\/pelis\/|repro\.html|href="\/"/.test(original)) continue;
     const limpio = original
       .replace(/<aside class="ul-promo"[\s\S]*?<\/aside>/g, '')
-      .replace(/href="\/pelis\/[^"]*"/g, 'href="/"');
+      .replace(/href="\/pelis\/[^"]*"/g, 'href="/inicio"')
+      // La raiz "/" responde 451 en automatico.pages.dev: mandar a /inicio
+      .replace(/href="\/"/g, 'href="/inicio"');
     if (limpio !== original) {
       await writeFile(full, limpio, 'utf8');
       articulosLimpiados++;

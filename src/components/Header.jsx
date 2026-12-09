@@ -38,7 +38,7 @@ function Header() {
   }, []);
 
   const navItems = [
-    { to: '/', label: 'Inicio', end: true },
+    { to: '/inicio', label: 'Inicio', end: true },
     { to: '/gana', label: 'Gana' },
     { to: '/salud', label: 'Salud' }
   ];
@@ -46,7 +46,7 @@ function Header() {
   return (
     <header className={`app-header ${isScrolled ? 'scrolled' : ''}`}>
       <div className="header-container">
-        <NavLink to="/" className="logo" onClick={closeMenu}>
+        <NavLink to="/inicio" className="logo" onClick={closeMenu}>
           <span className="logo-dot"></span>
           <span>Ultimo<span className="logo-bold">Live</span></span>
         </NavLink>

@@ -1,3 +1,7 @@
+# La raiz "/" de automatico.pages.dev responde 451 (bloqueo legal de Cloudflare),
+# asi que la portada se sirve tambien en /inicio y las visitas van alli.
+/ /inicio 302
+
 # AI agent catalog (well-known + root)
 /.well-known/ai-catalog.json /ai-catalog.json 200
 

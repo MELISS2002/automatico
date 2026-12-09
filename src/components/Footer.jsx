@@ -15,7 +15,7 @@ const Footer = () => {
         <div className="footer-section">
           <h4>Secciones</h4>
           <ul className="footer-links">
-            <li><Link to="/">Inicio</Link></li>
+            <li><Link to="/inicio">Inicio</Link></li>
             <li><Link to="/gana">Trucos para Ganar</Link></li>
             <li><Link to="/salud">Salud Natural</Link></li>
           </ul>

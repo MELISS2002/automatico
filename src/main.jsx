@@ -21,6 +21,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
         <Routes>
           <Route path="/" element={<Layout />}>
             <Route index element={<App />} />
+            {/* La raiz / esta bloqueada por Cloudflare (451) en este dominio,
+                asi que la portada tambien vive en /inicio */}
+            <Route path="inicio" element={<App />} />
             <Route path="viral" element={
               <Suspense fallback={<div className="text-center p-10">Cargando...</div>}>
                 <Viral />
