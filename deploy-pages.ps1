@@ -4,8 +4,8 @@
 #
 # Que hace:
 #   1. Compila el SPA con Vite -> dist/
-#   2. Deja en dist solo lo publicable (sin scripts .py/.ps1, sin configs IPTV, sin restos de pelis)
-#   3. Quita la promo de /pelis y los articulos del catalogo de peliculas
+#   2. Deja en dist solo lo publicable (sin scripts .py/.ps1, sin configs IPTV)
+#   3. Conserva el catalogo de pelis/series en dist/pelis
 #   4. Despliega a https://ultimolive.pages.dev
 
 $ErrorActionPreference = 'Stop'
@@ -26,14 +26,14 @@ $keep = @(
   'robots.txt', 'sitemap.xml', 'vite.svg', 'viral.json', '_redirects',
   '640c4de2706a5923bebb6cf7547ebff6.txt'
 )
-$keepDirs = @('.well-known', 'assets', 'posts', 'viral')
+$keepDirs = @('.well-known', 'assets', 'posts', 'viral', 'pelis')
 
 Get-ChildItem $dist -File | Where-Object { $keep -notcontains $_.Name } | Remove-Item -Force
 Get-ChildItem $dist -Directory | Where-Object { $keepDirs -notcontains $_.Name } | Remove-Item -Recurse -Force
 Remove-Item (Join-Path $dist 'posts\index.html') -Force -ErrorAction SilentlyContinue
 Remove-Item (Join-Path $dist 'posts\home.json.bak-20260916-fiximg') -Force -ErrorAction SilentlyContinue
 
-Write-Host "== 3/4 Quitar restos de peliculas ==" -ForegroundColor Cyan
+Write-Host "== 3/4 Limpieza de articulos ==" -ForegroundColor Cyan
 Get-ChildItem (Join-Path $dist 'posts') -Directory |
   Where-Object { $_.Name -like 'mejores-peliculas-*' -or $_.Name -like 'mejores-series-*' } |
   Remove-Item -Recurse -Force
@@ -41,9 +41,8 @@ Get-ChildItem (Join-Path $dist 'posts') -Directory |
 $limpiados = 0
 foreach ($f in (Get-ChildItem (Join-Path $dist 'posts') -Recurse -File -Filter index.html)) {
   $t = [System.IO.File]::ReadAllText($f.FullName, [System.Text.Encoding]::UTF8)
-  if ($t -notmatch 'ul-promo|/pelis/|repro\.html') { continue }
+  if ($t -notmatch 'ul-promo|href="/"') { continue }
   $nuevo = [regex]::Replace($t, '<aside class="ul-promo"[\s\S]*?</aside>', '')
-  $nuevo = $nuevo -replace 'href="/pelis/[^"]*"', 'href="/"'
   if ($nuevo -ne $t) { [System.IO.File]::WriteAllText($f.FullName, $nuevo, $utf8); $limpiados++ }
 }
 
@@ -58,14 +57,17 @@ foreach ($name in @('home.json', 'gana.json', 'salud.json')) {
   }
 }
 
-$restos = (Get-ChildItem $dist -Recurse -File | Select-String -Pattern 'repro\.html|/pelis/|automatico\.pages\.dev' -List).Count
+$restos = (Get-ChildItem $dist -Recurse -File | Where-Object { $_.FullName -notlike '*\pelis\*' } | Select-String -Pattern 'repro\.html|automatico\.pages\.dev' -List).Count
 $peso = (Get-ChildItem $dist -Recurse -File | Measure-Object Length -Sum).Sum / 1MB
 $archivos = (Get-ChildItem $dist -Recurse -File).Count
-Write-Host ("   articulos limpiados: {0} | referencias a pelis: {1} | {2:N1} MB en {3} archivos" -f $limpiados, $restos, $peso, $archivos)
+Write-Host ("   articulos limpiados: {0} | referencias al dominio viejo: {1} | {2:N1} MB en {3} archivos" -f $limpiados, $restos, $peso, $archivos)
 
 if ($restos -gt 0) {
-  Write-Host '   AVISO: quedan referencias a pelis o al dominio viejo, revisa antes de publicar.' -ForegroundColor Yellow
+  Write-Host '   AVISO: quedan referencias al dominio viejo, revisa antes de publicar.' -ForegroundColor Yellow
 }
+
+$pelisHtml = (Get-ChildItem (Join-Path $dist 'pelis') -Recurse -File -Filter *.html -ErrorAction SilentlyContinue).Count
+Write-Host ("   catalogo pelis: {0} paginas html en dist/pelis" -f $pelisHtml)
 
 Write-Host "== 4/4 Deploy a Cloudflare Pages ==" -ForegroundColor Cyan
 npx --yes wrangler pages deploy dist --project-name $proyecto --branch main --commit-dirty=true

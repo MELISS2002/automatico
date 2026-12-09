@@ -6,5 +6,26 @@
 # AI agent catalog (well-known + root)
 /.well-known/ai-catalog.json /ai-catalog.json 200
 
+# Catalogo de pelis/series integrado (archivos estaticos en /pelis/)
+# El HTML de pelis usa enlaces absolutos (/tendencias, /series, ...) por eso los alias.
+/pelis /pelis/index.html 200
+/peliculas /pelis/index.html 200
+/peliculas/* /pelis/index.html 200
+/series /pelis/index.html 200
+/series/* /pelis/index.html 200
+/animes /pelis/index.html 200
+/animes/* /pelis/index.html 200
+/tendencias /pelis/index.html 200
+/tendencias/* /pelis/index.html 200
+/episodios /pelis/index.html 200
+/episodios/* /pelis/index.html 200
+/genero/* /pelis/genero/:splat 200
+/pais/* /pelis/pais/:splat 200
+/tag/* /pelis/tag/:splat 200
+/imdb /pelis/imdb/index.html 200
+/imdb/* /pelis/imdb/index.html 200
+/legal/* /pelis/legal/:splat 200
+/detalle/* /pelis/detalle/:splat 200
+
 # React SPA fallback (UltimoLive)
 /* /index.html 200

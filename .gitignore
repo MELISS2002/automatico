@@ -29,3 +29,5 @@ __pycache__/
 # Pipeline creacion diaria - cache temporal
 public/_lote_body.json
 public/imgs_lote/
+# wrangler (estado local de deploy)
+.wrangler/

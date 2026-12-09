@@ -1,12 +1,12 @@
 // scripts/after-build.mjs
-// Deja dist/ listo para publicar: solo el sitio de noticias.
+// Deja dist/ listo para publicar: sitio de noticias + catalogo de pelis bajo /pelis.
 // Se ejecuta solo con "npm run build", asi que aplica tanto al deploy local
 // (deploy-pages.ps1) como al build automatico de Cloudflare Pages desde GitHub.
 //
 // Que hace:
 //   1. Borra de dist/ scripts de trabajo, configs IPTV, JSONs temporales y html sueltos
 //   2. Quita los articulos del catalogo de peliculas/series
-//   3. Limpia la promo lateral que enlazaba a /pelis/ y cualquier href a /pelis/
+//   3. Conserva dist/pelis/ (catalogo integrado) y sus enlaces
 //   4. Normaliza htmlPath en los JSON (sin /index.html, para evitar el 308 por lectura)
 import { readdir, readFile, writeFile, rm, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -36,7 +36,7 @@ const KEEP_FILES = new Set([
   '_headers',
   '640c4de2706a5923bebb6cf7547ebff6.txt',
 ]);
-const KEEP_DIRS = new Set(['.well-known', 'assets', 'posts', 'viral']);
+const KEEP_DIRS = new Set(['.well-known', 'assets', 'posts', 'viral', 'pelis']);
 
 const listicles = /^mejores-(peliculas|series)-/;
 
@@ -91,7 +91,6 @@ async function limpiarArticulos(dir) {
     if (!/ul-promo|\/pelis\/|repro\.html|href="\/"/.test(original)) continue;
     const limpio = original
       .replace(/<aside class="ul-promo"[\s\S]*?<\/aside>/g, '')
-      .replace(/href="\/pelis\/[^"]*"/g, 'href="/inicio"')
       // La raiz "/" responde 451 en automatico.pages.dev: mandar a /inicio
       .replace(/href="\/"/g, 'href="/inicio"');
     if (limpio !== original) {
