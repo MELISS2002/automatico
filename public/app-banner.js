@@ -39,7 +39,7 @@
       '<div class="ul-app-banner-in">' +
         '<div class="ul-app-banner-t">' +
           "<strong>Descarga nuestra App</strong>" +
-          "<span>Disfruta de todos los partidos en HD, sin cortes y con la mejor calidad.</span>" +
+          "<span>Disfruta de todos los partidos en HD, sin cortes y con la mejor calidad. Más películas, series y animes.</span>" +
         "</div>" +
         '<a class="ul-app-banner-btn" href="' + APK + '" target="_blank" rel="noopener noreferrer">Descargar ahora</a>' +
       "</div>";

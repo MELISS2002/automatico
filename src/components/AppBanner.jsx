@@ -9,7 +9,7 @@ function AppBanner() {
           <div className="banner-text">
             <div>
               <h3>Descarga nuestra App</h3>
-              <p>Disfruta de todos los partidos en HD, sin cortes y con la mejor calidad.</p>
+              <p>Disfruta de todos los partidos en HD, sin cortes y con la mejor calidad. Más películas, series y animes.</p>
             </div>
           </div>
           <a

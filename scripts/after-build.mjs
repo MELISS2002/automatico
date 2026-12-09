@@ -130,8 +130,11 @@ async function inyectarBanner(dir, esRaiz) {
     const original = await readFile(full, 'utf8');
     if (original.includes('app-banner.js')) continue;
     const i = original.lastIndexOf('</body>');
-    if (i === -1) continue;
-    const nuevo = original.slice(0, i) + BANNER_TAG + '\n' + original.slice(i);
+    // Algunas paginas (legal/*.html) son fragmentos sin <body>: el script va al inicio,
+    // asi el banner se pinta igualmente arriba del contenido.
+    const nuevo = i !== -1
+      ? original.slice(0, i) + BANNER_TAG + '\n' + original.slice(i)
+      : BANNER_TAG + '\n' + original;
     await writeFile(full, nuevo, 'utf8');
     paginasConBanner++;
   }
