@@ -1,26 +1,36 @@
 {
-  "fecha": "2026-12-08",
-  "generado": "2026-12-08T22:16:11.145Z",
+  "fecha": "2026-12-09",
+  "generado": "2026-12-09T22:55:08.606Z",
   "titulos": [
     {
-      "slug": "luis-dyer-minimiza-crisis-por-dengue-y-se-burla-de-la-poblacion-hay",
+      "slug": "colegio-medico-del-peru-proyecta-pico-de-dengue-en-lima-con-126000-casos",
       "cat": "salud",
-      "medio": "https://elbuho.pe/2026/12/luis-dyer-minimiza-crisis-por-dengue-y-se-burla-de-la-poblacion-hay-satisfaccion-en-hospitales-video/"
+      "medio": "https://gestion.pe/peru/colegio-medico-del-peru-proyecta-pico-de-dengue-en-lima-el-17-de-enero-con-126000-casos-acumulados-noticia/"
     },
     {
-      "slug": "dengue-en-el-peru-muertes-aumentan-a-222-y-ultima-semana-de-noviembre-registra",
+      "slug": "essalud-ncash-refuerza-atencin-frente-al-dengue-con-32-camas-de-vigilancia",
       "cat": "salud",
-      "medio": "https://elcomercio.pe/peru/dengue-en-el-peru-muertes-aumentan-a-222-y-ultima-semana-de-noviembre-registra-el-mayor-numero-de-fallecidos-del-ano-noticia/"
+      "medio": "https://www.exitosanoticias.pe/actualidad/essalud-ancash-refuerza-atencion-frente-dengue-32-camas-vigilancia-clinica-carpas-asistenciales-n189963"
     },
     {
-      "slug": "inversion-privada-creceria-69-en-2027-pese-a-los-riesgos-economicos-y",
+      "slug": "precio-del-dolar-del-miercoles-9-de-diciembre-compra-y-venta-del-dia",
       "cat": "gana",
-      "medio": "https://elcomercio.pe/economia/peru/inversion-privada-creceria-69-en-2027-pese-a-los-riesgos-economicos-y-climaticos-segun-la-asociacion-automotriz-del-peru-l-ultimas-noticia/"
+      "medio": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-hoy-miercoles-9-de-diciembre-a-cuanto-esta-el-dolar-y-tipo-de-cambio-tasa-cotizacion-compra-y-venta-segun-bcrp-dolares-a-soles-sbs-ocona-lbposting-noticia/"
     },
     {
-      "slug": "velarde-cuestiona-noveno-retiro-de-afp-que-efectos-dejaron-los-ocho-anteriores",
+      "slug": "mincetur-destina-mas-s-78-millones-para-impulsa-81-negocios-turisticos-de-17",
       "cat": "gana",
-      "medio": "https://gestion.pe/tu-dinero/finanzas-personales/velarde-cuestiona-noveno-retiro-de-afp-que-efectos-dejaron-los-ocho-anteriores-noticia/"
+      "medio": "https://andina.pe/agencia/noticia-mincetur-destina-mas-s-78-millones-para-impulsa-81-negocios-turisticos-17-regiones-1103195.aspx"
+    },
+    {
+      "slug": "odpe-arequipa-termino-procesamiento-de-actas-de-segunda-vuelta-electoral",
+      "cat": "home",
+      "medio": "https://andina.pe/agencia/noticia-odpe-arequipa-termino-procesamiento-actas-segunda-vuelta-electoral-1103200.aspx"
+    },
+    {
+      "slug": "mujer-muere-en-ataque-que-presuntamente-tenia-al-presidente-de-la-espriella",
+      "cat": "home",
+      "medio": "https://andina.pe/agencia/noticia-mujer-muere-ataque-presuntamente-tenia-al-presidente-de-espriella-como-objetivo-1103198.aspx"
     }
   ]
 }

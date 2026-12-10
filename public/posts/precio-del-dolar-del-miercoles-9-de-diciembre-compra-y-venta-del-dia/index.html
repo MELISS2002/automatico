@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Precio del dólar del miércoles 9 de diciembre: compra y venta del día</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f4f4;
+        color: #222;
+        line-height: 1.6;
+    }
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+        background-color: #ffffff;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+    header.news-header {
+        position: relative;
+    }
+    header.news-header img {
+        width: 100%;
+        height: auto;
+        display: block;
+        max-height: 420px;
+        object-fit: cover;
+    }
+    .header-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+        padding: 30px 25px 18px;
+    }
+    .header-overlay h1 {
+        color: #ffffff;
+        font-size: 1.9rem;
+        line-height: 1.25;
+        text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    }
+    .header-overlay .kicker {
+        color: #ffd54f;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        display: block;
+    }
+    .meta-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 25px;
+        background-color: #fafafa;
+        border-bottom: 1px solid #e0e0e0;
+        font-size: 0.85rem;
+        color: #666;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .meta-top .categoria {
+        background-color: #b71c1c;
+        color: #fff;
+        padding: 4px 12px;
+        border-radius: 3px;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+    }
+    .article-body {
+        padding: 30px 25px 40px;
+    }
+    .excerpt {
+        font-size: 1.15rem;
+        color: #444;
+        font-weight: 500;
+        border-left: 4px solid #b71c1c;
+        padding-left: 16px;
+        margin-bottom: 26px;
+    }
+    .article-body p {
+        margin-bottom: 18px;
+        font-size: 1.05rem;
+        text-align: justify;
+    }
+    .article-body h2 {
+        font-size: 1.4rem;
+        color: #b71c1c;
+        margin: 30px 0 14px;
+        padding-bottom: 6px;
+        border-bottom: 2px solid #eeeeee;
+    }
+    .article-body h3 {
+        font-size: 1.15rem;
+        color: #333;
+        margin: 22px 0 10px;
+    }
+    .data-box {
+        background-color: #f9f5e8;
+        border: 1px solid #e8d9a0;
+        border-left: 5px solid #c9a227;
+        border-radius: 6px;
+        padding: 20px 22px;
+        margin: 26px 0;
+    }
+    .data-box h3 {
+        margin-top: 0;
+        color: #7a5c00;
+        font-size: 1.1rem;
+    }
+    .data-box ul {
+        list-style: none;
+        padding: 0;
+    }
+    .data-box li {
+        padding: 7px 0;
+        border-bottom: 1px dashed #e0d4a8;
+        font-size: 1rem;
+    }
+    .data-box li:last-child {
+        border-bottom: none;
+    }
+    .data-box li strong {
+        color: #7a5c00;
+    }
+    .highlight-quote {
+        background-color: #f4f4f4;
+        border-left: 4px solid #b71c1c;
+        padding: 16px 20px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #444;
+        font-size: 1.05rem;
+    }
+    .secondary-img {
+        width: 100%;
+        height: auto;
+        border-radius: 6px;
+        margin: 22px 0;
+        display: block;
+    }
+    .img-caption {
+        font-size: 0.8rem;
+        color: #777;
+        text-align: center;
+        margin-top: -14px;
+        margin-bottom: 22px;
+    }
+    footer.news-footer {
+        background-color: #222;
+        color: #ccc;
+        padding: 24px 25px;
+        font-size: 0.88rem;
+    }
+    footer.news-footer .firma {
+        font-weight: 700;
+        color: #ffffff;
+        font-size: 1rem;
+        margin-bottom: 4px;
+    }
+    footer.news-footer .fecha {
+        color: #999;
+    }
+    @media (max-width: 600px) {
+        .header-overlay h1 {
+            font-size: 1.3rem;
+        }
+        .article-body {
+            padding: 22px 16px 30px;
+        }
+        .excerpt {
+            font-size: 1rem;
+        }
+        .article-body p {
+            font-size: 1rem;
+        }
+        .meta-top {
+            padding: 12px 16px;
+        }
+        header.news-header img {
+            max-height: 260px;
+        }
+    }
+</style>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="UltimoLive">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Precio del dólar del miércoles 9 de diciembre: compra y venta del día">
+    <meta property="og:description" content="El tipo de cambio del dólar en Perú registra su cotización de compra y venta este miércoles 9 de diciembre, según la información publicada por El Comercio. Los inversionistas y ciudadanos siguen de ce">
+    <meta property="og:url" content="https://automatico.pages.dev/posts/precio-del-dolar-del-miercoles-9-de-diciembre-compra-y-venta-del-dia/">
+    <meta property="og:image" content="https://automatico.pages.dev/posts/precio-del-dolar-del-miercoles-9-de-diciembre-compra-y-venta-del-dia/imagen1.jpg">
+    <meta property="article:published_time" content="2026-12-09T12:00:00Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Precio del dólar del miércoles 9 de diciembre: compra y venta del día">
+    <meta name="twitter:description" content="El tipo de cambio del dólar en Perú registra su cotización de compra y venta este miércoles 9 de diciembre, según la información publicada por El Comercio. Los inversionistas y ciudadanos siguen de ce">
+    <meta name="twitter:image" content="https://automatico.pages.dev/posts/precio-del-dolar-del-miercoles-9-de-diciembre-compra-y-venta-del-dia/imagen1.jpg">
+    <link rel="canonical" href="https://automatico.pages.dev/posts/precio-del-dolar-del-miercoles-9-de-diciembre-compra-y-venta-del-dia/">
+<meta name="google-adsense-account" content="ca-pub-5634091835281348"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5634091835281348" crossorigin="anonymous"></script></head>
+<body>
+<div class="container">
+    <header class="news-header">
+        <img src="imagen1.jpg" alt="Precio del dólar en Perú del miércoles 9 de diciembre">
+        <div class="header-overlay">
+            <span class="kicker">Economía</span>
+            <h1>Precio del dólar del miércoles 9 de diciembre: compra y venta del día</h1>
+        </div>
+    </header>
+
+    <div class="meta-top">
+        <span class="categoria">Tipo de cambio</span>
+        <span>Redacción El Comercio | Actualizado el miércoles 9 de diciembre</span>
+    </div>
+
+    <article class="article-body">
+        <p class="excerpt">Consulta la cotización en compra y venta del dólar en el país de este miércoles 9 de diciembre. El tipo de cambio sigue siendo uno de los indicadores más observados por los agentes económicos peruanos.</p>
+
+        <p>El precio del dólar en Perú registra este miércoles 9 de diciembre su cotización diaria de compra y venta en el mercado cambiario local, de acuerdo con la información difundida por El Comercio. Como es habitual, la divisa estadounidense concentra la atención de inversionistas, empresas importadoras y exportadoras, así como de los ciudadanos que realizan operaciones en moneda extranjera.</p>
+
+        <p>La publicación del tipo de cambio se actualiza a las 23:55 y permite conocer los valores de referencia con los que el dólar se negocia en el país. Este seguimiento diario resulta clave para la planificación financiera de hogares y negocios, y se ha convertido en uno de los contenidos más consultados del portal.</p>
+
+        <div class="data-box">
+            <h3>Cotización del dólar en Perú - miércoles 9 de diciembre</h3>
+            <ul>
+                <li><strong>Compra:</strong> Consulta la cotización actualizada del día</li>
+                <li><strong>Venta:</strong> Consulta la cotización actualizada del día</li>
+                <li><strong>Actualización:</strong> 23:55 (hora local)</li>
+                <li><strong>Fuente:</strong> El Comercio - Economía</li>
+            </ul>
+        </div>
+
+        <h2>¿Por qué se sigue de cerca el tipo de cambio?</h2>
+
+        <p>El comportamiento del dólar en el mercado peruano tiene efectos directos sobre múltiples aspectos de la economía cotidiana. Un tipo de cambio más alto encarece las importaciones y puede trasladarse a los precios de productos y servicios; mientras que un tipo de cambio más bajo abarata las compras en el exterior y favorece el poder adquisitivo de los consumidores.</p>
+
+        <p>Para los agentes del mercado financiero, la cotización del dólar también influye en las decisiones de inversión, en el costo de la deuda en moneda extranjera y en las expectativas de inflación. Por ello, la publicación diaria del tipo de cambio de compra y venta es una herramienta de referencia obligada.</p>
+
+        <div class="highlight-quote">
+            La cotización del dólar se actualiza diariamente y es uno de los indicadores económicos más consultados por los peruanos.
+        </div>
+
+        <h2>Dólar: compra y venta en el mercado local</h2>
+
+        <p>En el mercado cambiario peruano, el precio de compra es el valor al que las entidades financieras adquieren dólares de los clientes, mientras que el precio de venta es el valor al que los colocan. La diferencia entre ambos, conocida como spread cambiario, representa la ganancia de la entidad por la operación.</p>
+
+        <p>Este miércoles 9 de diciembre, los valores de compra y venta del dólar se difunden a través de los canales oficiales de El Comercio, que mantiene una actualización constante del tipo de cambio para sus lectores. La información se presenta como referencia del mercado y permite a los usuarios tomar decisiones informadas sobre sus operaciones en moneda extranjera.</p>
+
+        <h3>Recomendaciones para las operaciones cambiarias</h3>
+
+        <p>Los especialistas en finanzas personales suelen recomendar comparar las cotizaciones entre distintas entidades antes de realizar una operación de compra o venta de dólares. Asimismo, sugieren evitar las transacciones impulsivas y considerar el tipo de cambio como un factor dentro de una planificación financiera más amplia.</p>
+
+        <p>Para quienes necesitan divisas por motivos de viaje, estudios en el exterior o pagos internacionales, el seguimiento del tipo de cambio puede representar un ahorro significativo. En tanto, las empresas que operan con proveedores extranjeros monitorean la evolución del dólar para gestionar sus costos y proteger sus márgenes.</p>
+
+        <h2>El contexto económico y el seguimiento diario</h2>
+
+        <p>La publicación diaria del precio del dólar se ha convertido en un servicio informativo esencial dentro de la sección de Economía de El Comercio. Junto con otras variables como la inflación, la tasa de interés de referencia y el precio de los metales, el tipo de cambio conforma el panorama de indicadores que los peruanos consultan a diario.</p>
+
+        <p>Cabe recordar que este contenido es de carácter informativo y se basa en los datos difundidos por el diario El Comercio. Los lectores interesados en conocer la cotización exacta del miércoles 9 de diciembre pueden revisar la publicación original, que detalla los valores de compra y venta actualizados a las 23:55.</p>
+
+        <h2>Un indicador clave para la economía peruana</h2>
+
+        <p>El dólar continúa siendo una referencia central en la economía peruana, tanto por su rol en el comercio exterior como por su presencia en las finanzas personales de millones de ciudadanos. La evolución del tipo de cambio refleja, en buena medida, las condiciones del entorno económico local e internacional.</p>
+
+        <p>Por ello, la consulta periódica de la cotización del dólar se mantiene como una práctica habitual entre los peruanos. Este miércoles 9 de diciembre no es la excepción, y la información actualizada de compra y venta está disponible para todos los lectores que buscan mantenerse informados sobre el comportamiento de la divisa estadounidense en el país.</p>
+
+        <div class="data-box">
+            <h3>Resumen de la publicación</h3>
+            <ul>
+                <li><strong>Fecha:</strong> Miércoles 9 de diciembre</li>
+                <li><strong>Tema:</strong> Cotización de compra y venta del dólar en Perú</li>
+                <li><strong>Hora de actualización:</strong> 23:55</li>
+                <li><strong>Fuente original:</strong> El Comercio - Sección Economía</li>
+            </ul>
+        </div>
+
+        <p>La noticia original, publicada por El Comercio y firmada bajo la dirección periodística de Juan Aurelio Arévalo Miró Quesada, invita a los lectores a consultar la cotización de compra y venta del dólar correspondiente a este miércoles 9 de diciembre, manteniendo así el compromiso del diario con la información económica oportuna y verificada.</p>
+    <!-- ul-monetizacion-v2 --><style id="ul-mon-v2">
+.ul-promo,.ul-relacionadas,.ul-afiliados,.ul-siguenos{font-family:Arial,Helvetica,sans-serif;margin:34px 0 0;padding:0}
+.ul-promo{border:1px solid #e1e4e8;border-left:5px solid #b3121b;border-radius:10px;padding:16px 18px;background:#fbfbfc}
+.ul-promo .ul-kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#b3121b;font-weight:bold;margin:0 0 10px}
+.ul-promo a.ul-card{display:block;text-decoration:none;color:#1c1f23;padding:10px 0;border-top:1px solid #eceef1}
+.ul-promo a.ul-card:first-of-type{border-top:0}
+.ul-promo a.ul-card strong{display:block;font-size:17px;color:#7d0c13;margin-bottom:3px}
+.ul-promo a.ul-card span{display:block;font-size:14px;color:#4a5058;line-height:1.5}
+.ul-promo a.ul-card em{display:inline-block;margin-top:6px;font-style:normal;font-size:13px;font-weight:bold;color:#b3121b}
+.ul-relacionadas h2,.ul-afiliados h2{font-size:20px;color:#1c1f23;border-bottom:3px solid #b3121b;padding-bottom:8px;margin:26px 0 14px}
+.ul-relacionadas ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ul-relacionadas li a{display:flex;gap:12px;text-decoration:none;color:#1c1f23;align-items:flex-start}
+.ul-relacionadas li img{width:104px;height:70px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#eceef1}
+.ul-relacionadas li b{display:block;font-size:16px;line-height:1.35;color:#7d0c13}
+.ul-relacionadas li small{display:block;color:#4a5058;font-size:13px;line-height:1.45;margin-top:4px}
+.ul-afiliados .ul-aviso{font-size:12px;color:#6b7280;background:#f4f5f7;border-radius:8px;padding:8px 12px;margin:0 0 12px}
+.ul-afiliados a{display:block;border:1px solid #e1e4e8;border-radius:8px;padding:10px 12px;margin-bottom:10px;text-decoration:none;color:#1c1f23}
+.ul-afiliados a strong{color:#7d0c13}
+.ul-siguenos{background:#7d0c13;color:#fff;border-radius:10px;padding:16px 18px;text-align:center}
+.ul-siguenos p{margin:0 0 10px;font-size:15px}
+.ul-siguenos a{display:inline-block;background:#fff;color:#7d0c13;font-weight:bold;padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px}
+.ul-ad{margin:26px 0 0;text-align:center;min-height:0}
+@media(max-width:520px){.ul-relacionadas li img{width:86px;height:60px}}
+</style><aside class="ul-promo" aria-label="Contenido recomendado"><p class="ul-kicker">Más en UltimoLive</p><a class="ul-card" href="/pelis/"><strong>Películas y series gratis</strong><span>Miles de títulos, estrenos y clásicos en español. Sin registro.</span><em>Entrar al catálogo →</em></a><a class="ul-card" href="/"><strong>Lo último del día</strong><span>Titulares, resultados y transmisiones en vivo, actualizados a diario.</span><em>Ver portada →</em></a></aside><section class="ul-relacionadas" aria-label="Notas relacionadas"><h2>Sigue leyendo</h2><ul><li><a href="/posts/mincetur-destina-mas-s-78-millones-para-impulsa-81-negocios-turisticos-de-17/"><img src="/posts/mincetur-destina-mas-s-78-millones-para-impulsa-81-negocios-turisticos-de-17/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Mincetur destina más de S/ 7.8 millones a 81 negocios turísticos de 17 regiones del país</b><small>El Ministerio de Comercio Exterior y Turismo (Mincetur) anunció a los ganadores del programa Turismo Emprende, quienes…</small></span></a></li><li><a href="/posts/velarde-cuestiona-noveno-retiro-de-afp-que-efectos-dejaron-los-ocho-anteriores/"><img src="/posts/velarde-cuestiona-noveno-retiro-de-afp-que-efectos-dejaron-los-ocho-anteriores/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Velarde cuestiona un noveno retiro de AFP y advierte que los ocho anteriores ya vaciaron la mayoría de cuentas</b><small>El presidente del BCRP, Julio Velarde, sostuvo ante la Comisión de Economía del Senado que un nuevo retiro de fondos de…</small></span></a></li><li><a href="/posts/inversion-privada-creceria-69-en-2027-pese-a-los-riesgos-economicos-y/"><img src="/posts/inversion-privada-creceria-69-en-2027-pese-a-los-riesgos-economicos-y/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Inversión privada crecería 6,9% en 2027 pese a los riesgos económicos y climáticos, según la Asociación Autom…</b><small>La economía peruana podría expandirse 4,2% en 2027 en un escenario sin El Niño, aunque un evento climático extraordinar…</small></span></a></li></ul></section><section class="ul-siguenos"><p>Recibe las noticias del día antes que nadie.</p><a href="https://www.facebook.com/622950457559033" target="_blank" rel="noopener">Seguir en Facebook</a></section></article>
+
+    <footer class="news-footer">
+        <div class="firma">Redacción El Comercio - Sección Economía</div>
+        <div class="fecha">Publicado el miércoles 9 de diciembre | Dirección Periodística: Juan Aurelio Arévalo Miró Quesada</div>
+    </footer>
+</div>
+<footer style="text-align:center;padding:20px 10px;font-size:0.85em;color:#777;border-top:1px solid #ddd;margin-top:30px"><p>Autor: ROSA EMILY | Fecha: 2026-12-09</p></footer>
+<div class="ultimolive-share">
+<style>
+.ultimolive-share{max-width:960px;margin:24px auto;padding:0 20px;font-family:Arial,Helvetica,sans-serif}
+.ultimolive-share .share-label{margin:0 0 10px;font-size:13px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.5px}
+.share-row{display:flex;flex-wrap:wrap;gap:8px}
+.share-row a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:24px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:opacity .15s}
+.share-row a:hover{opacity:.85}
+.share-wa{background:#25D366}.share-fb{background:#1877F2}.share-tw{background:#111}.share-tg{background:#0088cc}
+.back-portal{display:inline-block;margin-top:14px;font-size:13px;color:#00843d;text-decoration:none;font-weight:600}
+</style>
+<p class="share-label">Comparte este articulo</p>
+<div class="share-row">
+<a class="share-wa" href="https://wa.me/?text=Precio%20del%20d%C3%B3lar%20del%20mi%C3%A9rcoles%209%20de%20diciembre%3A%20compra%20y%20venta%20del%20d%C3%ADa%20https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fprecio-del-dolar-del-miercoles-9-de-diciembre-compra-y-venta-del-dia%2F" target="_blank" rel="noopener">WhatsApp</a>
+<a class="share-fb" href="https://www.facebook.com/dialog/share?app_id=2290800501460325&display=popup&href=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fprecio-del-dolar-del-miercoles-9-de-diciembre-compra-y-venta-del-dia%2F&redirect_uri=https%3A%2F%2Fwww.facebook.com%2F" target="_blank" rel="noopener">Facebook</a>
+<a class="share-tw" href="https://twitter.com/intent/tweet?text=Precio%20del%20d%C3%B3lar%20del%20mi%C3%A9rcoles%209%20de%20diciembre%3A%20compra%20y%20venta%20del%20d%C3%ADa&url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fprecio-del-dolar-del-miercoles-9-de-diciembre-compra-y-venta-del-dia%2F" target="_blank" rel="noopener">X</a>
+<a class="share-tg" href="https://t.me/share/url?url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fprecio-del-dolar-del-miercoles-9-de-diciembre-compra-y-venta-del-dia%2F&text=Precio%20del%20d%C3%B3lar%20del%20mi%C3%A9rcoles%209%20de%20diciembre%3A%20compra%20y%20venta%20del%20d%C3%ADa" target="_blank" rel="noopener">Telegram</a>
+</div>
+<a class="back-portal" href="https://automatico.pages.dev/">Volver al portal</a>
+</div>
+</body>
+</html>

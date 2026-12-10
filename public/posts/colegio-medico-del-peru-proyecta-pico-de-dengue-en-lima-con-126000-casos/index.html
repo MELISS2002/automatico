@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colegio Médico del Perú proyecta pico de dengue en Lima con 126,000 casos acumulados</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    background: #f4f6f8;
+    color: #1c1c1c;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 18px rgba(0,0,0,0.08); }
+  header.news-header { position: relative; }
+  header.news-header img {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-height: 480px;
+    object-fit: cover;
+  }
+  .header-caption {
+    background: #0b3d5c;
+    color: #ffffff;
+    padding: 22px 30px 26px;
+  }
+  .header-caption .kicker {
+    display: inline-block;
+    background: #d62828;
+    color: #fff;
+    font-size: 0.72rem;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 3px;
+    margin-bottom: 14px;
+  }
+  .header-caption h1 {
+    font-size: 1.95rem;
+    line-height: 1.25;
+    font-weight: 800;
+  }
+  .header-caption .subhead {
+    margin-top: 12px;
+    font-size: 1.02rem;
+    color: #cfe3ee;
+    font-weight: 400;
+  }
+  .meta-top {
+    font-size: 0.82rem;
+    color: #9ec1d4;
+    margin-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.18);
+    padding-top: 12px;
+  }
+  main { padding: 30px 30px 10px; }
+  .lead {
+    font-size: 1.13rem;
+    color: #333;
+    font-weight: 500;
+    border-left: 5px solid #d62828;
+    padding-left: 16px;
+    margin-bottom: 26px;
+  }
+  article p { margin-bottom: 18px; font-size: 1.02rem; color: #2b2b2b; }
+  article h2 {
+    font-size: 1.35rem;
+    color: #0b3d5c;
+    margin: 32px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid #e6ebef;
+  }
+  .data-box {
+    background: #eef4f8;
+    border: 1px solid #cfe0ea;
+    border-left: 6px solid #0b3d5c;
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin: 26px 0;
+  }
+  .data-box h3 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #0b3d5c;
+    margin-bottom: 14px;
+  }
+  .data-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+  }
+  .data-item {
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 14px 16px;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .data-item .num {
+    display: block;
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #d62828;
+    line-height: 1.2;
+  }
+  .data-item .lbl {
+    display: block;
+    font-size: 0.78rem;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 6px;
+  }
+  .alert-box {
+    background: #fff4f4;
+    border: 1px solid #f3c9c9;
+    border-left: 6px solid #d62828;
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin: 26px 0;
+    font-size: 0.98rem;
+    color: #4a1414;
+  }
+  .alert-box strong { color: #a51c1c; }
+  blockquote {
+    background: #f7f9fa;
+    border-left: 5px solid #d62828;
+    padding: 18px 22px;
+    margin: 26px 0;
+    font-style: italic;
+    color: #333;
+    font-size: 1.05rem;
+  }
+  blockquote .author {
+    display: block;
+    margin-top: 10px;
+    font-style: normal;
+    font-size: 0.85rem;
+    color: #666;
+    font-weight: 600;
+  }
+  .tips {
+    background: #f0f8f1;
+    border: 1px solid #c9e4cc;
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin: 26px 0;
+  }
+  .tips h3 { color: #1d6b2a; font-size: 1.05rem; margin-bottom: 12px; }
+  .tips ul { list-style: none; }
+  .tips li {
+    padding-left: 26px;
+    position: relative;
+    margin-bottom: 10px;
+    font-size: 0.97rem;
+    color: #2b2b2b;
+  }
+  .tips li::before {
+    content: "\2713";
+    position: absolute;
+    left: 0;
+    color: #1d6b2a;
+    font-weight: 700;
+  }
+  .figure-inline { margin: 28px 0; }
+  .figure-inline img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    display: block;
+  }
+  .figure-inline figcaption {
+    font-size: 0.8rem;
+    color: #777;
+    margin-top: 8px;
+    font-style: italic;
+  }
+  footer.news-footer {
+    background: #0b3d5c;
+    color: #cfe3ee;
+    padding: 24px 30px;
+    margin-top: 20px;
+    font-size: 0.85rem;
+  }
+  footer.news-footer .author {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+  }
+  footer.news-footer .fecha { color: #9ec1d4; }
+  footer.news-footer .fuente {
+    margin-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.18);
+    padding-top: 12px;
+    font-size: 0.78rem;
+    color: #9ec1d4;
+  }
+  @media (max-width: 600px) {
+    main { padding: 22px 18px 6px; }
+    .header-caption { padding: 18px 18px 20px; }
+    .header-caption h1 { font-size: 1.4rem; }
+    .header-caption .subhead { font-size: 0.92rem; }
+    .lead { font-size: 1.02rem; }
+    footer.news-footer { padding: 20px 18px; }
+    .data-item .num { font-size: 1.3rem; }
+  }
+</style>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="UltimoLive">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Colegio Médico del Perú proyecta pico de dengue en Lima con 126,000 casos acumulados">
+    <meta property="og:description" content="La médica epidemióloga Magaly Blas, del Colegio Médico del Perú (CMP), advirtió que la epidemia de dengue ya afecta a 20 regiones del país, con más de 149,000 infectados y 186 fallecidos a nivel nacio">
+    <meta property="og:url" content="https://automatico.pages.dev/posts/colegio-medico-del-peru-proyecta-pico-de-dengue-en-lima-con-126000-casos/">
+    <meta property="og:image" content="https://automatico.pages.dev/posts/colegio-medico-del-peru-proyecta-pico-de-dengue-en-lima-con-126000-casos/imagen1.jpg">
+    <meta property="article:published_time" content="2026-12-09T12:00:00Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Colegio Médico del Perú proyecta pico de dengue en Lima con 126,000 casos acumulados">
+    <meta name="twitter:description" content="La médica epidemióloga Magaly Blas, del Colegio Médico del Perú (CMP), advirtió que la epidemia de dengue ya afecta a 20 regiones del país, con más de 149,000 infectados y 186 fallecidos a nivel nacio">
+    <meta name="twitter:image" content="https://automatico.pages.dev/posts/colegio-medico-del-peru-proyecta-pico-de-dengue-en-lima-con-126000-casos/imagen1.jpg">
+    <link rel="canonical" href="https://automatico.pages.dev/posts/colegio-medico-del-peru-proyecta-pico-de-dengue-en-lima-con-126000-casos/">
+<meta name="google-adsense-account" content="ca-pub-5634091835281348"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5634091835281348" crossorigin="anonymous"></script></head>
+<body>
+<div class="wrap">
+  <header class="news-header">
+    <img src="imagen1.jpg" alt="Médica epidemióloga del Colegio Médico del Perú advierte sobre el avance del dengue en el país">
+    <div class="header-caption">
+      <span class="kicker">Salud pública</span>
+      <h1>Colegio Médico del Perú proyecta pico de dengue en Lima con 126,000 casos acumulados</h1>
+      <p class="subhead">La epidemióloga Magaly Blas alertó que la epidemia ya afecta a 20 regiones, con más de 149,000 infectados y 186 fallecidos a nivel nacional. El CMP estima una brecha de 62 Unidades de Vigilancia Clínica solo en la capital.</p>
+      <p class="meta-top">Redacción Gestión | 09/12/2026 17H26</p>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <p class="lead">La epidemia de dengue continúa expandiéndose en el Perú y ya afecta a 20 regiones del país. Así lo advirtió la médica epidemióloga Magaly Blas, del Colegio Médico del Perú (CMP), quien detalló que a nivel nacional se registran más de 149,000 infectados y 186 fallecidos, mientras que solo en Lima se superan los 16,000 casos.</p>
+
+      <p>Ante este escenario, el Colegio Médico del Perú realizó una proyección de casos de dengue en la que estima que el punto de mayor contagio en la capital ocurriría alrededor del 17 de enero, con unos 126,000 casos acumulados y cerca de 14,000 casos semanales. La cifra representa una alerta para el sistema sanitario limeño, que deberá prepararse para atender un volumen considerable de pacientes en las próximas semanas.</p>
+
+      <div class="data-box">
+        <h3>Cifras clave del avance del dengue</h3>
+        <div class="data-grid">
+          <div class="data-item">
+            <span class="num">20</span>
+            <span class="lbl">Regiones afectadas</span>
+          </div>
+          <div class="data-item">
+            <span class="num">149,000+</span>
+            <span class="lbl">Infectados a nivel nacional</span>
+          </div>
+          <div class="data-item">
+            <span class="num">186</span>
+            <span class="lbl">Fallecidos en el país</span>
+          </div>
+          <div class="data-item">
+            <span class="num">16,000+</span>
+            <span class="lbl">Casos solo en Lima</span>
+          </div>
+          <div class="data-item">
+            <span class="num">126,000</span>
+            <span class="lbl">Proyección de casos en Lima</span>
+          </div>
+          <div class="data-item">
+            <span class="num">14,000</span>
+            <span class="lbl">Casos semanales proyectados</span>
+          </div>
+        </div>
+      </div>
+
+      <h2>Déficit de Unidades de Vigilancia Clínica</h2>
+      <p>La especialista alertó además por el déficit de Unidades de Vigilancia Clínica (Uviclin), áreas que monitorean a los pacientes con dengue para evitar cuadros severos o mortales. Sin ellas, miles de personas con fiebre podrían no recibir un diagnóstico oportuno de los signos de alarma, lo que elevaría el riesgo de complicaciones graves.</p>
+
+      <blockquote>
+        "Hemos calculado una brecha de necesidad de 62 Unidades de Vigilancia Clínica en Lima solamente".
+        <span class="author">Magaly Blas, médica epidemióloga del Colegio Médico del Perú, a RPP TV</span>
+      </blockquote>
+
+      <p>La falta de estas áreas de monitoreo resulta especialmente crítica en un contexto en el que se proyecta un incremento sostenido de contagios. Las Uviclin permiten identificar a tiempo los signos de alarma del dengue, como sangrados, dolor abdominal intenso o vómitos persistentes, y derivar oportunamente a los pacientes que requieren atención hospitalaria.</p>
+
+      <h2>El comportamiento del zancudo Aedes aegypti</h2>
+      <p>Sobre el comportamiento del zancudo Aedes aegypti, transmisor del dengue, Blas explicó que pica sobre todo en dos momentos del día: en las primeras horas de la mañana, hasta las 10 u 11 a.m., y al inicio de la tarde. Por ello, recomendó usar repelente con DEET en una concentración de entre 20% y 30% para reducir el riesgo de picaduras durante esas franjas horarias.</p>
+
+      <p>En el hogar, el agua limpia estancada es el principal criadero de este insecto. Los huevos pueden quedar pegados en las paredes de los recipientes hasta por un año, lo que explica la persistencia del vector incluso en temporadas en las que disminuyen las lluvias. Por eso, la especialista recomendó lavar, escobillar y tapar los repositorios de agua en el hogar y en los lugares críticos de las ciudades.</p>
+
+      <div class="alert-box">
+        <strong>Advertencia:</strong> los huevos del Aedes aegypti pueden permanecer adheridos a las paredes de los recipientes hasta por un año. Lavar y escobillar los depósitos de agua es tan importante como taparlos, ya que el insecto puede reiniciar su ciclo reproductivo con la mínima acumulación de agua limpia.
+      </div>
+
+      <h2>Vacunación en distritos priorizados de Lima</h2>
+      <p>Cabe precisar que, en cuanto a la vacunación, el Ministerio de Salud (MINSA) aplica un esquema de dos dosis, con tres meses de intervalo, a la población de 6 a 20 años. La aplicación se realiza en distritos priorizados de Lima, como San Juan de Lurigancho, Ate, Carabayllo y San Juan de Miraflores, zonas que concentran una alta densidad poblacional y condiciones propicias para la proliferación del vector.</p>
+
+      <figure class="figure-inline">
+        <img src="imagen2.jpg" alt="Acciones de prevención y control del dengue en distritos de Lima">
+        <figcaption>Las labores de prevención incluyen el lavado y tapado de recipientes de agua en los hogares. Foto: archivo.</figcaption>
+      </figure>
+
+      <h2>Lambayeque reporta 72 fallecidos y más de 15,400 casos</h2>
+      <p>La situación en regiones también es crítica. La Gerencia Regional de Salud (Geresa) de Lambayeque reportó 72 fallecidos y 15,441 casos confirmados de dengue. De las víctimas mortales, 38 fallecieron en hospitales del Ministerio de Salud (Minsa), 30 en establecimientos de EsSalud y cuatro en clínicas privadas, según el balance presentado el 8 de diciembre por el gerente regional de Salud, Yonny Ureta.</p>
+
+      <p>El reporte de Lambayeque evidencia la gravedad que puede alcanzar la enfermedad cuando no se controla oportunamente. La combinación de un alto número de casos, fallecidos distribuidos entre distintos subsistemas de salud y la persistencia del vector plantea un desafío para las autoridades sanitarias regionales, que deben reforzar la vigilancia y la atención en los establecimientos de salud.</p>
+
+      <div class="data-box">
+        <h3>Lambayeque: balance al 8 de diciembre</h3>
+        <div class="data-grid">
+          <div class="data-item">
+            <span class="num">15,441</span>
+            <span class="lbl">Casos confirmados</span>
+          </div>
+          <div class="data-item">
+            <span class="num">72</span>
+            <span class="lbl">Fallecidos</span>
+          </div>
+          <div class="data-item">
+            <span class="num">38</span>
+            <span class="lbl">Muertes en hospitales Minsa</span>
+          </div>
+          <div class="data-item">
+            <span class="num">30</span>
+            <span class="lbl">Muertes en EsSalud</span>
+          </div>
+          <div class="data-item">
+            <span class="num">4</span>
+            <span class="lbl">Muertes en clínicas privadas</span>
+          </div>
+        </div>
+      </div>
+
+      <h2>Recomendaciones para la población</h2>
+      <div class="tips">
+        <h3>Medidas de prevención frente al dengue</h3>
+        <ul>
+          <li>Usar repelente con DEET en una concentración de entre 20% y 30%, especialmente durante las primeras horas de la mañana y al inicio de la tarde.</li>
+          <li>Lavar, escobillar y tapar los recipientes donde se almacena agua en el hogar.</li>
+          <li>Eliminar el agua limpia estancada en baldes, tanques, macetas y cualquier objeto que pueda convertirse en criadero.</li>
+          <li>Acudir de inmediato al establecimiento de salud ante la presencia de fiebre y signos de alarma como dolor abdominal intenso, sangrados o vómitos persistentes.</li>
+          <li>Completar el esquema de vacunación de dos dosis, con tres meses de intervalo, en la población de 6 a 20 años de los distritos priorizados.</li>
+        </ul>
+      </div>
+
+      <h2>Un desafío para el sistema sanitario</h2>
+      <p>La proyección del Colegio Médico del Perú coloca a Lima en el centro de la alerta sanitaria para las próximas semanas. Con un pico estimado alrededor del 17 de enero, la capital podría enfrentar cerca de 126,000 casos acumulados y unos 14,000 casos semanales, una demanda que exigirá capacidad de respuesta en los establecimientos de salud y, sobre todo, la implementación de las 62 Unidades de Vigilancia Clínica que el gremio médico considera necesarias para la ciudad.</p>
+
+      <p>La epidemióloga Magaly Blas insistió en que la prevención domiciliaria es la primera línea de defensa contra el Aedes aegypti. El control del vector depende en gran medida de acciones cotidianas como lavar, escobillar y tapar los depósitos de agua, así como del uso adecuado de repelente en las horas de mayor actividad del zancudo. En paralelo, el sistema de salud deberá prepararse para identificar y monitorear oportunamente a los pacientes con signos de alarma, de modo que se eviten cuadros severos o mortales.</p>
+
+      <p>Con 20 regiones afectadas, más de 149,000 infectados y 186 fallecidos a nivel nacional, el dengue se consolida como una de las principales emergencias sanitarias del país. La evolución de las próximas semanas, especialmente en Lima y en regiones como Lambayeque, dependerá de la articulación entre las autoridades, los establecimientos de salud y la población para reducir la proliferación del vector y garantizar una atención oportuna.</p>
+    <!-- ul-monetizacion-v2 --><style id="ul-mon-v2">
+.ul-promo,.ul-relacionadas,.ul-afiliados,.ul-siguenos{font-family:Arial,Helvetica,sans-serif;margin:34px 0 0;padding:0}
+.ul-promo{border:1px solid #e1e4e8;border-left:5px solid #b3121b;border-radius:10px;padding:16px 18px;background:#fbfbfc}
+.ul-promo .ul-kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#b3121b;font-weight:bold;margin:0 0 10px}
+.ul-promo a.ul-card{display:block;text-decoration:none;color:#1c1f23;padding:10px 0;border-top:1px solid #eceef1}
+.ul-promo a.ul-card:first-of-type{border-top:0}
+.ul-promo a.ul-card strong{display:block;font-size:17px;color:#7d0c13;margin-bottom:3px}
+.ul-promo a.ul-card span{display:block;font-size:14px;color:#4a5058;line-height:1.5}
+.ul-promo a.ul-card em{display:inline-block;margin-top:6px;font-style:normal;font-size:13px;font-weight:bold;color:#b3121b}
+.ul-relacionadas h2,.ul-afiliados h2{font-size:20px;color:#1c1f23;border-bottom:3px solid #b3121b;padding-bottom:8px;margin:26px 0 14px}
+.ul-relacionadas ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ul-relacionadas li a{display:flex;gap:12px;text-decoration:none;color:#1c1f23;align-items:flex-start}
+.ul-relacionadas li img{width:104px;height:70px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#eceef1}
+.ul-relacionadas li b{display:block;font-size:16px;line-height:1.35;color:#7d0c13}
+.ul-relacionadas li small{display:block;color:#4a5058;font-size:13px;line-height:1.45;margin-top:4px}
+.ul-afiliados .ul-aviso{font-size:12px;color:#6b7280;background:#f4f5f7;border-radius:8px;padding:8px 12px;margin:0 0 12px}
+.ul-afiliados a{display:block;border:1px solid #e1e4e8;border-radius:8px;padding:10px 12px;margin-bottom:10px;text-decoration:none;color:#1c1f23}
+.ul-afiliados a strong{color:#7d0c13}
+.ul-siguenos{background:#7d0c13;color:#fff;border-radius:10px;padding:16px 18px;text-align:center}
+.ul-siguenos p{margin:0 0 10px;font-size:15px}
+.ul-siguenos a{display:inline-block;background:#fff;color:#7d0c13;font-weight:bold;padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px}
+.ul-ad{margin:26px 0 0;text-align:center;min-height:0}
+@media(max-width:520px){.ul-relacionadas li img{width:86px;height:60px}}
+</style><aside class="ul-promo" aria-label="Contenido recomendado"><p class="ul-kicker">Más en UltimoLive</p><a class="ul-card" href="/pelis/"><strong>Películas y series gratis</strong><span>Miles de títulos, estrenos y clásicos en español. Sin registro.</span><em>Entrar al catálogo →</em></a><a class="ul-card" href="/"><strong>Lo último del día</strong><span>Titulares, resultados y transmisiones en vivo, actualizados a diario.</span><em>Ver portada →</em></a></aside><section class="ul-relacionadas" aria-label="Notas relacionadas"><h2>Sigue leyendo</h2><ul><li><a href="/posts/essalud-ncash-refuerza-atencin-frente-al-dengue-con-32-camas-de-vigilancia/"><img src="/posts/essalud-ncash-refuerza-atencin-frente-al-dengue-con-32-camas-de-vigilancia/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>EsSalud Áncash refuerza atención frente al dengue con 32 camas de vigilancia clínica y carpas asistenciales</b><small>La Red Asistencial Áncash de EsSalud implementó cinco unidades de vigilancia clínica del dengue (UVICLIN) con 32 camas…</small></span></a></li><li><a href="/posts/dengue-en-el-peru-muertes-aumentan-a-222-y-ultima-semana-de-noviembre-registra/"><img src="/posts/dengue-en-el-peru-muertes-aumentan-a-222-y-ultima-semana-de-noviembre-registra/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Dengue en el Perú: muertes aumentan a 222 y la última semana de noviembre registra el mayor número de falleci…</b><small>El reporte epidemiológico del CDC del Ministerio de Salud, correspondiente a la semana 48, confirma 222 muertes asociad…</small></span></a></li><li><a href="/posts/luis-dyer-minimiza-crisis-por-dengue-y-se-burla-de-la-poblacion-hay/"><img src="/posts/luis-dyer-minimiza-crisis-por-dengue-y-se-burla-de-la-poblacion-hay/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Ministro Luis Dyer minimiza crisis por dengue y genera indignación al afirmar que &quot;hay satisfacción en hospit…</b><small>El titular del Ministerio de Salud, Luis Dyer, desató una ola de críticas tras declarar que existe un 59% de satisfacci…</small></span></a></li></ul></section><section class="ul-siguenos"><p>Recibe las noticias del día antes que nadie.</p><a href="https://www.facebook.com/622950457559033" target="_blank" rel="noopener">Seguir en Facebook</a></section></article>
+  </main>
+
+  <footer class="news-footer">
+    <p class="author">Redacción Gestión</p>
+    <p class="fecha">Publicado el 09/12/2026 17H26</p>
+    <p class="fuente">Fuente: Gestión. Información basada en las declaraciones de Magaly Blas, médica epidemióloga del Colegio Médico del Perú, y en el balance de la Gerencia Regional de Salud de Lambayeque.</p>
+  </footer>
+</div>
+<footer style="text-align:center;padding:20px 10px;font-size:0.85em;color:#777;border-top:1px solid #ddd;margin-top:30px"><p>Autor: ROSA EMILY | Fecha: 2026-12-09</p></footer>
+<div class="ultimolive-share">
+<style>
+.ultimolive-share{max-width:960px;margin:24px auto;padding:0 20px;font-family:Arial,Helvetica,sans-serif}
+.ultimolive-share .share-label{margin:0 0 10px;font-size:13px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.5px}
+.share-row{display:flex;flex-wrap:wrap;gap:8px}
+.share-row a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:24px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:opacity .15s}
+.share-row a:hover{opacity:.85}
+.share-wa{background:#25D366}.share-fb{background:#1877F2}.share-tw{background:#111}.share-tg{background:#0088cc}
+.back-portal{display:inline-block;margin-top:14px;font-size:13px;color:#00843d;text-decoration:none;font-weight:600}
+</style>
+<p class="share-label">Comparte este articulo</p>
+<div class="share-row">
+<a class="share-wa" href="https://wa.me/?text=Colegio%20M%C3%A9dico%20del%20Per%C3%BA%20proyecta%20pico%20de%20dengue%20en%20Lima%20con%20126%2C000%20casos%20acumulados%20https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fcolegio-medico-del-peru-proyecta-pico-de-dengue-en-lima-con-126000-casos%2F" target="_blank" rel="noopener">WhatsApp</a>
+<a class="share-fb" href="https://www.facebook.com/dialog/share?app_id=2290800501460325&display=popup&href=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fcolegio-medico-del-peru-proyecta-pico-de-dengue-en-lima-con-126000-casos%2F&redirect_uri=https%3A%2F%2Fwww.facebook.com%2F" target="_blank" rel="noopener">Facebook</a>
+<a class="share-tw" href="https://twitter.com/intent/tweet?text=Colegio%20M%C3%A9dico%20del%20Per%C3%BA%20proyecta%20pico%20de%20dengue%20en%20Lima%20con%20126%2C000%20casos%20acumulados&url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fcolegio-medico-del-peru-proyecta-pico-de-dengue-en-lima-con-126000-casos%2F" target="_blank" rel="noopener">X</a>
+<a class="share-tg" href="https://t.me/share/url?url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fcolegio-medico-del-peru-proyecta-pico-de-dengue-en-lima-con-126000-casos%2F&text=Colegio%20M%C3%A9dico%20del%20Per%C3%BA%20proyecta%20pico%20de%20dengue%20en%20Lima%20con%20126%2C000%20casos%20acumulados" target="_blank" rel="noopener">Telegram</a>
+</div>
+<a class="back-portal" href="https://automatico.pages.dev/">Volver al portal</a>
+</div>
+</body>
+</html>
