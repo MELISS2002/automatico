@@ -37,7 +37,7 @@ const KEEP_FILES = new Set([
   '_headers',
   '640c4de2706a5923bebb6cf7547ebff6.txt',
 ]);
-const KEEP_DIRS = new Set(['.well-known', 'assets', 'posts', 'viral', 'pelis']);
+const KEEP_DIRS = new Set(['.well-known', 'assets', 'posts', 'viral', 'pelis', 'imgs_lote']);
 
 const listicles = /^mejores-(peliculas|series)-/;
 
