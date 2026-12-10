@@ -22,7 +22,8 @@ from fb_post_articulos import postear_articulo
 # ============================================
 CHROME_DEBUG_PORT = 9222
 DEEPSEEK_URL = "https://chat.deepseek.com/"
-REPO_PATH = r"C:\Users\dza\Desktop\automatico-main"
+# Portable: repo root = carpeta padre de public/ (funciona en cualquier copia)
+REPO_PATH = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSTS_DIR = os.path.join(REPO_PATH, "public", "posts")
 JSON_FILES = {
     "salud": os.path.join(POSTS_DIR, "salud.json"),

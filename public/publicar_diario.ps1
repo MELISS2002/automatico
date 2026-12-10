@@ -20,7 +20,9 @@
 $ErrorActionPreference = "Stop"
 $env:PYTHONIOENCODING = "utf-8"
 
-$base   = "C:\Users\dza\Desktop\automatico-main"
+# La base se deduce del propio script (public/..) para que funcione igual desde
+# Documents\automatico-main o desde cualquier otra copia del repo.
+$base   = Split-Path -Parent $PSScriptRoot
 $public = Join-Path $base "public"
 $tools  = "C:\Users\dza\Desktop\neo\tools"
 $python = "python"
@@ -28,11 +30,19 @@ $python = "python"
 function Write-Step([string]$msg, [string]$color = "Cyan") { Write-Host "`n==> $msg" -ForegroundColor $color }
 
 function Test-LLM {
-    try {
-        $h = Invoke-RestMethod "http://127.0.0.1:8765/health" -TimeoutSec 8 -UseBasicParsing
-        if ($h.ready) { Write-Step "DeepSeek local OK (model=$($h.model))" -color Green; return $true }
-    } catch { }
-    Write-Host "!! DeepSeek local NO responde en :8765. Inicia el stack: neo\deepseek-stack.ps1" -ForegroundColor Red
+    # Primero el proxy FreeDeepseekAPI (:9655), que no depende de la sesion de
+    # Chrome; si no esta, el proxy web (:8765) que necesita chat.deepseek.com
+    # abierto y con sesion iniciada.
+    foreach ($puerto in @(9655, 8765)) {
+        try {
+            $h = Invoke-RestMethod "http://127.0.0.1:$puerto/health" -TimeoutSec 8 -UseBasicParsing
+            if ($h.ready -or $puerto -eq 9655) {
+                Write-Step "LLM local OK en :$puerto (model=$($h.model))" -color Green
+                return $true
+            }
+        } catch { }
+    }
+    Write-Host "!! Ningun LLM local responde listo (:9655 FreeDeepseekAPI / :8765 DeepSeek web)." -ForegroundColor Red
     return $false
 }
 

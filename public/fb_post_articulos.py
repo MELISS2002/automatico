@@ -101,9 +101,9 @@ def postear_articulo(entrada, categoria, programar=None):
         "gana": "#Economia #UltimoLive",
     }.get(categoria, "#NoticiasDelPeru #UltimoLive")
     if excerpt:
-        mensaje = f"{excerpt}\n\n{title}\n{url_share}\n\nLee la nota completa y compartela. Siguenos para mas noticias del Peru.\n{hashtags}"
+        mensaje = f"{title}:\n{excerpt}\n\n{url_share}\n\nLee la nota completa y compartela. {hashtags}"
     else:
-        mensaje = f"{title}\n{url_share}\n\nSiguenos para mas noticias del Peru.\n{hashtags}"
+        mensaje = f"{title}:\n{url_share}\n\nSiguenos para mas noticias del Peru.\n{hashtags}"
 
     # programar = timestamp unix para publicacion diferida (Facebook scheduler).
     # Publicar 5 notas seguidas baja el alcance; espaciarlas mejora el reparto.
