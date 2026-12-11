@@ -409,7 +409,11 @@ async function route() {
     case "genero": return parts[1] ? renderGenre(parts[1], parts[2], parts[3]) : renderHome();
     case "pais": return parts[1] ? renderCountry(parts[1], parts[2], parts[3]) : renderHome();
     case "detalle": return parts[1] && parts[2] ? renderDetail(parts[1], parts[2]) : renderHome();
-    case "buscar": return renderBuscar();
+    case "buscar": {
+      const qs = window.location.search || "";
+      history.replaceState({}, "", "/" + (qs || ""));
+      return renderHome();
+    }
     case "privacidad": return renderLegalPage("privacidad");
     case "terminos": return renderLegalPage("terminos");
     case "cookies": return renderLegalPage("cookies");
@@ -420,6 +424,17 @@ async function route() {
 
 // ------------- Home -------------
 function renderHome() {
+  const params = getQueryParams();
+  const qText = (params.q || "").trim();
+  const tipo = (params.tipo || "").trim();
+  const genero = (params.genero || "").trim();
+  const anio = (params.anio || params.year || "").trim();
+  const hasFilter = !!(qText || tipo || genero || anio);
+
+  if (hasFilter) {
+    return renderBuscar({ basePath: "/", title: "Películas y Series" });
+  }
+
   const movies = CATALOG.movies;
   const series = CATALOG.series;
 
@@ -435,6 +450,7 @@ function renderHome() {
   let html = "";
   html += renderSlider("", recommended);
   html += ad468x60Home;
+  html += buildFilterBlock({ q: "", tipo: "", genero: "", anio: "" }, "/");
   html += renderModule("Películas Latino HD", movies.slice(0, HOME_ITEMS), "/peliculas", `<span class="fas fa-film"></span>`, true);
   html += `
     <section class="module">
@@ -454,6 +470,7 @@ function renderHome() {
   root.innerHTML = html;
   initSlider();
   adMount();
+  bindFilterForm("/");
 }
 
 // ------------- Listing (paged grid) -------------
@@ -1009,86 +1026,37 @@ function normalizeText(s) {
   return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
-function renderBuscar() {
-  const q = getQueryParams();
-  const qText = (q.q || "").trim();
-  const tipo = (q.tipo || "").trim(); // movie | series | ''
-  const genero = (q.genero || "").trim();
-  const anio = (q.anio || q.year || "").trim();
-  const page = parseInt(q.page, 10) || 1;
-
-  // opciones de años (desc)
+function filterOptionsData(selected) {
+  const genero = selected.genero || "";
+  const anio = selected.anio || "";
+  const tipo = selected.tipo || "";
   const yearsSet = new Set();
   allItems().forEach((it) => { if (it.year) yearsSet.add(String(it.year)); });
   const years = Array.from(yearsSet).sort((a, b) => Number(b) - Number(a));
-
-  // opciones de generos
   const genres = (CATALOG.genresList || []).slice().sort((a, b) => String(a.name).localeCompare(String(b.name), "es"));
 
   const genreOptions = ['<option value="">Todos los géneros</option>']
     .concat(genres.map((g) => `<option value="${esc(g.slug || g.id)}" ${String(genero) === String(g.slug) || String(genero) === String(g.id) ? "selected" : ""}>${esc(g.name)}</option>`))
     .join("");
-
   const yearOptions = ['<option value="">Todos los años</option>']
     .concat(years.map((y) => `<option value="${esc(y)}" ${String(anio) === String(y) ? "selected" : ""}>${esc(y)}</option>`))
     .join("");
-
   const tipoOptions = [
     { v: "", l: "Películas y series" },
     { v: "movie", l: "Solo películas" },
     { v: "series", l: "Solo series" },
   ].map((o) => `<option value="${o.v}" ${tipo === o.v ? "selected" : ""}>${o.l}</option>`).join("");
+  return { genres, genreOptions, yearOptions, tipoOptions };
+}
 
-  // filtrar
-  let items = tipo === "movie" ? [...CATALOG.movies] : tipo === "series" ? [...CATALOG.series] : allItems();
-
-  if (qText) {
-    const nq = normalizeText(qText);
-    items = items.filter((x) => normalizeText(x.title).includes(nq) || normalizeText(x.originalTitle || "").includes(nq));
-  }
-
-  if (genero) {
-    const gMatch = genres.find((g) => String(g.slug) === String(genero) || String(g.id) === String(genero) || normalizeText(g.name) === normalizeText(genero));
-    if (gMatch) {
-      items = items.filter((x) => (x.genres || []).map(String).includes(String(gMatch.id)));
-    } else {
-      // permitir texto libre (ej "accion")
-      const ng = normalizeText(genero);
-      items = items.filter((x) => (x.genres || []).some((id) => normalizeText(genreName(id)).includes(ng)));
-    }
-  }
-
-  if (anio) {
-    items = items.filter((x) => String(x.year || "") === String(anio));
-  }
-
-  // ordenar: mas recientes primero, luego rating
-  items.sort((a, b) => (b.year || 0) - (a.year || 0) || (b.rating || 0) - (a.rating || 0));
-
-  const base = "/buscar" + buildBuscarQuery({ q: qText, tipo, genero, anio });
-  // paginacion manual (conserva filtros)
-  const pages = Math.max(1, Math.ceil(items.length / PER_PAGE));
-  const p = Math.min(Math.max(1, page), pages);
-  const slice = items.slice((p - 1) * PER_PAGE, p * PER_PAGE);
-  const grid = items.length
-    ? `<div class="items">${withGridAds(slice.map(card))}</div>${paginationBuscar(items.length, p, { q: qText, tipo, genero, anio })}`
-    : `<div class="empty">Sin resultados. Prueba con otro año, género o nombre.</div>`;
-
-  const resumen = [
-    tipo === "movie" ? "Películas" : tipo === "series" ? "Series" : "Películas y series",
-    genero ? (genres.find((g) => String(g.slug) === String(genero) || String(g.id) === String(genero))?.name || genero) : null,
-    anio || null,
-    qText ? `"${qText}"` : null,
-  ].filter(Boolean).join(" · ");
-
-  root.innerHTML = `
-    <h1 class="page-title"><span class="fas fa-search"></span> Buscar</h1>
-    <p class="count-results">${items.length} títulos${resumen ? ` · ${esc(resumen)}` : ""}</p>
-
+function buildFilterBlock(selected, basePath) {
+  const { genreOptions, yearOptions, tipoOptions } = filterOptionsData(selected);
+  const clearHref = basePath || "/";
+  return `
     <form id="buscar-form" class="buscar-filtros">
       <div class="bf-field bf-q">
         <label for="bf-q">Nombre</label>
-        <input id="bf-q" name="q" type="text" placeholder="Ej: Avatar, Batman..." value="${esc(qText)}" />
+        <input id="bf-q" name="q" type="text" placeholder="Ej: Avatar, Batman..." value="${esc(selected.q || "")}" />
       </div>
       <div class="bf-field">
         <label for="bf-tipo">Tipo</label>
@@ -1104,15 +1072,15 @@ function renderBuscar() {
       </div>
       <div class="bf-field bf-actions">
         <button type="submit" class="bf-btn">Filtrar</button>
-        <a class="bf-clear" href="/buscar">Limpiar</a>
+        <a class="bf-clear" href="${esc(clearHref)}">Limpiar</a>
       </div>
-    </form>
+    </form>`;
+}
 
-    ${grid}`;
-  adMount();
-
+function bindFilterForm(basePath) {
   const form = document.getElementById("buscar-form");
-  if (form) form.addEventListener("submit", (e) => {
+  if (!form) return;
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
     const fd = new FormData(form);
     const params = {
@@ -1121,8 +1089,64 @@ function renderBuscar() {
       genero: (fd.get("genero") || "").toString().trim(),
       anio: (fd.get("anio") || "").toString().trim(),
     };
-    navigateTo("/buscar" + buildBuscarQuery(params));
+    const qs = buildBuscarQuery(params);
+    navigateTo((basePath || "/") + qs);
   });
+}
+
+function renderBuscar(opts) {
+  const basePath = (opts && opts.basePath) || "/buscar";
+  const title = (opts && opts.title) || "Buscar";
+  const q = getQueryParams();
+  const qText = (q.q || "").trim();
+  const tipo = (q.tipo || "").trim(); // movie | series | ''
+  const genero = (q.genero || "").trim();
+  const anio = (q.anio || q.year || "").trim();
+  const page = parseInt(q.page, 10) || 1;
+
+  const { genres } = filterOptionsData({ genero, anio, tipo });
+
+  // filtrar
+  let items = tipo === "movie" ? [...CATALOG.movies] : tipo === "series" ? [...CATALOG.series] : allItems();
+  if (qText) {
+    const nq = normalizeText(qText);
+    items = items.filter((x) => normalizeText(x.title).includes(nq) || normalizeText(x.originalTitle || "").includes(nq));
+  }
+  if (genero) {
+    const gMatch = genres.find((g) => String(g.slug) === String(genero) || String(g.id) === String(genero) || normalizeText(g.name) === normalizeText(genero));
+    if (gMatch) {
+      items = items.filter((x) => (x.genres || []).map(String).includes(String(gMatch.id)));
+    } else {
+      const ng = normalizeText(genero);
+      items = items.filter((x) => (x.genres || []).some((id) => normalizeText(genreName(id)).includes(ng)));
+    }
+  }
+  if (anio) {
+    items = items.filter((x) => String(x.year || "") === String(anio));
+  }
+  items.sort((a, b) => (b.year || 0) - (a.year || 0) || (b.rating || 0) - (a.rating || 0));
+
+  const pages = Math.max(1, Math.ceil(items.length / PER_PAGE));
+  const p = Math.min(Math.max(1, page), pages);
+  const slice = items.slice((p - 1) * PER_PAGE, p * PER_PAGE);
+  const grid = items.length
+    ? `<div class="items">${withGridAds(slice.map(card))}</div>${paginationBuscar(items.length, p, { q: qText, tipo, genero, anio }, basePath)}`
+    : `<div class="empty">Sin resultados. Prueba con otro año, género o nombre.</div>`;
+
+  const resumen = [
+    tipo === "movie" ? "Películas" : tipo === "series" ? "Series" : "Películas y series",
+    genero ? (genres.find((g) => String(g.slug) === String(genero) || String(g.id) === String(genero))?.name || genero) : null,
+    anio || null,
+    qText ? `"${qText}"` : null,
+  ].filter(Boolean).join(" · ");
+
+  root.innerHTML = `
+    <h1 class="page-title"><span class="fas fa-filter"></span> ${esc(title)}</h1>
+    <p class="count-results">${items.length} títulos${resumen ? ` · ${esc(resumen)}` : ""}</p>
+    ${buildFilterBlock({ q: qText, tipo, genero, anio }, basePath)}
+    ${grid}`;
+  adMount();
+  bindFilterForm(basePath);
 }
 
 function buildBuscarQuery({ q, tipo, genero, anio, page }) {
@@ -1136,11 +1160,12 @@ function buildBuscarQuery({ q, tipo, genero, anio, page }) {
   return s ? `?${s}` : "";
 }
 
-function paginationBuscar(total, current, params) {
+function paginationBuscar(total, current, params, basePath) {
+  const base = basePath || "/";
   const pages = Math.max(1, Math.ceil(total / PER_PAGE));
   if (pages <= 1) return "";
   const mk = (p, label, cls = "") => {
-    const href = "/buscar" + buildBuscarQuery({ ...params, page: p });
+    const href = base + buildBuscarQuery({ ...params, page: p });
     const active = p === current ? " class=\"active\"" : "";
     return `<li${active}><a class="${cls}" href="${href}" data-page="${p}">${label}</a></li>`;
   };
