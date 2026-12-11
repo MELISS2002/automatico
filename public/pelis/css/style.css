@@ -946,3 +946,16 @@ footer.main {
 .cv-srv:hover .cv-play { color: #fff; }
 .cv-nota { color: var(--muted); padding: 6px 2px; }
 .cv-nota.cv-error { color: #ff8b8b; }
+
+/* --- Buscador / filtros --- */
+.buscar-filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;background:#121a2a;border:1px solid #22304a;border-radius:10px;padding:14px 16px;margin:14px 0 18px}
+.buscar-filtros .bf-field{display:flex;flex-direction:column;gap:6px;min-width:160px;flex:1 1 160px}
+.buscar-filtros .bf-field.bf-q{flex:2 1 240px}
+.buscar-filtros .bf-field.bf-actions{flex:0 0 auto;flex-direction:row;align-items:center;gap:10px;min-width:auto}
+.buscar-filtros label{font-size:12px;color:#9fb0c9;font-weight:600}
+.buscar-filtros input,.buscar-filtros select{background:#0b1220;color:#e8eef7;border:1px solid #2a3a58;border-radius:8px;padding:10px 12px;font-size:14px;outline:none;width:100%}
+.buscar-filtros input:focus,.buscar-filtros select:focus{border-color:#4ea1ff}
+.buscar-filtros .bf-btn{background:#e50914;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:700;cursor:pointer;font-size:14px}
+.buscar-filtros .bf-btn:hover{background:#ff1a27}
+.buscar-filtros .bf-clear{color:#9fb0c9;font-size:13px;text-decoration:underline}
+@media (max-width:700px){.buscar-filtros{padding:12px}.buscar-filtros .bf-field{flex:1 1 100%}.buscar-filtros .bf-field.bf-actions{flex-direction:row}}
