@@ -416,6 +416,26 @@ async function main() {
     process.exit(1);
   }
 
+  // Guarda anti-corrupcion: un "?" entre letras = se perdio un acento (ASCII 0x3F
+  // en vez del caracter original). Ocurrio el 2026-12-10 y salieron 5 articulos
+  // con "d?lares", "im?genes", "hut?..." -> mejor abortar antes de escribir.
+  if (!process.env.ALLOW_ROTOS) {
+    const rotos = [];
+    for (const l of lote) {
+      for (const campo of ['tema', 'nota']) {
+        const limpio = String(l[campo] || '').replace(/https?:\/\/[^\s"'<>)]*/g, ' ');
+        const m = limpio.match(/[A-Za-z]\?[A-Za-z]/g);
+        if (m) rotos.push(`  [${l.slug}] ${campo}: ${[...new Set(m)].slice(0, 8).join(', ')}`);
+      }
+    }
+    if (rotos.length) {
+      console.error(`\nFALLO: ${rotos.length} campo(s) con texto corrompido ("?" entre letras):`);
+      rotos.forEach(r => console.error(r));
+      console.error('No se escribe el lote. Usa ALLOW_ROTOS=1 para forzar.');
+      process.exit(1);
+    }
+  }
+
   if (DRY) {
     console.log("\nDRY-RUN: no se escribe lote_diario.json");
     console.log(JSON.stringify(lote.map((l) => ({ cat: l.cat, slug: l.slug, imgs: l.imgs.length })), null, 1));

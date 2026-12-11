@@ -39,7 +39,7 @@ GRAPH_VERSION = "v19.0"
 BASE_URL = "https://automatico.pages.dev"
 DONE_FILE = r"C:\Users\dza\AppData\Local\Cline\fb_posted.txt"
 LOG_FILE = r"C:\Users\dza\AppData\Local\Cline\fb_pelis_log.txt"
-DELAY = 4
+DELAY = 8
 TIMEOUT = 40
 
 
@@ -84,6 +84,9 @@ def seleccionar(limit, recientes=False):
         url = "%s/detalle/movie/%s/" % (BASE_URL, slug)
         if url in done:
             continue
+        generos = m.get("genres") or m.get("genre") or []
+        if isinstance(generos, str):
+            generos = [generos]
         pendientes.append({
             "title": title,
             "synopsis": synopsis,
@@ -91,6 +94,7 @@ def seleccionar(limit, recientes=False):
             "rating": m.get("rating") or 0,
             "votes": m.get("imdbVotes") or 0,
             "year": m.get("year") or 0,
+            "genres": [str(g).strip() for g in generos if str(g).strip()][:3],
         })
 
     if recientes:
@@ -112,7 +116,28 @@ def postear(token, peli):
     # El enlace del texto lleva utm (asi Facebook NO lo borra del mensaje y ademas
     # genera la tarjeta con el poster); el parametro link va limpio.
     url_fb = peli["url"] + "?utm_source=facebook&utm_medium=social"
-    mensaje = "%s:\n%s %s" % (peli["title"], peli["synopsis"], url_fb)
+    year = peli.get("year") or ""
+    rating = peli.get("rating") or 0
+    genres = peli.get("genres") or []
+    meta = []
+    if year:
+        meta.append(str(year))
+    if rating:
+        meta.append("⭐ %s/10" % rating)
+    if genres:
+        meta.append(" · ".join(genres))
+    meta_line = (" (%s)" % " | ".join(meta)) if meta else ""
+    synopsis = (peli.get("synopsis") or "").strip()
+    # Mensaje largo y con CTA para atraer clicks/comentarios/compartidos.
+    mensaje = (
+        "🎬 %s%s\n\n"
+        "%s\n\n"
+        "▶️ Mírala completa aquí: %s\n\n"
+        "💬 ¿Ya la viste? Cuéntanos qué te pareció y compártela con alguien que ame el cine.\n"
+        "👉 Síguenos para más películas recomendadas todos los días.\n\n"
+        "#Peliculas #Cine #Recomendadas #PeliculasOnline #UltimoLive #CineEnCasa"
+        % (peli["title"], meta_line, synopsis, url_fb)
+    )
     data = urllib.parse.urlencode({
         "message": mensaje,
         "link": peli["url"],
@@ -130,6 +155,9 @@ def postear(token, peli):
             return True, None
         except urllib.error.HTTPError as e:
             cuerpo = e.read().decode("utf-8", errors="replace")
+            # 368 = rate limit/spam block -> parar para no quemar la cuenta.
+            if "368" in cuerpo or "rate limit" in cuerpo.lower() or "Limitamos la frecuencia" in cuerpo:
+                return False, "RATE_LIMIT_368 " + cuerpo[:300]
             if e.code in (400, 403):
                 return False, "HTTP %d %s" % (e.code, cuerpo[:300])
             time.sleep(10)
@@ -159,6 +187,15 @@ def main():
         print("  %2d. [%s] %s  (rating=%s)" % (i, p["year"], p["title"][:58], p["rating"]))
 
     if args.dry_run:
+        print("\n--- vista previa del mensaje (1ra) ---")
+        p = items[0]
+        url_fb = p["url"] + "?utm_source=facebook&utm_medium=social"
+        meta = []
+        if p.get("year"): meta.append(str(p["year"]))
+        if p.get("rating"): meta.append("⭐ %s/10" % p["rating"])
+        if p.get("genres"): meta.append(" · ".join(p["genres"]))
+        meta_line = (" (%s)" % " | ".join(meta)) if meta else ""
+        print("🎬 %s%s\n\n%s\n\n▶️ Mírala completa aquí: %s\n\n💬 ¿Ya la viste? Cuéntanos qué te pareció y compártela con alguien que ame el cine.\n👉 Síguenos para más películas recomendadas todos los días.\n\n#Peliculas #Cine #Recomendadas #PeliculasOnline #UltimoLive #CineEnCasa" % (p["title"], meta_line, p["synopsis"][:500], url_fb))
         print("\n--dry-run: no se publico nada.")
         return
 
@@ -173,6 +210,9 @@ def main():
         else:
             fail += 1
             log("FAIL %d/%d %s :: %s" % (i, len(items), p["title"], error))
+            if error and "RATE_LIMIT_368" in str(error):
+                log("RATE LIMIT 368: detengo la tanda para proteger la cuenta. Reanuda mas tarde.")
+                break
         time.sleep(DELAY)
 
     log("RESUMEN: publicados=%d fallidos=%d" % (ok, fail))

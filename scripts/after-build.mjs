@@ -141,6 +141,42 @@ async function inyectarBanner(dir, esRaiz) {
 }
 await inyectarBanner(dist, true);
 
+// ---------------------------------------------------------------------------
+// Guarda anti-corrupcion de texto: un "?" ENTRE letras significa que se perdio
+// un acento/enie (el texto original se reemplazo por ASCII 0x3F). Ocurrio el
+// 2026-12-10 con el lote de las 5 noticias mundiales y los posts salieron con
+// "d?lares", "im?genes", "hut?"... Se comprueba aqui (post-build) para que el
+// sitio NUNCA se despliegue con texto roto.
+// Escape: ALLOW_ROTOS=1 npm run build
+// ---------------------------------------------------------------------------
+async function buscarRotos(dir, fuera) {
+  const encontrados = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === 'imgs_lote' || entry.name === 'assets') continue;
+      encontrados.push(...(await buscarRotos(full, fuera)));
+      continue;
+    }
+    if (!entry.name.endsWith('.html') && !entry.name.endsWith('.json')) continue;
+    if (/\.bak/.test(entry.name)) continue;
+    const texto = await readFile(full, 'utf8')
+      .then(t => t.replace(/https?:\/\/[^\s"'<>)]*/g, ' ').replace(/\/\/[^\s"'<>)]*/g, ' '));
+    const m = texto.match(/[A-Za-z]\?[A-Za-z]/g);
+    if (m) encontrados.push(`${path.relative(fuera, full)} -> ${[...new Set(m)].slice(0, 6).join(', ')}`);
+  }
+  return encontrados;
+}
+
+const rotos = await buscarRotos(dist, dist);
+if (rotos.length) {
+  console.error(`\n[after-build] FALLO: ${rotos.length} archivo(s) con texto corrompido ("?" entre letras):`);
+  rotos.slice(0, 20).forEach(r => console.error('   - ' + r));
+  console.error('   Reparar con: node scripts/reparar-acentos.cjs  (o ALLOW_ROTOS=1 para ignorar)');
+  if (!process.env.ALLOW_ROTOS) process.exit(1);
+  console.error('   (ALLOW_ROTOS=1 -> se ignora y se continua)');
+}
+
 // Resumen
 let peso = 0;
 let archivos = 0;
