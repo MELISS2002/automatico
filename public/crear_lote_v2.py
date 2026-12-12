@@ -100,20 +100,30 @@ def cargar_lote():
     return d.get("items", []) if isinstance(d, dict) else d
 
 def build_prompt(tema, nota):
-    return f"""IMPORTANTISIMO: NO escribas NINGUN analisis, resumen, plan, titulo propuesto, extracto, intro, ni texto de razonamiento ANTES de la respuesta. Prohibido escribir frases tipo "The user is asking", "Title:", "Excerpt:", "Body:", "Intro:", "TEMA:", listados de lo que vas a hacer, o labores de pensar en voz alta. Prohibido todo. SALTA directo a la respuesta final: escribe ÚNICAMENTE el marcador TITLE: ... luego EXCERPT: ... y luego el bloque ===HTML_START=== con el HTML completo ===HTML_END===. Tu PRIMERA linea debe ser exactamente "TITLE:".
+    return f"""IMPORTANTISIMO: NO escribas NINGUN analisis, resumen, plan, titulo propuesto, extracto, intro, ni texto de razonamiento ANTES de la respuesta. Prohibido escribir frases tipo "The user is asking", "Title:", "Excerpt:", "Body:", "Intro:", "TEMA:", listados de lo que vas a hacer, o labores de pensar en voz alta. Prohibido todo. SALTA directo a la respuesta final: escribe UNICAMENTE el marcador TITLE: ... luego EXCERPT: ... y luego el bloque ===HTML_START=== con el HTML completo ===HTML_END===. Tu PRIMERA linea debe ser exactamente "TITLE:".
 
-Eres un redactor y disenador web experto de un portal de noticias peruano. Crea un articulo periodistico completo en HTML sobre esta noticia real de actualidad (minimo 1000 palabras):
+Eres un redactor y disenador web experto de un portal de noticias en espanol. Crea un articulo periodistico LARGO, completo y de alta calidad en HTML sobre esta noticia real de actualidad.
+
+LONGITUD OBLIGATORIA: minimo 1800 palabras (ideal 2200-2800). Desarrolla a fondo, no hagas un resumen corto.
 
 TEMA: {tema}
 
 DATOS REALES DE LA NOTICIA (usa estos datos, NO inventes cifras, fechas ni nombres):
 {nota}
 
+ESTRUCTURA Y PROFUNDIDAD (obligatoria):
+- Encabezado potente y bajada clara.
+- Introduccion que ubique el hecho (que paso, donde, cuando, por que importa).
+- Desarrollo en varias secciones con subtitulos <h2>/<h3> (minimo 5-6 subtitulos): contexto, detalle de los hechos, datos/cifras clave, impacto o consecuencias, antecedentes, que se sabe y que falta por conocer, recomendaciones o perspectivas.
+- Incluye un bloque destacado con "Datos clave" (lista) y, si aplica, una linea de tiempo o puntos importantes.
+- Incluye una seccion de "Preguntas frecuentes" (FAQ) con 3-5 preguntas y respuestas basadas en los datos.
+- Cierre con panorama/que viene despues.
+- Parrafos bien desarrollados (no viñetas sueltas sin explicar). Profundiza cada seccion con contexto y explicacion util para el lector.
+
 REGLAS OBLIGATORIAS:
 - Estilo periodistico serio, en espanol neutro y tono informativo. NO uses clickbait. NO inventes datos; apoyate solo en los DATOS REALES provistos.
-- Incluye UNA imagen destacada con rutas LOCALES: imagen1.jpg (src="imagen1.jpg"). Colocala en el header de la noticia. No uses otras imagenes externas.
-- Si el archivo imagen2.jpg o imagen3.jpg existe en el articulo, puedes usarlas; si no, usa solo imagen1.jpg.
-- El HTML debe tener estilos CSS atractivos y responsive, con header de noticia, parrafos, subtitulos, bloques de datos destacados y footer con autor y fecha.
+- Incluye UNA imagen destacada con ruta LOCAL: imagen1.jpg (src="imagen1.jpg") en el header. Si existen imagen2.jpg o imagen3.jpg en la carpeta del articulo, incluyelas tambien dentro del cuerpo (con <figure> y caption); si no existen, usa solo imagen1.jpg. No uses imagenes externas.
+- El HTML debe tener estilos CSS atractivos y responsive (contenedor max-width, buena tipografia, espaciado, colores sobrios), header de noticia, parrafos, subtitulos, bloques de datos destacados y footer con autor y fecha.
 - NO uses backticks (```). NO uses emojis. NO uses markdown. NO uses https://image.pollinations.ai ni URLs externas para imagenes.
 
 Responde EXACTAMENTE con esta estructura (respeta los marcadores):
