@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cortes de agua en Quito: guía completa para ubicar los tanqueros de abastecimiento en el mapa en vivo y mitigar la emergencia</title>
+    <style>
+        :root {
+            --primary-color: #003366;
+            --secondary-color: #0056b3;
+            --accent-color: #ff6600;
+            --bg-color: #f8f9fa;
+            --text-color: #212529;
+            --text-muted: #6c757d;
+            --border-color: #dee2e6;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        .news-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: var(--card-bg);
+            padding: 50px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+        }
+
+        .news-header {
+            margin-bottom: 35px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 25px;
+        }
+
+        .news-category {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            line-height: 1.25;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .news-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .news-meta {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .featured-image-container {
+            margin: 35px 0;
+            text-align: center;
+        }
+
+        .featured-image-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .featured-image-container figcaption {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-top: 45px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 15px;
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        .data-box {
+            background-color: #f1f5f9;
+            border-left: 4px solid var(--secondary-color);
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .data-box h4 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .data-box ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .data-box li {
+            margin-bottom: 10px;
+            font-size: 1.02rem;
+        }
+
+        .faq-section {
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 30px;
+            margin: 40px 0;
+        }
+
+        .faq-item {
+            margin-bottom: 25px;
+        }
+
+        .faq-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-question {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .faq-answer {
+            color: var(--text-color);
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .news-footer {
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .news-container {
+                padding: 20px;
+                margin: 0;
+                border-radius: 0;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="UltimoLive">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Cortes de agua en Quito: guía completa para ubicar los tanqueros de abastecimiento en el mapa en vivo y mitigar la emergencia">
+    <meta property="og:description" content="Ante la interrupción del servicio de agua potable en varios sectores de la capital ecuatoriana debido a una rotura en el río Machángara, las autoridades han desplegado un operativo técnico que incluye">
+    <meta property="og:url" content="https://automatico.pages.dev/posts/cortes-de-agua-en-quito-asi-puede-ubicar-los-tanqueros-en-mapa-en-vivo/">
+    <meta property="og:image" content="https://automatico.pages.dev/posts/cortes-de-agua-en-quito-asi-puede-ubicar-los-tanqueros-en-mapa-en-vivo/imagen1.jpg">
+    <meta property="article:published_time" content="2026-12-12T12:00:00Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cortes de agua en Quito: guía completa para ubicar los tanqueros de abastecimiento en el mapa en vivo y mitigar la emergencia">
+    <meta name="twitter:description" content="Ante la interrupción del servicio de agua potable en varios sectores de la capital ecuatoriana debido a una rotura en el río Machángara, las autoridades han desplegado un operativo técnico que incluye">
+    <meta name="twitter:image" content="https://automatico.pages.dev/posts/cortes-de-agua-en-quito-asi-puede-ubicar-los-tanqueros-en-mapa-en-vivo/imagen1.jpg">
+    <link rel="canonical" href="https://automatico.pages.dev/posts/cortes-de-agua-en-quito-asi-puede-ubicar-los-tanqueros-en-mapa-en-vivo/">
+<meta name="google-adsense-account" content="ca-pub-5634091835281348"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5634091835281348" crossorigin="anonymous"></script></head>
+<body>
+    <div class="news-container">
+        <header class="news-header">
+            <span class="news-category">Actualidad Metropolitana / Quito</span>
+            <h1>Cortes de agua en Quito: así puede ubicar los tanqueros en mapa en vivo para mitigar la emergencia</h1>
+            <p class="news-subtitle">La interrupción temporal del suministro en varios sectores de la capital mantiene activo un despliegue técnico y operativo sin precedentes. Conozca el uso de plataformas digitales de rastreo y las nuevas estructuras de abastecimiento implementadas por la Epmaps.</p>
+            <div class="news-meta">
+                <span>Por Redacción Actualidad</span>
+                <span>•</span>
+                <span>Actualizado al 12 de diciembre de 2026</span>
+            </div>
+        </header>
+
+        <figure class="featured-image-container">
+            <img src="imagen1.jpg" alt="Despliegue operativo y tanqueros de abastecimiento durante los cortes de agua en Quito">
+            <figcaption>Las cuadrillas operativas y vehículos de distribución trabajan de forma ininterrumpida para garantizar el suministro en los barrios afectados de la capital.</figcaption>
+        </figure>
+
+        <main>
+            <section>
+                <h2>Una intervención hidráulica compleja en el corazón de la capital</h2>
+                <p>La cotidianidad de miles de hogares en Quito se ha visto alterada de manera significativa debido a una interrupción imprevista en el suministro de agua potable. Esta situación mantiene en alerta a las autoridades municipales y técnicas, las cuales han activado un despliegue operativo de gran envergadura para mitigar los efectos de la emergencia en los barrios impactados. La prioridad absoluta de las entidades encargadas es garantizar el acceso continuo al líquido vital mientras se ejecutan las labores de reparación en la infraestructura afectada.</p>
+                <p>Las complejidades técnicas de esta intervención han requerido el esfuerzo continuo de cuadrillas especializadas que operan tanto en horario diurno como nocturno. La magnitud de la obra hidráulica exige un trabajo minucioso y seguro, lo que se traduce en un tiempo prudencial antes de que el servicio pueda restablecerse por completo en las tuberías convencionales de la red domiciliaria. En este escenario, la logística de distribución alternativa se convierte en la columna vertebral para sostener las necesidades básicas de la ciudadanía.</p>
+            </section>
+
+            <section>
+                <h2>El origen de la contingencia: rotura en el río Machángara</h2>
+                <p>Detrás de los actuales cortes de agua en Quito se encuentra un problema estructural de gran magnitud: la rotura de una tubería principal de acero de 36 pulgadas ubicada estratégicamente en las inmediaciones del río Machángara. Este conducto de gran diámetro es fundamental para el transporte y la distribución del caudal hacia varios puntos neurálgicos de la ciudad, por lo que su daño repercute directamente en la presión y disponibilidad del servicio en los hogares.</p>
+                <p>Ante la gravedad del daño, los equipos técnicos de la Empresa Pública Metropolitana de Agua Potable y Saneamiento (Epmaps) se trasladaron de inmediato al sitio de la falla. Las labores en el cauce del río Machángara no se han detenido ni un solo instante. Los operarios enfrentan condiciones geográficas complejas y retos técnicos considerables para retirar la sección dañada de acero y proceder con la soldadura y acople del nuevo tramo de tubería, buscando acortar los plazos estimados para el restablecimiento total del servicio.</p>
+            </section>
+
+            <section>
+                <h2>Tecnología al servicio ciudadano: cómo ubicar los tanqueros en tiempo real</h2>
+                <p>Conscientes de las dificultades que genera la falta prolongada del servicio en los hogares, las autoridades han implementado soluciones tecnológicas para facilitar el abastecimiento alternativo. Quienes necesitan recolectar agua en los sectores afectados disponen de una plataforma digital interactiva diseñada específicamente para esta contingencia. Este mapa en vivo permite realizar un seguimiento telemático de la flota encargada de la distribución.</p>
+                <p>El sistema digital muestra en tiempo real la ubicación exacta de más de 20 tanqueros distribuidores que recorren de manera permanente las calles de la capital. A través del enlace oficial habilitado por la municipalidad, cada familia puede visualizar qué vehículo se encuentra más cerca de su domicilio, conocer su ruta proyectada y anticipar su llegada. Esta herramienta elimina la incertidumbre tradicional de esperar en las esquinas sin saber si el camión cisterna pasará por el sector, optimizando el tiempo de los vecinos y evitando aglomeraciones innecesarias en los puntos de entrega.</p>
+            </section>
+
+            <div class="data-box">
+                <h4>Datos clave sobre la operación de abastecimiento</h4>
+                <ul>
+                    <li><strong>Origen de la emergencia:</strong> Rotura de una tubería de acero de 36 pulgadas en el río Machángara.</li>
+                    <li><strong>Trabajos en sitio:</strong> Cuadrillas operativas laboran de forma ininterrumpida, día y noche, para solucionar el daño.</li>
+                    <li><strong>Monitoreo de tanqueros:</strong> Más de 20 vehículos distribuidores cuentan con seguimiento en línea mediante una plataforma interactiva.</li>
+                    <li><strong>Nuevas estructuras:</strong> Instalación de tanques flexibles de almacenamiento para complementar las rutas móviles.</li>
+                    <li><strong>Primer tanque flexible:</strong> Ubicado en el redondel de Genaro Larrea, en el sector de La Vicentina, con una capacidad de 11 metros cúbicos.</li>
+                </ul>
+            </div>
+
+            <section>
+                <h2>Innovación operativa: tanques flexibles de almacenamiento</h2>
+                <p>Para complementar el recorrido dinámico de los vehículos cisterna y agilizar la entrega del líquido durante los cortes de agua en Quito, la Epmaps ha puesto en marcha un plan complementario que incluye la instalación de tanques flexibles de almacenamiento en puntos estratégicos de la ciudad. Estas estructuras actúan como reservas provisionales de gran capacidad, diseñadas para almacenar y dispensar agua de manera ordenada a los habitantes de los barrios circundantes.</p>
+                <p>El primer dispositivo de esta naturaleza, que cuenta con una capacidad de 11 metros cúbicos, ya fue instalado con éxito en el redondel de Genaro Larrea, en el populoso sector de La Vicentina. Estos tanques flexibles tienen dimensiones que oscilan entre los 9 y los 12,5 metros cúbicos, lo que permite acumular volúmenes considerables de líquido en ubicaciones específicas que sirven como centros de acopio temporales. Su diseño facilita que los tanqueros puedan abastecer estos depósitos nodales de forma rápida, reduciendo los tiempos muertos de traslado y mejorando sustancialmente las rutas de distribución en tierra.</p>
+            </section>
+
+            <section>
+                <h2>Criterios de instalación y llamado a la corresponsabilidad ciudadana</h2>
+                <p>La colocación de los tanques flexibles de almacenamiento no responde al azar. Su ubicación ha sido planificada meticulosamente por los ingenieros de la Epmaps, tomando en cuenta factores técnicos indispensables como la accesibilidad vial, las condiciones físicas del terreno y el espacio disponible en el espacio público para no obstaculizar el tráfico vehicular ni peatonal.</p>
+                <p>No obstante, las autoridades han enfatizado que el éxito de esta estrategia complementaria depende en gran medida de la colaboración y el civismo de la comunidad. Estos puntos provisionales requieren de un riguroso cuidado ciudadano y de un control equitativo en la distribución del recurso para garantizar que todas las familias del sector puedan abastecerse de manera justa y ordenada. El respeto a las normas de convivencia en torno a estos reservorios temporales evita desperdicios y asegura que el esfuerzo logístico municipal cumpla cabalmente con su objetivo humanitario y sanitario.</p>
+            </section>
+
+            <section>
+                <h2>Preguntas frecuentes (FAQ)</h2>
+                <div class="faq-section">
+                    <div class="faq-item">
+                        <p class="faq-question">1. ¿Cuál es la causa principal de los cortes de agua en Quito?</p>
+                        <p class="faq-answer">La interrupción del servicio se originó debido a la rotura de una tubería principal de acero de 36 pulgadas situada en el sector del río Machángara, lo cual obligó a suspender el bombeo regular para ejecutar reparaciones urgentes.</p>
+                    </div>
+                    <div class="faq-item">
+                        <p class="faq-question">2. ¿Cómo puedo saber en qué lugar exacto está el tanquero más cercano?</p>
+                        <p class="faq-answer">La ciudadanía puede acceder a una plataforma digital interactiva oficial que muestra en un mapa en tiempo real la ubicación de más de 20 tanqueros distribuidores que recorren las zonas afectadas de la capital.</p>
+                    </div>
+                    <div class="faq-item">
+                        <p class="faq-question">3. ¿Qué función cumplen los nuevos tanques flexibles instalados en la ciudad?</p>
+                        <p class="faq-answer">Estos depósitos actúan como puntos de almacenamiento provisionales con capacidades de entre 9 y 12,5 metros cúbicos. Permiten acumular grandes volúmenes de agua en ubicaciones estratégicas, como el primer tanque instalado en La Vicentina, optimizando las rutas de los camiones cisterna.</p>
+                    </div>
+                    <div class="faq-item">
+                        <p class="faq-question">4. ¿Cuánto tiempo durarán las labores de reparación en la tubería?</p>
+                        <p class="faq-answer">Las cuadrillas técnicas de la Epmaps laboran de forma ininterrumpida durante las 24 horas del día (jornadas diurnas y nocturnas) para superar la falla en el menor tiempo posible y reanudar el servicio en las redes domiciliarias.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Panorama y perspectivas: ¿Qué viene después en la emergencia?</h2>
+                <p>El despliegue operativo implementado en Quito demuestra la capacidad de respuesta institucional ante imprevistos de gran escala en la infraestructura sanitaria. Mientras los trabajos de soldadura y reposición de la tubería de 36 pulgadas en el río Machángara avanzan hacia su fase final, el monitoreo satelital de los tanqueros móviles y la gestión de los tanques flexibles se mantendrán activos para sostener el suministro alternativo.</p>
+                <p>Una vez que las pruebas de presión y calidad del agua concluyan de manera exitosa tras la reparación del conducto principal, el servicio de agua potable se irá restituyendo de forma paulatina en los diferentes circuitos afectados. Las autoridades recomiendan a la ciudadanía mantenerse informada a través de los canales oficiales de comunicación de la municipalidad y la Epmaps, así como hacer un uso racional y solidario del líquido vital durante las próximas horas mientras la normalidad retorna por completo a los hogares quiteños.</p>
+            </section>
+        <!-- ul-monetizacion-v2 --><style id="ul-mon-v2">
+.ul-promo,.ul-relacionadas,.ul-afiliados,.ul-siguenos{font-family:Arial,Helvetica,sans-serif;margin:34px 0 0;padding:0}
+.ul-promo{border:1px solid #e1e4e8;border-left:5px solid #b3121b;border-radius:10px;padding:16px 18px;background:#fbfbfc}
+.ul-promo .ul-kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#b3121b;font-weight:bold;margin:0 0 10px}
+.ul-promo a.ul-card{display:block;text-decoration:none;color:#1c1f23;padding:10px 0;border-top:1px solid #eceef1}
+.ul-promo a.ul-card:first-of-type{border-top:0}
+.ul-promo a.ul-card strong{display:block;font-size:17px;color:#7d0c13;margin-bottom:3px}
+.ul-promo a.ul-card span{display:block;font-size:14px;color:#4a5058;line-height:1.5}
+.ul-promo a.ul-card em{display:inline-block;margin-top:6px;font-style:normal;font-size:13px;font-weight:bold;color:#b3121b}
+.ul-relacionadas h2,.ul-afiliados h2{font-size:20px;color:#1c1f23;border-bottom:3px solid #b3121b;padding-bottom:8px;margin:26px 0 14px}
+.ul-relacionadas ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ul-relacionadas li a{display:flex;gap:12px;text-decoration:none;color:#1c1f23;align-items:flex-start}
+.ul-relacionadas li img{width:104px;height:70px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#eceef1}
+.ul-relacionadas li b{display:block;font-size:16px;line-height:1.35;color:#7d0c13}
+.ul-relacionadas li small{display:block;color:#4a5058;font-size:13px;line-height:1.45;margin-top:4px}
+.ul-afiliados .ul-aviso{font-size:12px;color:#6b7280;background:#f4f5f7;border-radius:8px;padding:8px 12px;margin:0 0 12px}
+.ul-afiliados a{display:block;border:1px solid #e1e4e8;border-radius:8px;padding:10px 12px;margin-bottom:10px;text-decoration:none;color:#1c1f23}
+.ul-afiliados a strong{color:#7d0c13}
+.ul-siguenos{background:#7d0c13;color:#fff;border-radius:10px;padding:16px 18px;text-align:center}
+.ul-siguenos p{margin:0 0 10px;font-size:15px}
+.ul-siguenos a{display:inline-block;background:#fff;color:#7d0c13;font-weight:bold;padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px}
+.ul-ad{margin:26px 0 0;text-align:center;min-height:0}
+@media(max-width:520px){.ul-relacionadas li img{width:86px;height:60px}}
+</style><aside class="ul-promo" aria-label="Contenido recomendado"><p class="ul-kicker">Más en UltimoLive</p><a class="ul-card" href="/pelis/"><strong>Películas y series gratis</strong><span>Miles de títulos, estrenos y clásicos en español. Sin registro.</span><em>Entrar al catálogo →</em></a><a class="ul-card" href="/"><strong>Lo último del día</strong><span>Titulares, resultados y transmisiones en vivo, actualizados a diario.</span><em>Ver portada →</em></a></aside><section class="ul-relacionadas" aria-label="Notas relacionadas"><h2>Sigue leyendo</h2><ul><li><a href="/posts/cobro-de-piso-y-amenazas-asi-habrian-extorsionado-funcionarios-municipales-en/"><img src="/posts/cobro-de-piso-y-amenazas-asi-habrian-extorsionado-funcionarios-municipales-en/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Cobro de piso y amenazas: Así habrían extorsionado funcionarios municipales en Edomex</b><small>El Operativo Enjambre ha sacudido las estructuras de poder en el Estado de México al revelar una red de extorsiones, am…</small></span></a></li><li><a href="/posts/malaga-barcelona-en-vivo-el-partido-de-laliga-en-directo-gabriel-jesus/"><img src="/posts/malaga-barcelona-en-vivo-el-partido-de-laliga-en-directo-gabriel-jesus/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Gabriel Jesus sentencia la goleada del Barcelona ante el Málaga en una exhibición de poderío ofensivo en LaLi…</b><small>El conjunto azulgrana impone su jerarquía en territorio andaluz con un doblete estelar de Fermín López, un tanto de pen…</small></span></a></li><li><a href="/posts/trump-firma-un-proyecto-de-ley-provisional-para-evitar-el-cierre-del-gobierno/"><img src="/posts/trump-firma-un-proyecto-de-ley-provisional-para-evitar-el-cierre-del-gobierno/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Donald Trump firma un proyecto de ley provisional para evitar el cierre del Gobierno federal hasta el mes de…</b><small>El presidente de Estados Unidos ha promulgado este sábado un proyecto de ley de financiación temporal que garantiza la…</small></span></a></li></ul></section><section class="ul-siguenos"><p>Recibe las noticias del día antes que nadie.</p><a href="https://www.facebook.com/622950457559033" target="_blank" rel="noopener">Seguir en Facebook</a></section></main>
+
+        <footer class="news-footer">
+            <p>Publicado originalmente por el portal de noticias. Información basada en reportes oficiales de la Epmaps y cobertura periodística del 12 de diciembre de 2026. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+<footer style="text-align:center;padding:20px 10px;font-size:0.85em;color:#777;border-top:1px solid #ddd;margin-top:30px"><p>Autor: ROSA EMILY | Fecha: 2026-12-12</p></footer>
+<div class="ultimolive-share">
+<style>
+.ultimolive-share{max-width:960px;margin:24px auto;padding:0 20px;font-family:Arial,Helvetica,sans-serif}
+.ultimolive-share .share-label{margin:0 0 10px;font-size:13px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.5px}
+.share-row{display:flex;flex-wrap:wrap;gap:8px}
+.share-row a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:24px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:opacity .15s}
+.share-row a:hover{opacity:.85}
+.share-wa{background:#25D366}.share-fb{background:#1877F2}.share-tw{background:#111}.share-tg{background:#0088cc}
+.back-portal{display:inline-block;margin-top:14px;font-size:13px;color:#00843d;text-decoration:none;font-weight:600}
+</style>
+<p class="share-label">Comparte este articulo</p>
+<div class="share-row">
+<a class="share-wa" href="https://wa.me/?text=Cortes%20de%20agua%20en%20Quito%3A%20gu%C3%ADa%20completa%20para%20ubicar%20los%20tanqueros%20de%20abastecimiento%20en%20el%20mapa%20en%20vivo%20y%20mitigar%20la%20emergencia%20https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fcortes-de-agua-en-quito-asi-puede-ubicar-los-tanqueros-en-mapa-en-vivo%2F" target="_blank" rel="noopener">WhatsApp</a>
+<a class="share-fb" href="https://www.facebook.com/dialog/share?app_id=2290800501460325&display=popup&href=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fcortes-de-agua-en-quito-asi-puede-ubicar-los-tanqueros-en-mapa-en-vivo%2F&redirect_uri=https%3A%2F%2Fwww.facebook.com%2F" target="_blank" rel="noopener">Facebook</a>
+<a class="share-tw" href="https://twitter.com/intent/tweet?text=Cortes%20de%20agua%20en%20Quito%3A%20gu%C3%ADa%20completa%20para%20ubicar%20los%20tanqueros%20de%20abastecimiento%20en%20el%20mapa%20en%20vivo%20y%20mitigar%20la%20emergencia&url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fcortes-de-agua-en-quito-asi-puede-ubicar-los-tanqueros-en-mapa-en-vivo%2F" target="_blank" rel="noopener">X</a>
+<a class="share-tg" href="https://t.me/share/url?url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fcortes-de-agua-en-quito-asi-puede-ubicar-los-tanqueros-en-mapa-en-vivo%2F&text=Cortes%20de%20agua%20en%20Quito%3A%20gu%C3%ADa%20completa%20para%20ubicar%20los%20tanqueros%20de%20abastecimiento%20en%20el%20mapa%20en%20vivo%20y%20mitigar%20la%20emergencia" target="_blank" rel="noopener">Telegram</a>
+</div>
+<a class="back-portal" href="https://automatico.pages.dev/">Volver al portal</a>
+</div>
+</body>
+</html>
