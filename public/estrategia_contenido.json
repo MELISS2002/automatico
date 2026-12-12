@@ -1,0 +1,58 @@
+﻿{
+  "version": 1,
+  "nombre": "Estrategia UltimoLive - Trafico Viral",
+  "objetivo": "Atraer mas visitas publicando noticias reales reescritas (propias) desde medios grandes de LATAM y el mundo, en pilares de alta demanda.",
+  "pilares": [
+    {
+      "id": "salud",
+      "nombre": "Salud y bienestar",
+      "cats_blog": ["salud"],
+      "keywords": ["salud","health","cancer","diabetes","corazon","cerebro","sueno","dormir","peso","dieta","nutricion","vitamina","ejercicio","ansiedad","depresion","vacuna","virus","oms","who","medico","hospital","enfermedad","sintoma","tratamiento","prevencion","longevidad"],
+      "paises_preferidos": ["PE","US","ES","MX","AR","CL","CO","INT","GB","FR"],
+      "max_por_lote": 2
+    },
+    {
+      "id": "ia",
+      "nombre": "IA y tecnologia",
+      "cats_blog": ["home"],
+      "keywords": ["inteligencia artificial"," ia ","ai ","chatgpt","openai","google ai","gemini","copilot","robot","automatizacion","tecnologia","tech","apple","google","microsoft","meta","nvidia","chip","ciberseguridad","hack","app","smartphone"],
+      "paises_preferidos": ["US","INT","ES","MX","PE","AR","GB"],
+      "max_por_lote": 2
+    },
+    {
+      "id": "tendencia",
+      "nombre": "Tendencias virales / mundo",
+      "cats_blog": ["home"],
+      "keywords": ["viral","record","historico","impactante","descubrimiento","espacio","nasa","clima","terremoto","elecciones","guerra","economia","millon","increible","alerta"],
+      "paises_preferidos": ["INT","US","ES","AR","MX","CL","PE","GB","FR"],
+      "max_por_lote": 1
+    },
+    {
+      "id": "finanzas",
+      "nombre": "Dinero y oportunidades (gana)",
+      "cats_blog": ["gana"],
+      "keywords": ["dinero","ingresos","trabajo","empleo","sueldo","ahorro","inversion","negocio","emprender","dolar","precio","bono","subsidio","pension","afp","impuesto"],
+      "paises_preferidos": ["PE","US","ES","MX","AR","INT"],
+      "max_por_lote": 1
+    }
+  ],
+  "medios_prioritarios": {
+    "latam_grandes": ["Infobae (Latam)","BBC Mundo","El Pais (Espana)","El Mundo (Espana)","La Nacion (Argentina)","Clarin (Argentina)","El Financiero (Mexico)","France24 Espanol","RT en Espanol","El Comercio Peru","RPP Noticias","Gestion"],
+    "mundo_grandes": ["BBC News (EN)","The Guardian World","NYT Homepage","Reuters","Al Jazeera (EN)","Washington Post World","TechCrunch","The Verge","Wired","MIT Technology Review","ScienceDaily","NASA","WHO News (EN)","Mayo Clinic News","CNBC Top News (EN)"]
+  },
+  "reglas": {
+    "siempre_reescribir": true,
+    "nunca_copiar_texto": true,
+    "min_fuentes_por_nota": 1,
+    "imagenes_reales_obligatorias": true,
+    "max_articulos_por_corrida": 5,
+    "no_repetir_slug_ni_titulo_similar": true,
+    "horas_ventana_noticia": 48
+  },
+  "programacion_sugerida": [
+    "07:00 rutina_diaria_auto.ps1 (Peru, ya existe)",
+    "11:00 rutina_viral_auto.ps1 --pilar mixto (salud+IA+tendencia)",
+    "17:00 rutina_viral_auto.ps1 --pilar salud",
+    "21:00 rutina_viral_auto.ps1 --pilar ia"
+  ]
+}
