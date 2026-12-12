@@ -13,10 +13,18 @@ import argparse
 import datetime
 import json
 import os
+import sys
 import time
 import urllib.request
 import urllib.parse
 import urllib.error
+
+# consola Windows (cp1252) no puede imprimir emojis -> no romper el script
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
 
 REPO_PATH = os.path.dirname(os.path.abspath(__file__))
 POSTS_DIR = os.path.join(REPO_PATH, "posts")
@@ -38,14 +46,20 @@ DELAY_SEGUNDOS = 2
 REINTENTOS = 2
 TIMEOUT = 30
 
-# CTAs variados para no sonar robótico/repetido
+# CTAs y ganchos variados para no sonar robótico/repetido
 CTAS = [
     "Lee la nota completa aquí:",
     "Mira todos los detalles aquí:",
     "Conoce la historia completa aquí:",
     "Entérate de todo aquí:",
     "Sigue leyendo aquí:",
+    "Toda la información aquí:",
 ]
+LEADS = {
+    "home": ["📰", "🔎", "📌", "🌎"],
+    "salud": ["🩺", "💡", "📌", "🧠"],
+    "gana": ["💰", "📊", "📌", "💡"],
+}
 
 
 def _log(mensaje):
@@ -86,27 +100,39 @@ def _resolver_imagen(entrada):
     return f"{BASE_URL}/posts/{slug}/imagen1.jpg"
 
 
+def _limpiar_excerpt(excerpt, title=""):
+    t = (excerpt or "").strip()
+    for bad in ["Redacción:", "Redaccion:", "Fuente:", "Crédito:", "Credito:"]:
+        if t.lower().startswith(bad.lower()):
+            t = t[len(bad):].strip(" -:\n")
+    # si el excerpt repite el título casi igual, recortarlo
+    if title:
+        tt = title.strip().lower()[:60]
+        if tt and t.lower().startswith(tt):
+            t = t[len(tt):].lstrip(" :-–—\n")
+    t = " ".join(t.split())
+    if len(t) > 320:
+        t = t[:317].rstrip() + "..."
+    return t
+
+
 def _build_mensaje(entrada, categoria, idx=0):
     slug = entrada.get("slug", "")
     title = (entrada.get("title") or slug).strip()
-    excerpt = (entrada.get("excerpt") or "").strip()
-    # limpiar basura típica
-    for bad in ["Redacción:", "Redaccion:", "Fuente:"]:
-        if excerpt.lower().startswith(bad.lower()):
-            excerpt = excerpt[len(bad):].strip(" -:\n")
-    if len(excerpt) > 320:
-        excerpt = excerpt[:317].rstrip() + "..."
+    excerpt = _limpiar_excerpt(entrada.get("excerpt") or "", title)
     url_share = f"{BASE_URL}/posts/{slug}/?utm_source=facebook&utm_medium=social&utm_campaign=diario"
     hashtags = {
-        "home": "#Noticias #Actualidad #UltimoLive",
-        "salud": "#Salud #Bienestar #UltimoLive",
-        "gana": "#Economia #Finanzas #UltimoLive",
+        "home": "#Noticias #Actualidad #Peru #UltimoLive",
+        "salud": "#Salud #Bienestar #VidaSana #UltimoLive",
+        "gana": "#Economia #Finanzas #Dinero #UltimoLive",
     }.get(categoria, "#Noticias #UltimoLive")
     cta = CTAS[idx % len(CTAS)]
+    lead = LEADS.get(categoria, LEADS["home"])[idx % len(LEADS.get(categoria, LEADS["home"]))]
+    # formato: gancho + título + resumen + CTA + link + hashtags
     if excerpt:
-        mensaje = f"{title}\n\n{excerpt}\n\n👉 {cta}\n{url_share}\n\n{hashtags}"
+        mensaje = f"{lead} {title}\n\n{excerpt}\n\n👉 {cta}\n{url_share}\n\n{hashtags}"
     else:
-        mensaje = f"{title}\n\n👉 {cta}\n{url_share}\n\n{hashtags}"
+        mensaje = f"{lead} {title}\n\n👉 {cta}\n{url_share}\n\n{hashtags}"
     return mensaje, url_share
 
 
@@ -250,22 +276,24 @@ def publicar_pendientes(solo_hoy=True, slugs=None, limite=None, dry_run=False, p
     base_prog = datetime.datetime.now() + datetime.timedelta(minutes=45)
     for i, entrada in enumerate(entradas):
         url = f"{BASE_URL}/posts/{entrada.get('slug', '')}/"
-        if _ya_publicado(url):
+        ya = _ya_publicado(url)
+        if ya:
             ya_estaban += 1
-            print(f"[skip] Ya publicado: {url}")
-            continue
         programar_ts = None
         if programar_horas:
-            programar_ts = (base_prog + datetime.timedelta(hours=programar_horas * publicados)).timestamp()
+            programar_ts = (base_prog + datetime.timedelta(hours=programar_horas * (publicados if not dry_run else i))).timestamp()
         if dry_run:
             msg, _ = _build_mensaje(entrada, entrada.get("_categoria", "home"), i)
             img = _resolver_imagen(entrada)
-            extra = ""
+            extra = " [YA PUBLICADO]" if ya else ""
             if programar_ts:
-                extra = " [programado " + datetime.datetime.fromtimestamp(programar_ts).strftime("%H:%M") + "]"
+                extra += " [programado " + datetime.datetime.fromtimestamp(programar_ts).strftime("%H:%M") + "]"
             print(f"[dry-run]{extra} {entrada.get('title','')} -> {url}")
             print(f"          img: {img}")
-            print(f"          msg: {msg[:140].replace(chr(10),' ')}...")
+            print(f"          msg: {msg[:180].replace(chr(10),' ')}...")
+            continue
+        if ya:
+            print(f"[skip] Ya publicado: {url}")
             continue
         if postear_articulo(entrada, entrada.get("_categoria", "home"), programar=programar_ts, idx=i):
             publicados += 1
