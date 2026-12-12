@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ultimolive.pages.dev/sitemap.xml
+Sitemap: https://automatico.pages.dev/sitemap.xml

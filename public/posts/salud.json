@@ -857,16 +857,6 @@
     "htmlPath": "/posts/batidos-verdes-sin-frutas/"
   },
   {
-    "slug": "ansiedad-nerviosismo-respiracion-profunda",
-    "title": "Cómo Combatir la Ansiedad: Técnica de Respiración de Frank Suárez",
-    "author": "Frank Suárez",
-    "authorTitle": "Especialista en Metabolismo",
-    "date": "2025-06-04",
-    "excerpt": "La ansiedad se controla regulando el sistema nervioso. Aprende la técnica de respiración profunda de Frank Suárez para recuperar la calma y el bienestar emocional rápidamente.",
-    "thumbnail": "https://cdn-uploads.huggingface.co/production/uploads/noauth/HwT9oCczM_RsZ94Q5UvpQ.webp",
-    "htmlPath": "/posts/ansiedad/"
-  },
-  {
     "slug": "trucos-tranquilizar-sistema-nervioso",
     "title": "Trucos Naturales para Tranquilizar el Sistema Nervioso",
     "author": "Frank Suárez",
@@ -875,25 +865,6 @@
     "excerpt": "Descubre los mejores métodos naturales de Frank Suárez para calmar el sistema nervioso, mejorar la calidad de tu sueño y optimizar tu metabolismo.",
     "thumbnail": "/posts/trucos-tranquilizar-sistema-nervioso/og-image.webp",
     "htmlPath": "/posts/trucos-tranquilizar-sistema-nervioso/"
-  },
-  {
-    "slug": "avena-colesterol",
-    "title": "Avena para Bajar el Colesterol: Beneficios y Receta Saludable",
-    "author": "Equipo VitalNatur",
-    "date": "2025-06-01",
-    "excerpt": "La avena es un superalimento para tu corazón. Descubre cómo reducir el colesterol, proteger tus arterias y mejorar tu salud cardiovascular con una receta fácil.",
-    "thumbnail": "https://cdn-uploads.huggingface.co/production/uploads/noauth/gtXtRMnsH2-HDQS644fWF.webp",
-    "htmlPath": "/posts/avena/"
-  },
-  {
-    "slug": "cancer-ayuda-frank-suarez",
-    "title": "Cáncer: Apoyo Nutricional y Hábitos para la Recuperación",
-    "author": "Frank Suárez",
-    "authorTitle": "Especialista en Obesidad y Metabolismo",
-    "date": "2025-05-31",
-    "excerpt": "Si un ser querido enfrenta un cáncer, estos hábitos de alimentación, sueño y manejo de estrés pueden marcar una diferencia en el proceso de recuperación.",
-    "thumbnail": "https://cdn-uploads.huggingface.co/production/uploads/noauth/4zytwjvQbyBC_edmuiusT.webp",
-    "htmlPath": "/posts/cancer/"
   },
   {
     "slug": "tiroides",
@@ -926,69 +897,6 @@
     "htmlPath": "/posts/comer-antes-despues-ejercicio/"
   },
   {
-    "slug": "sistema-linfatico-detox",
-    "title": "Sistema Linfático: Actívalo para Eliminar Toxinas y Perder Peso",
-    "author": "Equipo VitalNatur",
-    "date": "2025-07-10",
-    "excerpt": "Tu sistema linfático es tu tubería interna. Aprende cómo activarlo para eliminar toxinas acumuladas y facilitar la pérdida de peso de forma efectiva.",
-    "thumbnail": "https://cdn-uploads.huggingface.co/production/uploads/noauth/Eq5HzzSrarGTQbntcuUfi.webp",
-    "htmlPath": "/posts/sistema-linfatico/"
-  },
-  {
-    "slug": "limpieza-intestinal-profunda",
-    "title": "Cómo Realizar una Limpieza Intestinal Profunda para Desintoxicarte",
-    "author": "Equipo VitalNatur",
-    "date": "2025-06-25",
-    "excerpt": "Una digestión lenta causa toxicidad. Descubre los beneficios de una limpieza intestinal profunda para mejorar tu metabolismo y tu salud integral.",
-    "thumbnail": "https://cdn-uploads.huggingface.co/production/uploads/noauth/veL97SdpOBJWToxTkGm2p.webp",
-    "htmlPath": "/posts/limpieza-intestinal/"
-  },
-  {
-    "slug": "higado-clave-adelgazar",
-    "title": "El Hígado y la Pérdida de Peso: Datos y Recomendaciones",
-    "author": "Equipo de Salud Metabólica",
-    "date": "2025-06-20",
-    "excerpt": "Un hígado sano es vital para adelgazar. Conoce cómo la limpieza hepática puede acelerar tu metabolismo según métodos tradicionales y modernos.",
-    "thumbnail": "https://cdn-uploads.huggingface.co/production/uploads/noauth/o9tRlxksVhLX4bAFiyDS3.webp",
-    "htmlPath": "/posts/higado-adelgazar/"
-  },
-  {
-    "slug": "radicales-libres-antienvejecimiento",
-    "title": "Radicales Libres: Cómo Frenar el Envejecimiento Celular",
-    "author": "Equipo de Salud",
-    "date": "2025-05-28",
-    "excerpt": "Los radicales libres causan envejecimiento prematuro. Conoce los 10 mejores antioxidantes comprobados para neutralizarlos y mantener tu juventud.",
-    "thumbnail": "https://cdn-uploads.huggingface.co/production/uploads/noauth/IOxEzbNUF2u2wgrE1ZJR7.webp",
-    "htmlPath": "/posts/antienvejecimiento/"
-  },
-  {
-    "slug": "rejuvenecer-piel-metabolismo-frank-suarez",
-    "title": "Cómo Rejuvenecer la Piel: Secretos Metabólicos de Frank Suárez",
-    "author": "Frank Suárez",
-    "date": "2025-05-27",
-    "excerpt": "Frank Suárez explica la relación entre metabolismo y belleza. Consejos de hidratación, alimentación y hábitos para renovar tu piel desde adentro hacia afuera.",
-    "thumbnail": "https://cdn-uploads.huggingface.co/production/uploads/noauth/9VQRgpJYYpGirlp9-rVst.webp",
-    "htmlPath": "/posts/rejuvenecer-piel/"
-  },
-  {
-    "slug": "que-es-el-metabolismo-frank-suarez",
-    "title": "Entendiendo el Metabolismo: Guía Básica según Frank Suárez",
-    "author": "Frank Suárez",
-    "date": "2025-05-25",
-    "excerpt": "El metabolismo es clave para tu energía y peso. Aprende qué es realmente, cómo funciona y cómo mejorar un metabolismo lento con Frank Suárez.",
-    "thumbnail": "/posts/metabolismo/mitabolismo.png",
-    "htmlPath": "/posts/metabolismo/"
-  },
-  {
-    "slug": "sistema-nervioso-energia-metabolismo",
-    "title": "Tu Sistema Nervioso y tu Energía: Guía de Autodiagnóstico",
-    "author": "Frank Suárez",
-    "date": "2025-05-15",
-    "excerpt": "Descubre si tu sistema nervioso es excitado o pasivo. Aprende el protocolo alimenticio exacto para tu cuerpo y recupera tu energía vital.",
-    "thumbnail": "https://st4.depositphotos.com/1017986/39834/i/450/depositphotos_398340862-stock-photo-tired-man-with-laptop-working.jpg",
-    "htmlPath": "/posts/sistema-nervioso-energia/"
-  },
-  {
     "slug": "potasio-magnesio-artritis",
     "title": "Potasio y Magnesio contra la Artritis: Análisis y Estrategias",
     "author": "Frank Suárez",
@@ -996,95 +904,5 @@
     "excerpt": "Explora la ciencia detrás del potasio y magnesio para aliviar la artritis. Estrategias dietéticas naturales para reducir la inflamación.",
     "thumbnail": "/posts/potasio-magnesio-artritis/artrisis.jpg",
     "htmlPath": "/posts/potasio-magnesio-artritis/"
-  },
-  {
-    "slug": "magnesio-potasio-rescate-salud",
-    "title": "Magnesio y Potasio: Minerales Esenciales para tu Bienestar",
-    "author": "Rosa Emily",
-    "date": "2025-04-26",
-    "excerpt": "Magnesio y potasio actúan en equipo para darte energía, combatir el insomnio y regular la presión. Aprende cómo suplementarlos correctamente.",
-    "thumbnail": "/posts/magnesio-potasio/mgk.png",
-    "htmlPath": "/posts/magnesio-potasio/"
-  },
-  {
-    "slug": "4-pasos-vencer-grasa-abdominal-frank-suarez",
-    "title": "Elimina la Grasa Abdominal: 4 Pasos Científicos de Frank Suárez",
-    "author": "Frank Suárez",
-    "date": "2025-04-26",
-    "excerpt": "El método probado de Frank Suárez para perder barriga: manejo del estrés, alimentos agresores, descarga electromagnética y optimización del sueño.",
-    "thumbnail": "/posts/4-pasos-grasa-abdominal/4.png",
-    "htmlPath": "/posts/4-pasos-grasa-abdominal/"
-  },
-  {
-    "slug": "la-cura-esta-prohibida-frank-suarez-dr-roberts",
-    "title": "La Verdad sobre la Industria Farmacéutica: Reflexiones de Frank Suárez",
-    "author": "Frank Suárez",
-    "date": "2025-04-21",
-    "excerpt": "Frank Suárez analiza las reflexiones del Dr. Richard J. Roberts sobre la industria farmacéutica y la importancia vital de la educación en salud personal.",
-    "thumbnail": "/posts/la-cura-esta-prohibida/dd.jpeg",
-    "htmlPath": "/posts/la-cura-esta-prohibida/"
-  },
-  {
-    "slug": "alimentacion-diaria-verdad-escalofriante-frutas-anticancer",
-    "title": "6 Frutas Poderosas para Combatir el Cáncer y Mejorar tu Salud",
-    "author": "Rosa Emily",
-    "date": "2025-04-21",
-    "excerpt": "Investigaciones sugieren que ciertas frutas pueden ser grandes aliadas. Descubre cuáles son y cómo incluirlas en tu dieta para fortalecer tu salud.",
-    "thumbnail": "/posts/frutas-anticancer/ft.jpeg",
-    "htmlPath": "/posts/frutas-anticancer/"
-  },
-  {
-    "slug": "aceite-de-coco-al-rescate-comparacion-beneficios",
-    "title": "Aceite de Coco: Beneficios, Usos y Comparativa Nutricional",
-    "author": "Rosa Emily",
-    "date": "2025-04-20",
-    "excerpt": "El aceite de coco es único. Conoce sus beneficios para el metabolismo, la energía y por qué se diferencia de otras grasas comunes.",
-    "thumbnail": "https://salonessentialsla.com/wp-content/uploads/2025/04/Coconut-Oil.png",
-    "htmlPath": "/posts/aceite-de-coco-al-rescate/"
-  },
-  {
-    "slug": "parasitos-hongo-candida-relacion-tratamiento",
-    "title": "Relación entre Parásitos y Hongo Cándida: Soluciones Naturales",
-    "author": "Rosa Emily",
-    "date": "2025-04-20",
-    "excerpt": "Descubre cómo los parásitos intestinales se relacionan con la cándida. Aprende a identificarlos y tratarlos naturalmente para recuperar tu salud.",
-    "thumbnail": "https://www.conasi.eu/blog/wp-content/uploads/2016/02/candida-albicans.jpg",
-    "htmlPath": "/posts/parasitos-hongo-candida/"
-  },
-  {
-    "slug": "fortaleciendo-sistema-inmune-naturalmente",
-    "title": "Cómo Fortalecer tu Sistema Inmune de Forma Natural",
-    "author": "Rosa Emily",
-    "date": "2025-04-19",
-    "excerpt": "Fortalece tus defensas naturalmente. Aprende el funcionamiento de tu sistema inmune y consejos prácticos de prevención y salud global.",
-    "thumbnail": "/posts/fortaleciendo-sistema-inmune/OSK.jpg",
-    "htmlPath": "/posts/fortaleciendo-sistema-inmune/"
-  },
-  {
-    "slug": "tres-marcas-estres-cuerpo-selye",
-    "title": "Las 3 Marcas Físicas del Estrés (Según Hans Selye)",
-    "author": "Según Hans Selye",
-    "date": "2025-04-19",
-    "excerpt": "El estrés deja huellas profundas en tu cuerpo. Descubre las tres marcas principales según el padre del estrés y cómo contrarrestarlas naturalmente.",
-    "thumbnail": "/posts/tres-marcas-estres/estres.jpg.webp",
-    "htmlPath": "/posts/tres-marcas-estres/"
-  },
-  {
-    "slug": "por-que-me-siento-cansado-frank-suarez",
-    "title": "¿Por qué Sientes Cansancio? La Ciencia detrás de la Fatiga Metabólica",
-    "author": "Rosa Emily",
-    "date": "2025-04-18",
-    "excerpt": "El agotamiento tiene causas científicas. Descubre las razones de tu fatiga constante y soluciones prácticas recomendadas por Frank Suárez.",
-    "thumbnail": "https://img.freepik.com/vector-premium/mujer-cansada-emocionalmente-agotada-energia-bateria-baja-carga-sentada-mesa_654798-34.jpg",
-    "htmlPath": "/posts/fatiga-metabolica/"
-  },
-  {
-    "slug": "acidez-estomacal-gastritis-soluciones",
-    "title": "Acidez y Gastritis: Causas y Soluciones Naturales Explicadas",
-    "author": "Rosa Emily",
-    "date": "2025-04-18",
-    "excerpt": "La mayoría de los casos de acidez se alivian con hidratación. Conoce los secretos para resolver la gastritis y mejorar tu digestión naturalmente.",
-    "thumbnail": "https://media.ambito.com/p/a95c271313ddc9afe7003d4eb18a440b/adjuntos/239/imagenes/040/289/0040289627/655x368/smart/paciente-gastritis-alberto-fernandez-2022jpg.jpg",
-    "htmlPath": "/posts/acidez-gastritis/"
   }
 ]
