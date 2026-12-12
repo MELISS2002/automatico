@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El adiós a Punch: Lágrimas, flores y un debate global sobre el cautiverio tras la muerte del monito viral en Japón</title>
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2b6cb0;
+            --accent-color: #c53030;
+            --text-color: #2d3748;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --highlight-bg: #ebf8ff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            line-height: 1.7;
+            padding: 0;
+            margin: 0;
+        }
+
+        .news-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        header {
+            padding: 3rem 2rem 2rem 2rem;
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .category-tag {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.35rem 0.75rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: #4a5568;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .metadata {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #718096;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+
+        .metadata span {
+            margin-right: 1.5rem;
+        }
+
+        .hero-image-container {
+            width: 100%;
+            background-color: #000;
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-height: 550px;
+            object-fit: cover;
+        }
+
+        .content {
+            padding: 2.5rem 3rem;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            color: var(--primary-color);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary-color);
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: 1.35rem;
+            color: var(--secondary-color);
+            margin-top: 1.8rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 1.25rem;
+            font-size: 1.1rem;
+        }
+
+        figure {
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        figure img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        figcaption {
+            font-size: 0.9rem;
+            color: #718096;
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        .key-facts-box {
+            background-color: var(--highlight-bg);
+            border-left: 4px solid var(--secondary-color);
+            padding: 1.5rem 2rem;
+            margin: 2rem 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .key-facts-box h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+
+        .key-facts-box ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+        }
+
+        .key-facts-box li {
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        .faq-section {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 2rem;
+            margin: 2.5rem 0;
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .faq-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-question {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-answer {
+            color: #4a5568;
+            font-size: 1.05rem;
+        }
+
+        footer {
+            background-color: #1a202c;
+            color: #cbd5e0;
+            padding: 2.5rem 3rem;
+            font-size: 0.95rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .author-info {
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 1.5rem;
+            }
+            header {
+                padding: 2rem 1.5rem 1rem 1.5rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            footer {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="UltimoLive">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="El adiós a Punch: Lágrimas, flores y un debate global sobre el cautiverio tras la muerte del monito viral en Japón">
+    <meta property="og:description" content="Las muestras de dolor y los homenajes ciudadanos se multiplicaron en un zoológico en las afueras de Tokio tras la repentina muerte de Punch, un primate de 16 meses que conmovió al mundo entero al abra">
+    <meta property="og:url" content="https://automatico.pages.dev/posts/admiradores-lloran-y-dejan-flores-al-monito-punch-tras-su-muerte-en-japon/">
+    <meta property="og:image" content="https://automatico.pages.dev/posts/admiradores-lloran-y-dejan-flores-al-monito-punch-tras-su-muerte-en-japon/imagen1.jpg">
+    <meta property="article:published_time" content="2026-12-12T12:00:00Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="El adiós a Punch: Lágrimas, flores y un debate global sobre el cautiverio tras la muerte del monito viral en Japón">
+    <meta name="twitter:description" content="Las muestras de dolor y los homenajes ciudadanos se multiplicaron en un zoológico en las afueras de Tokio tras la repentina muerte de Punch, un primate de 16 meses que conmovió al mundo entero al abra">
+    <meta name="twitter:image" content="https://automatico.pages.dev/posts/admiradores-lloran-y-dejan-flores-al-monito-punch-tras-su-muerte-en-japon/imagen1.jpg">
+    <link rel="canonical" href="https://automatico.pages.dev/posts/admiradores-lloran-y-dejan-flores-al-monito-punch-tras-su-muerte-en-japon/">
+<meta name="google-adsense-account" content="ca-pub-5634091835281348"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5634091835281348" crossorigin="anonymous"></script></head>
+<body>
+    <div class="news-container">
+        <header>
+            <div class="category-tag">Actualidad Internacional</div>
+            <h1>El adiós a Punch: Lágrimas, flores y un debate global sobre el cautiverio tras la muerte del monito viral en Japón</h1>
+            <p class="subtitle">Las sonrisas que durante meses cautivaron a millones de internautas en todo el planeta se transformaron este fin de semana en un profundo desconsuelo. Decenas de admiradores acudieron al zoológico de Ichikawa para despedir con ofrendas al pequeño primate, cuya repentina pérdida ha reavivado las críticas de organizaciones protectoras de animales.</p>
+            <div class="metadata">
+                <span><strong>Por:</strong> Redacción Internacional</span>
+                <span><strong>Publicado:</strong> 12 de diciembre de 2026</span>
+                <span><strong>Actualizado:</strong> 12 de diciembre de 2026</span>
+            </div>
+        </header>
+
+        <div class="hero-image-container">
+            <img src="imagen1.jpg" alt="Visitantes dejando ofrendas en memoria del monito Punch en Japón">
+        </div>
+
+        <div class="content">
+            <p>Las lágrimas y los delicados ramos de flores reemplazaron este fin de semana las sonrisas que durante meses despertó en internet el monito Punch, el pequeño primate que se convirtió en un fenómeno global al abrazar un peluche tras ser rechazado por su madre. Desde tempranas horas, numerosos seguidores llegaron hasta un zoológico situado en las afueras de Tokio con el rostro desencajado, buscando dar el último adiós a un animal cuya historia de superación había tocado fibras íntimas y personales tanto dentro como fuera de las fronteras de Japón.</p>
+
+            <p>La historia de Punch no era la de cualquier otro ejemplar en cautiverio; su vulnerabilidad inicial frente al rechazo materno y su apego entrañable a un muñeco de orangután le otorgaron una dimensión casi humana ante los ojos de la opinión pública mundial. Por ello, la noticia de su fallecimiento sacudió con fuerza a su numerosa comunidad digital, trasladando el luto virtual directamente al plano físico.</p>
+
+            <h2>Una larga fila de silencio y ofrendas frente al recinto</h2>
+
+            <p>El sábado 12 de diciembre de 2026, una extensa fila de visitantes se formó frente al recinto del monito Punch en el Parque Zoológico y Botánico Municipal de Ichikawa. Lejos de la habitual curiosidad turística que caracterizaba el flujo diario del parque, el ambiente estuvo marcado por un silencio rotundo, el llanto incontenible y numerosas ofrendas. Decenas de personas dejaron flores, manzanas frescas y plátanos junto al espacio donde el joven ejemplar solía mostrarse aferrado a su inseparable muñeco de orangután.</p>
+
+            <p>Para muchos de los asistentes, la noticia resultó sumamente difícil de asimilar. La cercanía que las redes sociales permitían con el primate generó un vínculo emocional profundo. Los admiradores observaban cómo un animal tan pequeño, que había superado la adversidad del abandono materno a través de un objeto de apego, sucumbía de manera tan abrupta ante una afección médica de la que pocos sospechaban la gravedad.</p>
+
+            <div class="key-facts-box">
+                <h3>Datos clave sobre el caso de Punch</h3>
+                <ul>
+                    <li><strong>Fecha de fallecimiento:</strong> Viernes 11 de diciembre de 2026.</li>
+                    <li><strong>Edad al morir:</strong> 16 meses de vida.</li>
+                    <li><strong>Ubicación:</strong> Parque Zoológico y Botánico Municipal de Ichikawa, en las afueras de Tokio, Japón.</li>
+                    <li><strong>Causa médica preliminar:</strong> Balantidiosis (infección intestinal).</li>
+                    <li><strong>Fenómeno viral:</strong> Alcanzó fama mundial por abrazar un peluche tras ser rechazado por su madre.</li>
+                </ul>
+            </div>
+
+            <h2>Cronología de un desenlace fatal y diagnóstico médico</h2>
+
+            <p>El trágico fallecimiento se produjo el viernes 11 de diciembre de 2026, cuando el monito Punch tenía apenas 16 meses de vida. Aunque el recinto mantiene abiertas las investigaciones y análisis necesarios para determinar con absoluta precisión todas las causas del deceso, la administración del zoológico detalló con transparencia la cronología de los hechos que precedieron a su muerte.</p>
+
+            <p>Los problemas de salud comenzaron a manifestarse de manera evidente cuando el animal perdió el apetito desde el miércoles anterior al desenlace. Este síntoma de alerta motivó al personal del zoológico a realizarle exámenes clínicos de urgencia. Los análisis de heces confirmaron posteriormente que el primate sufría de balantidiosis, una infección intestinal severa por la cual se le administró medicación inmediata.</p>
+
+            <p>No obstante los esfuerzos médicos, el cuadro clínico se agravó drásticamente el viernes. Durante una intervención telemática posterior, el alcalde de Ichikawa, Ko Tanaka, explicó a los medios de comunicación que tanto el cuidador principal como el veterinario aplicaron maniobras de resucitación, incluyendo masajes cardíacos y la administración de estimulantes, sin lograr una mejoría en el ejemplar. Asimismo, el alcalde precisó un detalle conmovedor: el peluche que lo acompañó durante sus momentos más difíciles fue colocado con absoluta delicadeza junto a su cuerpo tras constatarse su fallecimiento.</p>
+
+            <h2>El impacto de la fama digital y la avalancha de visitantes</h2>
+
+            <p>Antes de su muerte, la historia viral del monito Punch había disparado de manera exponencial la llegada de miles de visitantes, tanto japoneses como extranjeros, al zoológico de Ichikawa. Las plataformas digitales funcionaron como un escaparate que amplificó su imagen a escala planetaria. Las imágenes del primate sosteniendo firmemente su muñeco se compartieron millones de veces, convirtiendo al recinto municipal en un punto de peregrinaje turístico inusual.</p>
+
+            <p>Este repentino incremento en la afluencia de público puso a prueba las dinámicas operativas del zoológico y colocó a Punch bajo el foco constante de cámaras, teléfonos inteligentes y miradas curiosas. Si bien la atención masiva generó simpatía y recursos para el parque, también abrió un debate latente sobre el bienestar de los animales silvestres expuestos de manera tan intensa a la vida pública y urbana.</p>
+
+            <figure>
+                <img src="imagen2.jpg" alt="Instalaciones del Parque Zoológico y Botánico Municipal de Ichikawa">
+                <figcaption>El Parque Zoológico y Botánico Municipal de Ichikawa recibió a una multitud silenciosa tras la muerte de Punch.</figcaption>
+            </figure>
+
+            <h2>El debate sobre el encierro: La postura de las organizaciones protectoras</h2>
+
+            <p>La despedida multitudinaria y cargada de dolor también dio paso inevitable a cuestionamientos críticos sobre la vida de los animales en encierro. La masiva cobertura mediática y el luto popular sirvieron como catalizador para discutir el modelo tradicional de exhibición zoológica en el siglo XXI.</p>
+
+            <p>En este contexto, la organización internacional defensora de los animales PETA lamentó públicamente que el joven monito Punch no hubiera tenido la oportunidad de vivir en un santuario natural. La entidad sostuvo que en un entorno especializado de ese tipo, el primate habría contado con mayor espacio, privacidad y condiciones de vida estrictamente acordes a su naturaleza silvestre, lejos de las limitaciones espaciales y la hipervisibilidad de un parque urbano.</p>
+
+            <p>La organización defensora enfatizó que este trágico desenlace debe servir como una profunda invitación a reflexionar colectivamente sobre el hecho de que no existe nada tierno ni idílico en el cautiverio, ni en las privaciones cotidianas que enfrentan los ejemplares dentro de las instalaciones de los zoológicos tradicionales.</p>
+
+            <h2>Preguntas frecuentes (FAQ) sobre el caso del monito Punch</h2>
+
+            <div class="faq-section">
+                <div class="faq-item">
+                    <div class="faq-question">¿Quién era el monito Punch y por qué se volvió famoso?</div>
+                    <div class="faq-answer">Punch era un pequeño primate residente en un zoológico de Japón que alcanzó notoriedad mundial en internet tras ser rechazado por su madre y encontrar consuelo abrazando de manera constante un peluche de orangután.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Cuándo y a qué edad murió el monito Punch?</div>
+                    <div class="faq-answer">Punch falleció el viernes 11 de diciembre de 2026, a la temprana edad de 16 meses, en el Parque Zoológico y Botánico Municipal de Ichikawa.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Cuál fue la causa oficial de su muerte?</div>
+                    <div class="faq-answer">Los exámenes clínicos revelaron que padecía balantidiosis, una infección intestinal severa que agravó su salud tras haber perdido el apetito días antes de su deceso.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué reacciones generó su fallecimiento en la sociedad?</div>
+                    <div class="faq-answer">Cientos de admiradores acudieron a dejar flores, frutas y mensajes de despedida al zoológico. Asimismo, organizaciones como PETA aprovecharon el caso para criticar el cautiverio animal y abogar por la vida en santuarios.</div>
+                </div>
+            </div>
+
+            <h2>Perspectivas y panorama tras la pérdida</h2>
+
+            <p>La partida de Punch deja un vacío significativo tanto en el corazón de sus seguidores en línea como en la dinámica diaria del zoológico de Ichikawa. Mientras las investigaciones internas continúan para esclarecer por completo los factores médicos que rodearon su deterioro acelerado, la discusión sobre la ética del cautiverio y el manejo de animales silvestres virales permanece abierta en la agenda pública internacional.</p>
+
+            <p>El recuerdo del pequeño primate sosteniendo su peluche perdurará como un símbolo complejo: por un lado, de la ternura y capacidad de resiliencia frente al abandono temprano; por otro, de la fragilidad de la vida silvestre cuando es administrada bajo estructuras artificiales que priorizan la exhibición pública por encima de las necesidades biológicas y etológicas de las especies.</p>
+        </div>
+
+        <!-- ul-monetizacion-v2 --><style id="ul-mon-v2">
+.ul-promo,.ul-relacionadas,.ul-afiliados,.ul-siguenos{font-family:Arial,Helvetica,sans-serif;margin:34px 0 0;padding:0}
+.ul-promo{border:1px solid #e1e4e8;border-left:5px solid #b3121b;border-radius:10px;padding:16px 18px;background:#fbfbfc}
+.ul-promo .ul-kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#b3121b;font-weight:bold;margin:0 0 10px}
+.ul-promo a.ul-card{display:block;text-decoration:none;color:#1c1f23;padding:10px 0;border-top:1px solid #eceef1}
+.ul-promo a.ul-card:first-of-type{border-top:0}
+.ul-promo a.ul-card strong{display:block;font-size:17px;color:#7d0c13;margin-bottom:3px}
+.ul-promo a.ul-card span{display:block;font-size:14px;color:#4a5058;line-height:1.5}
+.ul-promo a.ul-card em{display:inline-block;margin-top:6px;font-style:normal;font-size:13px;font-weight:bold;color:#b3121b}
+.ul-relacionadas h2,.ul-afiliados h2{font-size:20px;color:#1c1f23;border-bottom:3px solid #b3121b;padding-bottom:8px;margin:26px 0 14px}
+.ul-relacionadas ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ul-relacionadas li a{display:flex;gap:12px;text-decoration:none;color:#1c1f23;align-items:flex-start}
+.ul-relacionadas li img{width:104px;height:70px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#eceef1}
+.ul-relacionadas li b{display:block;font-size:16px;line-height:1.35;color:#7d0c13}
+.ul-relacionadas li small{display:block;color:#4a5058;font-size:13px;line-height:1.45;margin-top:4px}
+.ul-afiliados .ul-aviso{font-size:12px;color:#6b7280;background:#f4f5f7;border-radius:8px;padding:8px 12px;margin:0 0 12px}
+.ul-afiliados a{display:block;border:1px solid #e1e4e8;border-radius:8px;padding:10px 12px;margin-bottom:10px;text-decoration:none;color:#1c1f23}
+.ul-afiliados a strong{color:#7d0c13}
+.ul-siguenos{background:#7d0c13;color:#fff;border-radius:10px;padding:16px 18px;text-align:center}
+.ul-siguenos p{margin:0 0 10px;font-size:15px}
+.ul-siguenos a{display:inline-block;background:#fff;color:#7d0c13;font-weight:bold;padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px}
+.ul-ad{margin:26px 0 0;text-align:center;min-height:0}
+@media(max-width:520px){.ul-relacionadas li img{width:86px;height:60px}}
+</style><aside class="ul-promo" aria-label="Contenido recomendado"><p class="ul-kicker">Más en UltimoLive</p><a class="ul-card" href="/pelis/"><strong>Películas y series gratis</strong><span>Miles de títulos, estrenos y clásicos en español. Sin registro.</span><em>Entrar al catálogo →</em></a><a class="ul-card" href="/"><strong>Lo último del día</strong><span>Titulares, resultados y transmisiones en vivo, actualizados a diario.</span><em>Ver portada →</em></a></aside><section class="ul-relacionadas" aria-label="Notas relacionadas"><h2>Sigue leyendo</h2><ul><li><a href="/posts/presidente-del-congreso-la-bicameralidad-ya-esta-dando-frutos-en-favor-de-todo/"><img src="/posts/presidente-del-congreso-la-bicameralidad-ya-esta-dando-frutos-en-favor-de-todo/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Presidente del Congreso: &quot;La bicameralidad ya está dando frutos en favor de todo el Perú&quot;</b><small>El presidente del Congreso, senador Miguel Ángel Torres Morales, destacó el cierre de la primera legislatura del Period…</small></span></a></li><li><a href="/posts/donald-trump-anuncio-la-llegada-de-la-familia-del-chef-asesinado-en-nueva-york/"><img src="/posts/donald-trump-anuncio-la-llegada-de-la-familia-del-chef-asesinado-en-nueva-york/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Donald Trump anunció la llegada a Estados Unidos de la familia del chef Jie Cai Liang para su funeral y agrad…</b><small>El presidente de Estados Unidos confirmó el arribo de los allegados del cocinero chino asesinado en el metro de Nueva Y…</small></span></a></li><li><a href="/posts/preventa-o-entrega-inmediata-5-aspectos-que-debes-evaluar-antes-de-comprar-una/"><img src="/posts/preventa-o-entrega-inmediata-5-aspectos-que-debes-evaluar-antes-de-comprar-una/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>¿Preventa o entrega inmediata? 5 aspectos clave que debes evaluar antes de adquirir una vivienda en el mercad…</b><small>Comprar una propiedad exige analizar mucho más que la ubicación o el precio inicial, obligando a los futuros compradore…</small></span></a></li></ul></section><section class="ul-siguenos"><p>Recibe las noticias del día antes que nadie.</p><a href="https://www.facebook.com/622950457559033" target="_blank" rel="noopener">Seguir en Facebook</a></section><footer>
+            <div class="footer-content">
+                <div class="author-info">Redacción de Noticias y Periodismo Global</div>
+                <p>Información basada en hechos reales de actualidad internacional. Todos los derechos reservados &copy; 2026.</p>
+            </div>
+        </footer>
+    </div>
+<div class="ultimolive-share">
+<style>
+.ultimolive-share{max-width:960px;margin:24px auto;padding:0 20px;font-family:Arial,Helvetica,sans-serif}
+.ultimolive-share .share-label{margin:0 0 10px;font-size:13px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.5px}
+.share-row{display:flex;flex-wrap:wrap;gap:8px}
+.share-row a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:24px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:opacity .15s}
+.share-row a:hover{opacity:.85}
+.share-wa{background:#25D366}.share-fb{background:#1877F2}.share-tw{background:#111}.share-tg{background:#0088cc}
+.back-portal{display:inline-block;margin-top:14px;font-size:13px;color:#00843d;text-decoration:none;font-weight:600}
+</style>
+<p class="share-label">Comparte este articulo</p>
+<div class="share-row">
+<a class="share-wa" href="https://wa.me/?text=El%20adi%C3%B3s%20a%20Punch%3A%20L%C3%A1grimas%2C%20flores%20y%20un%20debate%20global%20sobre%20el%20cautiverio%20tras%20la%20muerte%20del%20monito%20viral%20en%20Jap%C3%B3n%20https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fadmiradores-lloran-y-dejan-flores-al-monito-punch-tras-su-muerte-en-japon%2F" target="_blank" rel="noopener">WhatsApp</a>
+<a class="share-fb" href="https://www.facebook.com/dialog/share?app_id=2290800501460325&display=popup&href=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fadmiradores-lloran-y-dejan-flores-al-monito-punch-tras-su-muerte-en-japon%2F&redirect_uri=https%3A%2F%2Fwww.facebook.com%2F" target="_blank" rel="noopener">Facebook</a>
+<a class="share-tw" href="https://twitter.com/intent/tweet?text=El%20adi%C3%B3s%20a%20Punch%3A%20L%C3%A1grimas%2C%20flores%20y%20un%20debate%20global%20sobre%20el%20cautiverio%20tras%20la%20muerte%20del%20monito%20viral%20en%20Jap%C3%B3n&url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fadmiradores-lloran-y-dejan-flores-al-monito-punch-tras-su-muerte-en-japon%2F" target="_blank" rel="noopener">X</a>
+<a class="share-tg" href="https://t.me/share/url?url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fadmiradores-lloran-y-dejan-flores-al-monito-punch-tras-su-muerte-en-japon%2F&text=El%20adi%C3%B3s%20a%20Punch%3A%20L%C3%A1grimas%2C%20flores%20y%20un%20debate%20global%20sobre%20el%20cautiverio%20tras%20la%20muerte%20del%20monito%20viral%20en%20Jap%C3%B3n" target="_blank" rel="noopener">Telegram</a>
+</div>
+<a class="back-portal" href="https://automatico.pages.dev/">Volver al portal</a>
+</div>
+</body>
+</html>
