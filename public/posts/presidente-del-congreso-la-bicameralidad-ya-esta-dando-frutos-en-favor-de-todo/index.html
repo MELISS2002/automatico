@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presidente del Congreso: "La bicameralidad ya está dando frutos en favor de todo el Perú"</title>
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2b6cb0;
+            --accent-color: #c53030;
+            --text-color: #2d3748;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            line-height: 1.7;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+            min-height: 100vh;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 3rem 2rem 2rem 2rem;
+            text-align: left;
+        }
+        
+        .meta-category {
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            color: #90cdf4;
+            margin-bottom: 0.75rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+        
+        .subtitle {
+            font-size: 1.25rem;
+            color: #e2e8f0;
+            margin-bottom: 1.5rem;
+            line-height: 1.4;
+            font-weight: 400;
+        }
+        
+        .article-meta {
+            font-size: 0.9rem;
+            color: #cbd5e0;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .hero-image-container {
+            width: 100%;
+            margin: 0;
+            background-color: #111;
+        }
+        
+        .hero-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-height: 500px;
+            object-fit: cover;
+        }
+        
+        .hero-image-container figcaption {
+            padding: 0.75rem 2rem;
+            font-size: 0.85rem;
+            color: #718096;
+            background-color: #edf2f7;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .content {
+            padding: 3rem 2rem;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+            font-weight: 700;
+        }
+        
+        h3 {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            margin-top: 1.8rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+        
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+        
+        blockquote {
+            border-left: 4px solid var(--secondary-color);
+            padding: 1rem 1.5rem;
+            margin: 2rem 0;
+            background-color: #f8fafc;
+            font-style: italic;
+            color: #4a5568;
+            font-size: 1.1rem;
+        }
+        
+        .data-box {
+            background-color: #ebf8ff;
+            border: 1px solid #90cdf4;
+            border-radius: 6px;
+            padding: 2rem;
+            margin: 2.5rem 0;
+        }
+        
+        .data-box h3 {
+            color: #2b6cb0;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+            border-bottom: 1px solid #bee3f8;
+            padding-bottom: 0.5rem;
+        }
+        
+        .data-box ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+        }
+        
+        .data-box li {
+            margin-bottom: 0.75rem;
+            font-size: 1.02rem;
+        }
+        
+        .faq-section {
+            margin-top: 3rem;
+            background-color: #f8fafc;
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .faq-item {
+            margin-bottom: 1.5rem;
+        }
+        
+        .faq-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .faq-question {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .content {
+                padding: 1.5rem;
+            }
+            header {
+                padding: 2rem 1.5rem 1.5rem 1.5rem;
+            }
+        }
+    </style>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="UltimoLive">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Presidente del Congreso: &quot;La bicameralidad ya está dando frutos en favor de todo el Perú&quot;">
+    <meta property="og:description" content="El presidente del Congreso, senador Miguel Ángel Torres Morales, destacó el cierre de la primera legislatura del Periodo Anual de Sesiones 2026-2027 con resultados tangibles, resaltando la aprobación ">
+    <meta property="og:url" content="https://automatico.pages.dev/posts/presidente-del-congreso-la-bicameralidad-ya-esta-dando-frutos-en-favor-de-todo/">
+    <meta property="og:image" content="https://automatico.pages.dev/posts/presidente-del-congreso-la-bicameralidad-ya-esta-dando-frutos-en-favor-de-todo/imagen1.jpg">
+    <meta property="article:published_time" content="2026-12-12T12:00:00Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Presidente del Congreso: &quot;La bicameralidad ya está dando frutos en favor de todo el Perú&quot;">
+    <meta name="twitter:description" content="El presidente del Congreso, senador Miguel Ángel Torres Morales, destacó el cierre de la primera legislatura del Periodo Anual de Sesiones 2026-2027 con resultados tangibles, resaltando la aprobación ">
+    <meta name="twitter:image" content="https://automatico.pages.dev/posts/presidente-del-congreso-la-bicameralidad-ya-esta-dando-frutos-en-favor-de-todo/imagen1.jpg">
+    <link rel="canonical" href="https://automatico.pages.dev/posts/presidente-del-congreso-la-bicameralidad-ya-esta-dando-frutos-en-favor-de-todo/">
+<meta name="google-adsense-account" content="ca-pub-5634091835281348"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5634091835281348" crossorigin="anonymous"></script></head>
+<body>
+    <div class="container">
+        <header>
+            <div class="meta-category">Política Nacional / Poder Legislativo</div>
+            <h1>Presidente del Congreso: "La bicameralidad ya está dando frutos en favor de todo el Perú"</h1>
+            <div class="subtitle">En un balance oficial ofrecido al término de la primera legislatura del Periodo Anual de Sesiones 2026-2027, el titular del Parlamento destacó importantes consensos, medidas de austeridad histórica y la promulgación de normativas clave para el desarrollo socioeconómico del país.</div>
+            <div class="article-meta">
+                <span>Por Redacción de Política | Agencia Andina</span>
+                <span>Lima, 12 de diciembre de 2026</span>
+            </div>
+        </header>
+
+        <div class="hero-image-container">
+            <img src="imagen1.jpg" alt="Presidente del Congreso, Miguel Ángel Torres Morales, durante conferencia de prensa">
+            <figcaption>El presidente del Congreso, senador Miguel Ángel Torres Morales, junto a los integrantes de la Mesa Directiva del Senado.</figcaption>
+        </div>
+
+        <div class="content">
+            <p>El escenario político nacional ha experimentado un giro institucional trascendental con la consolidación del sistema bicameral. Al mediodía del 12 de diciembre de 2026, en las instalaciones del Palacio Legislativo, el presidente del Congreso de la República, el senador Miguel Ángel Torres Morales, ofreció una conferencia de prensa acompañado por los integrantes de la Mesa Directiva del Senado. Durante el encuentro con los medios de comunicación, la máxima autoridad del primer poder del Estado realizó un balance detallado de lo que significó el cierre de la primera legislatura del Periodo Anual de Sesiones 2026-2027.</p>
+            
+            <p>Con un tono firme pero reflexivo, Torres Morales enfatizó que el trabajo parlamentario actual se ha conducido bajo premisas de estricta responsabilidad fiscal, diálogo multisectorial y un profundo sentido de empatía hacia las necesidades apremiantes de la ciudadanía. Para el titular del Parlamento, los resultados alcanzados durante este ciclo legislativo no constituyen meras proyecciones teóricas, sino realidades tangibles que demuestran la eficacia operativa del nuevo modelo bicameral implementado en el país.</p>
+
+            <h2>Un balance legislativo con resultados tangibles y vocación de diálogo</h2>
+            <p>La culminación de esta primera legislatura ha estado marcada por hitos normativos que llevaban años estancados en el debate nacional. Según explicó el senador Torres Morales, el funcionamiento coordinado entre las cámaras legislativas ha permitido elevar el nivel técnico del debate parlamentario, reduciendo los márgenes de improvisación y priorizando aquellas iniciativas que generan un impacto directo y positivo en la gobernabilidad y el bienestar general de los peruanos.</p>
+            
+            <p>El presidente del Congreso puso especial énfasis en la naturaleza de los consensos logrados. Lejos de la confrontación estéril que caracterizó periodos anteriores, la actual conformación del Senado ha propiciado un espacio donde las diversas fuerzas políticas han priorizado el interés nacional por encima de las agendas partidarias. Este nuevo enfoque metodológico ha permitido destrabar proyectos normativos complejos, cuya discusión requería de un examen riguroso y de una ponderación detallada de sus efectos a mediano y largo plazo.</p>
+
+            <h2>La Ley de la Pequeña Minería y Minería Artesanal: fin del Reinfo y respaldo al minero honesto</h2>
+            <p>Uno de los puntos centrales del balance ofrecido por la Presidencia del Congreso fue la reciente aprobación, en el Pleno del Senado, de la Ley de la Pequeña Minería y Minería Artesanal. Esta normativa representa uno de los acuerdos políticos y técnicos más relevantes de los últimos años en materia de formalización económica y seguridad ciudadana.</p>
+            
+            <p>"Después de casi diez años de prórrogas, ponemos fin al Reinfo este 31 de diciembre. Y quiero destacar cómo se logró. Bancadas como la del Buen Gobierno solicitaron modificaciones, las mismas que fueron debatidas y enriquecidas. Así cobra vida la bicameralidad", apuntó enfáticamente Torres Morales ante la prensa.</p>
+            
+            <p>El titular del Parlamento detalló que la referida ley cumple un doble propósito fundamental: por un lado, desarticula las estructuras delictivas al "eliminar el escudo penal que las mafias criminales usaban para infiltrarse", dotando al Estado de herramientas jurídicas más contundentes para golpear con severidad el tráfico ilícito de minerales; por otro lado, establece un marco de transición justo y ordenado.</p>
+            
+            <p>En este sentido, la norma abre un plazo ordenado que se extenderá hasta diciembre de 2027, dirigido exclusivamente a aquellos operadores que acrediten avances reales en sus procesos de formalización. "Al pequeño minero honesto, aquel que quiere trabajar dentro de la ley, se le tiende la mano con todo nuestro respaldo. A las mafias criminales les aplicamos todo el peso del Estado", puntualizó de manera categórica el presidente del Congreso, evidenciando el equilibrio que buscó plasmar el legislativo en esta materia.</p>
+
+            <h2>Austeridad histórica y predictibilidad presupuestal</h2>
+            <p>Más allá de las leyes de contenido social y económico, la administración del primer poder del Estado ha impulsado una política de achicamiento del gasto corriente y optimización de los recursos públicos que ha sido calificada como inédita en la historia parlamentaria del Perú republicano.</p>
+            
+            <p>Durante su exposición, Torres Morales reseñó los logros financieros alcanzados bajo su conducción institucional. Informó que se logró materializar un ahorro efectivo de 303 millones de soles durante el ejercicio fiscal 2026. Como consecuencia directa de esta política de racionalidad administrativa, se procedió a reducir en 444 millones de soles el presupuesto asignado al Congreso para el año 2027.</p>
+            
+            <p>"Un gesto de austeridad inédito en la historia del Parlamento", comentó el senador, subrayando que el Poder Legislativo también debe asumir un rol ejemplar en el manejo responsable del erario nacional, especialmente en contextos donde la eficiencia en el gasto público es una demanda ciudadana insoslayable.</p>
+            
+            <p>A esta política de austeridad se sumó la aprobación oportuna, realizada con diez días de anticipación respecto al plazo constitucional límite, del presupuesto público nacional para el año entrante, el cual supera los 276 mil millones de soles. Dicha aprobación, efectuada en conjunto con la Cuenta General de la República, otorga una vital previsibilidad y orden a la inversión pública y privada que el país necesita para dinamizar su economía.</p>
+
+            <div class="data-box">
+                <h3>Datos clave de la gestión legislativa 2026-2027</h3>
+                <ul>
+                    <li><strong>Ahorro institucional 2026:</strong> 303 millones de soles optimizados en la gestión del Congreso.</li>
+                    <li><strong>Reducción presupuestal 2027:</strong> El presupuesto del Parlamento se redujo en 444 millones de soles para el siguiente periodo anual.</li>
+                    <li><strong>Presupuesto Nacional aprobado:</strong> Más de 276 mil millones de soles aprobados con 10 días de anticipación.</li>
+                    <li><strong>Fin del Reinfo:</strong> Establecido de manera improrrogable para el 31 de diciembre, abriendo un plazo de formalización hasta diciembre de 2027 para mineros honestos.</li>
+                    <li><strong>Estabilidad macroeconómica:</strong> Ratificación de Julio Velarde al frente del Banco Central de Reserva y elección de sus directores.</li>
+                </ul>
+            </div>
+
+            <h2>Estabilidad macroeconómica y fortalecimiento de los organismos constitucionales</h2>
+            <p>La consolidación institucional no solo se ha reflejado en el ámbito del debate de leyes sectoriales o presupuestales, sino también en el aseguramiento de la estabilidad macroeconómica del país y la renovación de los altos cargos de relevancia constitucional.</p>
+            
+            <p>Pensando en la protección del empleo, el ahorro familiar y la macroeconomía nacional, el Senado de la República ratificó formalmente a Julio Velarde en la presidencia del Banco Central de Reserva del Perú (BCRP), además de elegir a los miembros de su directorio. Esta decisión ha sido interpretada por los mercados nacionales e internacionales como una señal inequívoca de predictibilidad, sensatez y respeto por la autonomía técnica de los organismos rectores de la economía.</p>
+            
+            <p>Del mismo modo, el Parlamento ha dado inicio a un proceso riguroso y transparente orientado a la designación de nuevos magistrados para el Tribunal Constitucional, cumpliendo con los estándares de idoneidad y meritocracia que exige la ciudadanía para cautelar el orden constitucional y la defensa de los derechos fundamentales en el territorio peruano.</p>
+
+            <h2>Seguridad ciudadana y medidas excepcionales</h2>
+            <p>En el marco de las competencias de control y dación de normas orientadas a salvaguardar el orden interno, la actividad parlamentaria reciente también ha atendido con prontitud las demandas urgentes en materia de seguridad ciudadana. En concordancia con los requerimientos formulados por el Poder Ejecutivo, el Pleno del Senado aprobó las prórrogas de los estados de emergencia solicitadas para diversas circunscripciones del país.</p>
+            
+            <p>Dichas medidas excepcionales, diseñadas para combatir la criminalidad organizada y contener los índices de delincuencia, se han aplicado en las jurisdicciones de Lima y el Callao, así como en zonas estratégicas de las regiones de Madre de Dios, Junín, Cusco, Ayacucho y Piura. Con estas aprobaciones, el Congreso demuestra una actitud de coordinación estrecha con el Ejecutivo frente a las amenazas que afectan la tranquilidad pública.</p>
+
+            <div class="faq-section">
+                <h3>Preguntas frecuentes (FAQ)</h3>
+                
+                <div class="faq-item">
+                    <div class="faq-question">1. ¿Qué hito principal destacó el presidente del Congreso al cierre de la legislatura?</div>
+                    <div class="faq-answer">El senador Miguel Ángel Torres Morales destacó la aprobación de la Ley de la Pequeña Minería y Minería Artesanal, señalando que demuestra cómo el diálogo reflexivo de la bicameralidad produce mejores leyes para el Perú.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">2. ¿Qué sucederá con el Reinfo y cuál es el plazo establecido para los mineros?</div>
+                    <div class="faq-answer">El Reinfo llegará a su fin de manera improrrogable este 31 de diciembre. Sin embargo, la nueva ley otorga un plazo ordenado hasta diciembre de 2027 exclusivamente para aquellos pequeños mineros que acrediten avances reales y honestos en su proceso de formalización.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">3. ¿Cuáles fueron las cifras de austeridad anunciadas por el Parlamento?</div>
+                    <div class="faq-answer">El Congreso logró un ahorro de 303 millones de soles durante el año 2026 y redujo su presupuesto en 444 millones de soles para el ejercicio 2027, catalogándolo como un hecho inédito de austeridad institucional.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">4. ¿Qué decisiones se tomaron respecto al Banco Central de Reserva?</div>
+                    <div class="faq-answer">El Senado de la República ratificó a Julio Velarde en la presidencia del Banco Central de Reserva del Perú (BCRP) y eligió a los nuevos miembros de su directorio para garantizar la estabilidad económica del país.</div>
+                </div>
+            </div>
+
+            <h2>Perspectivas y panorama futuro para el Estado peruano</h2>
+            <p>El cierre de esta primera legislatura del periodo 2026-2027 deja una vara alta en cuanto al rendimiento institucional y la capacidad de concertación política. La puesta en marcha efectiva del modelo bicameral parece disipar los fantasmas de la inestabilidad crónica que afectaron a los poderes del Estado en la década pasada, demostrando que una arquitectura institucional con controles internos más depurados contribuye a la predictibilidad jurídica.</p>
+            
+            <p>Sin embargo, los retos que se avizoran en el horizonte peruano siguen siendo complejos. La implementación práctica de la Ley de Minería Artesanal exigirá una fiscalización multisectorial sumamente estricta por parte del Poder Ejecutivo y los gobiernos regionales, a fin de garantizar que el peso del Estado recaiga implacablemente sobre las redes de criminalidad organizada que depredan los recursos naturales, sin perjudicar los legítimos intereses de los trabajadores informales dispuestos a encuadrarse dentro de la legalidad.</p>
+            
+            <p>De igual manera, el mantenimiento de la disciplina fiscal demostrada con la reducción presupuestal del Congreso y la oportuna aprobación de las cuentas nacionales consolida un mensaje de confianza hacia los mercados internacionales y los agentes económicos locales. Las autoridades del Parlamento han manifestado su compromiso de continuar por la misma senda de rigor técnico, diálogo constructivo y vocación de servicio ciudadano de cara al inicio de las siguientes etapas del periodo de sesiones.</p>
+        </div>
+
+        <!-- ul-monetizacion-v2 --><style id="ul-mon-v2">
+.ul-promo,.ul-relacionadas,.ul-afiliados,.ul-siguenos{font-family:Arial,Helvetica,sans-serif;margin:34px 0 0;padding:0}
+.ul-promo{border:1px solid #e1e4e8;border-left:5px solid #b3121b;border-radius:10px;padding:16px 18px;background:#fbfbfc}
+.ul-promo .ul-kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#b3121b;font-weight:bold;margin:0 0 10px}
+.ul-promo a.ul-card{display:block;text-decoration:none;color:#1c1f23;padding:10px 0;border-top:1px solid #eceef1}
+.ul-promo a.ul-card:first-of-type{border-top:0}
+.ul-promo a.ul-card strong{display:block;font-size:17px;color:#7d0c13;margin-bottom:3px}
+.ul-promo a.ul-card span{display:block;font-size:14px;color:#4a5058;line-height:1.5}
+.ul-promo a.ul-card em{display:inline-block;margin-top:6px;font-style:normal;font-size:13px;font-weight:bold;color:#b3121b}
+.ul-relacionadas h2,.ul-afiliados h2{font-size:20px;color:#1c1f23;border-bottom:3px solid #b3121b;padding-bottom:8px;margin:26px 0 14px}
+.ul-relacionadas ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ul-relacionadas li a{display:flex;gap:12px;text-decoration:none;color:#1c1f23;align-items:flex-start}
+.ul-relacionadas li img{width:104px;height:70px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#eceef1}
+.ul-relacionadas li b{display:block;font-size:16px;line-height:1.35;color:#7d0c13}
+.ul-relacionadas li small{display:block;color:#4a5058;font-size:13px;line-height:1.45;margin-top:4px}
+.ul-afiliados .ul-aviso{font-size:12px;color:#6b7280;background:#f4f5f7;border-radius:8px;padding:8px 12px;margin:0 0 12px}
+.ul-afiliados a{display:block;border:1px solid #e1e4e8;border-radius:8px;padding:10px 12px;margin-bottom:10px;text-decoration:none;color:#1c1f23}
+.ul-afiliados a strong{color:#7d0c13}
+.ul-siguenos{background:#7d0c13;color:#fff;border-radius:10px;padding:16px 18px;text-align:center}
+.ul-siguenos p{margin:0 0 10px;font-size:15px}
+.ul-siguenos a{display:inline-block;background:#fff;color:#7d0c13;font-weight:bold;padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px}
+.ul-ad{margin:26px 0 0;text-align:center;min-height:0}
+@media(max-width:520px){.ul-relacionadas li img{width:86px;height:60px}}
+</style><aside class="ul-promo" aria-label="Contenido recomendado"><p class="ul-kicker">Más en UltimoLive</p><a class="ul-card" href="/pelis/"><strong>Películas y series gratis</strong><span>Miles de títulos, estrenos y clásicos en español. Sin registro.</span><em>Entrar al catálogo →</em></a><a class="ul-card" href="/"><strong>Lo último del día</strong><span>Titulares, resultados y transmisiones en vivo, actualizados a diario.</span><em>Ver portada →</em></a></aside><section class="ul-relacionadas" aria-label="Notas relacionadas"><h2>Sigue leyendo</h2><ul><li><a href="/posts/donald-trump-anuncio-la-llegada-de-la-familia-del-chef-asesinado-en-nueva-york/"><img src="/posts/donald-trump-anuncio-la-llegada-de-la-familia-del-chef-asesinado-en-nueva-york/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Donald Trump anunció la llegada a Estados Unidos de la familia del chef Jie Cai Liang para su funeral y agrad…</b><small>El presidente de Estados Unidos confirmó el arribo de los allegados del cocinero chino asesinado en el metro de Nueva Y…</small></span></a></li><li><a href="/posts/preventa-o-entrega-inmediata-5-aspectos-que-debes-evaluar-antes-de-comprar-una/"><img src="/posts/preventa-o-entrega-inmediata-5-aspectos-que-debes-evaluar-antes-de-comprar-una/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>¿Preventa o entrega inmediata? 5 aspectos clave que debes evaluar antes de adquirir una vivienda en el mercad…</b><small>Comprar una propiedad exige analizar mucho más que la ubicación o el precio inicial, obligando a los futuros compradore…</small></span></a></li><li><a href="/posts/fuerte-advertencia-de-la-rpdc-japon-precipita-su-propia-autodestruccion/"><img src="/posts/fuerte-advertencia-de-la-rpdc-japon-precipita-su-propia-autodestruccion/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Fuerte advertencia de la RPDC a Japón: Pionyang asegura que Tokio &quot;precipita su propia autodestrucción&quot; ante…</b><small>La República Popular Democrática de Corea lanzó una severa advertencia contra Tokio este mes de diciembre de 2026, seña…</small></span></a></li></ul></section><section class="ul-siguenos"><p>Recibe las noticias del día antes que nadie.</p><a href="https://www.facebook.com/622950457559033" target="_blank" rel="noopener">Seguir en Facebook</a></section><footer>
+            <p>Artículo periodístico basado en fuentes oficiales de la Agencia Andina. Redacción especializada en política y asuntos parlamentarios.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem; color: #cbd5e0;">Publicado el 12 de diciembre de 2026 - Todos los derechos reservados.</p>
+        </footer>
+    </div>
+<div class="ultimolive-share">
+<style>
+.ultimolive-share{max-width:960px;margin:24px auto;padding:0 20px;font-family:Arial,Helvetica,sans-serif}
+.ultimolive-share .share-label{margin:0 0 10px;font-size:13px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.5px}
+.share-row{display:flex;flex-wrap:wrap;gap:8px}
+.share-row a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:24px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:opacity .15s}
+.share-row a:hover{opacity:.85}
+.share-wa{background:#25D366}.share-fb{background:#1877F2}.share-tw{background:#111}.share-tg{background:#0088cc}
+.back-portal{display:inline-block;margin-top:14px;font-size:13px;color:#00843d;text-decoration:none;font-weight:600}
+</style>
+<p class="share-label">Comparte este articulo</p>
+<div class="share-row">
+<a class="share-wa" href="https://wa.me/?text=Presidente%20del%20Congreso%3A%20%22La%20bicameralidad%20ya%20est%C3%A1%20dando%20frutos%20en%20favor%20de%20todo%20el%20Per%C3%BA%22%20https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fpresidente-del-congreso-la-bicameralidad-ya-esta-dando-frutos-en-favor-de-todo%2F" target="_blank" rel="noopener">WhatsApp</a>
+<a class="share-fb" href="https://www.facebook.com/dialog/share?app_id=2290800501460325&display=popup&href=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fpresidente-del-congreso-la-bicameralidad-ya-esta-dando-frutos-en-favor-de-todo%2F&redirect_uri=https%3A%2F%2Fwww.facebook.com%2F" target="_blank" rel="noopener">Facebook</a>
+<a class="share-tw" href="https://twitter.com/intent/tweet?text=Presidente%20del%20Congreso%3A%20%22La%20bicameralidad%20ya%20est%C3%A1%20dando%20frutos%20en%20favor%20de%20todo%20el%20Per%C3%BA%22&url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fpresidente-del-congreso-la-bicameralidad-ya-esta-dando-frutos-en-favor-de-todo%2F" target="_blank" rel="noopener">X</a>
+<a class="share-tg" href="https://t.me/share/url?url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fpresidente-del-congreso-la-bicameralidad-ya-esta-dando-frutos-en-favor-de-todo%2F&text=Presidente%20del%20Congreso%3A%20%22La%20bicameralidad%20ya%20est%C3%A1%20dando%20frutos%20en%20favor%20de%20todo%20el%20Per%C3%BA%22" target="_blank" rel="noopener">Telegram</a>
+</div>
+<a class="back-portal" href="https://automatico.pages.dev/">Volver al portal</a>
+</div>
+</body>
+</html>
