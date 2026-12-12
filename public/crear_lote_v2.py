@@ -174,6 +174,11 @@ def guardar(respuesta, art):
 
     html = re.sub(r"^```(?:html)?\s*\n?", "", html.strip())
     html = re.sub(r"\n?```$", "", html.strip())
+    # algunos backends (toolbaz) devuelven HTML escapado (&lt;html&gt;...) o con sufijo [model:...]
+    html = re.sub(r"\n?\[model:[^\]]+\]\s*$", "", html.strip(), flags=re.IGNORECASE)
+    if "&lt;html" in html.lower() or "&lt;!doctype" in html.lower() or (html.count("&lt;") > 10 and "<html" not in html.lower()):
+        import html as _html
+        html = _html.unescape(html)
     # eliminar cualquier referencia a pollinations / URLs externas de imagen
     html = re.sub(r"https?://image\.pollinations\.ai/[^\"')\s]+", "imagen1.jpg", html)
     html = re.sub(r"https?://[^\"')\s]+\.(?:jpg|jpeg|png|webp)[^\"')\s]*", "imagen1.jpg", html)
