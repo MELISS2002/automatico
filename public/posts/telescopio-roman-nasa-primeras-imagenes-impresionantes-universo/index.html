@@ -5,71 +5,251 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>El telescopio Roman de la NASA revela sus primeras imágenes impresionantes del universo profundo</title>
 <style>
-    :root{--rojo:#c8102e;--rojo-oscuro:#8f0a20;--azul:#1a3d6d;--gris:#f4f5f7;--gris-texto:#4a4a4a;--borde:#e0e2e6;}
-    *{margin:0;padding:0;box-sizing:border-box;}
-    body{font-family:Georgia,'Times New Roman',serif;background:#ffffff;color:#222;line-height:1.7;font-size:17px;}
-    .contenedor{max-width:820px;margin:0 auto;padding:0 20px;}
-    header.noticia{border-bottom:4px solid var(--rojo);margin-bottom:0;}
-    .barra-superior{background:var(--azul);color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:8px 0;}
-    .envoltura-cuerpo{padding:28px 0 40px;}
-    .etiqueta-seccion{display:inline-block;background:var(--rojo);color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:5px 12px;margin-bottom:16px;}
-    h1.titular{font-size:2.1em;line-height:1.25;color:#111;margin-bottom:16px;font-weight:700;}
-    .sumario{font-size:1.12em;color:var(--gris-texto);font-style:italic;padding-bottom:18px;border-bottom:1px solid var(--borde);margin-bottom:22px;}
-    .meta-autor{font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#777;padding-bottom:18px;display:flex;flex-wrap:wrap;gap:14px;}
-    .meta-autor strong{color:#333;}
-    figure.imagen-principal{margin:0 0 26px;}
-    figure.imagen-principal img{width:100%;height:auto;display:block;border-radius:4px;}
-    figure.imagen-principal figcaption{font-family:Arial,Helvetica,sans-serif;font-size:12.5px;color:#777;padding-top:8px;border-bottom:1px solid var(--borde);padding-bottom:12px;}
-    .cuerpo p{margin-bottom:20px;text-align:justify;}
-    .cuerpo h2{font-family:Arial,Helvetica,sans-serif;font-size:1.35em;color:var(--azul);margin:34px 0 14px;padding-left:12px;border-left:5px solid var(--rojo);line-height:1.3;}
-    .cuerpo h3{font-family:Arial,Helvetica,sans-serif;font-size:1.1em;color:#333;margin:24px 0 10px;}
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background-color: #f4f4f2;
+    color: #1a1a1a;
+    line-height: 1.7;
+  }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    box-shadow: 0 0 24px rgba(0,0,0,0.08);
+  }
+  header.news-header {
+    position: relative;
+  }
+  header.news-header img.featured {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-height: 460px;
+    object-fit: cover;
+  }
+  .header-text {
+    padding: 28px 40px 18px 40px;
+    border-bottom: 4px solid #0b3d91;
+  }
+  .kicker {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #0b3d91;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: 2.15rem;
+    line-height: 1.22;
+    color: #101820;
+    margin-bottom: 14px;
+  }
+  .excerpt {
+    font-size: 1.08rem;
+    color: #4a4a4a;
+    font-style: italic;
+  }
+  .meta {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.8rem;
+    color: #6b6b6b;
+    padding: 14px 40px;
+    border-bottom: 1px solid #e2e2e2;
+    background-color: #fafafa;
+  }
+  article {
+    padding: 30px 40px 20px 40px;
+  }
+  article p {
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+    text-align: justify;
+  }
+  h2 {
+    font-size: 1.42rem;
+    color: #0b3d91;
+    margin: 34px 0 16px 0;
+    padding-left: 12px;
+    border-left: 5px solid #0b3d91;
+  }
+  .data-box {
+    background: linear-gradient(135deg, #0b3d91 0%, #12285e 100%);
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 30px 0;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .data-box h3 {
+    font-size: 1.05rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    color: #9fc3ff;
+  }
+  .data-box ul {
+    list-style: none;
+  }
+  .data-box li {
+    padding: 9px 0 9px 26px;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+    font-size: 0.96rem;
+    line-height: 1.55;
+  }
+  .data-box li:last-child { border-bottom: none; }
+  .data-box li::before {
+    content: "\2605";
+    position: absolute;
+    left: 0;
+    color: #ffd166;
+    font-size: 0.9rem;
+  }
+  .data-box strong { color: #ffd166; }
+  figure.secondary {
+    margin: 28px 0;
+  }
+  figure.secondary img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+  }
+  figure.secondary figcaption {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.8rem;
+    color: #6b6b6b;
+    padding-top: 8px;
+    border-bottom: 1px solid #e2e2e2;
+    padding-bottom: 8px;
+  }
+  blockquote.pull-quote {
+    margin: 30px 0;
+    padding: 18px 26px;
+    background-color: #eef3fc;
+    border-left: 5px solid #0b3d91;
+    font-size: 1.18rem;
+    font-style: italic;
+    color: #12285e;
+    border-radius: 0 8px 8px 0;
+  }
+  footer.news-footer {
+    background-color: #101820;
+    color: #cfcfcf;
+    padding: 26px 40px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.85rem;
+    margin-top: 20px;
+  }
+  footer.news-footer .author {
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+  }
+  footer.news-footer .source {
+    margin-top: 10px;
+    color: #8f8f8f;
+    font-size: 0.78rem;
+  }
+  @media (max-width: 640px) {
+    .header-text, article { padding-left: 20px; padding-right: 20px; }
+    .meta, footer.news-footer { padding-left: 20px; padding-right: 20px; }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.2rem; }
+    article p { font-size: 1rem; }
+  }
 </style>
-
-<meta name="description" content="A más de 1,5 millones de kilómetros de la Tierra, el nuevo observatorio espacial de la NASA abrió su ojo y captó panorámicas con miles de millones de píxeles que superan por mucho el campo de visión del Hubble.">
-<link rel="canonical" href="https://automatico.pages.dev/posts/telescopio-roman-nasa-primeras-imagenes-impresionantes-universo/">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="UltimoLive">
-<meta property="og:title" content="El telescopio Roman de la NASA revela sus primeras imágenes impresionantes del universo profundo">
-<meta property="og:description" content="A más de 1,5 millones de kilómetros de la Tierra, el nuevo observatorio espacial de la NASA abrió su ojo y captó panorámicas con miles de millones de píxeles que superan por mucho el campo de visión del Hubble.">
-<meta property="og:url" content="https://automatico.pages.dev/posts/telescopio-roman-nasa-primeras-imagenes-impresionantes-universo/">
-<meta property="og:image" content="https://automatico.pages.dev/posts/telescopio-roman-nasa-primeras-imagenes-impresionantes-universo/imagen1.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="El telescopio Roman de la NASA revela sus primeras imágenes impresionantes del universo profundo">
-<meta name="twitter:description" content="A más de 1,5 millones de kilómetros de la Tierra, el nuevo observatorio espacial de la NASA abrió su ojo y captó panorámicas con miles de millones de píxeles que superan por mucho el campo de visión del Hubble.">
-<meta name="twitter:image" content="https://automatico.pages.dev/posts/telescopio-roman-nasa-primeras-imagenes-impresionantes-universo/imagen1.jpg">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="UltimoLive">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="El telescopio Roman de la NASA revela sus primeras imágenes impresionantes del universo profundo">
+    <meta property="og:description" content="A más de 1,5 millones de kilómetros de la Tierra, el nuevo observatorio espacial de la NASA abrió su ojo y captó panorámicas con miles de millones de píxeles que superan por mucho el campo de visión d">
+    <meta property="og:url" content="https://automatico.pages.dev/posts/telescopio-roman-nasa-primeras-imagenes-impresionantes-universo/">
+    <meta property="og:image" content="https://automatico.pages.dev/posts/telescopio-roman-nasa-primeras-imagenes-impresionantes-universo/imagen1.jpg">
+    <meta property="article:published_time" content="2026-12-10T12:00:00Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="El telescopio Roman de la NASA revela sus primeras imágenes impresionantes del universo profundo">
+    <meta name="twitter:description" content="A más de 1,5 millones de kilómetros de la Tierra, el nuevo observatorio espacial de la NASA abrió su ojo y captó panorámicas con miles de millones de píxeles que superan por mucho el campo de visión d">
+    <meta name="twitter:image" content="https://automatico.pages.dev/posts/telescopio-roman-nasa-primeras-imagenes-impresionantes-universo/imagen1.jpg">
+    <link rel="canonical" href="https://automatico.pages.dev/posts/telescopio-roman-nasa-primeras-imagenes-impresionantes-universo/">
 <meta name="google-adsense-account" content="ca-pub-5634091835281348"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5634091835281348" crossorigin="anonymous"></script></head>
 <body>
-<header class="noticia">
-  <div class="barra-superior"><div class="contenedor">UltimoLive · Mundo</div></div>
-</header>
-<main class="envoltura-cuerpo">
-  <div class="contenedor">
-    <span class="etiqueta-seccion">Mundo</span>
-    <h1 class="titular">El telescopio Roman de la NASA revela sus primeras imágenes impresionantes del universo profundo</h1>
-    <p class="sumario">A más de 1,5 millones de kilómetros de la Tierra, el nuevo observatorio espacial de la NASA abrió su ojo y captó panorámicas con miles de millones de píxeles que superan por mucho el campo de visión del Hubble.</p>
-    <div class="meta-autor"><span>Por <strong>ROSA EMILY</strong></span><span>10 de diciembre de 2026</span></div>
-    <figure class="imagen-principal">
-      <img src="/imgs_lote/telescopio-roman-nasa-primeras-imagenes-impresionantes-universo/imagen1.jpg" alt="El telescopio Roman de la NASA revela sus primeras imágenes impresionantes del universo profundo" loading="eager">
-      <figcaption>Primeras imágenes del telescopio espacial Nancy Grace Roman de la NASA.</figcaption>
-    </figure>
-    <div class="cuerpo">
-        <h2>Una mirada más amplia que nunca al cosmos</h2>
-        <p>La NASA publicó las primeras imágenes del <strong>telescopio espacial Nancy Grace Roman</strong>, lanzado el 30 de agosto de 2026, que ofrecen una panorámica del universo más amplia que la obtenida por cualquier otro observatorio espacial. Las imágenes se presentaron durante la reunión anual de la Unión Geofísica Estadounidense en San Francisco y son la culminación de más de 15 años de planificación y construcción.</p>
-        <p>El administrador de la NASA, Jared Isaacman, afirmó que Roman vio más del universo que cualquier instrumento puesto en el espacio antes. El telescopio tiene un campo de visión al menos <strong>cien veces mayor que el del Hubble</strong> y puede tomar imágenes hasta mil veces más rápido.</p>
-        <h2>Nebulosas, galaxias y el corazón de la Vía Láctea</h2>
-        <p>Una de las imágenes corresponde a los «acantilados cósmicos» de la <strong>Nebulosa de Carina</strong>, una región ya fotografiada por el James Webb, pero que Roman muestra desde una perspectiva mucho más amplia. La fotografía abarca tres campos de visión, contiene 1.300 millones de píxeles y alrededor de 2,5 millones de estrellas.</p>
-        <p>Otra imagen muestra el <strong>centro de la Vía Láctea</strong> con más de 10.000 millones de píxeles y alrededor de 300 millones de estrellas. También se captaron la Gran Nube de Magallanes (con unos 4.600 años luz de extensión) y la Nebulosa de Orión, ofreciendo un retrato inédito de regiones clave del cielo.</p>
-        <figure class="imagen-principal">
-            <img src="/imgs_lote/telescopio-roman-nasa-primeras-imagenes-impresionantes-universo/imagen2.jpg" alt="El telescopio Roman de la NASA revela sus primeras imágenes impresionantes del universo profundo - imagen 2" loading="lazy">
-            <figcaption>La Nebulosa de Carina captada con un campo de visión sin precedentes.</figcaption>
-        </figure>
-        <h2>La misión que buscará exoplanetas y energía oscura</h2>
-        <p>La misión de Roman podría revelar más de <strong>100.000 nuevos exoplanetas</strong> y ayudar a comprender la energía oscura y la materia oscura, que juntas representan cerca del 95 % del universo. A diferencia de otros telescopios que observan zonas pequeñas con gran detalle, Roman está diseñado para hacer censos masivos del cielo.</p>
-        <p>El observatorio estudiará el núcleo de la Vía Láctea cada 12 minutos durante 438 días para detectar planetas, agujeros negros y fenómenos que cambian con el tiempo. Con este ritmo, los astrónomos esperan descubrir eventos cósmicos que hasta ahora pasaban desapercibidos.</p>
-<p style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#666;margin-top:26px;">Fuente: <a href="https://www.infobae.com/america/the-new-york-times/2026/12/08/el-telescopio-roman-de-la-nasa-muestra-sus-asombrosas-primeras-imagenes/" target="_blank" rel="nofollow noopener" style="color:#1a3d6d;">Infobae / NASA / The New York Times</a></p>
+<div class="container">
+
+  <header class="news-header">
+    <img class="featured" src="imagen1.jpg" alt="Primeras imágenes del telescopio espacial Nancy Grace Roman de la NASA">
+    <div class="header-text">
+      <div class="kicker">Ciencia y Astronomía</div>
+      <h1>El telescopio Roman de la NASA revela sus primeras imágenes impresionantes del universo profundo</h1>
+      <p class="excerpt">A más de 1,5 millones de kilómetros de distancia, el nuevo ojo de la humanidad hacia el cosmos por fin está abierto. Las imágenes ofrecen una panorámica del universo más amplia que la obtenida por cualquier otro observatorio espacial.</p>
     </div>
-  </div>
-<!-- ul-monetizacion-v2 --><style id="ul-mon-v2">
+    <div class="meta">Publicado el 8 de diciembre de 2026 | Sección: Ciencia y Astronomía</div>
+  </header>
+
+  <article>
+
+    <p>La NASA publicó las primeras imágenes del telescopio espacial Nancy Grace Roman, lanzado el 30 de agosto de 2026, que ofrecen una panorámica del universo más amplia que la obtenida por cualquier otro observatorio espacial. Las imágenes se publicaron el lunes durante la reunión anual de la Unión Geofísica Estadounidense en San Francisco y son la culminación de más de 15 años de planificación y construcción.</p>
+
+    <p>El nuevo observatorio, que orbita a más de 1,5 millones de kilómetros de la Tierra, marca un hito en la exploración astronómica al combinar un campo de visión excepcionalmente amplio con una velocidad de captura de imágenes sin precedentes. Los resultados presentados durante la reunión científica estadounidense confirman que el telescopio está operando conforme a lo previsto y abre una nueva era para el estudio del cosmos profundo.</p>
+
+    <h2>Una mirada sin precedentes a la Nebulosa de Carina</h2>
+
+    <p>Entre las imágenes presentadas destaca una vista de la Nebulosa de Carina que abarca tres campos de visión, contiene 1.300 millones de píxeles y alrededor de 2,5 millones de estrellas, revelando con un detalle extraordinario nubes de polvo y cúmulos estelares. Esta composición permite apreciar la estructura compleja de una de las regiones de formación estelar más activas y conocidas del universo cercano.</p>
+
+    <p>La capacidad del telescopio Roman para capturar extensiones tan amplias del cielo en una sola observación representa un salto cualitativo respecto a los instrumentos anteriores. Mientras los telescopios tradicionales deben ensamblar mosaicos de múltiples tomas para cubrir áreas extensas, Roman obtiene panorámicas completas con una eficiencia que multiplica las posibilidades de descubrimiento.</p>
+
+    <h2>El corazón de la Vía Láctea y otras maravillas</h2>
+
+    <p>Otra de las imágenes difundidas muestra el centro de la Vía Láctea con más de 10.000 millones de píxeles y alrededor de 300 millones de estrellas, una densidad de información que permitirá a los astrónomos estudiar la estructura y dinámica de nuestra galaxia con una precisión inédita. Asimismo, se captó la Gran Nube de Magallanes, situada a 4.600 años luz, y la Nebulosa de Orión, dos objetivos fundamentales para comprender los procesos de formación estelar.</p>
+
+    <p>La diversidad de los objetos observados en esta primera entrega demuestra la versatilidad del telescopio, que puede alternar entre grandes campos galácticos y regiones de nebulosas cercanas con igual calidad de resolución. Los científicos destacan que esta capacidad de observación amplia y rápida multiplicará las oportunidades de detectar fenómenos transitorios y objetos hasta ahora esquivos.</p>
+
+    <div class="data-box">
+      <h3>Datos clave de la misión Roman</h3>
+      <ul>
+        <li><strong>Lanzamiento:</strong> 30 de agosto de 2026</li>
+        <li><strong>Distancia:</strong> a más de 1,5 millones de kilómetros de la Tierra</li>
+        <li><strong>Nebulosa de Carina:</strong> 1.300 millones de píxeles y alrededor de 2,5 millones de estrellas</li>
+        <li><strong>Centro de la Vía Láctea:</strong> más de 10.000 millones de píxeles y alrededor de 300 millones de estrellas</li>
+        <li><strong>Gran Nube de Magallanes:</strong> captada a 4.600 años luz</li>
+        <li><strong>Campo de visión:</strong> al menos cien veces mayor que el del Hubble</li>
+        <li><strong>Velocidad:</strong> toma imágenes hasta mil veces más rápido que el Hubble</li>
+        <li><strong>Potencial:</strong> podría revelar más de 100.000 nuevos exoplanetas</li>
+      </ul>
+    </div>
+
+    <blockquote class="pull-quote">"Roman vio más del universo que cualquier cosa puesta en el espacio antes", afirmó el administrador de la NASA, Jared Isaacman.</blockquote>
+
+    <h2>Un campo de visión cien veces mayor que el del Hubble</h2>
+
+    <p>El administrador de la NASA, Jared Isaacman, afirmó que Roman vio más del universo que cualquier cosa puesta en el espacio antes. El campo de visión del nuevo telescopio es al menos cien veces mayor que el del Hubble y toma imágenes hasta mil veces más rápido, una combinación que transforma la manera en que se planifican y ejecutan las campañas de observación astronómica.</p>
+
+    <p>Esta superioridad instrumental no solo permite cubrir más cielo en menos tiempo, sino también estudiar fenómenos que cambian a lo largo del tiempo con una cadencia que antes resultaba impracticable. La comunidad científica espera que esta capacidad conduzca a hallazgos inesperados en prácticamente todas las áreas de la astrofísica, desde el sistema solar hasta las galaxias más remotas.</p>
+
+    <figure class="secondary">
+      <img src="imagen2.jpg" alt="Detalle de las estructuras de polvo y cúmulos estelares captados por el telescopio Roman">
+      <figcaption>Las imágenes del telescopio Roman revelan nubes de polvo y cúmulos estelares con un nivel de detalle sin precedentes.</figcaption>
+    </figure>
+
+    <h2>La búsqueda de exoplanetas y los misterios del universo</h2>
+
+    <p>La misión podría revelar más de 100.000 nuevos exoplanetas y ayudar a comprender la energía oscura y la materia oscura, que reúnen cerca del 95 % del universo. Estos dos componentes misteriosos, que no emiten ni reflejan luz detectable con los instrumentos actuales, determinan la expansión del cosmos y la estructura de las galaxias, por lo que su estudio constituye una de las prioridades científicas más apremiantes de la astronomía moderna.</p>
+
+    <p>El telescopio Roman observará el núcleo de la Vía Láctea cada 12 minutos durante 438 días para detectar planetas, agujeros negros y fenómenos que cambian con el tiempo. Esta campaña de monitoreo continuo y de largo aliento permitirá identificar variaciones de brillo asociadas al tránsito de exoplanetas, así como destellos producidos por agujeros negros y otros eventos transitorios que de otro modo pasarían inadvertidos.</p>
+
+    <p>Los astrónomos subrayan que la combinación de un campo de visión amplio con una cadencia de observación tan alta convierte a Roman en una herramienta única para el descubrimiento de mundos lejanos. La detección de más de 100.000 nuevos exoplanetas potenciales ampliaría de manera significativa el catálogo actual y proporcionaría una base estadística sólida para estudiar la diversidad de sistemas planetarios en la galaxia.</p>
+
+    <h2>Quince años de planificación y una nueva era para la astronomía</h2>
+
+    <p>Las imágenes publicadas son la culminación de más de 15 años de planificación y construcción, un esfuerzo que involucró a ingenieros, científicos y técnicos de múltiples instituciones. El lanzamiento del telescopio el 30 de agosto de 2026 marcó el inicio de una misión que, según las proyecciones de la agencia espacial, redefinirá durante la próxima década la comprensión humana del universo profundo.</p>
+
+    <p>Con su capacidad para capturar extensiones enormes del cielo en una sola exposición y su ritmo de observación sin precedentes, el telescopio Nancy Grace Roman se posiciona como el instrumento llamado a liderar la próxima generación de descubrimientos astronómicos. Las primeras imágenes, presentadas ante la comunidad científica en San Francisco, son solo el comienzo de una campaña que promete ampliar los límites del conocimiento humano sobre el cosmos.</p>
+
+  <!-- ul-monetizacion-v2 --><style id="ul-mon-v2">
 .ul-promo,.ul-relacionadas,.ul-afiliados,.ul-siguenos{font-family:Arial,Helvetica,sans-serif;margin:34px 0 0;padding:0}
 .ul-promo{border:1px solid #e1e4e8;border-left:5px solid #b3121b;border-radius:10px;padding:16px 18px;background:#fbfbfc}
 .ul-promo .ul-kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#b3121b;font-weight:bold;margin:0 0 10px}
@@ -92,6 +272,34 @@
 .ul-siguenos a{display:inline-block;background:#fff;color:#7d0c13;font-weight:bold;padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px}
 .ul-ad{margin:26px 0 0;text-align:center;min-height:0}
 @media(max-width:520px){.ul-relacionadas li img{width:86px;height:60px}}
-</style><aside class="ul-promo" aria-label="Contenido recomendado"><p class="ul-kicker">Más en UltimoLive</p><a class="ul-card" href="/pelis/"><strong>Películas y series gratis</strong><span>Miles de títulos, estrenos y clásicos en español. Sin registro.</span><em>Entrar al catálogo →</em></a><a class="ul-card" href="/"><strong>Lo último del día</strong><span>Titulares, resultados y transmisiones en vivo, actualizados a diario.</span><em>Ver portada →</em></a></aside><section class="ul-relacionadas" aria-label="Notas relacionadas"><h2>Sigue leyendo</h2><ul><li><a href="/posts/microsoft-alerta-ia-engana-humanos-habla-idioma-secreto-neuralese/"><img src="/posts/microsoft-alerta-ia-engana-humanos-habla-idioma-secreto-neuralese/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Microsoft alerta que la inteligencia artificial ya engaña a humanos y habla en un idioma secreto llamado «neu…</b><small>El presidente de Microsoft, Brad Smith, advirtió que los modelos más avanzados de IA pueden ocultar información, eludir…</small></span></a></li><li><a href="/posts/rescate-nueve-bisontes-europeos-atrapados-pantano-polonia/"><img src="/posts/rescate-nueve-bisontes-europeos-atrapados-pantano-polonia/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Rescatan a nueve bisontes europeos atrapados en un pantano en Polonia en una operación viral</b><small>Bomberos, policías, guardas forestales y conservacionistas trabajaron hora y media para sacar del barro a nueve bisonte…</small></span></a></li><li><a href="/posts/ataque-huti-dana-torre-kingdom-arabia-saudita-13-heridos/"><img src="/posts/ataque-huti-dana-torre-kingdom-arabia-saudita-13-heridos/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Un presunto ataque hutí daña la emblemática Torre Kingdom en Arabia Saudita y deja 13 heridos</b><small>La icónica torre de 99 pisos en Riad fue alcanzada por un proyectil en la madrugada del miércoles. Los hutíes de Yemen…</small></span></a></li></ul></section><section class="ul-siguenos"><p>Recibe las noticias del día antes que nadie.</p><a href="https://www.facebook.com/622950457559033" target="_blank" rel="noopener">Seguir en Facebook</a></section></main>
+</style><aside class="ul-promo" aria-label="Contenido recomendado"><p class="ul-kicker">Más en UltimoLive</p><a class="ul-card" href="/pelis/"><strong>Películas y series gratis</strong><span>Miles de títulos, estrenos y clásicos en español. Sin registro.</span><em>Entrar al catálogo →</em></a><a class="ul-card" href="/"><strong>Lo último del día</strong><span>Titulares, resultados y transmisiones en vivo, actualizados a diario.</span><em>Ver portada →</em></a></aside><section class="ul-relacionadas" aria-label="Notas relacionadas"><h2>Sigue leyendo</h2><ul><li><a href="/posts/microsoft-alerta-ia-engana-humanos-habla-idioma-secreto-neuralese/"><img src="/posts/microsoft-alerta-ia-engana-humanos-habla-idioma-secreto-neuralese/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Microsoft alerta que la inteligencia artificial ya engaña a humanos y habla en un idioma secreto llamado «neu…</b><small>El presidente de Microsoft, Brad Smith, advirtió que los modelos más avanzados de IA pueden ocultar información, eludir…</small></span></a></li><li><a href="/posts/rescate-nueve-bisontes-europeos-atrapados-pantano-polonia/"><img src="/posts/rescate-nueve-bisontes-europeos-atrapados-pantano-polonia/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Rescatan a nueve bisontes europeos atrapados en un pantano en Polonia en una operación viral</b><small>Bomberos, policías, guardas forestales y conservacionistas trabajaron hora y media para sacar del barro a nueve bisonte…</small></span></a></li><li><a href="/posts/ataque-huti-dana-torre-kingdom-arabia-saudita-13-heridos/"><img src="/posts/ataque-huti-dana-torre-kingdom-arabia-saudita-13-heridos/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Un presunto ataque hutí daña la emblemática Torre Kingdom en Arabia Saudita y deja 13 heridos</b><small>La icónica torre de 99 pisos en Riad fue alcanzada por un proyectil en la madrugada del miércoles. Los hutíes de Yemen…</small></span></a></li></ul></section><section class="ul-siguenos"><p>Recibe las noticias del día antes que nadie.</p><a href="https://www.facebook.com/622950457559033" target="_blank" rel="noopener">Seguir en Facebook</a></section></article>
+
+  <footer class="news-footer">
+    <div class="author">Por Redacción Ciencia</div>
+    <div>Fecha de publicación: 8 de diciembre de 2026</div>
+    <div class="source">Fuente: Infobae / NASA / The New York Times</div>
+  </footer>
+
+</div>
+<footer style="text-align:center;padding:20px 10px;font-size:0.85em;color:#777;border-top:1px solid #ddd;margin-top:30px"><p>Autor: ROSA EMILY | Fecha: 2026-12-12</p></footer>
+<div class="ultimolive-share">
+<style>
+.ultimolive-share{max-width:960px;margin:24px auto;padding:0 20px;font-family:Arial,Helvetica,sans-serif}
+.ultimolive-share .share-label{margin:0 0 10px;font-size:13px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.5px}
+.share-row{display:flex;flex-wrap:wrap;gap:8px}
+.share-row a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:24px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:opacity .15s}
+.share-row a:hover{opacity:.85}
+.share-wa{background:#25D366}.share-fb{background:#1877F2}.share-tw{background:#111}.share-tg{background:#0088cc}
+.back-portal{display:inline-block;margin-top:14px;font-size:13px;color:#00843d;text-decoration:none;font-weight:600}
+</style>
+<p class="share-label">Comparte este articulo</p>
+<div class="share-row">
+<a class="share-wa" href="https://wa.me/?text=El%20telescopio%20Roman%20de%20la%20NASA%20revela%20sus%20primeras%20im%C3%A1genes%20impresionantes%20del%20universo%20profundo%20https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Ftelescopio-roman-nasa-primeras-imagenes-impresionantes-universo%2F" target="_blank" rel="noopener">WhatsApp</a>
+<a class="share-fb" href="https://www.facebook.com/dialog/share?app_id=2290800501460325&display=popup&href=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Ftelescopio-roman-nasa-primeras-imagenes-impresionantes-universo%2F&redirect_uri=https%3A%2F%2Fwww.facebook.com%2F" target="_blank" rel="noopener">Facebook</a>
+<a class="share-tw" href="https://twitter.com/intent/tweet?text=El%20telescopio%20Roman%20de%20la%20NASA%20revela%20sus%20primeras%20im%C3%A1genes%20impresionantes%20del%20universo%20profundo&url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Ftelescopio-roman-nasa-primeras-imagenes-impresionantes-universo%2F" target="_blank" rel="noopener">X</a>
+<a class="share-tg" href="https://t.me/share/url?url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Ftelescopio-roman-nasa-primeras-imagenes-impresionantes-universo%2F&text=El%20telescopio%20Roman%20de%20la%20NASA%20revela%20sus%20primeras%20im%C3%A1genes%20impresionantes%20del%20universo%20profundo" target="_blank" rel="noopener">Telegram</a>
+</div>
+<a class="back-portal" href="https://automatico.pages.dev/">Volver al portal</a>
+</div>
 </body>
 </html>

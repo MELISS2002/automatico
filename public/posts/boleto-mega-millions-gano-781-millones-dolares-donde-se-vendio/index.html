@@ -3,72 +3,297 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Un boleto de Mega Millions ganó 781 millones de dólares en Estados Unidos: dónde se vendió y cómo cobrar el premio</title>
+<title>Mega Millions: un boleto ganó 781 millones de dólares en Illinois y aún no se reclama el premio</title>
 <style>
-    :root{--rojo:#c8102e;--rojo-oscuro:#8f0a20;--azul:#1a3d6d;--gris:#f4f5f7;--gris-texto:#4a4a4a;--borde:#e0e2e6;}
-    *{margin:0;padding:0;box-sizing:border-box;}
-    body{font-family:Georgia,'Times New Roman',serif;background:#ffffff;color:#222;line-height:1.7;font-size:17px;}
-    .contenedor{max-width:820px;margin:0 auto;padding:0 20px;}
-    header.noticia{border-bottom:4px solid var(--rojo);margin-bottom:0;}
-    .barra-superior{background:var(--azul);color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:8px 0;}
-    .envoltura-cuerpo{padding:28px 0 40px;}
-    .etiqueta-seccion{display:inline-block;background:var(--rojo);color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:5px 12px;margin-bottom:16px;}
-    h1.titular{font-size:2.1em;line-height:1.25;color:#111;margin-bottom:16px;font-weight:700;}
-    .sumario{font-size:1.12em;color:var(--gris-texto);font-style:italic;padding-bottom:18px;border-bottom:1px solid var(--borde);margin-bottom:22px;}
-    .meta-autor{font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#777;padding-bottom:18px;display:flex;flex-wrap:wrap;gap:14px;}
-    .meta-autor strong{color:#333;}
-    figure.imagen-principal{margin:0 0 26px;}
-    figure.imagen-principal img{width:100%;height:auto;display:block;border-radius:4px;}
-    figure.imagen-principal figcaption{font-family:Arial,Helvetica,sans-serif;font-size:12.5px;color:#777;padding-top:8px;border-bottom:1px solid var(--borde);padding-bottom:12px;}
-    .cuerpo p{margin-bottom:20px;text-align:justify;}
-    .cuerpo h2{font-family:Arial,Helvetica,sans-serif;font-size:1.35em;color:var(--azul);margin:34px 0 14px;padding-left:12px;border-left:5px solid var(--rojo);line-height:1.3;}
-    .cuerpo h3{font-family:Arial,Helvetica,sans-serif;font-size:1.1em;color:#333;margin:24px 0 10px;}
+  :root {
+    --azul: #123a6b;
+    --azul-claro: #1f5fa8;
+    --dorado: #c9a227;
+    --gris: #f4f6f9;
+    --texto: #1e2430;
+    --borde: #dde3ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--texto);
+    background: #ffffff;
+    line-height: 1.7;
+  }
+  header.noticia {
+    background: linear-gradient(135deg, var(--azul) 0%, var(--azul-claro) 100%);
+    color: #ffffff;
+    padding: 0 0 32px 0;
+  }
+  .contenedor {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  .etiqueta {
+    display: inline-block;
+    background: var(--dorado);
+    color: #1e2430;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 3px;
+    margin-top: 28px;
+  }
+  header.noticia h1 {
+    font-size: 2.2rem;
+    line-height: 1.25;
+    margin: 16px 0 10px 0;
+    font-weight: 700;
+  }
+  header.noticia .bajada {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.05rem;
+    color: #d7e3f4;
+    margin: 0 0 24px 0;
+  }
+  figure.destacada {
+    margin: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  }
+  figure.destacada img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    color: #d7e3f4;
+    background: rgba(0,0,0,0.25);
+    padding: 8px 12px;
+  }
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 36px 20px 10px 20px;
+  }
+  main p {
+    font-size: 1.08rem;
+    margin: 0 0 20px 0;
+  }
+  main h2 {
+    font-size: 1.5rem;
+    color: var(--azul);
+    border-left: 5px solid var(--dorado);
+    padding-left: 12px;
+    margin: 36px 0 16px 0;
+  }
+  .datos-clave {
+    background: var(--gris);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 22px 24px;
+    margin: 28px 0;
+  }
+  .datos-clave h3 {
+    margin: 0 0 14px 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--azul);
+  }
+  .datos-clave ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+  .datos-clave li {
+    margin-bottom: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.98rem;
+  }
+  .cifra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 28px 0;
+  }
+  .cifra .tarjeta {
+    flex: 1 1 200px;
+    background: var(--azul);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+  }
+  .cifra .tarjeta .numero {
+    display: block;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.9rem;
+    font-weight: bold;
+    color: var(--dorado);
+    line-height: 1.1;
+  }
+  .cifra .tarjeta .texto {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.85rem;
+    color: #d7e3f4;
+  }
+  .bolas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 28px 0;
+  }
+  .bola {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid var(--azul);
+    color: var(--azul);
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .bola.mega {
+    background: var(--dorado);
+    border-color: var(--dorado);
+    color: #1e2430;
+  }
+  blockquote {
+    margin: 28px 0;
+    padding: 16px 22px;
+    background: var(--gris);
+    border-left: 5px solid var(--dorado);
+    font-style: italic;
+    font-size: 1.05rem;
+  }
+  footer.articulo {
+    background: var(--azul);
+    color: #d7e3f4;
+    margin-top: 40px;
+    padding: 26px 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.9rem;
+  }
+  footer.articulo .contenedor {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  footer.articulo strong { color: #ffffff; }
+  @media (max-width: 600px) {
+    header.noticia h1 { font-size: 1.55rem; }
+    main p { font-size: 1rem; }
+    main h2 { font-size: 1.25rem; }
+    .cifra .tarjeta .numero { font-size: 1.5rem; }
+  }
 </style>
-
-<meta name="description" content="El sorteo del martes 8 de diciembre dejó una combinación acertada en Illinois y puso fin a una racha de extracciones sin un ganador del máximo nivel. El premio se puede cobrar en anualidades o en un pago único menor.">
-<link rel="canonical" href="https://automatico.pages.dev/posts/boleto-mega-millions-gano-781-millones-dolares-donde-se-vendio/">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="UltimoLive">
-<meta property="og:title" content="Un boleto de Mega Millions ganó 781 millones de dólares en Estados Unidos: dónde se vendió y cómo cobrar el premio">
-<meta property="og:description" content="El sorteo del martes 8 de diciembre dejó una combinación acertada en Illinois y puso fin a una racha de extracciones sin un ganador del máximo nivel. El premio se puede cobrar en anualidades o en un pago único menor.">
-<meta property="og:url" content="https://automatico.pages.dev/posts/boleto-mega-millions-gano-781-millones-dolares-donde-se-vendio/">
-<meta property="og:image" content="https://automatico.pages.dev/posts/boleto-mega-millions-gano-781-millones-dolares-donde-se-vendio/imagen1.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Un boleto de Mega Millions ganó 781 millones de dólares en Estados Unidos: dónde se vendió y cómo cobrar el premio">
-<meta name="twitter:description" content="El sorteo del martes 8 de diciembre dejó una combinación acertada en Illinois y puso fin a una racha de extracciones sin un ganador del máximo nivel. El premio se puede cobrar en anualidades o en un pago único menor.">
-<meta name="twitter:image" content="https://automatico.pages.dev/posts/boleto-mega-millions-gano-781-millones-dolares-donde-se-vendio/imagen1.jpg">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="UltimoLive">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Un boleto de Mega Millions ganó 781 millones de dólares en Estados Unidos: dónde se vendió y cómo cobrar el premio">
+    <meta property="og:description" content="El sorteo del martes 8 de diciembre dejó una combinación acertada en Illinois y puso fin a una racha de extracciones sin un ganador del máximo nivel. El premio se puede cobrar en anualidades o en un p">
+    <meta property="og:url" content="https://automatico.pages.dev/posts/boleto-mega-millions-gano-781-millones-dolares-donde-se-vendio/">
+    <meta property="og:image" content="https://automatico.pages.dev/posts/boleto-mega-millions-gano-781-millones-dolares-donde-se-vendio/imagen1.jpg">
+    <meta property="article:published_time" content="2026-12-10T12:00:00Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Un boleto de Mega Millions ganó 781 millones de dólares en Estados Unidos: dónde se vendió y cómo cobrar el premio">
+    <meta name="twitter:description" content="El sorteo del martes 8 de diciembre dejó una combinación acertada en Illinois y puso fin a una racha de extracciones sin un ganador del máximo nivel. El premio se puede cobrar en anualidades o en un p">
+    <meta name="twitter:image" content="https://automatico.pages.dev/posts/boleto-mega-millions-gano-781-millones-dolares-donde-se-vendio/imagen1.jpg">
+    <link rel="canonical" href="https://automatico.pages.dev/posts/boleto-mega-millions-gano-781-millones-dolares-donde-se-vendio/">
 <meta name="google-adsense-account" content="ca-pub-5634091835281348"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5634091835281348" crossorigin="anonymous"></script></head>
 <body>
+
 <header class="noticia">
-  <div class="barra-superior"><div class="contenedor">UltimoLive · Economía</div></div>
-</header>
-<main class="envoltura-cuerpo">
   <div class="contenedor">
-    <span class="etiqueta-seccion">Economía</span>
-    <h1 class="titular">Un boleto de Mega Millions ganó 781 millones de dólares en Estados Unidos: dónde se vendió y cómo cobrar el premio</h1>
-    <p class="sumario">El sorteo del martes 8 de diciembre dejó una combinación acertada en Illinois y puso fin a una racha de extracciones sin un ganador del máximo nivel. El premio se puede cobrar en anualidades o en un pago único menor.</p>
-    <div class="meta-autor"><span>Por <strong>ROSA EMILY</strong></span><span>10 de diciembre de 2026</span></div>
-    <figure class="imagen-principal">
-      <img src="/imgs_lote/boleto-mega-millions-gano-781-millones-dolares-donde-se-vendio/imagen1.jpg" alt="Un boleto de Mega Millions ganó 781 millones de dólares en Estados Unidos: dónde se vendió y cómo cobrar el premio" loading="eager">
-      <figcaption>Boleto ganador de Mega Millions vendido en Illinois (imagen referencial).</figcaption>
+    <span class="etiqueta">Estados Unidos</span>
+    <h1>Un boleto de Mega Millions ganó 781 millones de dólares en Illinois: dónde se vendió y cómo cobrar el premio</h1>
+    <p class="bajada">El sorteo del martes 8 de diciembre dejó una combinación acertada en Illinois y puso fin a una racha de extracciones sin un ganador del máximo nivel.</p>
+    <figure class="destacada">
+      <img src="imagen1.jpg" alt="Boleto de lotería Mega Millions y premio mayor de 781 millones de dólares">
+      <figcaption>El boleto ganador del premio mayor de Mega Millions se vendió en una tienda Casey's General Store de Wood River, Illinois.</figcaption>
     </figure>
-    <div class="cuerpo">
-        <h2>El ticket ganador se vendió en Illinois</h2>
-        <p>El sorteo de Mega Millions del martes 8 de diciembre dejó un nuevo ganador del premio mayor, después de una serie de extracciones sin boletos que acertaran la combinación completa. El resultado convirtió al estado de Illinois en el punto de venta del ticket ganador y cerró una racha que había inflado el pozo hasta cifras históricas.</p>
-        <p>La Lotería de Illinois confirmó que el boleto se vendió en <strong>Casey's General Store número 2215</strong>, ubicada en 331 East Edwardsville Road, en Wood River, dentro del condado de Madison. La ciudad forma parte del área metropolitana conocida como Metro East, en el suroeste de Illinois, cerca de San Luis (Misuri). Sin embargo, el lugar de compra no permite establecer dónde reside el ganador.</p>
-        <h2>La combinación ganadora y el monto del premio</h2>
-        <p>El ticket acertó los cinco números principales «<strong>29, 32, 42, 45 y 57</strong>» y la <strong>Mega Ball 15</strong>, correspondientes al sorteo del martes 8 de diciembre. Según el registro oficial de la entidad, un único boleto vendido en Illinois resultó ganador del premio mayor.</p>
-        <p>La cifra anunciada corresponde a un valor estimado de <strong>USD 781 millones</strong> bajo la modalidad de anualidades, distribuida durante varias décadas. Quien tenga el boleto también podrá elegir una suma única en efectivo, que es menor al monto anunciado pero se paga de inmediato.</p>
-        <figure class="imagen-principal">
-            <img src="/imgs_lote/boleto-mega-millions-gano-781-millones-dolares-donde-se-vendio/imagen2.jpg" alt="Un boleto de Mega Millions ganó 781 millones de dólares en Estados Unidos: dónde se vendió y cómo cobrar el premio - imagen 2" loading="lazy">
-            <figcaption>Los sorteos de Mega Millions se realizan dos veces por semana en Estados Unidos.</figcaption>
-        </figure>
-        <h2>Cómo reclamar y qué sigue</h2>
-        <p>Hasta el 9 de diciembre, las autoridades no habían identificado públicamente al titular ni anunciado que el premio hubiera sido reclamado. La entidad debe validar el boleto y completar el procedimiento correspondiente antes de entregar el dinero.</p>
-        <p>Mega Millions es una de las loterías más grandes de Estados Unidos y reparte premios en 45 estados, el Distrito de Columbia y las Islas Vírgenes. Los especialistas recomiendan a los ganadores firmar el reverso del boleto, resguardarlo en un lugar seguro y asesorarse con profesionales financieros y legales antes de presentarlo.</p>
-<p style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#666;margin-top:26px;">Fuente: <a href="https://www.infobae.com/estados-unidos/2026/12/09/un-boleto-de-mega-millions-gano-usd-781-millones-donde-se-vendio-y-como-reclamar-el-premio/" target="_blank" rel="nofollow noopener" style="color:#1a3d6d;">Infobae</a></p>
+  </div>
+</header>
+
+<main>
+  <p>El sorteo de Mega Millions correspondiente al martes 8 de diciembre dejó un nuevo ganador del premio mayor, después de una serie de extracciones en las que ningún boleto logró acertar la combinación completa. El ticket afortunado se vendió en el estado de Illinois, según la información difundida por las autoridades de la lotería y recogida por medios estadounidenses.</p>
+
+  <p>La cifra anunciada, de 781 millones de dólares, corresponde al valor de una modalidad de pago distribuida durante varias décadas. Quien tenga el boleto en su poder podrá elegir entre recibir el dinero mediante cuotas anuales o solicitar una suma única, aunque en ese caso el monto será menor. Se trata de una de las decisiones financieras más importantes que deberá tomar el titular del premio en las próximas semanas.</p>
+
+  <div class="cifra">
+    <div class="tarjeta">
+      <span class="numero">USD 781 millones</span>
+      <span class="texto">Premio mayor anunciado con opción de anualidades</span>
+    </div>
+    <div class="tarjeta">
+      <span class="numero">8 de diciembre</span>
+      <span class="texto">Fecha del sorteo que dejó al ganador</span>
+    </div>
+    <div class="tarjeta">
+      <span class="numero">Illinois</span>
+      <span class="texto">Estado donde se vendió el boleto ganador</span>
     </div>
   </div>
+
+  <h2>Dónde se vendió el boleto ganador</h2>
+  <p>La Lotería de Illinois confirmó que el boleto se vendió en la tienda Casey's General Store número 2215, ubicada en 331 East Edwardsville Road, en Wood River, condado de Madison. Este establecimiento se convierte así en el punto de venta del ticket que acertó la combinación completa del sorteo del martes.</p>
+
+  <p>Wood River se encuentra en el área metropolitana conocida como Metro East, en el suroeste de Illinois, cerca de San Luis, Misuri. Las autoridades han precisado que el lugar de compra no permite establecer dónde reside el ganador, ya que cualquier persona que haya pasado por la tienda pudo haber adquirido el boleto. Por el momento, no se ha divulgado información sobre la identidad del afortunado.</p>
+
+  <h2>La combinación ganadora</h2>
+  <p>El ticket acertó los cinco números principales y la Mega Ball. La combinación ganadora fue la siguiente:</p>
+
+  <div class="bolas">
+    <span class="bola">29</span>
+    <span class="bola">32</span>
+    <span class="bola">42</span>
+    <span class="bola">45</span>
+    <span class="bola">57</span>
+    <span class="bola mega">15</span>
+  </div>
+
+  <p>Un único boleto vendido en Illinois resultó ganador del premio mayor. De acuerdo con la información disponible, no se reportaron otros acertantes de la combinación completa en el sorteo del 8 de diciembre, lo que concentra el premio en un solo titular.</p>
+
+  <h2>El premio aún no ha sido reclamado</h2>
+  <p>Hasta el 9 de diciembre, las autoridades no habían identificado públicamente al titular del boleto ni habían anunciado que el premio hubiera sido reclamado. La entidad de lotería debe validar el boleto antes de entregar el premio, un procedimiento habitual en este tipo de sorteos de gran magnitud.</p>
+
+  <p>Ese proceso de validación incluye la verificación de la autenticidad del ticket, la comprobación de que fue adquirido en el punto de venta declarado y la revisión de los datos del reclamante. Solo después de completar esas etapas se procede a la entrega efectiva del dinero, ya sea en anualidades o en un pago único.</p>
+
+  <blockquote>El lugar de compra no permite establecer dónde reside el ganador. La Lotería de Illinois debe validar el boleto antes de entregar el premio.</blockquote>
+
+  <h2>Cómo cobrar el premio</h2>
+  <p>El titular del boleto ganador deberá seguir el procedimiento establecido por la Lotería de Illinois para reclamar premios de gran cuantía. En general, estos trámites requieren presentar el boleto original en buen estado, completar formularios de identificación y someterse a los procesos de verificación que disponga la entidad.</p>
+
+  <p>Una de las primeras decisiones que deberá tomar el ganador es la forma de pago. La opción de anualidades distribuye el monto total a lo largo de varias décadas, mientras que la suma única entrega una cantidad menor de inmediato. Cada alternativa tiene implicaciones fiscales y financieras distintas, por lo que los especialistas suelen recomendar asesorarse antes de optar por una u otra.</p>
+
+  <p>Asimismo, el ganador deberá evaluar si desea mantener su identidad en reserva, en la medida en que la legislación del estado lo permita, y considerar la planificación fiscal correspondiente al premio. En Estados Unidos, los premios de lotería están sujetos a impuestos federales y, según el estado, a cargas tributarias adicionales.</p>
+
+  <div class="datos-clave">
+    <h3>Datos clave del sorteo</h3>
+    <ul>
+      <li>El sorteo se realizó el martes 8 de diciembre.</li>
+      <li>El boleto ganador se vendió en Illinois, en Casey's General Store número 2215, en 331 East Edwardsville Road, Wood River, condado de Madison.</li>
+      <li>La combinación ganadora fue 29, 32, 42, 45 y 57, con la Mega Ball 15.</li>
+      <li>El premio mayor anunciado fue de USD 781 millones con opción de anualidades, o un pago en efectivo menor.</li>
+      <li>Hasta el 9 de diciembre no se había identificado públicamente al titular ni se había anunciado el reclamo del premio.</li>
+    </ul>
+  </div>
+
+  <h2>Qué es Mega Millions</h2>
+  <p>Mega Millions es una de las loterías más grandes de Estados Unidos. Sus sorteos se realizan en varios estados del país y sus premios mayores suelen alcanzar cifras millonarias cuando transcurren varias extracciones sin un ganador de la combinación completa. En esta ocasión, la racha sin acertantes del máximo nivel llegó a su fin con el boleto vendido en Wood River.</p>
+
+  <p>El premio de 781 millones de dólares se suma a la lista de jackpots históricos de esta lotería y coloca al estado de Illinois en el centro de la atención mediática. Sin embargo, hasta el momento no se conocen detalles sobre la persona que tiene en su poder el boleto ni sobre sus planes para cobrar el premio.</p>
+
+  <p>Las autoridades han reiterado que cualquier persona que crea tener el boleto ganador debe firmarlo en el reverso, guardarlo en un lugar seguro y comunicarse con la Lotería de Illinois para iniciar el proceso de validación. La confirmación oficial del reclamo será el paso decisivo para que el premio pase de ser una cifra anunciada a un desembolso efectivo.</p>
 <!-- ul-monetizacion-v2 --><style id="ul-mon-v2">
 .ul-promo,.ul-relacionadas,.ul-afiliados,.ul-siguenos{font-family:Arial,Helvetica,sans-serif;margin:34px 0 0;padding:0}
 .ul-promo{border:1px solid #e1e4e8;border-left:5px solid #b3121b;border-radius:10px;padding:16px 18px;background:#fbfbfc}
@@ -93,5 +318,33 @@
 .ul-ad{margin:26px 0 0;text-align:center;min-height:0}
 @media(max-width:520px){.ul-relacionadas li img{width:86px;height:60px}}
 </style><aside class="ul-promo" aria-label="Contenido recomendado"><p class="ul-kicker">Más en UltimoLive</p><a class="ul-card" href="/pelis/"><strong>Películas y series gratis</strong><span>Miles de títulos, estrenos y clásicos en español. Sin registro.</span><em>Entrar al catálogo →</em></a><a class="ul-card" href="/"><strong>Lo último del día</strong><span>Titulares, resultados y transmisiones en vivo, actualizados a diario.</span><em>Ver portada →</em></a></aside><section class="ul-relacionadas" aria-label="Notas relacionadas"><h2>Sigue leyendo</h2><ul><li><a href="/posts/precio-del-dolar-del-miercoles-9-de-diciembre-compra-y-venta-del-dia/"><img src="/posts/precio-del-dolar-del-miercoles-9-de-diciembre-compra-y-venta-del-dia/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Precio del dólar del miércoles 9 de diciembre: compra y venta del día</b><small>El tipo de cambio del dólar en Perú registra su cotización de compra y venta este miércoles 9 de diciembre, según la in…</small></span></a></li><li><a href="/posts/mincetur-destina-mas-s-78-millones-para-impulsa-81-negocios-turisticos-de-17/"><img src="/posts/mincetur-destina-mas-s-78-millones-para-impulsa-81-negocios-turisticos-de-17/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Mincetur destina más de S/ 7.8 millones a 81 negocios turísticos de 17 regiones del país</b><small>El Ministerio de Comercio Exterior y Turismo (Mincetur) anunció a los ganadores del programa Turismo Emprende, quienes…</small></span></a></li><li><a href="/posts/velarde-cuestiona-noveno-retiro-de-afp-que-efectos-dejaron-los-ocho-anteriores/"><img src="/posts/velarde-cuestiona-noveno-retiro-de-afp-que-efectos-dejaron-los-ocho-anteriores/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Velarde cuestiona un noveno retiro de AFP y advierte que los ocho anteriores ya vaciaron la mayoría de cuentas</b><small>El presidente del BCRP, Julio Velarde, sostuvo ante la Comisión de Economía del Senado que un nuevo retiro de fondos de…</small></span></a></li></ul></section><section class="ul-siguenos"><p>Recibe las noticias del día antes que nadie.</p><a href="https://www.facebook.com/622950457559033" target="_blank" rel="noopener">Seguir en Facebook</a></section></main>
+
+<footer class="articulo">
+  <div class="contenedor">
+    <span><strong>Autor:</strong> Redacción Internacional</span>
+    <span><strong>Fecha:</strong> 9 de diciembre de 2026</span>
+  </div>
+</footer>
+
+<footer style="text-align:center;padding:20px 10px;font-size:0.85em;color:#777;border-top:1px solid #ddd;margin-top:30px"><p>Autor: ROSA EMILY | Fecha: 2026-12-12</p></footer>
+<div class="ultimolive-share">
+<style>
+.ultimolive-share{max-width:960px;margin:24px auto;padding:0 20px;font-family:Arial,Helvetica,sans-serif}
+.ultimolive-share .share-label{margin:0 0 10px;font-size:13px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.5px}
+.share-row{display:flex;flex-wrap:wrap;gap:8px}
+.share-row a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:24px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:opacity .15s}
+.share-row a:hover{opacity:.85}
+.share-wa{background:#25D366}.share-fb{background:#1877F2}.share-tw{background:#111}.share-tg{background:#0088cc}
+.back-portal{display:inline-block;margin-top:14px;font-size:13px;color:#00843d;text-decoration:none;font-weight:600}
+</style>
+<p class="share-label">Comparte este articulo</p>
+<div class="share-row">
+<a class="share-wa" href="https://wa.me/?text=Un%20boleto%20de%20Mega%20Millions%20gan%C3%B3%20781%20millones%20de%20d%C3%B3lares%20en%20Estados%20Unidos%3A%20d%C3%B3nde%20se%20vendi%C3%B3%20y%20c%C3%B3mo%20cobrar%20el%20premio%20https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fboleto-mega-millions-gano-781-millones-dolares-donde-se-vendio%2F" target="_blank" rel="noopener">WhatsApp</a>
+<a class="share-fb" href="https://www.facebook.com/dialog/share?app_id=2290800501460325&display=popup&href=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fboleto-mega-millions-gano-781-millones-dolares-donde-se-vendio%2F&redirect_uri=https%3A%2F%2Fwww.facebook.com%2F" target="_blank" rel="noopener">Facebook</a>
+<a class="share-tw" href="https://twitter.com/intent/tweet?text=Un%20boleto%20de%20Mega%20Millions%20gan%C3%B3%20781%20millones%20de%20d%C3%B3lares%20en%20Estados%20Unidos%3A%20d%C3%B3nde%20se%20vendi%C3%B3%20y%20c%C3%B3mo%20cobrar%20el%20premio&url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fboleto-mega-millions-gano-781-millones-dolares-donde-se-vendio%2F" target="_blank" rel="noopener">X</a>
+<a class="share-tg" href="https://t.me/share/url?url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fboleto-mega-millions-gano-781-millones-dolares-donde-se-vendio%2F&text=Un%20boleto%20de%20Mega%20Millions%20gan%C3%B3%20781%20millones%20de%20d%C3%B3lares%20en%20Estados%20Unidos%3A%20d%C3%B3nde%20se%20vendi%C3%B3%20y%20c%C3%B3mo%20cobrar%20el%20premio" target="_blank" rel="noopener">Telegram</a>
+</div>
+<a class="back-portal" href="https://automatico.pages.dev/">Volver al portal</a>
+</div>
 </body>
 </html>
