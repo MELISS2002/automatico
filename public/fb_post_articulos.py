@@ -1,18 +1,12 @@
-"""
-Publicador de artículos a Facebook (Página de UltimoLive)
-=========================================================
-Lee los artículos nuevos de public/posts/{home,salud,gana}.json y los publica
-en la Página de Facebook mediante Graph API.
+﻿"""
+Publicador de artículos a Facebook (Página UltimoLive / VitalNatur)
+Lee public/posts/{home,salud,gana}.json y publica enlaces en la Página.
 
-Requisitos:
-  - Un token de acceso de Página con permiso pages_manage_posts en:
-      C:/Users/dza/AppData/Local/Cline/fb_token.txt
-  - El artículo ya desplegado en Cloudflare Pages (el enlace debe estar online).
-
-Reusa las mismas credenciales que los scripts existentes
-(C:/Users/dza/AppData/Local/Cline/fb_post_all.py / fb_post_2026.py).
-
-No se requieren librerías externas nuevas (usa solo la librería estándar).
+- Token: C:/Users/dza/AppData/Local/Cline/fb_token.txt (Page token, pages_manage_posts)
+- Publica como FOTO (imagen real del artículo) con el enlace en el caption,
+  para que la imagen SIEMPRE sea la del artículo (no una genérica cacheada).
+  Si la foto falla, cae a link-post.
+- Dedup: C:/Users/dza/AppData/Local/Cline/fb_articulos_posted.txt
 """
 
 import argparse
@@ -24,29 +18,34 @@ import urllib.request
 import urllib.parse
 import urllib.error
 
-# Ruta del repo (ajustada automáticamente a la ubicación de este archivo)
-REPO_PATH = os.path.dirname(os.path.abspath(__file__))          # .../automatico-main/public
+REPO_PATH = os.path.dirname(os.path.abspath(__file__))
 POSTS_DIR = os.path.join(REPO_PATH, "posts")
-
 JSON_FILES = {
     "salud": os.path.join(POSTS_DIR, "salud.json"),
     "home": os.path.join(POSTS_DIR, "home.json"),
     "gana": os.path.join(POSTS_DIR, "gana.json"),
 }
 
-# Credenciales Facebook (mismas que los scripts fb_post_*.py existentes)
-FB_TOKEN_FILE = r"C:\Users\dza\AppData\Local\Cline\fb_token.txt"
+FB_TOKEN_FILE = r"C:/Users/dza/AppData/Local/Cline/fb_token.txt"
 PAGE_ID = "622950457559033"
 GRAPH_VERSION = "v19.0"
 BASE_URL = "https://automatico.pages.dev"
 
-# Control de duplicados y logs (fuera del repo para no commitear tokens/estado)
-DONE_FILE = r"C:\Users\dza\AppData\Local\Cline\fb_articulos_posted.txt"
+DONE_FILE = r"C:/Users/dza/AppData/Local/Cline/fb_articulos_posted.txt"
 LOG_FILE = r"C:\Users\dza\AppData\Local\Cline\fb_articulos_post_log.txt"
 
-DELAY_SEGUNDOS = 2          # pausa entre publicaciones (respeta rate-limit de Facebook)
+DELAY_SEGUNDOS = 2
 REINTENTOS = 2
 TIMEOUT = 30
+
+# CTAs variados para no sonar robótico/repetido
+CTAS = [
+    "Lee la nota completa aquí:",
+    "Mira todos los detalles aquí:",
+    "Conoce la historia completa aquí:",
+    "Entérate de todo aquí:",
+    "Sigue leyendo aquí:",
+]
 
 
 def _log(mensaje):
@@ -71,43 +70,77 @@ def _marcar_publicado(url):
         f.write(url + "\n")
 
 
-def postear_articulo(entrada, categoria, programar=None):
-    """
-    Publica un artículo en la Página de Facebook.
+def _resolver_imagen(entrada):
+    """Devuelve URL absoluta de la imagen del artículo (la real), o None."""
+    slug = entrada.get("slug", "")
+    thumb = (entrada.get("thumbnail") or "").strip()
+    # 1) thumbnail absoluto http(s)
+    if thumb.startswith("http://") or thumb.startswith("https://"):
+        return thumb
+    # 2) thumbnail relativo (ej. imagen1.jpg) dentro del post
+    if thumb and not thumb.startswith("/"):
+        return f"{BASE_URL}/posts/{slug}/{thumb.lstrip('./')}"
+    if thumb.startswith("/"):
+        return f"{BASE_URL}{thumb}"
+    # 3) fallback convencional
+    return f"{BASE_URL}/posts/{slug}/imagen1.jpg"
 
-    entrada: dict con slug, title, excerpt, thumbnail, htmlPath, author, date.
-    categoria: 'home' | 'salud' | 'gana'.
 
-    Devuelve True si se publicó (o ya estaba publicado), False si falló.
-    """
+def _build_mensaje(entrada, categoria, idx=0):
+    slug = entrada.get("slug", "")
+    title = (entrada.get("title") or slug).strip()
+    excerpt = (entrada.get("excerpt") or "").strip()
+    # limpiar basura típica
+    for bad in ["Redacción:", "Redaccion:", "Fuente:"]:
+        if excerpt.lower().startswith(bad.lower()):
+            excerpt = excerpt[len(bad):].strip(" -:\n")
+    if len(excerpt) > 320:
+        excerpt = excerpt[:317].rstrip() + "..."
+    url_share = f"{BASE_URL}/posts/{slug}/?utm_source=facebook&utm_medium=social&utm_campaign=diario"
+    hashtags = {
+        "home": "#Noticias #Actualidad #UltimoLive",
+        "salud": "#Salud #Bienestar #UltimoLive",
+        "gana": "#Economia #Finanzas #UltimoLive",
+    }.get(categoria, "#Noticias #UltimoLive")
+    cta = CTAS[idx % len(CTAS)]
+    if excerpt:
+        mensaje = f"{title}\n\n{excerpt}\n\n👉 {cta}\n{url_share}\n\n{hashtags}"
+    else:
+        mensaje = f"{title}\n\n👉 {cta}\n{url_share}\n\n{hashtags}"
+    return mensaje, url_share
+
+
+def _post_json(endpoint, campos):
+    cuerpo = urllib.parse.urlencode(campos).encode()
+    req = urllib.request.Request(endpoint, data=cuerpo, method="POST")
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        return r.read().decode()
+
+
+def postear_articulo(entrada, categoria, programar=None, idx=0):
     token = _cargar_token()
     slug = entrada.get("slug", "")
-    title = entrada.get("title", "") or slug
-    excerpt = (entrada.get("excerpt") or "").strip()
+    title = (entrada.get("title") or slug).strip()
     url = f"{BASE_URL}/posts/{slug}/"
-    url_share = url + "?utm_source=facebook&utm_medium=social&utm_campaign=diario"
-
     if _ya_publicado(url):
-        print(f"⏭️  Ya publicado en Facebook: {url}")
+        print(f"[skip] Ya publicado: {url}")
         return True
 
-    # Texto del post: resumen + titular + enlace + CTA + hashtags de categoria.
-    # El CTA y los hashtags buscan trafico real (comentarios/ compartidos), no bots.
-    if len(excerpt) > 260:
-        excerpt = excerpt[:257].rstrip() + "…"
-    hashtags = {
-        "home": "#NoticiasDelPeru #UltimoLive",
-        "salud": "#Salud #UltimoLive",
-        "gana": "#Economia #UltimoLive",
-    }.get(categoria, "#NoticiasDelPeru #UltimoLive")
-    if excerpt:
-        mensaje = f"{title}:\n{excerpt}\n\n{url_share}\n\nLee la nota completa y compartela. {hashtags}"
-    else:
-        mensaje = f"{title}:\n{url_share}\n\nSiguenos para mas noticias del Peru.\n{hashtags}"
+    mensaje, url_share = _build_mensaje(entrada, categoria, idx)
+    imagen = _resolver_imagen(entrada)
 
-    # programar = timestamp unix para publicacion diferida (Facebook scheduler).
-    # Publicar 5 notas seguidas baja el alcance; espaciarlas mejora el reparto.
-    def _enviar(programar_ts=None):
+    def _enviar_photo(programar_ts=None):
+        campos = {
+            "url": imagen,
+            "caption": mensaje,
+            "access_token": token,
+        }
+        if programar_ts:
+            campos["published"] = "false"
+            campos["scheduled_publish_time"] = str(int(programar_ts))
+        return _post_json(f"https://graph.facebook.com/{GRAPH_VERSION}/{PAGE_ID}/photos", campos)
+
+    def _enviar_link(programar_ts=None):
         campos = {
             "message": mensaje,
             "link": url_share,
@@ -116,51 +149,65 @@ def postear_articulo(entrada, categoria, programar=None):
         if programar_ts:
             campos["published"] = "false"
             campos["scheduled_publish_time"] = str(int(programar_ts))
-        cuerpo = urllib.parse.urlencode(campos).encode()
-        req = urllib.request.Request(
-            f"https://graph.facebook.com/{GRAPH_VERSION}/{PAGE_ID}/feed",
-            data=cuerpo, method="POST",
-        )
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-            r.read().decode()
+        return _post_json(f"https://graph.facebook.com/{GRAPH_VERSION}/{PAGE_ID}/feed", campos)
 
     ultimo_error = None
     for intento in range(1, REINTENTOS + 1):
         try:
             try:
-                _enviar(programar)
+                if imagen:
+                    _enviar_photo(programar)
+                else:
+                    _enviar_link(programar)
             except urllib.error.HTTPError as e:
-                # Si la pagina no permite programar, publicar ya mismo (no perder la nota).
+                cuerpo = e.read().decode(errors="replace")
+                # si programacion falla, publicar ya
                 if programar:
-                    cuerpo = e.read().decode(errors="replace")
-                    print(f"⚠️  Programacion rechazada ({e.code}); publicando de inmediato. {cuerpo[:120]}")
-                    _enviar(None)
+                    print(f"[warn] Programacion rechazada ({e.code}); publicando ya. {cuerpo[:120]}")
+                    try:
+                        if imagen:
+                            _enviar_photo(None)
+                        else:
+                            _enviar_link(None)
+                    except Exception:
+                        raise
+                # si foto falla, fallback a link
+                elif imagen:
+                    print(f"[warn] Foto fallo ({e.code}); intento como link. {cuerpo[:120]}")
+                    _enviar_link(programar)
                 else:
                     raise
             _marcar_publicado(url)
             _log(f"OK {url}" + (f" (programado {programar})" if programar else ""))
-            print(f"✅ Publicado en Facebook: {title}" + (" (programado)" if programar else ""))
+            print(f"[ok] Publicado en Facebook: {title}" + (" (programado)" if programar else ""))
             return True
         except urllib.error.HTTPError as e:
             cuerpo = e.read().decode(errors="replace")
             ultimo_error = f"HTTP {e.code}: {cuerpo[:200]}"
-            print(f"⚠️  Intento {intento} falló ({url}): {ultimo_error}")
+            print(f"[err] Intento {intento} ({url}): {ultimo_error}")
+            # rate limit / permisos / spam -> no martillar
             if e.code in (400, 403):
+                # 368 rate limit: parar arriba
+                if "368" in cuerpo or "1390008" in cuerpo:
+                    _log(f"FAIL-RATELIMIT {url} :: {ultimo_error}")
+                    print("[stop] Rate limit Facebook (368). Frenando lote.")
+                    raise SystemExit(2)
                 _log(f"FAIL-NORETRY {url} :: {ultimo_error}")
                 break
             time.sleep(8)
+        except SystemExit:
+            raise
         except Exception as e:
             ultimo_error = str(e)
-            print(f"⚠️  Intento {intento} falló ({url}): {ultimo_error}")
+            print(f"[err] Intento {intento} ({url}): {ultimo_error}")
             time.sleep(8)
 
     _log(f"FAIL {url} :: {ultimo_error}")
-    print(f"❌ No se pudo publicar en Facebook: {title}")
+    print(f"[fail] No se pudo publicar: {title}")
     return False
 
 
 def cargar_entradas():
-    """Lee todas las entradas de los JSON de categorías."""
     entradas = []
     for categoria, path in JSON_FILES.items():
         if not os.path.isfile(path):
@@ -169,7 +216,7 @@ def cargar_entradas():
             with open(path, encoding="utf-8") as f:
                 datos = json.load(f)
         except Exception as e:
-            print(f"⚠️  No se pudo leer {path}: {e}")
+            print(f"[warn] No se pudo leer {path}: {e}")
             continue
         for item in datos:
             item = dict(item)
@@ -179,12 +226,7 @@ def cargar_entradas():
 
 
 def publicar_pendientes(solo_hoy=True, slugs=None, limite=None, dry_run=False, programar_horas=0):
-    """Publica en Facebook los artículos pendientes del dia (por defecto solo HOY).
-
-    Antes publicaba TODOS los articulos de los JSON (140+) de una: eso
-    saturaba el muro yFacebook. Ahora el default es el lote del dia.
-    """
-    _cargar_token()  # valida que exista el token antes de listar nada
+    _cargar_token()
     todas = cargar_entradas()
     hoy = datetime.date.today().isoformat()
     entradas = todas
@@ -195,60 +237,58 @@ def publicar_pendientes(solo_hoy=True, slugs=None, limite=None, dry_run=False, p
     elif solo_hoy:
         entradas = [e for e in todas if str(e.get("date", "")).startswith(hoy)]
         if not entradas:
-            # Si aun no hay lote de hoy, usar el ultimo lote publicado para no
-            # dejar las notas del dia anterior sin difundir.
             fechas = sorted({str(e.get("date", ""))[:10] for e in todas if e.get("date")})
             if fechas:
                 ultima = fechas[-1]
                 entradas = [e for e in todas if str(e.get("date", "")).startswith(ultima)]
-                print(f"ℹ️  Sin notas de hoy ({hoy}); difundiendo el último lote ({ultima}).")
+                print(f"[info] Sin notas de hoy ({hoy}); difundiendo el último lote ({ultima}).")
     if limite:
         entradas = entradas[:limite]
 
-    print(f"📋 {len(entradas)} artículo(s) a publicar "
-          f"({hoy}, slugs={slugs or 'todos del dia'}, dry_run={dry_run}).")
+    print(f"Artículos a publicar: {len(entradas)} ({hoy}, slugs={slugs or 'lote del dia'}, dry_run={dry_run}).")
     publicados = fallidos = ya_estaban = 0
     base_prog = datetime.datetime.now() + datetime.timedelta(minutes=45)
-    for entrada in entradas:
+    for i, entrada in enumerate(entradas):
         url = f"{BASE_URL}/posts/{entrada.get('slug', '')}/"
         if _ya_publicado(url):
             ya_estaban += 1
-            print(f"⏭️  Ya publicado: {url}")
+            print(f"[skip] Ya publicado: {url}")
             continue
         programar_ts = None
         if programar_horas:
             programar_ts = (base_prog + datetime.timedelta(hours=programar_horas * publicados)).timestamp()
         if dry_run:
+            msg, _ = _build_mensaje(entrada, entrada.get("_categoria", "home"), i)
+            img = _resolver_imagen(entrada)
             extra = ""
             if programar_ts:
                 extra = " [programado " + datetime.datetime.fromtimestamp(programar_ts).strftime("%H:%M") + "]"
-            print(f"🧪 DRY-RUN: {entrada.get('title', '')} -> {url}{extra}")
+            print(f"[dry-run]{extra} {entrada.get('title','')} -> {url}")
+            print(f"          img: {img}")
+            print(f"          msg: {msg[:140].replace(chr(10),' ')}...")
             continue
-        if postear_articulo(entrada, entrada.get("_categoria", "home"), programar=programar_ts):
+        if postear_articulo(entrada, entrada.get("_categoria", "home"), programar=programar_ts, idx=i):
             publicados += 1
         else:
             fallidos += 1
         if DELAY_SEGUNDOS > 0:
             time.sleep(DELAY_SEGUNDOS)
-    print(f"\n📊 RESUMEN FB: publicados={publicados} fallidos={fallidos} "
-          f"ya_estaban={ya_estaban} total={len(entradas)}")
-    _log(f"RESUMEN: publicados={publicados} fallidos={fallidos} "
-         f"ya_estaban={ya_estaban} total={len(entradas)}")
+    print(f"\nRESUMEN FB: publicados={publicados} fallidos={fallidos} ya_estaban={ya_estaban} total={len(entradas)}")
+    _log(f"RESUMEN: publicados={publicados} fallidos={fallidos} ya_estaban={ya_estaban} total={len(entradas)}")
     return fallidos == 0
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Publica articulos del blog en Facebook (Pagina UltimoLive/VitalNatur)")
     ap.add_argument("--today", action="store_true", help="solo articulos de hoy (default)")
-    ap.add_argument("--all", action="store_true", help="todos los articulos pendientes de los JSON")
+    ap.add_argument("--all", action="store_true", help="todos los articulos pendientes")
     ap.add_argument("--slugs", help="slugs especificos separados por coma")
     ap.add_argument("--limit", type=int, help="maximo de articulos a procesar")
     ap.add_argument("--dry-run", action="store_true", help="no publica, solo lista")
-    ap.add_argument("--programar-horas", type=float, default=0,
-                    help="espacia las publicaciones N horas (Facebook scheduler); 0 = inmediato")
+    ap.add_argument("--programar-horas", type=float, default=0, help="espacia N horas (Facebook scheduler); 0=inmediato")
     args = ap.parse_args()
 
-    print("🤖 PUBLICADOR DE ARTÍCULOS EN FACEBOOK")
+    print("PUBLICADOR DE ARTÍCULOS EN FACEBOOK")
     print("=" * 50)
     ok = publicar_pendientes(
         solo_hoy=not args.all,
@@ -258,3 +298,4 @@ if __name__ == "__main__":
         programar_horas=args.programar_horas,
     )
     raise SystemExit(0 if ok else 1)
+
