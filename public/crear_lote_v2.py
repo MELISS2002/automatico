@@ -193,6 +193,10 @@ def guardar(respuesta, art):
     html = re.sub(r"https?://image\.pollinations\.ai/[^\"')\s]+", "imagen1.jpg", html)
     html = re.sub(r"https?://[^\"')\s]+\.(?:jpg|jpeg|png|webp)[^\"')\s]*", "imagen1.jpg", html)
 
+    # normalizar link "Volver al portal/inicio" -> /inicio
+    html = re.sub(r'(<a[^>]*class="back-portal"[^>]*href=")https?://(?:automatico|ultimolive)\.pages\.dev/?("[^>]*>)', r'\1https://automatico.pages.dev/inicio\2', html, flags=re.I)
+    html = re.sub(r'(<a[^>]*href=")https?://(?:automatico|ultimolive)\.pages\.dev/?("[^>]*class="back-portal"[^>]*>)', r'\1https://automatico.pages.dev/inicio\2', html, flags=re.I)
+
     if not html.strip().startswith("<!DOCTYPE html>") and not html.strip().startswith("<html"):
         html = f"<!DOCTYPE html>\n<html lang=\"es\">\n<head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>{title}</title></head>\n<body>\n{html}\n</body>\n</html>"
 

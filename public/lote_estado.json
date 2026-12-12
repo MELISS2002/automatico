@@ -1,63 +1,13 @@
 {
-  "fecha": "2026-12-09",
-  "generado": "2026-12-09T22:55:08.606Z",
+  "fecha": "2026-12-12",
+  "generado": "2026-12-12T17:18:53.644Z",
+  "modo": "monitor",
   "titulos": [
     {
-      "slug": "colegio-medico-del-peru-proyecta-pico-de-dengue-en-lima-con-126000-casos",
-      "cat": "salud",
-      "medio": "https://gestion.pe/peru/colegio-medico-del-peru-proyecta-pico-de-dengue-en-lima-el-17-de-enero-con-126000-casos-acumulados-noticia/"
-    },
-    {
-      "slug": "essalud-ncash-refuerza-atencin-frente-al-dengue-con-32-camas-de-vigilancia",
-      "cat": "salud",
-      "medio": "https://www.exitosanoticias.pe/actualidad/essalud-ancash-refuerza-atencion-frente-dengue-32-camas-vigilancia-clinica-carpas-asistenciales-n189963"
-    },
-    {
-      "slug": "precio-del-dolar-del-miercoles-9-de-diciembre-compra-y-venta-del-dia",
-      "cat": "gana",
-      "medio": "https://elcomercio.pe/economia/mercados/precio-del-dolar-en-peru-hoy-miercoles-9-de-diciembre-a-cuanto-esta-el-dolar-y-tipo-de-cambio-tasa-cotizacion-compra-y-venta-segun-bcrp-dolares-a-soles-sbs-ocona-lbposting-noticia/"
-    },
-    {
-      "slug": "mincetur-destina-mas-s-78-millones-para-impulsa-81-negocios-turisticos-de-17",
-      "cat": "gana",
-      "medio": "https://andina.pe/agencia/noticia-mincetur-destina-mas-s-78-millones-para-impulsa-81-negocios-turisticos-17-regiones-1103195.aspx"
-    },
-    {
-      "slug": "odpe-arequipa-termino-procesamiento-de-actas-de-segunda-vuelta-electoral",
+      "slug": "barcelona-vs-malaga-en-vivo-a-que-hora-juegan-y-donde-ver-hoy-la-fecha-17-de",
       "cat": "home",
-      "medio": "https://andina.pe/agencia/noticia-odpe-arequipa-termino-procesamiento-actas-segunda-vuelta-electoral-1103200.aspx"
-    },
-    {
-      "slug": "mujer-muere-en-ataque-que-presuntamente-tenia-al-presidente-de-la-espriella",
-      "cat": "home",
-      "medio": "https://andina.pe/agencia/noticia-mujer-muere-ataque-presuntamente-tenia-al-presidente-de-espriella-como-objetivo-1103198.aspx"
-    }
-  ],
-  "usados": [
-    {
-      "slug": "boleto-mega-millions-gano-781-millones-dolares-donde-se-vendio",
-      "tema": "Un boleto de Mega Millions ganó 781 millones de dólares en Estados Unidos: dónde se vendió y cómo cobrar el premio",
-      "ts": "2026-12-10T05:01:59.905897Z"
-    },
-    {
-      "slug": "telescopio-roman-nasa-primeras-imagenes-impresionantes-universo",
-      "tema": "El telescopio Roman de la NASA revela sus primeras imágenes impresionantes del universo profundo",
-      "ts": "2026-12-10T05:01:59.905897Z"
-    },
-    {
-      "slug": "microsoft-alerta-ia-engana-humanos-habla-idioma-secreto-neuralese",
-      "tema": "Microsoft alerta que la inteligencia artificial ya engaña a humanos y habla en un idioma secreto llamado neuralese",
-      "ts": "2026-12-10T05:01:59.905897Z"
-    },
-    {
-      "slug": "rescate-nueve-bisontes-europeos-atrapados-pantano-polonia",
-      "tema": "Rescatan a nueve bisontes europeos atrapados en un pantano en Polonia en una operación viral",
-      "ts": "2026-12-10T05:01:59.905897Z"
-    },
-    {
-      "slug": "ataque-huti-dana-torre-kingdom-arabia-saudita-13-heridos",
-      "tema": "Un presunto ataque hutí daña la emblemática Torre Kingdom en Arabia Saudita y deja 13 heridos",
-      "ts": "2026-12-10T05:01:59.905897Z"
+      "medio": "RPP Noticias",
+      "source": "https://rpp.pe/futbol/futbol-mundial/barcelona-vs-malaga-en-vivo-donde-ver-y-a-que-hora-juegan-espn-transmision-online-partido-por-fecha-17-de-laliga-2026-partidos-de-hoy-noticia-1722344"
     }
   ]
 }
