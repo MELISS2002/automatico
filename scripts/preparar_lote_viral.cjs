@@ -323,6 +323,10 @@ async function main() {
 
   if (lote.length < 2) { console.error(`\nFATAL: solo ${lote.length} notas validas. No se escribe lote.`); process.exit(1); }
   if (DRY) { console.log('\nDRY-RUN: no se escribe'); console.log(JSON.stringify(lote.map(l=>({cat:l.cat,pilar:l.pilar,slug:l.slug,imgs:l.imgs.length,medio:l.medio})),null,2)); return; }
+  // backup del lote anterior (evita perder lote diario si se solapan)
+  if (fs.existsSync(LOTE)) {
+    try { fs.copyFileSync(LOTE, path.join(PUBLIC, 'lote_diario_backup.json')); } catch {}
+  }
   fs.writeFileSync(LOTE, JSON.stringify(lote, null, 2), 'utf8');
   fs.writeFileSync(ESTADO, JSON.stringify({ fecha: new Date().toISOString().slice(0,10), generado: new Date().toISOString(), modo: 'viral', pilar: PILAR, titulos: lote.map(l=>({slug:l.slug,cat:l.cat,pilar:l.pilar,medio:l.medio,source:l.source_url})) }, null, 2), 'utf8');
   console.log(`\nLote escrito: ${LOTE} (${lote.length} notas).`);
