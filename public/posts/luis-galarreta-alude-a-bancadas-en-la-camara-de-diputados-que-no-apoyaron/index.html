@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luis Galarreta elogia a sectores de izquierda en la Cámara de Diputados tras rechazo de censura contra el canciller Carlos Espá</title>
+    <style>
+        :root {
+            --primary-color: #1a252f;
+            --secondary-color: #2980b9;
+            --accent-color: #e74c3c;
+            --bg-color: #f8f9fa;
+            --text-color: #333333;
+            --light-gray: #e9ecef;
+            --border-color: #dee2e6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            padding: 40px 60px;
+        }
+
+        header.news-header {
+            margin-bottom: 35px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 25px;
+        }
+
+        .category-tag {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        h1.news-title {
+            font-size: 2.4rem;
+            color: var(--primary-color);
+            line-height: 1.3;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .news-subtitle {
+            font-size: 1.25rem;
+            color: #555555;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .metadata {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            border-top: 1px solid var(--light-gray);
+            border-bottom: 1px solid var(--light-gray);
+            padding: 12px 0;
+        }
+
+        .author-info span {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .featured-image-container {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .featured-image-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .featured-image-container figcaption {
+            font-size: 0.85rem;
+            color: #666666;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        article.news-body {
+            font-size: 1.1rem;
+            color: #2c3e50;
+        }
+
+        article.news-body p {
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .key-data-box {
+            background-color: #f1f8fc;
+            border-left: 5px solid var(--secondary-color);
+            padding: 25px 30px;
+            margin: 35px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .key-data-box h3 {
+            margin-top: 0;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .key-data-box ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .key-data-box li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+
+        .key-data-box li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .quote-block {
+            margin: 40px 0;
+            padding: 30px 40px;
+            background-color: #fdfefe;
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--primary-color);
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #2c3e50;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .quote-block cite {
+            display: block;
+            margin-top: 15px;
+            font-size: 0.95rem;
+            font-style: normal;
+            font-weight: 600;
+            color: #7f8c8d;
+        }
+
+        .faq-section {
+            margin-top: 50px;
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+        }
+
+        .faq-section h2 {
+            border-bottom: 2px solid var(--primary-color);
+            margin-top: 0;
+        }
+
+        .faq-item {
+            margin-bottom: 25px;
+        }
+
+        .faq-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-question {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .faq-answer {
+            color: #555555;
+            font-size: 1.05rem;
+        }
+
+        footer.news-footer {
+            margin-top: 50px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #888888;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            h1.news-title {
+                font-size: 1.8rem;
+            }
+            .metadata {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+        }
+    </style>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="UltimoLive">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Luis Galarreta elogia a sectores de izquierda en la Cámara de Diputados tras rechazo de censura contra el canciller Carlos Espá">
+    <meta property="og:description" content="El presidente del Consejo de Ministros, Luis Galarreta, destacó la postura de una facción de la izquierda parlamentaria que votó en contra de la moción de censura al canciller Carlos Espá. Durante su ">
+    <meta property="og:url" content="https://automatico.pages.dev/posts/luis-galarreta-alude-a-bancadas-en-la-camara-de-diputados-que-no-apoyaron/">
+    <meta property="og:image" content="https://automatico.pages.dev/posts/luis-galarreta-alude-a-bancadas-en-la-camara-de-diputados-que-no-apoyaron/imagen1.jpg">
+    <meta property="article:published_time" content="2026-12-12T12:00:00Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Luis Galarreta elogia a sectores de izquierda en la Cámara de Diputados tras rechazo de censura contra el canciller Carlos Espá">
+    <meta name="twitter:description" content="El presidente del Consejo de Ministros, Luis Galarreta, destacó la postura de una facción de la izquierda parlamentaria que votó en contra de la moción de censura al canciller Carlos Espá. Durante su ">
+    <meta name="twitter:image" content="https://automatico.pages.dev/posts/luis-galarreta-alude-a-bancadas-en-la-camara-de-diputados-que-no-apoyaron/imagen1.jpg">
+    <link rel="canonical" href="https://automatico.pages.dev/posts/luis-galarreta-alude-a-bancadas-en-la-camara-de-diputados-que-no-apoyaron/">
+<meta name="google-adsense-account" content="ca-pub-5634091835281348"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5634091835281348" crossorigin="anonymous"></script></head>
+<body>
+    <div class="container">
+        <header class="news-header">
+            <span class="category-tag">Política Nacional</span>
+            <h1 class="news-title">Luis Galarreta alude a bancadas en la Cámara de Diputados que no apoyaron censura contra Carlos Espá: “A esa izquierda yo la saludo”</h1>
+            <p class="news-subtitle">El jefe del Gabinete Ministerial se refirió a las diferencias latentes entre las distintas bancadas parlamentarias y sus posturas frente a las decisiones del Poder Ejecutivo, destacando el rol de un sector de la izquierda tras el rechazo de la moción contra el canciller.</p>
+            <div class="metadata">
+                <div class="author-info">Por <span>Valeria Mendoza Talledo</span></div>
+                <div class="date-info">12 de Dic, 2026 - 06:18 p.m. EST</div>
+            </div>
+        </header>
+
+        <div class="featured-image-container">
+            <img src="imagen1.jpg" alt="Luis Galarreta, presidente del Consejo de Ministros, durante una conferencia oficial.">
+            <figcaption>El presidente del Consejo de Ministros, Luis Galarreta, ofreció declaraciones tras la aprobación del dictamen de la Ley MAPE en el Senado.</figcaption>
+        </div>
+
+        <article class="news-body">
+            <p>El escenario político nacional ha experimentado un nuevo episodio de reconfiguración de alianzas y discursos ideológicos luego de que la Cámara de Diputados decidiera rechazar la moción de censura presentada en contra del ministro de Relaciones Exteriores, Carlos Espá. Este resultado, que permitió la continuidad del funcionario al frente de Torre Tagle, no solo evidenció la aritmética parlamentaria en un momento de alta tensión política, sino que también provocó reacciones directas desde el Ejecutivo.</p>
+
+            <p>El presidente del Consejo de Ministros, Luis Galarreta, abordó este suceso durante una conferencia de prensa oficial ofrecida este sábado 12 de diciembre. El pronunciamiento del jefe del Gabinete se dio inmediatamente después de que se aprobara el dictamen de la Ley de la Pequeña Minería y Minería Artesanal (MAPE) en el Senado, un hito legislativo que también acaparó la atención de los medios de comunicación y de los distintos actores políticos del país.</p>
+
+            <h2>El trasfondo de la votación y el mensaje a la oposición</h2>
+
+            <p>La permanencia de Carlos Espá en el Ministerio de Relaciones Exteriores se encontraba bajo un intenso escrutinio público y político debido a una serie de cuestionamientos acumulados en las semanas previas. Entre los principales motivos que impulsaron la moción de censura en su contra se encontraban la adhesión del Perú al denominado "Escudo de las Américas", así como diversos problemas técnicos y logísticos registrados durante la misa del papa León XIV, celebrada en la base aérea Las Palmas.</p>
+
+            <p>A pesar de la gravedad de los cuestionamientos y la presión ejercida por sectores opositores, la iniciativa para destituir al canciller no logró alcanzar los votos necesarios en el pleno de la Cámara de Diputados. El marcador final se detuvo en 50 votos a favor, 55 en contra y dos abstenciones. Este margen ajustado, pero suficiente para salvar al ministro, abrió el debate sobre las alianzas tácticas y las líneas divisorias dentro de las agrupaciones políticas con representación parlamentaria.</p>
+
+            <p>En este contexto, Luis Galarreta centró gran parte de su intervención en analizar el comportamiento de las bancadas de izquierda. El jefe del Gabinete consideró fundamental establecer una distinción clara entre lo que denominó la izquierda radical y aquellos sectores que, a su juicio, demostraron una actitud de responsabilidad institucional y madurez política al no respaldar la medida de censura ministerial.</p>
+
+            <div class="quote-block">
+                “A esa izquierda yo la saludo.”
+                <cite>— Luis Galarreta, presidente del Consejo de Ministros</cite>
+            </div>
+
+            <h2>Diferenciación de posturas frente al Ejecutivo</h2>
+
+            <p>Durante su alocución ante la prensa, Galarreta fue enfático al precisar que sus críticas más duras e históricas hacia los sectores de izquierda están focalizadas en el ala radical. Sin embargo, aprovechó la coyuntura generada por el rechazo de la censura a Carlos Espá para tender un puente de reconocimiento hacia los congresistas de tendencia izquierdista que decidieron no secundar la salida del canciller.</p>
+
+            <p>El primer ministro argumentó que este sector específico del espectro político parlamentario sí ha logrado comprender las dinámicas actuales de gobernabilidad que exige el país. Según la lectura del Ejecutivo, la estabilidad institucional pasa por evitar una práctica sistemática y constante de interpelaciones y censuras contra los miembros del Gabinete Ministerial, un fenómeno que, desde la perspectiva gubernamental, entorpece la gestión pública y profundiza la polarización.</p>
+
+            <p>“Y cuando digo izquierda, por si acaso me refiero a la radical”, puntualizó el presidente del Consejo de Ministros, antes de proceder a detallar y valorar el comportamiento específico que mostraron los diputados de otras corrientes durante la votación que respaldó la gestión de Espá en el Ministerio de Relaciones Exteriores.</p>
+
+            <div class="key-data-box">
+                <h3>Datos clave de la moción de censura contra Carlos Espá</h3>
+                <ul>
+                    <li><strong>Votos a favor:</strong> 50 (insuficientes para aprobar la destitución).</li>
+                    <li><strong>Votos en contra:</strong> 55 (permitieron el rechazo de la iniciativa).</li>
+                    <li><strong>Abstenciones:</strong> 2 votos registrados en el pleno de la Cámara de Diputados.</li>
+                    <li><strong>Cuestionamientos principales:</strong> Adhesión del Perú al Escudo de las Américas y problemas técnicos en la misa del papa León XIV en la base aérea Las Palmas.</li>
+                    <li><strong>Fecha del pronunciamiento:</strong> Sábado 12 de diciembre de 2026.</li>
+                </ul>
+            </div>
+
+            <h2>Implicancias políticas y el futuro de las relaciones Ejecutivo-Legislativo</h2>
+
+            <p>El reconocimiento público de Luis Galarreta hacia un sector de la izquierda parlamentaria no es un hecho menor en la compleja arquitectura política peruana. Las declaraciones del jefe del Gabinete sugieren un reconocimiento implícito de que la gobernabilidad actual ya no depende de bloques monolíticos, sino de acuerdos pragmáticos y de la convergencia puntual de intereses entre el oficialismo y ciertas facciones de la oposición.</p>
+
+            <p>La supervivencia política de Carlos Espá en Torre Tagle demuestra también que el Congreso de la República, y en específico la Cámara de Diputados, mantiene divisiones profundas que impiden a los sectores más confrontacionales articular mayorías absolutas automáticas. Esto otorga al Ejecutivo un margen de maniobra indispensable para continuar con sus agendas prioritarias, entre las cuales figura la implementación de normativas económicas y sociales de relevancia.</p>
+
+            <p>Sin embargo, los analistas políticos advierten que este tipo de acercamientos discursivos pueden generar reacomodos y tensiones al interior de las propias bancadas de izquierda, donde la presión por mantener una línea de oposición frontal choca con las decisiones pragmáticas adoptadas por algunos de sus miembros durante votaciones de alta sensibilidad institucional.</p>
+
+            <h2>Contexto legislativo: La Ley MAPE y el pulso político</h2>
+
+            <p>Es importante señalar que el pronunciamiento de Galarreta no ocurrió en el vacío, sino en el marco de una intensa jornada legislativa que incluyó la aprobación del dictamen de la Ley de la Pequeña Minería y Minería Artesanal (MAPE) en el Senado. La articulación entre ambas cámaras del Parlamento y el Poder Ejecutivo se convierte así en el termómetro principal para medir la estabilidad del régimen.</p>
+
+            <p>Mientras el Senado avanza en reformas estructurales y normativas sectoriales, la Cámara de Diputados continúa siendo el escenario de confrontación política directa, donde las mociones de censura funcionan como el principal mecanismo de presión y control político. La decisión de mantener a Carlos Espá en su puesto evita una crisis diplomática y ministerial mayor, permitiendo que el Ministerio de Relaciones Exteriores continúe ejecutando los compromisos internacionales del Estado peruano sin una paralización en su cúpula directiva.</p>
+
+            <section class="faq-section">
+                <h2>Preguntas Frecuentes (FAQ)</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">¿Quién es el ministro que enfrentó la moción de censura?</div>
+                    <div class="faq-answer">Se trata de Carlos Espá, titular del Ministerio de Relaciones Exteriores (Cancillería).</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">¿Cuáles fueron los resultados de la votación en la Cámara de Diputados?</div>
+                    <div class="faq-answer">La moción fue rechazada al obtener 50 votos a favor, 55 en contra y 2 abstenciones, por lo que no se alcanzó el número necesario para censurar al funcionario.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">¿Por qué motivó la censura contra el canciller?</div>
+                    <div class="faq-answer">Los cuestionamientos giraron en torno a la adhesión del Perú al Escudo de las Américas y a los problemas técnicos registrados durante la misa oficiada por el papa León XIV en la base aérea Las Palmas.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué dijo exactamente Luis Galarreta sobre la izquierda?</div>
+                    <div class="faq-answer">El presidente del Consejo de Ministros diferenció a la izquierda radical de aquella facción parlamentaria que no apoyó la censura, señalando que este último sector comprende que el país no está para censurar ministros constantemente, y exclamó: "A esa izquierda yo la saludo".</div>
+                </div>
+            </section>
+
+        <!-- ul-monetizacion-v2 --><style id="ul-mon-v2">
+.ul-promo,.ul-relacionadas,.ul-afiliados,.ul-siguenos{font-family:Arial,Helvetica,sans-serif;margin:34px 0 0;padding:0}
+.ul-promo{border:1px solid #e1e4e8;border-left:5px solid #b3121b;border-radius:10px;padding:16px 18px;background:#fbfbfc}
+.ul-promo .ul-kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#b3121b;font-weight:bold;margin:0 0 10px}
+.ul-promo a.ul-card{display:block;text-decoration:none;color:#1c1f23;padding:10px 0;border-top:1px solid #eceef1}
+.ul-promo a.ul-card:first-of-type{border-top:0}
+.ul-promo a.ul-card strong{display:block;font-size:17px;color:#7d0c13;margin-bottom:3px}
+.ul-promo a.ul-card span{display:block;font-size:14px;color:#4a5058;line-height:1.5}
+.ul-promo a.ul-card em{display:inline-block;margin-top:6px;font-style:normal;font-size:13px;font-weight:bold;color:#b3121b}
+.ul-relacionadas h2,.ul-afiliados h2{font-size:20px;color:#1c1f23;border-bottom:3px solid #b3121b;padding-bottom:8px;margin:26px 0 14px}
+.ul-relacionadas ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ul-relacionadas li a{display:flex;gap:12px;text-decoration:none;color:#1c1f23;align-items:flex-start}
+.ul-relacionadas li img{width:104px;height:70px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#eceef1}
+.ul-relacionadas li b{display:block;font-size:16px;line-height:1.35;color:#7d0c13}
+.ul-relacionadas li small{display:block;color:#4a5058;font-size:13px;line-height:1.45;margin-top:4px}
+.ul-afiliados .ul-aviso{font-size:12px;color:#6b7280;background:#f4f5f7;border-radius:8px;padding:8px 12px;margin:0 0 12px}
+.ul-afiliados a{display:block;border:1px solid #e1e4e8;border-radius:8px;padding:10px 12px;margin-bottom:10px;text-decoration:none;color:#1c1f23}
+.ul-afiliados a strong{color:#7d0c13}
+.ul-siguenos{background:#7d0c13;color:#fff;border-radius:10px;padding:16px 18px;text-align:center}
+.ul-siguenos p{margin:0 0 10px;font-size:15px}
+.ul-siguenos a{display:inline-block;background:#fff;color:#7d0c13;font-weight:bold;padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px}
+.ul-ad{margin:26px 0 0;text-align:center;min-height:0}
+@media(max-width:520px){.ul-relacionadas li img{width:86px;height:60px}}
+</style><aside class="ul-promo" aria-label="Contenido recomendado"><p class="ul-kicker">Más en UltimoLive</p><a class="ul-card" href="/pelis/"><strong>Películas y series gratis</strong><span>Miles de títulos, estrenos y clásicos en español. Sin registro.</span><em>Entrar al catálogo →</em></a><a class="ul-card" href="/"><strong>Lo último del día</strong><span>Titulares, resultados y transmisiones en vivo, actualizados a diario.</span><em>Ver portada →</em></a></aside><section class="ul-relacionadas" aria-label="Notas relacionadas"><h2>Sigue leyendo</h2><ul><li><a href="/posts/samuel-garcia-senala-presunto-trasfondo-electoral-en-solicitud-de-la-asf-para/"><img src="/posts/samuel-garcia-senala-presunto-trasfondo-electoral-en-solicitud-de-la-asf-para/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Samuel García señala presunto trasfondo electoral en solicitud de la ASF para congelar sus cuentas bancarias</b><small>El gobernador de Nuevo León, Samuel García, desmintió que sus cuentas bancarias se encuentren congeladas y atribuyó la…</small></span></a></li><li><a href="/posts/admiradores-lloran-y-dejan-flores-al-monito-punch-tras-su-muerte-en-japon/"><img src="/posts/admiradores-lloran-y-dejan-flores-al-monito-punch-tras-su-muerte-en-japon/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>El adiós a Punch: Lágrimas, flores y un debate global sobre el cautiverio tras la muerte del monito viral en…</b><small>Las muestras de dolor y los homenajes ciudadanos se multiplicaron en un zoológico en las afueras de Tokio tras la repen…</small></span></a></li><li><a href="/posts/presidente-del-congreso-la-bicameralidad-ya-esta-dando-frutos-en-favor-de-todo/"><img src="/posts/presidente-del-congreso-la-bicameralidad-ya-esta-dando-frutos-en-favor-de-todo/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Presidente del Congreso: &quot;La bicameralidad ya está dando frutos en favor de todo el Perú&quot;</b><small>El presidente del Congreso, senador Miguel Ángel Torres Morales, destacó el cierre de la primera legislatura del Period…</small></span></a></li></ul></section><section class="ul-siguenos"><p>Recibe las noticias del día antes que nadie.</p><a href="https://www.facebook.com/622950457559033" target="_blank" rel="noopener">Seguir en Facebook</a></section></article>
+
+        <footer class="news-footer">
+            <p>&copy; 2026 Portal de Noticias de Actualidad Política. Todos los derechos reservados.</p>
+            <p>Información basada en hechos reales reportados por medios oficiales. Redacción periodística en español neutro.</p>
+        </footer>
+    </div>
+<footer style="text-align:center;padding:20px 10px;font-size:0.85em;color:#777;border-top:1px solid #ddd;margin-top:30px"><p>Autor: ROSA EMILY | Fecha: 2026-12-12</p></footer>
+<div class="ultimolive-share">
+<style>
+.ultimolive-share{max-width:960px;margin:24px auto;padding:0 20px;font-family:Arial,Helvetica,sans-serif}
+.ultimolive-share .share-label{margin:0 0 10px;font-size:13px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.5px}
+.share-row{display:flex;flex-wrap:wrap;gap:8px}
+.share-row a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:24px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:opacity .15s}
+.share-row a:hover{opacity:.85}
+.share-wa{background:#25D366}.share-fb{background:#1877F2}.share-tw{background:#111}.share-tg{background:#0088cc}
+.back-portal{display:inline-block;margin-top:14px;font-size:13px;color:#00843d;text-decoration:none;font-weight:600}
+</style>
+<p class="share-label">Comparte este articulo</p>
+<div class="share-row">
+<a class="share-wa" href="https://wa.me/?text=Luis%20Galarreta%20elogia%20a%20sectores%20de%20izquierda%20en%20la%20C%C3%A1mara%20de%20Diputados%20tras%20rechazo%20de%20censura%20contra%20el%20canciller%20Carlos%20Esp%C3%A1%20https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fluis-galarreta-alude-a-bancadas-en-la-camara-de-diputados-que-no-apoyaron%2F" target="_blank" rel="noopener">WhatsApp</a>
+<a class="share-fb" href="https://www.facebook.com/dialog/share?app_id=2290800501460325&display=popup&href=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fluis-galarreta-alude-a-bancadas-en-la-camara-de-diputados-que-no-apoyaron%2F&redirect_uri=https%3A%2F%2Fwww.facebook.com%2F" target="_blank" rel="noopener">Facebook</a>
+<a class="share-tw" href="https://twitter.com/intent/tweet?text=Luis%20Galarreta%20elogia%20a%20sectores%20de%20izquierda%20en%20la%20C%C3%A1mara%20de%20Diputados%20tras%20rechazo%20de%20censura%20contra%20el%20canciller%20Carlos%20Esp%C3%A1&url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fluis-galarreta-alude-a-bancadas-en-la-camara-de-diputados-que-no-apoyaron%2F" target="_blank" rel="noopener">X</a>
+<a class="share-tg" href="https://t.me/share/url?url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fluis-galarreta-alude-a-bancadas-en-la-camara-de-diputados-que-no-apoyaron%2F&text=Luis%20Galarreta%20elogia%20a%20sectores%20de%20izquierda%20en%20la%20C%C3%A1mara%20de%20Diputados%20tras%20rechazo%20de%20censura%20contra%20el%20canciller%20Carlos%20Esp%C3%A1" target="_blank" rel="noopener">Telegram</a>
+</div>
+<a class="back-portal" href="https://automatico.pages.dev/">Volver al portal</a>
+</div>
+</body>
+</html>
