@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Granizo, calles convertidas en ríos y fuertes vientos: así fue el paso del temporal en Córdoba</title>
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2b6cb0;
+            --accent-color: #c53030;
+            --text-color: #2d3748;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            line-height: 1.7;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            min-height: 100vh;
+        }
+
+        header.news-header {
+            padding: 2.5rem 2rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .category-tag {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        h1.news-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            line-height: 1.25;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        p.news-subtitle {
+            font-size: 1.25rem;
+            color: #4a5568;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .news-meta {
+            font-size: 0.9rem;
+            color: #718096;
+            border-left: 3px solid var(--secondary-color);
+            padding-left: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .featured-image-container {
+            margin: 0;
+            width: 100%;
+        }
+
+        .featured-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-height: 500px;
+            object-fit: cover;
+        }
+
+        .featured-image-container figcaption {
+            font-size: 0.85rem;
+            color: #718096;
+            padding: 0.5rem 2rem;
+            background-color: #edf2f7;
+            text-align: right;
+        }
+
+        .news-content {
+            padding: 2.5rem 2rem;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            color: var(--primary-color);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.35rem;
+            color: var(--secondary-color);
+            margin-top: 1.8rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 1.25rem;
+            font-size: 1.1rem;
+        }
+
+        ul, ol {
+            margin-bottom: 1.25rem;
+            padding-left: 2rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .key-data-box {
+            background-color: #ebf8ff;
+            border: 1px solid #bee3f8;
+            border-left: 5px solid var(--secondary-color);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 4px;
+        }
+
+        .key-data-box h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+
+        .faq-section {
+            background-color: #f7fafc;
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            margin: 2.5rem 0;
+            border-radius: 6px;
+        }
+
+        .faq-section h2 {
+            margin-top: 0;
+            border-bottom: none;
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .faq-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-question {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-answer {
+            color: var(--text-color);
+        }
+
+        footer.news-footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        footer.news-footer p {
+            margin-bottom: 0.5rem;
+            color: #e2e8f0;
+        }
+
+        @media (max-width: 768px) {
+            h1.news-title {
+                font-size: 2rem;
+            }
+            .news-content {
+                padding: 1.5rem 1rem;
+            }
+            header.news-header {
+                padding: 1.5rem 1rem 1rem;
+            }
+        }
+    </style>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="UltimoLive">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Granizo, calles convertidas en ríos y fuertes vientos: así fue el paso del temporal en Córdoba">
+    <meta property="og:description" content="Un intenso temporal azotó a la provincia de Córdoba con caída de granizo, ráfagas intensas y acumulados de agua que alcanzaron los 96 milímetros en zonas del sur provincial. Tanto la capital como dive">
+    <meta property="og:url" content="https://automatico.pages.dev/posts/granizo-calles-convertidas-en-rios-y-fuertes-vientos-asi-fue-el-paso-del/">
+    <meta property="og:image" content="https://automatico.pages.dev/posts/granizo-calles-convertidas-en-rios-y-fuertes-vientos-asi-fue-el-paso-del/imagen1.jpg">
+    <meta property="article:published_time" content="2026-12-12T12:00:00Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Granizo, calles convertidas en ríos y fuertes vientos: así fue el paso del temporal en Córdoba">
+    <meta name="twitter:description" content="Un intenso temporal azotó a la provincia de Córdoba con caída de granizo, ráfagas intensas y acumulados de agua que alcanzaron los 96 milímetros en zonas del sur provincial. Tanto la capital como dive">
+    <meta name="twitter:image" content="https://automatico.pages.dev/posts/granizo-calles-convertidas-en-rios-y-fuertes-vientos-asi-fue-el-paso-del/imagen1.jpg">
+    <link rel="canonical" href="https://automatico.pages.dev/posts/granizo-calles-convertidas-en-rios-y-fuertes-vientos-asi-fue-el-paso-del/">
+<meta name="google-adsense-account" content="ca-pub-5634091835281348"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5634091835281348" crossorigin="anonymous"></script></head>
+<body>
+    <div class="container">
+        <header class="news-header">
+            <span class="category-tag">Sociedad</span>
+            <h1 class="news-title">Granizo, calles convertidas en ríos y fuertes vientos: así fue el paso del temporal en Córdoba</h1>
+            <p class="news-subtitle">Tanto la capital provincial como varias localidades del sur se vieron castigadas por un fenómeno climático extremo que dejó anegamientos severos, caída de granizo y acumulados históricos de hasta 96 milímetros. El Servicio Meteorológico Nacional advirtió que la alerta por tormentas severas continúa activa.</p>
+            <div class="news-meta">
+                <span>Publicado el 12 de diciembre de 2026, 11:22 p.m. | Actualizado en tiempo real</span>
+            </div>
+        </header>
+
+        <figure class="featured-image-container">
+            <img src="imagen1.jpg" alt="Destrozos y acumulación de agua tras el paso del temporal en la provincia de Córdoba">
+            <figcaption>En varios predios y zonas urbanas se reportaron múltiples destrozos e intervenciones de emergencia.</figcaption>
+        </figure>
+
+        <div class="news-content">
+            <p>La provincia de Córdoba experimentó una jornada de extrema inestabilidad meteorológica este sábado, cuando un violento temporal de lluvia, viento y granizo azotó con dureza tanto a la capital provincial como a numerosas localidades del interior, con especial incidencia en el sur cordoboso. El fenómeno, que se desarrolló bajo un riguroso sistema de alerta naranja emitido por los organismos competentes, dejó a su paso calles convertidas en verdaderos cursos fluviales, viviendas y espacios públicos afectados, y una intensa movilización de los servicios de emergencia, bomberos voluntarios y personal de Defensa Civil.</p>
+            
+            <p>La intensidad de las precipitaciones sorprendió a los habitantes en cuestión de horas. Si bien la duración de los núcleos de tormenta más virulentos fue relativamente breve en algunas zonas, la velocidad con la que se acumuló el agua superó la capacidad de drenaje de los centros urbanos, generando situaciones de emergencia, complicaciones severas en la circulación vehicular y daños estructurales de consideración que todavía están siendo evaluados por las autoridades locales.</p>
+
+            <h2>El impacto en el sur provincial: registros históricos de lluvia y anegamientos</h2>
+
+            <p>El sur de la provincia de Córdoba concentró los registros más alarmantes del temporal. De acuerdo con los datos brindados por las estaciones meteorológicas y los reportes oficiales recopilados hasta las 23:00 horas, el mayor volumen de precipitaciones se midió en la localidad de <strong>Washington</strong>, donde los pluviómetros marcaron unos impactantes <strong>96 milímetros</strong> de agua acumulada.</p>
+
+            <p>Este caudal extremo transformó el trazado urbano de Washington y de localidades vecinas en zonas de difícil acceso, obligando a cortes preventivos de calles y a la asistencia directa de vecinos cuyas viviendas comenzaron a registrar ingresos de agua. La magnitud del fenómeno no se limitó a un único punto, sino que abarcó una extensa franja geográfica del territorio provincial con marcas igualmente significativas.</p>
+
+            <div class="key-data-box">
+                <h3>Datos clave: Acumulados registrados en el sur de Córdoba</h3>
+                <ul>
+                    <li><strong>Washington:</strong> 96 milímetros (el registro más alto de la jornada).</li>
+                    <li><strong>Ucacha:</strong> 45 milímetros.</li>
+                    <li><strong>Vicuña Mackenna:</strong> 42 milímetros.</li>
+                    <li><strong>Reducción:</strong> 38 milímetros.</li>
+                    <li><strong>Buchardo:</strong> 36 milímetros.</li>
+                    <li><strong>Río Cuarto:</strong> 34 milímetros.</li>
+                    <li><strong>La Carlota:</strong> 33 milímetros.</li>
+                    <li><strong>Cuatro Vientos:</strong> 32 milímetros.</li>
+                </ul>
+            </div>
+
+            <p>En localidades como <strong>San Basilio</strong>, la acumulación rápida de agua cubrió por completo distintas arterias urbanas, motivando un despliegue operativo simultáneo de los Bomberos Voluntarios y de las cuadrillas de Defensa Civil. Según reportes difundidos por <em>El Diario de Carlos Paz</em>, ambos equipos trabajaron de manera ininterrumpida durante la tarde y la noche en tareas de prevención, desobstrucción de desagües y asistencia directa a familias que sufrieron anegamientos en sus hogares.</p>
+
+            <h2>Destrozos materiales y caída de torres en Río Cuarto</h2>
+
+            <p>La ciudad de Río Cuarto fue otro de los epicentros donde la fuerza del temporal dejó marcas profundas. Con un acumulado de 34 milímetros, las lluvias estuvieron acompañadas por ráfagas de viento de gran intensidad que provocaron la caída de árboles, ramas de gran porte y diversos destrozos en la infraestructura urbana.</p>
+
+            <p>Información provista por el medio <em>El Doce</em> detalló que uno de los sitios más golpeados dentro de la geografía riocuartense fue el autódromo local. En ese predio, los fuertes vientos alcanzaron una potencia destructiva tal que lograron derribar varias de las torres de iluminación artificial. La violencia de la caída provocó que algunas de estas estructuras metálicas se desplomaran directamente sobre los vehículos que se encontraban estacionados en el lugar, generando pérdidas materiales significativas que por fortuna no se tradujeron en víctimas personales reportadas de inmediato.</p>
+
+            <p>Paralelamente, en zonas rurales y semiurbanas cercanas, como <strong>Colonia San José</strong>, los pobladores y medios locales (tales como <em>Radio Ciudad Río Cuarto</em>) reportaron episodios de voladuras parciales de techos en galpones y viviendas precarias, evidenciando el potencial lesivo de las ráfagas que acompañaron al frente de tormenta.</p>
+
+            <h2>La capital cordobesa: granizo y cielo cubierto</h2>
+
+            <p>La ciudad de Córdoba tampoco quedó al margen de la inestabilidad atmosférica generalizada que dominó el territorio provincial durante el fin de semana. Tras varias horas de tensión con el cielo completamente cubierto, precipitaciones intermitentes y una constante actividad eléctrica registrada en distintos puntos cardinales de la capital, el fenómeno recrudeció pasado el mediodía.</p>
+
+            <p>Exactamente después de las 11:00 de la mañana, los habitantes de la zona céntrica y de barrios aledaños fueron testigos de una intensa caída de granizo. Las piedras de hielo, de tamaño variable, golpearon con fuerza contra vehículos, techos y espacios públicos, obligando a los transeúntes a buscar refugio de manera improvisada en galerías y comercios. Aunque la pedrea no se extendió por demasiado tiempo, su presencia intensificó la preocupación generalizada ante el avance del frente de tormenta.</p>
+
+            <h2>Acciones de respuesta y asistencia de los servicios de emergencia</h2>
+
+            <p>La magnitud del temporal exigió una respuesta coordinada y de gran despliegue por parte de los organismos de protección civil en toda la provincia. Tanto los cuarteles de bomberos voluntarios como las brigadas municipales de Defensa Civil y la Policía de la Provincia debieron activar protocolos de emergencia para hacer frente a las múltiples llamadas de auxilio.</p>
+
+            <p>Las tareas principales consistieron en el corte preventivo de calles anegadas para evitar que conductores quedaran varados con sus vehículos en medio de raudales, el despeje de calzadas obstruidas por árboles caídos, la asistencia a viviendas con ingresos de agua y la revisión de tendidos eléctricos dañados por el viento. En las zonas rurales, los productores y habitantes locales también debieron colaborar en la remoción de obstáculos para restablecer la comunicación en caminos secundarios.</p>
+
+            <h2>Perspectivas meteorológicas: la alerta sigue activa</h2>
+
+            <p>Pese a que los núcleos más intensos de tormenta comenzaron a desplazarse o perder fuerza hacia la madrugada del domingo, las autoridades del Servicio Meteorológico Nacional (SMN) advirtieron que la inestabilidad no ha concluido de manera definitiva en la región.</p>
+
+            <p>El organismo oficial ratificó que la alerta por tormentas severas se mantendrá activa durante la jornada del domingo, por lo que se recomendó a la población extremar las medidas de precaución, evitar circular por zonas inundables, asegurar objetos que puedan ser desplazados por el viento en balcones o patios, y mantenerse informada exclusivamente a través de los canales oficiales de comunicación institucional y Defensa Civil.</p>
+
+            <div class="faq-section">
+                <h2>Preguntas Frecuentes (FAQ)</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">¿Cuáles fueron las localidades más afectadas por las lluvias?</div>
+                    <div class="faq-answer">El sur de la provincia concentró los mayores registros, destacándose Washington con 96 milímetros acumulados, seguido por Ucacha (45 mm), Vicuña Mackenna (42 mm) y Reducción (38 mm), además de impactos importantes en Río Cuarto y San Basilio.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué daños materiales principales dejó el temporal en Río Cuarto?</div>
+                    <div class="faq-answer">En Río Cuarto se registraron caídas de árboles y destrozos significativos, especialmente en el autódromo de la ciudad, donde los fuertes vientos derribaron torres de luz que cayeron sobre vehículos estacionados en el predio.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">¿ Cayó granizo en la ciudad de Córdoba capital?</div>
+                    <div class="faq-answer">Sí. Pasadas las 11:00 de la mañana, la zona céntrica de la capital provincial experimentó una caída de granizo tras varias horas de cielo cubierto, lluvias intermitentes y fuerte actividad eléctrica.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">¿Continuará la alerta meteorológica en los próximos días?</div>
+                    <div class="faq-answer">Sí. El Servicio Meteorológico Nacional advirtió que la alerta por tormentas continuará activa durante el domingo, por lo que se solicitó a la ciudadanía mantener las precauciones necesarias.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ul-monetizacion-v2 --><style id="ul-mon-v2">
+.ul-promo,.ul-relacionadas,.ul-afiliados,.ul-siguenos{font-family:Arial,Helvetica,sans-serif;margin:34px 0 0;padding:0}
+.ul-promo{border:1px solid #e1e4e8;border-left:5px solid #b3121b;border-radius:10px;padding:16px 18px;background:#fbfbfc}
+.ul-promo .ul-kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#b3121b;font-weight:bold;margin:0 0 10px}
+.ul-promo a.ul-card{display:block;text-decoration:none;color:#1c1f23;padding:10px 0;border-top:1px solid #eceef1}
+.ul-promo a.ul-card:first-of-type{border-top:0}
+.ul-promo a.ul-card strong{display:block;font-size:17px;color:#7d0c13;margin-bottom:3px}
+.ul-promo a.ul-card span{display:block;font-size:14px;color:#4a5058;line-height:1.5}
+.ul-promo a.ul-card em{display:inline-block;margin-top:6px;font-style:normal;font-size:13px;font-weight:bold;color:#b3121b}
+.ul-relacionadas h2,.ul-afiliados h2{font-size:20px;color:#1c1f23;border-bottom:3px solid #b3121b;padding-bottom:8px;margin:26px 0 14px}
+.ul-relacionadas ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ul-relacionadas li a{display:flex;gap:12px;text-decoration:none;color:#1c1f23;align-items:flex-start}
+.ul-relacionadas li img{width:104px;height:70px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#eceef1}
+.ul-relacionadas li b{display:block;font-size:16px;line-height:1.35;color:#7d0c13}
+.ul-relacionadas li small{display:block;color:#4a5058;font-size:13px;line-height:1.45;margin-top:4px}
+.ul-afiliados .ul-aviso{font-size:12px;color:#6b7280;background:#f4f5f7;border-radius:8px;padding:8px 12px;margin:0 0 12px}
+.ul-afiliados a{display:block;border:1px solid #e1e4e8;border-radius:8px;padding:10px 12px;margin-bottom:10px;text-decoration:none;color:#1c1f23}
+.ul-afiliados a strong{color:#7d0c13}
+.ul-siguenos{background:#7d0c13;color:#fff;border-radius:10px;padding:16px 18px;text-align:center}
+.ul-siguenos p{margin:0 0 10px;font-size:15px}
+.ul-siguenos a{display:inline-block;background:#fff;color:#7d0c13;font-weight:bold;padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px}
+.ul-ad{margin:26px 0 0;text-align:center;min-height:0}
+@media(max-width:520px){.ul-relacionadas li img{width:86px;height:60px}}
+</style><aside class="ul-promo" aria-label="Contenido recomendado"><p class="ul-kicker">Más en UltimoLive</p><a class="ul-card" href="/pelis/"><strong>Películas y series gratis</strong><span>Miles de títulos, estrenos y clásicos en español. Sin registro.</span><em>Entrar al catálogo →</em></a><a class="ul-card" href="/"><strong>Lo último del día</strong><span>Titulares, resultados y transmisiones en vivo, actualizados a diario.</span><em>Ver portada →</em></a></aside><section class="ul-relacionadas" aria-label="Notas relacionadas"><h2>Sigue leyendo</h2><ul><li><a href="/posts/capturaron-al-quinto-policia-investigado-por-la-muerte-de-donovan-balanta-fue/"><img src="/posts/capturaron-al-quinto-policia-investigado-por-la-muerte-de-donovan-balanta-fue/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Capturaron al quinto policía investigado por la muerte de Donovan Balanta: fue detenido en Kennedy y le incau…</b><small>Las autoridades colombianas lograron la captura del patrullero Nahumer Hernando Vergel Lozano, señalado por los delitos…</small></span></a></li><li><a href="/posts/luis-galarreta-alude-a-bancadas-en-la-camara-de-diputados-que-no-apoyaron/"><img src="/posts/luis-galarreta-alude-a-bancadas-en-la-camara-de-diputados-que-no-apoyaron/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Luis Galarreta elogia a sectores de izquierda en la Cámara de Diputados tras rechazo de censura contra el can…</b><small>El presidente del Consejo de Ministros, Luis Galarreta, destacó la postura de una facción de la izquierda parlamentaria…</small></span></a></li><li><a href="/posts/samuel-garcia-senala-presunto-trasfondo-electoral-en-solicitud-de-la-asf-para/"><img src="/posts/samuel-garcia-senala-presunto-trasfondo-electoral-en-solicitud-de-la-asf-para/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Samuel García señala presunto trasfondo electoral en solicitud de la ASF para congelar sus cuentas bancarias</b><small>El gobernador de Nuevo León, Samuel García, desmintió que sus cuentas bancarias se encuentren congeladas y atribuyó la…</small></span></a></li></ul></section><section class="ul-siguenos"><p>Recibe las noticias del día antes que nadie.</p><a href="https://www.facebook.com/622950457559033" target="_blank" rel="noopener">Seguir en Facebook</a></section><footer class="news-footer">
+            <p>Redacción y Periodismo de Actualidad</p>
+            <p>Información basada en reportes oficiales y fuentes periodísticas de la región. Actualizado el 12 de diciembre de 2026.</p>
+        </footer>
+    </div>
+<footer style="text-align:center;padding:20px 10px;font-size:0.85em;color:#777;border-top:1px solid #ddd;margin-top:30px"><p>Autor: ROSA EMILY | Fecha: 2026-12-12</p></footer>
+<div class="ultimolive-share">
+<style>
+.ultimolive-share{max-width:960px;margin:24px auto;padding:0 20px;font-family:Arial,Helvetica,sans-serif}
+.ultimolive-share .share-label{margin:0 0 10px;font-size:13px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.5px}
+.share-row{display:flex;flex-wrap:wrap;gap:8px}
+.share-row a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:24px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:opacity .15s}
+.share-row a:hover{opacity:.85}
+.share-wa{background:#25D366}.share-fb{background:#1877F2}.share-tw{background:#111}.share-tg{background:#0088cc}
+.back-portal{display:inline-block;margin-top:14px;font-size:13px;color:#00843d;text-decoration:none;font-weight:600}
+</style>
+<p class="share-label">Comparte este articulo</p>
+<div class="share-row">
+<a class="share-wa" href="https://wa.me/?text=Granizo%2C%20calles%20convertidas%20en%20r%C3%ADos%20y%20fuertes%20vientos%3A%20as%C3%AD%20fue%20el%20paso%20del%20temporal%20en%20C%C3%B3rdoba%20https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fgranizo-calles-convertidas-en-rios-y-fuertes-vientos-asi-fue-el-paso-del%2F" target="_blank" rel="noopener">WhatsApp</a>
+<a class="share-fb" href="https://www.facebook.com/dialog/share?app_id=2290800501460325&display=popup&href=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fgranizo-calles-convertidas-en-rios-y-fuertes-vientos-asi-fue-el-paso-del%2F&redirect_uri=https%3A%2F%2Fwww.facebook.com%2F" target="_blank" rel="noopener">Facebook</a>
+<a class="share-tw" href="https://twitter.com/intent/tweet?text=Granizo%2C%20calles%20convertidas%20en%20r%C3%ADos%20y%20fuertes%20vientos%3A%20as%C3%AD%20fue%20el%20paso%20del%20temporal%20en%20C%C3%B3rdoba&url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fgranizo-calles-convertidas-en-rios-y-fuertes-vientos-asi-fue-el-paso-del%2F" target="_blank" rel="noopener">X</a>
+<a class="share-tg" href="https://t.me/share/url?url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fgranizo-calles-convertidas-en-rios-y-fuertes-vientos-asi-fue-el-paso-del%2F&text=Granizo%2C%20calles%20convertidas%20en%20r%C3%ADos%20y%20fuertes%20vientos%3A%20as%C3%AD%20fue%20el%20paso%20del%20temporal%20en%20C%C3%B3rdoba" target="_blank" rel="noopener">Telegram</a>
+</div>
+<a class="back-portal" href="https://automatico.pages.dev/inicio">Volver al portal</a>
+</div>
+</body>
+</html>
