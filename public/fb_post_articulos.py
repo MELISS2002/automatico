@@ -88,16 +88,41 @@ def _resolver_imagen(entrada):
     """Devuelve URL absoluta de la imagen del artículo (la real), o None."""
     slug = entrada.get("slug", "")
     thumb = (entrada.get("thumbnail") or "").strip()
+    # version anti-cache CDN: usa mtime del archivo local (evita que FB baje una copia vieja)
+    nombre = thumb.lstrip("./") if thumb and not thumb.startswith(("http://", "https://", "/")) else "imagen1.jpg"
+    ver = ""
+    local = os.path.join(POSTS_DIR, slug, nombre)
+    if os.path.isfile(local):
+        ver = "?v=" + str(int(os.path.getmtime(local)))
     # 1) thumbnail absoluto http(s)
     if thumb.startswith("http://") or thumb.startswith("https://"):
         return thumb
     # 2) thumbnail relativo (ej. imagen1.jpg) dentro del post
     if thumb and not thumb.startswith("/"):
-        return f"{BASE_URL}/posts/{slug}/{thumb.lstrip('./')}"
+        return f"{BASE_URL}/posts/{slug}/{nombre}{ver}"
     if thumb.startswith("/"):
-        return f"{BASE_URL}{thumb}"
+        return f"{BASE_URL}{thumb}{ver}"
     # 3) fallback convencional
-    return f"{BASE_URL}/posts/{slug}/imagen1.jpg"
+    return f"{BASE_URL}/posts/{slug}/imagen1.jpg{ver}"
+
+
+def _imagen_valida(url):
+    """Comprueba que la URL sirva un JPEG real (no el PNG 1x1 placeholder)."""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            head = r.read(3)
+            cl = r.headers.get("Content-Length")
+        if head[:2] != b"\xff\xd8":
+            print(f"[warn] Imagen no es JPEG (magic {head.hex()}): {url}")
+            return False
+        if cl is not None and int(cl) < 10000:
+            print(f"[warn] Imagen demasiado pequena ({cl} bytes): {url}")
+            return False
+        return True
+    except Exception as e:
+        print(f"[warn] No pude validar la imagen {url}: {e}")
+        return False
 
 
 def _limpiar_excerpt(excerpt, title=""):
@@ -154,6 +179,9 @@ def postear_articulo(entrada, categoria, programar=None, idx=0):
 
     mensaje, url_share = _build_mensaje(entrada, categoria, idx)
     imagen = _resolver_imagen(entrada)
+    if imagen and not _imagen_valida(imagen):
+        print(f"[warn] Imagen invalida, se publica como link: {imagen}")
+        imagen = None
 
     def _enviar_photo(programar_ts=None):
         campos = {
