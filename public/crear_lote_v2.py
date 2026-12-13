@@ -230,8 +230,28 @@ def guardar(respuesta, art):
         src = os.path.join(img_dir, imgname)
         dst = os.path.join(carpeta, f"imagen{j}.jpg")
         if os.path.isfile(src):
-            shutil.copy2(src, dst)
-            n_copy += 1
+            try:
+                from PIL import Image as _PILImage
+                with open(src, "rb") as fh:
+                    magic = fh.read(2)
+                if magic == b"\xff\xd8":
+                    shutil.copy2(src, dst)
+                else:
+                    im = _PILImage.open(src)
+                    im.load()
+                    if im.mode in ("RGBA", "LA", "P"):
+                        im = im.convert("RGBA")
+                        bg = _PILImage.new("RGB", im.size, (255, 255, 255))
+                        bg.paste(im, mask=im.split()[-1])
+                        im = bg
+                    else:
+                        im = im.convert("RGB")
+                    im.save(dst, "JPEG", quality=88, optimize=True)
+                n_copy += 1
+            except Exception as e:
+                print(f"[warn] imagen {imgname} no convertible a JPEG: {e}", flush=True)
+                shutil.copy2(src, dst)
+                n_copy += 1
     p = os.path.join(carpeta, "index.html")
     with open(p, "w", encoding="utf-8") as f:
         f.write(html)
