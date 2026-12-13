@@ -96,7 +96,7 @@ def contar_palabras_html(html):
 def prompt_seccion(html_actual, art, titulo, palabras=700):
     txt = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", " ", html_actual, flags=re.I)
     txt = re.sub(r"<[^>]+>", " ", txt)
-    txt = re.sub(r"\s+", " ", txt).strip()[:9000]
+    txt = re.sub(r"\s+", " ", txt).strip()[:6000]
     return f"""Eres redactor de un portal de noticias en espanol. Escribe UNA SECCION NUEVA para un articulo ya existente, sin repetir lo que ya esta escrito.
 
 TEMA DEL ARTICULO: {art['tema']}
@@ -108,11 +108,21 @@ TAREA: escribe la seccion titulada "{titulo}" con un <h2> y entre 5 y 7 parrafos
 REGLAS: responde UNICAMENTE con el HTML de la seccion, empezando por <h2>. Sin markdown, sin backticks, sin explicaciones, sin CSS, sin <html> ni <body>."""
 
 
-def limpiar_seccion(resp):
-    sec = re.sub(r"^```(?:html)?\s*|\s*```$", "", str(resp or "").strip())
+def limpiar_seccion(resp, titulo=""):
+    sec = str(resp or "").strip()
+    if "&lt;" in sec:
+        import html as _html
+        sec = _html.unescape(sec)
+    sec = re.sub(r"^```(?:html)?\s*|\s*```$", "", sec).strip()
     m = re.search(r"<h2[\s\S]*", sec, re.I)
     if m:
         sec = m.group(0)
+    else:
+        m2 = re.search(r"<p[\s\S]*", sec, re.I)
+        if m2:
+            sec = f"<h2>{titulo}</h2>\n" + m2.group(0)
+        else:
+            return ""
     sec = re.sub(r"</body>[\s\S]*$", "", sec, flags=re.I).strip()
     if "<p" not in sec.lower():
         return ""
@@ -384,9 +394,9 @@ def main():
                                 break
                             try:
                                 resp2 = call_api(prompt_seccion(html_actual, art, titulo))
-                                sec = limpiar_seccion(resp2)
+                                sec = limpiar_seccion(resp2, titulo)
                                 if not sec:
-                                    print(f"[intento {intento}] seccion '{titulo}' vacia; sigo", flush=True)
+                                    print(f"[intento {intento}] seccion '{titulo}' vacia; sigo. Resp: {repr(str(resp2)[:200])}", flush=True)
                                     continue
                                 html_actual = insertar_seccion(html_actual, sec)
                                 with open(p, "w", encoding="utf-8") as fh:
