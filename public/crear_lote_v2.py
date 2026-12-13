@@ -83,6 +83,50 @@ else:
 
 LOTE = os.path.join(HERE, "lote_diario.json")
 _DRIVER = None
+MIN_PALABRAS = int(os.environ.get("MIN_PALABRAS", "1500"))
+OBJETIVO_PALABRAS = int(os.environ.get("OBJETIVO_PALABRAS", "2200"))
+
+
+def contar_palabras_html(html):
+    txt = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", " ", html, flags=re.I)
+    txt = re.sub(r"<[^>]+>", " ", txt)
+    return len(re.findall(r"[A-Za-z\u00c0-\u024f]{3,}", txt))
+
+
+def prompt_seccion(html_actual, art, titulo, palabras=700):
+    txt = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", " ", html_actual, flags=re.I)
+    txt = re.sub(r"<[^>]+>", " ", txt)
+    txt = re.sub(r"\s+", " ", txt).strip()[:9000]
+    return f"""Eres redactor de un portal de noticias en espanol. Escribe UNA SECCION NUEVA para un articulo ya existente, sin repetir lo que ya esta escrito.
+
+TEMA DEL ARTICULO: {art['tema']}
+
+RESUMEN DE LO YA ESCRITO (no lo repitas): {txt}
+
+TAREA: escribe la seccion titulada "{titulo}" con un <h2> y entre 5 y 7 parrafos desarrollados (unas {palabras} palabras). Aporta contexto, explicacion, antecedentes, cifras y perspectivas usando SOLO informacion coherente con el tema; si no tienes un dato exacto, explica sin inventar cifras.
+
+REGLAS: responde UNICAMENTE con el HTML de la seccion, empezando por <h2>. Sin markdown, sin backticks, sin explicaciones, sin CSS, sin <html> ni <body>."""
+
+
+def limpiar_seccion(resp):
+    sec = re.sub(r"^```(?:html)?\s*|\s*```$", "", str(resp or "").strip())
+    m = re.search(r"<h2[\s\S]*", sec, re.I)
+    if m:
+        sec = m.group(0)
+    sec = re.sub(r"</body>[\s\S]*$", "", sec, flags=re.I).strip()
+    if "<p" not in sec.lower():
+        return ""
+    return sec
+
+
+def insertar_seccion(html, sec):
+    if "<footer" in html:
+        return html.replace("<footer", sec + "\n<footer", 1)
+    if "</body>" in html:
+        return html.replace("</body>", sec + "\n</body>", 1)
+    return html + "\n" + sec
+
+
 
 def get_driver():
     global _DRIVER
@@ -165,7 +209,7 @@ def call_api(prompt):
         return preguntar_deepseek(prompt, driver)
     return call_api_curl(prompt)
 
-def guardar(respuesta, art):
+def guardar(respuesta, art, reemplazar=False):
     slug = art["slug"]
     tema = art["tema"]
     title = extract_val(respuesta, "TITLE:") or tema[:60]
@@ -260,6 +304,12 @@ def guardar(respuesta, art):
              "date": time.strftime("%Y-%m-%d"), "excerpt": excerpt,
              "thumbnail": f"/posts/{slug}/imagen1.jpg",
              "htmlPath": f"/posts/{slug}/index.html"}
+    if reemplazar:
+        gp = JSON_FILES[art["cat"]]
+        if os.path.isfile(gp):
+            data = json.load(open(gp, encoding="utf-8"))
+            data = [e for e in data if e.get("slug") != slug]
+            json.dump(data, open(gp, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
     if not actualizar_json(JSON_FILES[art["cat"]], nueva):
         return None, "JSON duplicado (slug ya existe)"
     return {"title": title, "html_path": p, "imgs_copiadas": n_copy}, None
@@ -316,11 +366,39 @@ def main():
                 else:
                     p = guardado["html_path"]
                     sz = os.path.getsize(p)
-                    txt = open(p, encoding="utf-8", errors="replace").read().lower()
+                    html_actual = open(p, encoding="utf-8", errors="replace").read()
+                    txt = html_actual.lower()
                     n_img = sum(txt.count(f"imagen{j}.jpg") for j in (1, 2, 3))
-                    print(f"[intento {intento}] OK: {guardado['title'][:70]} | size={sz} imgs_copiadas={guardado['imgs_copiadas']} refs_imagenes={n_img}", flush=True)
-                    # validacion: HTML grande + al menos 2 refs a imagenes locales + imgs copiadas
-                    if sz > 5000 and n_img >= 1 and guardado["imgs_copiadas"] >= 1:
+                    palabras = contar_palabras_html(html_actual)
+                    print(f"[intento {intento}] OK: {guardado['title'][:70]} | size={sz} palabras={palabras} imgs_copiadas={guardado['imgs_copiadas']} refs_imagenes={n_img}", flush=True)
+                    # Si salio corto, agregar secciones nuevas (misma base factual) antes de publicar.
+                    if sz > 5000 and n_img >= 1 and guardado["imgs_copiadas"] >= 1 and palabras < MIN_PALABRAS:
+                        print(f"[intento {intento}] articulo corto ({palabras} < {MIN_PALABRAS}); ampliando por secciones...", flush=True)
+                        secciones = [
+                            "Contexto y antecedentes",
+                            "Impacto, consecuencias y perspectivas",
+                            "Detalles clave, explicacion y que falta por saber",
+                        ]
+                        for titulo in secciones:
+                            if palabras >= OBJETIVO_PALABRAS:
+                                break
+                            try:
+                                resp2 = call_api(prompt_seccion(html_actual, art, titulo))
+                                sec = limpiar_seccion(resp2)
+                                if not sec:
+                                    print(f"[intento {intento}] seccion '{titulo}' vacia; sigo", flush=True)
+                                    continue
+                                html_actual = insertar_seccion(html_actual, sec)
+                                with open(p, "w", encoding="utf-8") as fh:
+                                    fh.write(html_actual)
+                                palabras = contar_palabras_html(html_actual)
+                                print(f"[intento {intento}] + seccion '{titulo}': palabras={palabras}", flush=True)
+                            except Exception as e:
+                                print(f"[intento {intento}] seccion '{titulo}' ERROR: {repr(e)}", flush=True)
+                        sz = os.path.getsize(p)
+                        n_img = sum(html_actual.lower().count(f"imagen{j}.jpg") for j in (1, 2, 3))
+                    # validacion final: HTML grande + imagenes locales + longitud minima
+                    if sz > 5000 and n_img >= 1 and guardado["imgs_copiadas"] >= 1 and palabras >= MIN_PALABRAS:
                         ok_final = True
                         break
                     else:
@@ -330,7 +408,7 @@ def main():
                             data = json.load(open(gp, encoding="utf-8"))
                             data = [e for e in data if e.get("slug") != art.get("slug")]
                             json.dump(data, open(gp, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
-                        print(f"[intento {intento}] contenido no valido (size={sz} imgs={n_img} copiadas={guardado['imgs_copiadas']}), reintentando...", flush=True)
+                        print(f"[intento {intento}] contenido no valido (size={sz} imgs={n_img} palabras={palabras} copiadas={guardado['imgs_copiadas']}), reintentando...", flush=True)
             except Exception as e:
                 print(f"[intento {intento}] ERROR: {repr(e)}", flush=True)
             time.sleep(5)

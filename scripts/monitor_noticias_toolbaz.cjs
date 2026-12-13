@@ -28,10 +28,12 @@ const num = (n, d) => { const i = args.indexOf(n); return i >= 0 ? parseInt(args
 const MAX = Math.max(1, num('--max', 1));
 const HORAS = num('--horas', 48);
 const SOLO_CNN = flag('--solo-cnn');
+const DRY = flag('--dry-run');
+const FUENTE = (() => { const i = args.indexOf('--fuente'); return i >= 0 && args[i + 1] ? args[i + 1].toLowerCase() : ''; })();
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 const MEDIOS_OBJETIVO = new Set([
-  'CNN en Espanol','CNN Español','CNN en Español',
+  'CNN en Espanol','CNN Español','CNN en Español','CNN Chile','CNN Brasil',
   'BBC Mundo','DW Espanol','DW Español','France24 Espanol','France24 Español',
   'RT en Espanol','RT en Español',
   'Infobae (Latam)','El Pais (Espana)','El País (España)','El Mundo (Espana)',
@@ -40,9 +42,10 @@ const MEDIOS_OBJETIVO = new Set([
   'El Universal (Mexico)','Milenio (Mexico)','Forbes Mexico','Expansion (Mexico)',
   'La Tercera (Chile)','BioBioChile','El Espectador (Colombia)',
   'Semana (Colombia)','El Tiempo (Colombia)','Primicias (Ecuador)','El Universo (Ecuador)',
+  'El Pais America','La Republica (Colombia)',
   'BBC News (EN)','NYT Homepage','The Guardian World','Al Jazeera (EN)','Reuters','Washington Post World'
 ]);
-const MEDIOS_CNN = new Set(['CNN en Espanol','CNN Español','CNN en Español']);
+const MEDIOS_CNN = new Set(['CNN en Espanol','CNN Español','CNN en Español','CNN Chile','CNN Brasil']);
 
 const limpiar = (s) => String(s || '')
   .replace(/<!\[CDATA\[|\]\]>/g, '')
@@ -116,6 +119,47 @@ function itemsRss(xml) {
     if (title && link) out.push({ title, link, pub, desc });
   }
   return out;
+}
+
+// Fuentes sin RSS (CNN en Espanol, CNN Chile): leer portada y sacar enlaces de notas.
+async function itemsDeHome(f, ahora) {
+  const html = await fetchTexto(f.url, 20000);
+  const out = [];
+  const vistos = new Set();
+  const patron = f.patron ? new RegExp(f.patron, 'i') : null;
+  const excluir = f.excluir ? new RegExp(f.excluir, 'i') : null;
+  let idx = 0;
+  for (const m of html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
+    let abs; try { abs = new URL(m[1], f.url).toString(); } catch { continue; }
+    if (!/^https?:/i.test(abs)) continue;
+    if (f.soloHost && !abs.includes(f.soloHost)) continue;
+    if (excluir && excluir.test(abs)) continue;
+    if (patron && !patron.test(abs)) continue;
+    const title = limpiar(m[2]);
+    if (!title || title.length < 35 || title.length > 180) continue;
+    const nPalabras = title.split(/\s+/).filter(w => /[A-Za-z\u00c0-\u024f]{2,}/.test(w)).length;
+    if (nPalabras < 5) continue;
+    if (/(getty|reuters|\bafp\b|file photo|archivo|imagen de|foto:|photo:)/i.test(title)) continue;
+    if (vistos.has(abs)) continue;
+    vistos.add(abs);
+    // fecha en la URL (cnnespanol.com/2026/12/12/...) o por orden de portada
+    const dm = abs.match(/\/(20\d{2})\/(\d{2})\/(\d{2})\//);
+    const tsBase = dm ? new Date(`${dm[1]}-${dm[2]}-${dm[3]}T12:00:00Z`).getTime() : ahora;
+    const ts = tsBase - idx * 60000;
+    out.push({ title, link: abs, pub: new Date(ts).toUTCString(), desc: '' });
+    idx++;
+  }
+  return out;
+}
+
+function extraerFecha(html) {
+  const cands = [];
+  const metas = html.match(/<meta[^>]+(?:property|name|itemprop)=["'](?:article:published_time|published_time|datePublished|pubdate|og:updated_time)["'][^>]+content=["']([^"']+)["']/gi) || [];
+  for (const m of metas) { const c = (m.match(/content=["']([^"']+)["']/i) || [])[1]; if (c) cands.push(c); }
+  const ld = (html.match(/["']datePublished["']\s*:\s*["']([^"']+)["']/i) || [])[1];
+  if (ld) cands.push(ld);
+  for (const c of cands) { const t = Date.parse(c); if (!isNaN(t)) return t; }
+  return 0;
 }
 
 function fechaMs(s) { const d = new Date(s); return isNaN(d.getTime()) ? 0 : d.getTime(); }
@@ -200,12 +244,12 @@ async function main() {
     if (!/^https?:/i.test(f.url)) return false;
     const name = String(f.name || '');
     const nameNorm = name.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-    for (const t of target) {
+    if (FUENTE && !nameNorm.toLowerCase().includes(FUENTE)) return false;    for (const t of target) {
       const tn = t.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
       if (nameNorm.toLowerCase().includes(tn.toLowerCase()) || tn.toLowerCase().includes(nameNorm.toLowerCase())) return true;
     }
     // tambien aceptar por pais/cat si es medio grande latino conocido
-    if (!SOLO_CNN && /CNN en Espanol|Infobae|BBC Mundo|DW Espanol|France24 Espanol|RT en Espanol|El Pais|RPP|El Comercio|La Republica|Gestion|La Nacion|Clarin|El Financiero|El Universal|Milenio|La Tercera|BioBio|El Espectador|Semana|El Tiempo|Primicias|El Universo|NYT|The Guardian|Al Jazeera|Reuters|Washington Post/i.test(nameNorm)) return true;
+    if (!SOLO_CNN && /CNN en Espanol|CNN Chile|CNN Brasil|Infobae|BBC Mundo|DW Espanol|France24 Espanol|RT en Espanol|El Pais|RPP|El Comercio|La Republica|Gestion|La Nacion|Clarin|El Financiero|El Universal|Milenio|La Tercera|BioBio|El Espectador|Semana|El Tiempo|Primicias|El Universo|NYT|The Guardian|Al Jazeera|Reuters|Washington Post/i.test(nameNorm)) return true;
     return false;
   });
   console.log(`Fuentes objetivo: ${fuentes.length}`);
@@ -227,8 +271,8 @@ async function main() {
   // fetch RSS
   const candidatos = [];
   const rs = await Promise.allSettled(fuentes.map(async (f) => {
-    const xml = await fetchTexto(f.url, 15000);
-    return { fuente: f, items: itemsRss(xml) };
+    const items = f.tipo === 'html' ? await itemsDeHome(f, Date.now()) : itemsRss(await fetchTexto(f.url, 15000));
+    return { fuente: f, items };
   }));
   for (const r of rs) {
     if (r.status !== 'fulfilled') continue;
@@ -257,6 +301,8 @@ async function main() {
       const html = await fetchTexto(e.link, 25000);
       const art = extraerArticulo(html, e.link);
       if (art.parrafos.length < 3) throw new Error(`solo ${art.parrafos.length} parrafos`);
+      const pubArt = extraerFecha(html);
+      if (pubArt && ahora - pubArt > HORAS * 3600 * 1000) throw new Error(`nota vieja (${new Date(pubArt).toISOString().slice(0, 10)})`);
       const dir = path.join(IMG_BASE, slug);
       fs.mkdirSync(dir, { recursive: true });
       const bajadas = [];
@@ -277,6 +323,12 @@ async function main() {
       console.log(`  DESCARTADO ${e.title.slice(0, 70)} :: ${err.message}`);
       seenLinks.add(e.link); // evita reintentar roto en loop
     }
+  }
+
+  if (DRY) {
+    console.log('DRY_RUN: no se escribe lote_diario.json ni el cache de vistos.');
+    for (const l of lote) console.log(`  [${l.cat}] ${l.slug} <- ${l.medio} | imgs=${l.imgs.length}`);
+    process.exit(lote.length ? 0 : 2);
   }
 
   guardarSeen({ links: Array.from(seenLinks), slugs: Array.from(seenSlugs) });

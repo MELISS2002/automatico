@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "descripcion": "LISTA CONFIABLE de fuentes RSS (verificadas 2026-08-08). Usar con trends-rss.cjs",
-    "total": 88,
+    "descripcion": "LISTA CONFIABLE de fuentes RSS (verificadas 2026-08-08; CNN en Español/Chile por HTML 2026-12-13). Usar con monitor_noticias_toolbaz.cjs",
+    "total": 92,
     "por_pais": {
       "US": 31,
       "PE": 18,
@@ -759,6 +759,45 @@
       "lang": "es",
       "url": "https://www.emprendedores.es/feed/",
       "items": 18,
+      "fuente": "verificada"
+    },
+    {
+      "name": "CNN en Espanol",
+      "country": "INT",
+      "cat": "general",
+      "tipo": "html",
+      "url": "https://cnnespanol.cnn.com/",
+      "soloHost": "cnnespanol.cnn.com/",
+      "patron": "cnnespanol\\.cnn\\.com/20\\d{2}/\\d{2}/\\d{2}/",
+      "excluir": "\\/video",
+      "items": 79,
+      "fuente": "verificada-html"
+    },
+    {
+      "name": "CNN Chile",
+      "country": "CL",
+      "cat": "general",
+      "tipo": "html",
+      "url": "https://www.cnnchile.com/",
+      "soloHost": "cnnchile.com/",
+      "patron": "cnnchile\\.com/(pais|mundo|deportes|tendencias|economia|ciencia|tecnologia)/[^/]{15,}/?$",
+      "items": 27,
+      "fuente": "verificada-html"
+    },
+    {
+      "name": "El Pais America",
+      "country": "INT",
+      "cat": "general",
+      "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/america/portada",
+      "items": 95,
+      "fuente": "verificada"
+    },
+    {
+      "name": "La Republica (Colombia)",
+      "country": "CO",
+      "cat": "economia",
+      "url": "https://www.larepublica.co/rss",
+      "items": 60,
       "fuente": "verificada"
     }
   ]
