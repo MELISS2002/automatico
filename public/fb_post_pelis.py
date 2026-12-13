@@ -73,6 +73,14 @@ def seleccionar(limit, recientes=False):
     with open(catalog_path(), encoding="utf-8") as f:
         cat = json.load(f)
 
+    # mapa id -> nombre de genero (el catalogo guarda IDs numericos en movies[].genres)
+    gen_map = {}
+    for g in cat.get("genresList") or []:
+        try:
+            gen_map[str(g.get("id"))] = str(g.get("name") or "").strip()
+        except Exception:
+            pass
+
     done = cargar_publicadas()
     pendientes = []
     for m in cat.get("movies", []):
@@ -87,6 +95,18 @@ def seleccionar(limit, recientes=False):
         generos = m.get("genres") or m.get("genre") or []
         if isinstance(generos, str):
             generos = [generos]
+        nombres = []
+        for g in generos:
+            key = str(g).strip()
+            if not key:
+                continue
+            nombre = gen_map.get(key, key)
+            # si viene como lista separada por comas de ids, se traduce cada uno
+            if "," in key and key not in gen_map:
+                partes = [gen_map.get(p.strip(), p.strip()) for p in key.split(",")]
+                nombres.extend([p for p in partes if p])
+            else:
+                nombres.append(nombre)
         pendientes.append({
             "title": title,
             "synopsis": synopsis,
@@ -94,7 +114,7 @@ def seleccionar(limit, recientes=False):
             "rating": m.get("rating") or 0,
             "votes": m.get("imdbVotes") or 0,
             "year": m.get("year") or 0,
-            "genres": [str(g).strip() for g in generos if str(g).strip()][:3],
+            "genres": nombres[:3],
         })
 
     if recientes:
