@@ -188,6 +188,43 @@ def postear(token, peli):
     return False, ultimo
 
 
+def _lock_path():
+    return os.path.join(os.path.dirname(DONE_FILE), "fb_post_pelis.lock")
+
+
+def adquirir_lock(espera_max=0):
+    """Evita dos tandas a la vez (duplicaria posts). Lock viejo (>2 h) se ignora."""
+    lp = _lock_path()
+    fin = time.time() + espera_max
+    while True:
+        try:
+            fd = os.open(lp, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(fd, str(os.getpid()).encode())
+            os.close(fd)
+            return True
+        except FileExistsError:
+            try:
+                edad = time.time() - os.path.getmtime(lp)
+            except OSError:
+                edad = 0
+            if edad > 7200:
+                try:
+                    os.remove(lp)
+                except OSError:
+                    pass
+                continue
+            if time.time() >= fin:
+                return False
+            time.sleep(10)
+
+
+def liberar_lock():
+    try:
+        os.remove(_lock_path())
+    except OSError:
+        pass
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=10)
@@ -195,6 +232,18 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
+    if not args.dry_run and not adquirir_lock():
+        print("Otra tanda de pelis esta en curso (lock activo). Se omite esta.")
+        return
+
+    try:
+        _publicar(args)
+    finally:
+        if not args.dry_run:
+            liberar_lock()
+
+
+def _publicar(args):
     token = open(TOKEN_FILE, encoding="utf-8").read().strip()
     items = seleccionar(args.limit, recientes=args.recent)
 
