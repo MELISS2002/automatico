@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un amor prohibido me ayudó a descongelar mis emociones que tenía en el freezer hacía años</title>
+    <style>
+        :root {
+            --primary-color: #1a1a1a;
+            --secondary-color: #333333;
+            --accent-color: #b8860b;
+            --bg-color: #f9f9f9;
+            --card-bg: #ffffff;
+            --border-color: #e0e0e0;
+            --text-main: #222222;
+            --text-muted: #555555;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding: 0;
+            margin: 0;
+        }
+
+        .news-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        header.news-header {
+            padding: 40px 30px 20px 30px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .category-tag {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent-color);
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        h1.news-title {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .news-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        .news-meta {
+            font-size: 0.9rem;
+            color: #777;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        .featured-image-container {
+            width: 100%;
+            margin: 0;
+        }
+
+        .featured-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-height: 500px;
+            object-fit: cover;
+        }
+
+        .image-caption {
+            font-size: 0.85rem;
+            color: #666;
+            padding: 10px 30px;
+            text-align: right;
+            background-color: #f4f4f4;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .news-content {
+            padding: 40px 50px;
+        }
+
+        .news-content p {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        .news-content h2 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 15px;
+        }
+
+        .news-content h3 {
+            font-size: 1.4rem;
+            color: var(--secondary-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .key-points-box {
+            background-color: #fdfbf7;
+            border: 1px solid #e8e1d5;
+            border-left: 4px solid var(--accent-color);
+            padding: 30px;
+            margin: 35px 0;
+            border-radius: 4px;
+        }
+
+        .key-points-box h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .key-points-box ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .key-points-box li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+            color: var(--secondary-color);
+        }
+
+        .key-points-box li::before {
+            content: "•";
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: -2px;
+        }
+
+        .quote-block {
+            margin: 40px 0;
+            padding: 30px 40px;
+            background-color: #f8f9fa;
+            border-left: 5px solid var(--primary-color);
+            font-style: italic;
+            font-size: 1.25rem;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .quote-block cite {
+            display: block;
+            margin-top: 15px;
+            font-style: normal;
+            font-size: 0.95rem;
+            color: #666;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .faq-section {
+            margin-top: 50px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 40px;
+        }
+
+        .faq-item {
+            margin-bottom: 25px;
+        }
+
+        .faq-question {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .faq-answer {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+        }
+
+        footer.news-footer {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 40px 50px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+        }
+
+        footer.news-footer p {
+            margin-bottom: 10px;
+            color: #cccccc;
+        }
+
+        .footer-author {
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        @media (max-width: 768px) {
+            .news-content {
+                padding: 20px 20px;
+            }
+            h1.news-title {
+                font-size: 1.9rem;
+            }
+            header.news-header {
+                padding: 20px 20px 10px 20px;
+            }
+        }
+    </style>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="UltimoLive">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Un amor prohibido me ayudó a descongelar mis emociones que tenía en el freezer hacía años">
+    <meta property="og:description" content="Un relato profundo sobre la superación de la coraza emocional a través de un vínculo inesperado. El autor Juan Tonelli reflexiona en Infobae sobre cómo la decisión de arriesgarse a sentir, a pesar del">
+    <meta property="og:url" content="https://automatico.pages.dev/posts/un-amor-prohibido-me-ayudo-a-descongelar-mis-emociones-que-tenia-en-el-freezer/">
+    <meta property="og:image" content="https://automatico.pages.dev/posts/un-amor-prohibido-me-ayudo-a-descongelar-mis-emociones-que-tenia-en-el-freezer/imagen1.jpg">
+    <meta property="article:published_time" content="2026-12-13T12:00:00Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Un amor prohibido me ayudó a descongelar mis emociones que tenía en el freezer hacía años">
+    <meta name="twitter:description" content="Un relato profundo sobre la superación de la coraza emocional a través de un vínculo inesperado. El autor Juan Tonelli reflexiona en Infobae sobre cómo la decisión de arriesgarse a sentir, a pesar del">
+    <meta name="twitter:image" content="https://automatico.pages.dev/posts/un-amor-prohibido-me-ayudo-a-descongelar-mis-emociones-que-tenia-en-el-freezer/imagen1.jpg">
+    <link rel="canonical" href="https://automatico.pages.dev/posts/un-amor-prohibido-me-ayudo-a-descongelar-mis-emociones-que-tenia-en-el-freezer/">
+<meta name="google-adsense-account" content="ca-pub-5634091835281348"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5634091835281348" crossorigin="anonymous"></script></head>
+<body>
+
+    <div class="news-container">
+        
+        <header class="news-header">
+            <span class="category-tag">Sociedad</span>
+            <h1 class="news-title">Un amor prohibido me ayudó a descongelar mis emociones que tenía en el freezer hacía años</h1>
+            <p class="news-subtitle">Cuando las defensas psicológicas se convierten en un bloque de hielo, a veces solo una chispa imprevista y un vínculo desafiante tienen la capacidad de reactivar la sensibilidad perdida, aunque el proceso duela.</p>
+            <div class="news-meta">
+                <span>Por Juan Tonelli</span>
+                <span>•</span>
+                <span>13 Dic, 2026</span>
+            </div>
+        </header>
+
+        <div class="featured-image-container">
+            <img src="imagen1.jpg" alt="Imagen ilustrativa sobre procesos emocionales y vínculos complejos">
+        </div>
+        <div class="image-caption">Imagen Ilustrativa Infobae</div>
+
+        <div class="news-content">
+            <div class="key-points-box">
+                <h3>Puntos clave del artículo</h3>
+                <ul>
+                    <li>El paralelismo entre guardar un alimento en el freezer y el mecanismo inconsciente de congelar las emociones para evitar el sufrimiento.</li>
+                    <li>El dilema terapéutico frente a un amor prohibido: el vértigo y la culpa de permitirse sentir nuevamente.</li>
+                    <li>La metáfora del sediento que va al gimnasio: descongelar la sensibilidad genera dolor físico y emocional tras años de inactividad.</li>
+                    <li>La constatación de que ser una piedra protege del dolor, pero también anula por completo la capacidad de disfrutar de la vida.</li>
+                </ul>
+            </div>
+
+            <p>La consulta psicológica transcurría por los andariveles habituales de la introspección hasta que una metáfora culinaria transformó por completo la perspectiva del paciente. En medio de la sesión, la pregunta del terapeuta interrumpió la dinámica defensiva con una claridad cortantes: ¿alguna vez había puesto un pedazo de carne durante meses en el freezer?</p>
+
+            <p>La respuesta lógica precedía a la revelación: “La sacás y sigue ahí, igualita. Dura como una piedra. En el freezer están interrumpidos los procesos biológicos”. La conclusión del terapeuta fue lapidaria y certera: “Y así te conservabas vos. Ahora hasta te van a salir algunas canas y arruguitas. Pero vale la pena, ya lo creo que vale la pena”.</p>
+
+            <h2>El dilema de jugar con fuego frente a la seguridad de la piedra</h2>
+
+            <p>El intercambio continuó profundizando en las resistencias más íntimas del consultante. La propuesta implícita en el espacio terapéutico desató una inmediata agitación interna. "¿Me estás pidiendo que juegue con fuego?", le preguntó al terapeuta, sintiendo cómo el corazón se le aceleraba de manera súbita.</p>
+
+            <p>La inquietud no era menor. ¿Se trataba de un permiso explícito para involucrarse en una aventura? ¿O era, de forma más alarmante aún, un empujón deliberado hacia un terreno minado de complicaciones? La respuesta profesional no tardó en llegar, desmitificando la falsa seguridad del aislamiento emocional: "Ser una piedra tiene sus ventajas. Las piedras no sufren. Tampoco gozan. Es cierto que con el fuego te podés quemar, claro. Pero también podés prender una chimenea o hacer un rico asado. Vos, por las dudas, apagaste todo".</p>
+
+            <div class="quote-block">
+                “Ella me enseñó: 'Estuviste tanto tiempo congelado que te parece que quema. Como alguien muy sedentario que cuando va por primera vez al gimnasio le duele todo'.”
+                <cite>Reflexión clínica compartida en Infobae</cite>
+            </div>
+
+            <h2>Ana: El detonante de una sensibilidad sepultada</h2>
+
+            <p>El núcleo de esta resistencia tenía nombre propio: Ana. Se trataba de una mujer que poseía la cualidad de movilizarlo en lo más profundo de su ser. Las interacciones cotidianas con ella se habían transformado en un desafío constante para sus mecanismos de control. Mientras conversaban, era frecuente que él se quedara perdido en la contemplación de su sonrisa, perdiendo por completo el hilo de la charla.</p>
+
+            <p>El impulso natural era acercarse, acortar la distancia física y emocional. Sin embargo, el pánico a esa proximidad operaba como un freno de mano automático. En ese momento de vulnerabilidad, el protagonista comenzaba a enumerar una lista interminable de razones lógicas y sensatas para mantenerse prudente y distante. La última razón, aquella que rara vez admitía ante sí mismo por el peso que conllevaba, era el miedo genuino a salir lastimado.</p>
+
+            <h2>El costo de la inactividad emocional</h2>
+
+            <p>Años de mantener los sentimientos bajo cero habían atrofiado la capacidad de respuesta afectiva. Vivir en un estado de congelamiento permanente garantiza la supervivencia ante los embates de la desilusión, pero cobra un precio altísimo: la atrofia del alma. Al igual que un músculo que pasa años sin recibir estímulos, el aparato emocional pierde su flexibilidad.</p>
+
+            <p>Cuando Ana irrumpió en su cotidianeidad, ese hielo comenzó a resquebrajarse. El proceso no fue indoloro. Como bien diagnosticó el espacio terapéutico, recuperar la sensibilidad después de tanto tiempo genera una sensación similar al dolor corporal que experimenta una persona sumamente sedentaria tras su primera jornada en el gimnasio: todo duele, todo se resiente, pero es la evidencia inequívoca de que el cuerpo está vivo y en movimiento.</p>
+
+            <h3 class="faq-section">Preguntas Frecuentes (FAQ)</h3>
+
+            <div class="faq-item">
+                <div class="faq-question">¿Cuál es el significado de la metáfora del freezer en el contexto terapéutico?</div>
+                <div class="faq-answer">Representa el mecanismo defensivo mediante el cual una persona decide interrumpir sus procesos emocionales y sentimentales para evitar el sufrimiento, logrando una falsa conservación a cambio de perder la capacidad de gozar.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">¿Por qué el protagonista sentía tanto temor de acercarse a Ana?</div>
+                <div class="faq-answer">Además de tratarse de un vínculo complejo y prohibido, el miedo principal radicaba en la posibilidad real de salir lastimado y en el vértigo que le producía volver a sentir emociones intensas tras años de sequía afectiva.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">¿Qué analogía utilizó el terapeuta para explicar el dolor del renacer emocional?</div>
+                <div class="faq-answer">Comparó la situación con una persona muy sedentaria que acude por primera vez al gimnasio: el dolor físico o emocional es intenso porque el organismo lleva demasiado tiempo inactivo, pero indica que se ha comenzado a despertar.</div>
+            </div>
+
+            <h2>Conclusión: Hacia un panorama de reencuentro con uno mismo</h2>
+
+            <p>La vivencia compartida por Juan Tonelli pone sobre la mesa una disyuntiva universal: la elección entre la fría seguridad de la autoprotección y el riesgo incalculable de la vulnerabilidad. Permitirse salir del freezer implica aceptar la posibilidad de quemarse con el fuego, pero es también la única vía posible para encender la chimenea de la propia existencia y disfrutar del calor humano.</p>
+
+            <p>El amor prohibido, con todas sus complejidades, cuestionamientos y turbulencias, funcionó en este caso como el catalizador necesario para romper la coraza. Demuestra que, a pesar de los años transcurridos bajo cero, la transformación humana sigue siendo posible para aquellos que se atreven a afrontar el dolor temporal del deshielo.</p>
+
+        </div>
+
+        <h2>Contexto y antecedentes</h2>
+<p>Los antecedentes de este comportamiento se remontan habitualmente a experiencias tempranas donde la vulnerabilidad fue castigada o expuesta al sufrimiento sin los recursos necesarios para procesarla. El cerebro humano, en su afán constante por garantizar la preservación del individuo, aprende con notable eficacia: si amar o conectar profundamente duele, la orden inconsciente es erradicar el riesgo suprimiendo el deseo. Así, la coraza de piedra se construye ladrillo a ladrillo a lo largo de los años. Lo que comienza como una medida temporal de precaución ante una ruptura dolorosa, un duelo no resuelto o un entorno familiar invalidante, termina convirtiéndose en una residencia permanente de la que resulta sumamente complejo salir sin la intervención de un estímulo disruptivo.</p>
+
+<p>Desde la perspectiva de la sociología de las emociones, la época contemporánea fomenta de manera indirecta este tipo de aislamiento afectivo. Vivimos en sociedades hiperconectadas pero profundamente individualistas, donde se valora la eficiencia y el control absoluto por encima de la incertidumbre que conllevan los vínculos reales. La cultura del rendimiento y la inmediatez castiga el tiempo de elaboración del dolor y promueve la falsa idea de que ser fuerte equivale a ser invulnerable. En este ecosistema cultural, la propuesta de arriesgarse a un amor prohibido —o a cualquier vínculo que desestructure el orden preestablecido— choca frontalmente con el mandato social de autogestión emocional, el cual dicta que uno debe mantenerse siempre templado, funcional y a salvo de los sobresaltos del corazón.</p>
+
+<p>Sin embargo, los especialistas en bienestar emocional advierten reiteradamente sobre el costo biológico y psicológico de esta armadura. La represión sistemática de los afectos no desaparece por arte de magia; se somatiza. Diversas investigaciones en el campo de la psicosomática han demostrado que la desconexión emocional crónica suele correlacionarse con altos niveles de estrés sostenido, trastornos del sueño, fatiga crónica y una sensación generalizada de vacío existencial. El cuerpo, que registra lo que la mente se empeña en silenciar, comienza a pasar factura. La rigidez psicológica se traduce inevitablemente en tensión corporal, evidenciando que el freezer interno no es un espacio de paz, sino una prisión de baja temperatura donde la vida transcurre en pausa.</p>
+
+<p>Es precisamente en este punto donde la irrupción de un afecto imprevisto actúa como un catalizador tan peligroso como necesario. Un vínculo que desafía las normas establecidas, como el que surge con Ana, rompe la monotonía defensiva porque opera fuera de los márgenes del cálculo racional. No se trata meramente de una transgresión moral o de la búsqueda superficial de adrenalina, sino de un choque frontal contra la propia parálisis. Cuando el sistema de alarmas interno se activa por alguien que despierta una sensibilidad dormida, el individuo se encuentra en una encrucijada crucial: continuar apostando por la fría y solitaria seguridad de la piedra, o aceptar el vértigo inevitable de volver a latir, con todo el riesgo de quemarse que eso conlleva.</p>
+
+[model: toolbaz-v5]
+<h2>Impacto, consecuencias y perspectivas</h2>
+<p>El impacto de una experiencia así excede la intimidad de quien la vive. Cuando una persona recupera registro emocional después de años de evitar el dolor, cambia su modo de estar en el mundo: aparecen decisiones postergadas, conversaciones que antes se esquivaban y una sensación de exposición que puede resultar tan incómoda como vital. En el caso de Tonelli, el vínculo con Ana no solo movilizó afectos; también puso en crisis una identidad construida sobre la autosuficiencia. Esa crisis no debe leerse como un simple episodio romántico, sino como un proceso de reorganización psíquica. El amor prohibido funcionó como disparador, pero la consecuencia durable es otra: la persona empieza a reconocer necesidades propias que había dejado en suspenso, desde la ternura hasta la necesidad de pedir ayuda.</p>
+<p>Entre las consecuencias más delicadas aparece el vaivén entre la entrega y la vigilancia. Quien estuvo años a la defensiva suele interpretar cualquier intensidad como amenaza, de modo que puede pasar de la apertura al repliegue con una velocidad que desconcierta a quienes lo rodean. La culpa, además, no desaparece por el hecho de que el sentimiento sea genuino: se mezcla con la sensación de estar traicionando una lealtad, una rutina o una imagen de sí mismo. En vínculos clandestinos o socialmente complicados, esa culpa puede quedar encerrada y crecer sin contraste. De ahí que el primer trabajo terapéutico consista menos en decidir si el amor es correcto y más en nombrar lo que ocurre, distinguir deseo de compulsión y evitar que la intensidad se convierta en única prueba de estar vivo.</p>
+<p>El contexto cultural también pesa. La literatura y el cine han convertido el amor prohibido en un relato de intensidad y redención, pero esa tradición suele dejar fuera los costos concretos: secretos, ambigüedades, tiempos desiguales y decisiones que afectan a terceros. La psicología no niega el valor transformador de un vínculo intenso; advierte, en cambio, que la pasión no exime de responsabilidad. No existen cifras públicas que cuantifiquen cuántas personas atraviesan un “descongelamiento emocional” a partir de una relación prohibida, y las encuestas de salud mental suelen medir ansiedad, depresión o soledad, no este tipo de procesos. La ausencia de datos no impide reconocer un fenómeno frecuente en la consulta: hombres y mujeres que llegan con una sensación de parálisis afectiva y descubren que un encuentro inesperado abrió una pregunta que ya no pueden acallar.</p>
+<p>Las perspectivas clínicas suelen coincidir en que el objetivo no es reemplazar una defensa rígida por otra. Salir de la anestesia emocional exige dosificar la exposición, construir apoyos y recuperar lenguaje para lo que se siente. La terapia ayuda a diferenciar el miedo al daño de la culpa heredada, y a tolerar la incertidumbre sin tomar decisiones impulsivas. También importa el entorno: amistades, familia o espacios de escucha pueden ofrecer una realidad externa que ordene lo que dentro parece desbordado. En este punto, la consigna no es “sentir todo de golpe”, sino aprender a sostener el malestar sin volver a la rigidez. El dolor del deshielo puede ser señal de vida, pero necesita cuidado, tiempo y límites; no se trata de una prueba de resistencia infinita.</p>
+<p>El vínculo prohibido, además, obliga a revisar el lugar de la ética en la propia vida afectiva. No alcanza con diagnosticar que algo “me hizo bien” para decidir cómo seguir. Si hay compromisos previos, secretos o asimetrías de poder, las consecuencias recaen sobre otras personas y exigen conversaciones honestas, aunque sean difíciles. La perspectiva más madura no consiste en satanizar el deseo ni en convertirlo en coartada, sino en preguntarse qué se está dispuesto a asumir. En el caso de Tonelli, el amor funcionó como llave, pero la llave no decide por sí sola qué puerta abrir. La consecuencia más valiosa es la posibilidad de elegir con más conciencia, no la de quedar atrapado en una montaña rusa que confunde intensidad con libertad.</p>
+<p>Con el tiempo, el impacto puede volverse una plataforma y no solo una conmoción. Quien recupera sensibilidad aprende a detectar señales de repliegue, a pedir ayuda antes de congelarse otra vez y a distinguir la soledad elegida de la soledad defensiva. También puede descubrir que la vulnerabilidad no es una falla de carácter, sino una condición para vincularse. El horizonte no es vivir en un estado permanente de enamoramiento, sino construir una intimidad más flexible: capaz de disfrutar sin depender del secreto, de atravesar conflictos sin desaparecer y de aceptar que el otro no viene a completar lo que falta. Descongelar las emociones no garantiza una vida sin dolor; ofrece, en cambio, una vida con más matices, decisiones propias y vínculos menos blindados. Esa es, quizá, la consecuencia más profunda del caso.</p>
+
+[model: deepseek-v4-flash]
+<!-- ul-monetizacion-v2 --><style id="ul-mon-v2">
+.ul-promo,.ul-relacionadas,.ul-afiliados,.ul-siguenos{font-family:Arial,Helvetica,sans-serif;margin:34px 0 0;padding:0}
+.ul-promo{border:1px solid #e1e4e8;border-left:5px solid #b3121b;border-radius:10px;padding:16px 18px;background:#fbfbfc}
+.ul-promo .ul-kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#b3121b;font-weight:bold;margin:0 0 10px}
+.ul-promo a.ul-card{display:block;text-decoration:none;color:#1c1f23;padding:10px 0;border-top:1px solid #eceef1}
+.ul-promo a.ul-card:first-of-type{border-top:0}
+.ul-promo a.ul-card strong{display:block;font-size:17px;color:#7d0c13;margin-bottom:3px}
+.ul-promo a.ul-card span{display:block;font-size:14px;color:#4a5058;line-height:1.5}
+.ul-promo a.ul-card em{display:inline-block;margin-top:6px;font-style:normal;font-size:13px;font-weight:bold;color:#b3121b}
+.ul-relacionadas h2,.ul-afiliados h2{font-size:20px;color:#1c1f23;border-bottom:3px solid #b3121b;padding-bottom:8px;margin:26px 0 14px}
+.ul-relacionadas ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ul-relacionadas li a{display:flex;gap:12px;text-decoration:none;color:#1c1f23;align-items:flex-start}
+.ul-relacionadas li img{width:104px;height:70px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#eceef1}
+.ul-relacionadas li b{display:block;font-size:16px;line-height:1.35;color:#7d0c13}
+.ul-relacionadas li small{display:block;color:#4a5058;font-size:13px;line-height:1.45;margin-top:4px}
+.ul-afiliados .ul-aviso{font-size:12px;color:#6b7280;background:#f4f5f7;border-radius:8px;padding:8px 12px;margin:0 0 12px}
+.ul-afiliados a{display:block;border:1px solid #e1e4e8;border-radius:8px;padding:10px 12px;margin-bottom:10px;text-decoration:none;color:#1c1f23}
+.ul-afiliados a strong{color:#7d0c13}
+.ul-siguenos{background:#7d0c13;color:#fff;border-radius:10px;padding:16px 18px;text-align:center}
+.ul-siguenos p{margin:0 0 10px;font-size:15px}
+.ul-siguenos a{display:inline-block;background:#fff;color:#7d0c13;font-weight:bold;padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px}
+.ul-ad{margin:26px 0 0;text-align:center;min-height:0}
+@media(max-width:520px){.ul-relacionadas li img{width:86px;height:60px}}
+</style><aside class="ul-promo" aria-label="Contenido recomendado"><p class="ul-kicker">Más en UltimoLive</p><a class="ul-card" href="/pelis/"><strong>Películas y series gratis</strong><span>Miles de títulos, estrenos y clásicos en español. Sin registro.</span><em>Entrar al catálogo →</em></a><a class="ul-card" href="/"><strong>Lo último del día</strong><span>Titulares, resultados y transmisiones en vivo, actualizados a diario.</span><em>Ver portada →</em></a></aside><section class="ul-relacionadas" aria-label="Notas relacionadas"><h2>Sigue leyendo</h2><ul><li><a href="/posts/mentiras-sobre-las-elecciones-de-1973/"><img src="/posts/mentiras-sobre-las-elecciones-de-1973/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>La verdad detrás de las elecciones de 1973: desmontando mitos históricos y la estrategia de Perón frente a La…</b><small>Un análisis exhaustivo sobre los comicios de 1973 en Argentina devela cómo la candidatura de Héctor Cámpora no fue prod…</small></span></a></li><li><a href="/posts/reconstruccion-en-lirquen-rolando-proyecta-primera-piedra-de-casi-mil-viviendas/"><img src="/posts/reconstruccion-en-lirquen-rolando-proyecta-primera-piedra-de-casi-mil-viviendas/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Reconstrucción en Lirquén: Ministro Rolando proyecta primera piedra de casi mil viviendas para diciembre</b><small>Noticia: Reconstrucción en Lirquén: Rolando proyecta primera piedra de casi mil viviendas para diciembre</small></span></a></li><li><a href="/posts/embajador-de-argentina-en-chile-aborda-su-salida-y-polemica-por-buque-danstar/"><img src="/posts/embajador-de-argentina-en-chile-aborda-su-salida-y-polemica-por-buque-danstar/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Embajador de Argentina en Chile aborda su salida y polémica por buque Danstar: “Es un gesto de algún modo rel…</b><small>Jorge Faurie confirmó que recibió la notificación del Gobierno de Javier Milei para finalizar sus funciones diplomática…</small></span></a></li></ul></section><section class="ul-siguenos"><p>Recibe las noticias del día antes que nadie.</p><a href="https://www.facebook.com/622950457559033" target="_blank" rel="noopener">Seguir en Facebook</a></section><footer class="news-footer">
+            <p><strong>Autor del artículo original:</strong> Juan Tonelli</p>
+            <p><strong>Fuente de referencia:</strong> Infobae (Sociedad)</p>
+            <p><strong>Fecha de publicación original:</strong> 13 de diciembre de 2026</p>
+            <p style="margin-top: 20px; font-size: 0.8rem; color: #999;">© Todos los derechos reservados. Rediseño periodístico basado en hechos reales de actualidad.</p>
+        </footer>
+
+    </div>
+
+<footer style="text-align:center;padding:20px 10px;font-size:0.85em;color:#777;border-top:1px solid #ddd;margin-top:30px"><p>Autor: ROSA EMILY | Fecha: 2026-12-13</p></footer>
+<div class="ultimolive-share">
+<style>
+.ultimolive-share{max-width:960px;margin:24px auto;padding:0 20px;font-family:Arial,Helvetica,sans-serif}
+.ultimolive-share .share-label{margin:0 0 10px;font-size:13px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.5px}
+.share-row{display:flex;flex-wrap:wrap;gap:8px}
+.share-row a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:24px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:opacity .15s}
+.share-row a:hover{opacity:.85}
+.share-wa{background:#25D366}.share-fb{background:#1877F2}.share-tw{background:#111}.share-tg{background:#0088cc}
+.back-portal{display:inline-block;margin-top:14px;font-size:13px;color:#00843d;text-decoration:none;font-weight:600}
+</style>
+<p class="share-label">Comparte este articulo</p>
+<div class="share-row">
+<a class="share-wa" href="https://wa.me/?text=Un%20amor%20prohibido%20me%20ayud%C3%B3%20a%20descongelar%20mis%20emociones%20que%20ten%C3%ADa%20en%20el%20freezer%20hac%C3%ADa%20a%C3%B1os%20https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fun-amor-prohibido-me-ayudo-a-descongelar-mis-emociones-que-tenia-en-el-freezer%2F" target="_blank" rel="noopener">WhatsApp</a>
+<a class="share-fb" href="https://www.facebook.com/dialog/share?app_id=2290800501460325&display=popup&href=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fun-amor-prohibido-me-ayudo-a-descongelar-mis-emociones-que-tenia-en-el-freezer%2F&redirect_uri=https%3A%2F%2Fwww.facebook.com%2F" target="_blank" rel="noopener">Facebook</a>
+<a class="share-tw" href="https://twitter.com/intent/tweet?text=Un%20amor%20prohibido%20me%20ayud%C3%B3%20a%20descongelar%20mis%20emociones%20que%20ten%C3%ADa%20en%20el%20freezer%20hac%C3%ADa%20a%C3%B1os&url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fun-amor-prohibido-me-ayudo-a-descongelar-mis-emociones-que-tenia-en-el-freezer%2F" target="_blank" rel="noopener">X</a>
+<a class="share-tg" href="https://t.me/share/url?url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fun-amor-prohibido-me-ayudo-a-descongelar-mis-emociones-que-tenia-en-el-freezer%2F&text=Un%20amor%20prohibido%20me%20ayud%C3%B3%20a%20descongelar%20mis%20emociones%20que%20ten%C3%ADa%20en%20el%20freezer%20hac%C3%ADa%20a%C3%B1os" target="_blank" rel="noopener">Telegram</a>
+</div>
+<a class="back-portal" href="https://automatico.pages.dev/inicio">Volver al portal</a>
+</div>
+</body>
+</html>
