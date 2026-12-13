@@ -69,6 +69,15 @@ def marcar_publicada(url):
         f.write(url + "\n")
 
 
+def _clave_peli(title, year):
+    import re
+    import unicodedata
+    t = unicodedata.normalize("NFD", str(title or "").lower())
+    t = "".join(c for c in t if unicodedata.category(c) != "Mn")
+    t = re.sub(r"[^a-z0-9]+", " ", t).strip()
+    return (t, str(year or ""))
+
+
 def seleccionar(limit, recientes=False):
     with open(catalog_path(), encoding="utf-8") as f:
         cat = json.load(f)
@@ -82,7 +91,15 @@ def seleccionar(limit, recientes=False):
             pass
 
     done = cargar_publicadas()
+    # claves (titulo normalizado, año) ya publicadas: evita repetir la MISMA peli
+    # con otro slug del catalogo (ej. toy-story, toy-story-2, toy-story-3...)
+    ya_por_titulo = set()
+    for m in cat.get("movies", []):
+        url = "%s/detalle/movie/%s/" % (BASE_URL, (m.get("slug") or "").strip())
+        if url in done:
+            ya_por_titulo.add(_clave_peli(html.unescape(m.get("title") or ""), m.get("year")))
     pendientes = []
+    vistos_tanda = set()
     for m in cat.get("movies", []):
         slug = (m.get("slug") or "").strip()
         synopsis = html.unescape(m.get("synopsis") or "").strip()
@@ -92,6 +109,10 @@ def seleccionar(limit, recientes=False):
         url = "%s/detalle/movie/%s/" % (BASE_URL, slug)
         if url in done:
             continue
+        clave = _clave_peli(title, m.get("year"))
+        if clave in ya_por_titulo or clave in vistos_tanda:
+            continue
+        vistos_tanda.add(clave)
         generos = m.get("genres") or m.get("genre") or []
         if isinstance(generos, str):
             generos = [generos]

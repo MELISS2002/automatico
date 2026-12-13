@@ -306,6 +306,13 @@ def guardar(respuesta, art, reemplazar=False):
                 print(f"[warn] imagen {imgname} no convertible a JPEG: {e}", flush=True)
                 shutil.copy2(src, dst)
                 n_copy += 1
+    # limpiar referencias a imagenes que no existen (el modelo a veces cita imagen2/3
+    # aunque solo se copio una): quita <figure> y <img> huerfanos.
+    for j in (2, 3):
+        if not os.path.isfile(os.path.join(carpeta, f"imagen{j}.jpg")):
+            patron = r"<figure[^>]*>(?:(?!</figure>)[\s\S])*?imagen%d\.jpg(?:(?!</figure>)[\s\S])*?</figure>" % j
+            html = re.sub(patron, "", html, flags=re.I)
+            html = re.sub(r"<img[^>]+src=\"imagen%d\.jpg\"[^>]*>" % j, "", html, flags=re.I)
     p = os.path.join(carpeta, "index.html")
     with open(p, "w", encoding="utf-8") as f:
         f.write(html)
