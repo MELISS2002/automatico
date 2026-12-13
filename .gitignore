@@ -31,3 +31,11 @@ public/_lote_body.json
 public/imgs_lote/
 # wrangler (estado local de deploy)
 .wrangler/
+
+# Estado local del pipeline (no publicar)
+public/lote_diario_backup.json
+public/lote_diario_viral_pendiente.json
+public/monitor_vistos.json
+public/pelis/data/salida_pelis.txt
+public/pelis/data/salida_pelis2.txt
+public/pelis/data/top10_salida.txt
