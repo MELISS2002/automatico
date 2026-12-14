@@ -93,7 +93,7 @@ def contar_palabras_html(html):
     return len(re.findall(r"[A-Za-z\u00c0-\u024f]{3,}", txt))
 
 
-def prompt_seccion(html_actual, art, titulo, palabras=700):
+def prompt_seccion(html_actual, art, titulo, palabras=850):
     txt = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", " ", html_actual, flags=re.I)
     txt = re.sub(r"<[^>]+>", " ", txt)
     txt = re.sub(r"\s+", " ", txt).strip()[:6000]
@@ -366,7 +366,7 @@ def main():
             resultados.append((art.get("slug"), False))
             continue
         ok_final = False
-        for intento in (1, 2):
+        for intento in (1, 2, 3):
             try:
                 # Chat limpio por articulo: evita que el modelo mezcle la nota anterior.
                 try:
@@ -395,6 +395,8 @@ def main():
                             "Contexto y antecedentes",
                             "Impacto, consecuencias y perspectivas",
                             "Detalles clave, explicacion y que falta por saber",
+                            "Cronologia y datos verificados",
+                            "Voces expertas y posiciones en debate",
                         ]
                         for titulo in secciones:
                             if palabras >= OBJETIVO_PALABRAS:
