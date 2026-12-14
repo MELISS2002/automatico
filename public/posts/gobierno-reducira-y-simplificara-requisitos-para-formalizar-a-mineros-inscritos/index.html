@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gobierno reducirá y simplificará requisitos para formalizar a 31,000 mineros inscritos en el Reinfo</title>
+<style>
+    :root {
+        --azul: #12314a;
+        --azul-oscuro: #0b2233;
+        --dorado: #b8863b;
+        --fondo: #f4f1ea;
+        --papel: #ffffff;
+        --texto: #202020;
+        --texto-suave: #5d646a;
+        --borde: #d9d2c3;
+        --verde: #2f5d50;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: var(--fondo);
+        color: var(--texto);
+        font-family: Georgia, "Times New Roman", serif;
+        line-height: 1.75;
+    }
+
+    img {
+        max-width: 100%;
+        display: block;
+    }
+
+    .container {
+        width: min(100% - 2rem, 1120px);
+        margin: 0 auto;
+    }
+
+    .article-shell {
+        width: min(100% - 2rem, 860px);
+        margin: 0 auto;
+    }
+
+    .hero {
+        background: linear-gradient(135deg, var(--azul-oscuro), var(--azul));
+        color: #fff;
+        padding: 2.2rem 0 0;
+        border-bottom: 6px solid var(--dorado);
+    }
+
+    .kicker {
+        margin: 0 0 0.8rem;
+        color: #e5c68b;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.78rem;
+        font-weight: bold;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+    }
+
+    .hero h1 {
+        margin: 0 0 1rem;
+        font-size: clamp(2rem, 5vw, 3.55rem);
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        max-width: 1050px;
+    }
+
+    .standfirst {
+        margin: 0 0 1.4rem;
+        max-width: 860px;
+        color: #f0eee8;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: clamp(1rem, 2vw, 1.22rem);
+        line-height: 1.6;
+    }
+
+    .hero figure {
+        margin: 0;
+        background: #081722;
+    }
+
+    .hero figure img {
+        width: 100%;
+        max-height: 520px;
+        object-fit: cover;
+    }
+
+    .hero figcaption {
+        padding: 0.7rem 1rem;
+        background: #081722;
+        color: #d6d0c2;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.82rem;
+        line-height: 1.45;
+    }
+
+    .meta {
+        margin: 0;
+        padding: 0.85rem 0 1.2rem;
+        color: #d6d0c2;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.88rem;
+    }
+
+    .article-body {
+        background: var(--papel);
+        margin-top: 1.4rem;
+        margin-bottom: 1.4rem;
+        padding: clamp(1.25rem, 4vw, 3rem);
+        box-shadow: 0 10px 30px rgba(18, 49, 74, 0.08);
+        border-top: 4px solid var(--dorado);
+    }
+
+    .article-body p {
+        margin: 0 0 1.25rem;
+        font-size: clamp(1.02rem, 1.5vw, 1.14rem);
+    }
+
+    .article-body p.lead {
+        font-size: clamp(1.12rem, 1.8vw, 1.28rem);
+        color: #30373d;
+    }
+
+    .article-body h2 {
+        margin: 2.4rem 0 0.9rem;
+        padding-left: 0.8rem;
+        border-left: 5px solid var(--dorado);
+        color: var(--azul-oscuro);
+        font-size: clamp(1.55rem, 3vw, 2.05rem);
+        line-height: 1.25;
+    }
+
+    .article-body h3 {
+        margin: 1.8rem 0 0.65rem;
+        color: var(--verde);
+        font-size: clamp(1.18rem, 2.2vw, 1.42rem);
+        line-height: 1.35;
+    }
+
+    .article-body strong {
+        color: var(--azul-oscuro);
+    }
+
+    .data-box {
+        margin: 1.8rem 0;
+        padding: 1.35rem 1.4rem;
+        background: #f7f3e8;
+        border: 1px solid var(--borde);
+        border-left: 6px solid var(--verde);
+    }
+
+    .data-box h2,
+    .data-box h3 {
+        margin-top: 0;
+        margin-bottom: 0.8rem;
+        border: 0;
+        padding: 0;
+        color: var(--azul-oscuro);
+        font-size: 1.35rem;
+    }
+
+    .data-box ul {
+        margin: 0;
+        padding-left: 1.25rem;
+    }
+
+    .data-box li {
+        margin-bottom: 0.65rem;
+        padding-left: 0.15rem;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.98rem;
+        line-height: 1.55;
+    }
+
+    .timeline {
+        margin: 1.5rem 0;
+        padding: 0;
+        list-style: none;
+        border-left: 3px solid var(--dorado);
+    }
+
+    .timeline li {
+        position: relative;
+        margin: 0 0 1rem 1.1rem;
+        padding: 0 0 0.1rem 0.8rem;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.98rem;
+        line-height: 1.55;
+    }
+
+    .timeline li::before {
+        content: "";
+        position: absolute;
+        left: -1.45rem;
+        top: 0.45rem;
+        width: 0.65rem;
+        height: 0.65rem;
+        background: var(--dorado);
+        border: 2px solid #fff;
+        border-radius: 50%;
+    }
+
+    .timeline strong {
+        display: block;
+        margin-bottom: 0.12rem;
+        color: var(--azul-oscuro);
+    }
+
+    .highlight {
+        margin: 1.8rem 0;
+        padding: 1.3rem 1.4rem;
+        background: var(--azul-oscuro);
+        color: #f8f5ee;
+        font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+        line-height: 1.65;
+    }
+
+    .highlight strong {
+        color: #e5c68b;
+    }
+
+    .faq {
+        margin-top: 1.5rem;
+    }
+
+    .faq-item {
+        margin: 0 0 1rem;
+        padding: 1rem 1.1rem;
+        background: #f8f7f2;
+        border: 1px solid var(--borde);
+    }
+
+    .faq-item h3 {
+        margin: 0 0 0.45rem;
+        color: var(--azul-oscuro);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 1.02rem;
+        line-height: 1.45;
+    }
+
+    .faq-item p {
+        margin: 0;
+        font-size: 1rem;
+    }
+
+    .note {
+        margin: 1.5rem 0 0;
+        padding-top: 1rem;
+        border-top: 1px solid var(--borde);
+        color: var(--texto-suave);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    .site-footer {
+        background: var(--azul-oscuro);
+        color: #d8d3c7;
+        padding: 1.8rem 0;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.9rem;
+    }
+
+    .site-footer p {
+        margin: 0 0 0.35rem;
+    }
+
+    .site-footer strong {
+        color: #ffffff;
+    }
+
+    @media (max-width: 640px) {
+        .hero {
+            padding-top: 1.4rem;
+        }
+
+        .article-body {
+            margin-top: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero figcaption {
+            font-size: 0.78rem;
+        }
+
+        .data-box {
+            padding: 1.1rem;
+        }
+    }</
+style>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="UltimoLive">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Gobierno reducirá y simplificará requisitos para formalizar a 31,000 mineros inscritos en el Reinfo">
+    <meta property="og:description" content="El ministro de Energía y Minas, Guillermo Shinno, anunció un plan de 12 meses para reducir y simplificar los requisitos de formalización minera. La estrategia diferenciará la minería aluvial de la fil">
+    <meta property="og:url" content="https://automatico.pages.dev/posts/gobierno-reducira-y-simplificara-requisitos-para-formalizar-a-mineros-inscritos/">
+    <meta property="og:image" content="https://automatico.pages.dev/posts/gobierno-reducira-y-simplificara-requisitos-para-formalizar-a-mineros-inscritos/imagen1.jpg">
+    <meta property="article:published_time" content="2026-12-14T12:00:00Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Gobierno reducirá y simplificará requisitos para formalizar a 31,000 mineros inscritos en el Reinfo">
+    <meta name="twitter:description" content="El ministro de Energía y Minas, Guillermo Shinno, anunció un plan de 12 meses para reducir y simplificar los requisitos de formalización minera. La estrategia diferenciará la minería aluvial de la fil">
+    <meta name="twitter:image" content="https://automatico.pages.dev/posts/gobierno-reducira-y-simplificara-requisitos-para-formalizar-a-mineros-inscritos/imagen1.jpg">
+    <link rel="canonical" href="https://automatico.pages.dev/posts/gobierno-reducira-y-simplificara-requisitos-para-formalizar-a-mineros-inscritos/">
+</head>
+<body>
+
+<header class="hero">
+    <div class="container">
+        <p class="kicker">Energía y Minas</p>
+        <h1>Gobierno reducirá y simplificará requisitos para formalizar a 31,000 mineros inscritos en el Reinfo</h1>
+        <p class="standfirst">El ministro Guillermo Shinno anunció un plan de 12 meses con instrumentos ambientales diferenciados para la minería aluvial y filoniana. También se agilizará la autorización de explosivos y se depurarán los registros de operadores ilegales.</p>
+        <figure>
+            <img src="imagen1.jpg" alt="Actividad minera en una zona de operación artesanal">
+            <figcaption>El plan del Minem busca ordenar la formalización de los mineros con inscripción vigente en el Reinfo. Imagen referencial.</figcaption>
+        </figure>
+        <p class="meta">Redacción | Lima, 14 de diciembre | Información basada en el reporte de Agencia Andina</p>
+    </div>
+</header>
+
+<main class="article-shell article-body">
+    <p class="lead">El Gobierno anunció que reducirá y simplificará los requisitos para formalizar a los 31,000 mineros que mantienen su inscripción vigente en el Registro Integral de Formalización Minera, conocido como Reinfo. La decisión busca cambiar un esquema que, durante los últimos 15 años, solo permitió formalizar a cerca de 3,000 personas de las 80,000 inscritas, según las cifras expuestas por el ministro de Energía y Minas, Guillermo Shinno.</p>
+
+    <p>El anuncio fue formulado por el titular del Ministerio de Energía y Minas, Minem, en una entrevista con RPP desde Trujillo. La propuesta central consiste en reducir trámites y aplicar instrumentos ambientales diferenciados para dos realidades que el sector considera distintas: la minería aluvial, predominante en la Amazonía y vinculada en algunos casos a actividades ilícitas, y la minería filoniana, localizada principalmente en las zonas áridas de los Andes.</p>
+
+    <p>El objetivo declarado es formalizar a la mayoría de los 31,000 mineros con inscripción vigente en un plazo de 12 meses. Para lograrlo, el Ejecutivo apunta a simplificar procesos que han sido calificados como engorrosos, agilizar la autorización para el uso de explosivos y aumentar los recursos del Estado para atender la demanda de formalización. Al mismo tiempo, el ministro sostuvo que se depurarán los registros y se identificará a quienes operan de manera ilegal.</p>
+
+    <h2>Un anuncio con reloj en marcha</h2>
+
+    <p>La formalización minera es una de las deudas más antiguas del Estado peruano en materia de ordenamiento productivo y ambiental. El Reinfo fue diseñado como un mecanismo para incorporar a pequeños productores y operadores artesanales a un marco legal, pero los resultados han sido limitados. La propia exposición del ministro Shinno muestra la magnitud del problema: de 80,000 inscritos, solo cerca de 3,000 lograron formalizarse en 15 años.</p>
+
+    <p>Con ese antecedente, el nuevo plan pone el énfasis en la simplificación. La lógica expresada por el Minem es que no se puede repetir durante 12 meses el mismo esquema que no funcionó durante más de una década. Por eso, el Ejecutivo buscará reducir exigencias y reemplazar parte de los procedimientos por instrumentos más directos, con compromisos verificables por parte de los mineros.</p>
+
+    <p>El universo inmediato de trabajo son los 31,000 mineros que tienen inscripción vigente en el Reinfo. No se trata de la totalidad histórica de inscritos, sino de un grupo que, según el anuncio, será atendido durante los próximos 12 meses. La meta no es menor: equivale a multiplicar por varios órdenes el número de formalizados frente a lo conseguido en los últimos 15 años, aunque la comparación debe tomar en cuenta que ahora se habla de reducción de requisitos y de un grupo con inscripción vigente.</p>
+
+    <p>El ministro también reconoció que la simplificación por sí sola no resolverá el problema. En la entrevista señaló que es indispensable incrementar los recursos y asegurar mayor presupuesto y personal para las tareas de formalización. Esa admisión es relevante porque los procesos mineros no se agotan en la presentación de documentos: requieren verificación de campo, evaluación ambiental y coordinación entre entidades.</p>
+
+    <h2>Dos realidades: minería aluvial y filoniana</h2>
+
+    <p>Uno de los ejes del anuncio es la diferenciación entre la minería aluvial y la filoniana. El ministro explicó que la primera predomina en la Amazonía y suele estar vinculada a actividades ilícitas, mientras que la segunda se desarrolla principalmente en las zonas áridas de los Andes. A partir de esa distinción, el Gobierno busca aplicar instrumentos ambientales distintos, en lugar de someter a ambas actividades al mismo tipo de requisitos.</p>
+
+    <p>La diferenciación resulta importante porque las condiciones de operación, los riesgos ambientales y las necesidades de control no son iguales en una zona amazónica que
+
+<h2>Contexto y antecedentes</h2>
+<p>Sin embargo, con el paso de los años, el instrumento demostró estar diseñado bajo criterios burocráticos excesivamente rígidos y desconectados de la realidad operativa de los yacimientos. Lejos de constituir un puente accesible, el camino hacia la formalización definitiva se convirtió en un laberinto normativo plagado de trámites interminables ante múltiples entidades del Estado, incompatibilidades técnicas en los instrumentos de gestión ambiental y exigencias de propiedad superficiaria que resultaban prácticamente imposibles de cumplir para los mineros artesanales.</p>
+
+<p>Las consecuencias de este diseño institucional defectuoso saltan a la vista al revisar la contundente estadística histórica: de un universo acumulado que superó largamente las ochenta mil inscripciones a lo largo de más de una década y media de vigencia de los distintos programas de saneamiento, apenas un reducido grupo logró cruzar la meta final de la formalización. Esta brecha monumental entre los inscritos y los formalizados generó un estado de <em>limbo jurídico</em> permanente, donde decenas de miles de operadores operaban amparados en una vigencia precaria que renovaba sus permisos de manera indefinida sin exigir avances reales en materia ambiental o de seguridad.</p>
+
+<p>A ello se sumó un fenómeno colateral sumamente preocupante: la proliferación de la llamada "malformación" del registro. Diversas investigaciones y reportes de fiscalización evidenciaron que el Reinfo comenzó a ser utilizado en muchos casos como un escudo legal espurio por organizaciones dedicadas a la extracción ilegal de minerales en zonas prohibidas, áreas naturales protegidas y cabeceras de cuenca. Bajo el amparo de un número de inscripción vigente, maquinaria pesada y actividades de dragado operaban con impunidad relativa, dificultando la labor de las fuerzas del orden y desnaturalizando por completo el propósito social y económico que justificó la creación del registro.</p>
+
+<p>Ante este panorama de ineficacia burocrática y distorsión normativa, las voces provenientes tanto de los gremios de pequeños productores como de los sectores técnicos del Ejecutivo coincidían en la necesidad urgente de una cirugía mayor. Mantener el statu quo equivalía a prolongar un problema estructural que alimenta conflictos sociales en diversas regiones mineras, debilita la recaudación fiscal y perpetúa pasivos ambientales incalculables. La promesa de simplificar los trámites y diferenciar los instrumentos ambientales no surge, por tanto, como un capricho político de coyuntura, sino como una respuesta tardía pero imperativa ante el colapso operativo del esquema anterior.</p>
+
+<p>Con este nuevo enfoque que ahora plantea el Ministerio de Energía y Minas, el debate nacional se desplaza desde la simple prórroga de plazos —una receta que demostró ser inútil en el pasado— hacia una revisión profunda de las exigencias sustantivas. El gran desafío radica en encontrar el delicado equilibrio entre la flexibilización necesaria para que el minero legítimo pueda formalizarse de una vez por todas, y los mecanismos de control rigurosos que impidan que las mafias de la ilegalidad sigan utilizando resquicios legales para depredar los recursos naturales del país.</p>
+
+[model: toolbaz-v5]
+<h2>Impacto, consecuencias y perspectivas</h2>
+
+<p>La decisión gubernamental de reestructurar y simplificar el camino hacia la formalización de los mineros inscritos en el Reinfo representa un punto de inflexión largamente reclamado por diversos sectores productivos, gremios regionales y analistas de políticas públicas. Durante años, el laberinto burocrático asociado al proceso se convirtió en la principal traba para que decenas de miles de operadores operaran dentro de la legalidad, generando un círculo vicioso de informalidad, evasión fiscal, vulnerabilidad laboral y un escaso control sobre el uso de sustancias peligrosas. Al flexibilizar y focalizar los instrumentos ambientales, el Estado no solo aspira a destrabar un embudo administrativo histórico, sino también a integrar formalmente a una masa económica que hasta ahora se encontraba al margen de los beneficios tributarios y crediticios.</p>
+
+<p class="lead">Las consecuencias de esta flexibilización podrían transformar profundamente la dinámica socioeconómica de regiones fuertemente dependientes de la pequeña minería y la minería artesanal (MAPE), tales como La Libertad, Arequipa, Puno, Madre de Dios y Ayacucho.</p>
+
+<p>Uno de los efectos más esperados de esta simplificación es la dinamización de la economía local a través del acceso al sistema financiero formal. Al contar con un RUC activo, autorizaciones vigentes y certificaciones en regla, los mineros podrán dejar de lado la economía de efectivo y el circuito informal de comercialización de oro y otros minerales. Esto les permitirá realizar transacciones bancarias transparentes, adquirir maquinaria moderna con créditos corporativos a tasas competitivas y reinvertir en mejores prácticas de seguridad industrial, reduciendo drásticamente la tasa de accidentes laborales que históricamente ha golpeado a este sector productivo.</p>
+
+<p>Asimismo, el impacto fiscal y de recaudación subnacional no debe minimizarse. Con miles de operadores ingresando gradualmente a la formalidad, se incrementará la transferencia de recursos por concepto del canon y sobrecanon minero hacia los gobiernos locales y regionales. Estos fondos, correctamente gestionados, representan una oportunidad invaluable para financiar infraestructura básica, postas médicas, centros educativos y proyectos de saneamiento en zonas rurales tradicionalmente postergadas por el Estado central. La formalización, vista desde esta perspectiva, deja de ser un simple trámite administrativo para convertirse en una herramienta efectiva de desarrollo descentralizado.</p>
+
+<p>Sin embargo, el éxito de esta nueva estrategia dependerá estrechamente de la capacidad de fiscalización posterior y de la depuración rigurosa de aquellos registros que sirvieron como fachada para actividades de minería ilegal y delincuencia organizada. La separación de responsabilidades entre el Estado central y los gobiernos regionales ha sido, en el pasado, una fuente constante de vacíos legales y corrupción menor. Para evitar que la simplificación de requisitos se convierta en una puerta abierta a la impunidad, las autoridades deberán implementar controles digitales estrictos y auditorías de campo constantes que garanticen que los beneficios de la formalización recaigan exclusivamente en los pequeños mineros artesanales genuinos y no en redes criminales dedicadas a la depredación ambiental.</p>
+
+<p>En el plano ambiental, la adopción de instrumentos de gestión diferenciados para la minería aluvial y la minería filoniana constituye una respuesta técnica más adecuada frente a la rigurosidad inalcanzable de las normativas anteriores. Exigir los mismos estudios de impacto ambiental a un minero artesanal de socavón que a una gran corporación minera demostró ser una medida inaplicable en la práctica. Al adecuar los requisitos a la escala real de operaciones y a las características geográficas específicas de cada zona, el Ministerio de Energía y Minas busca promover un cumplimiento ambiental viable, donde el uso del mercurio y el manejo de relaves puedan ser monitoreados y mitigados de manera progresiva.</p>
+
+<p>Mirando hacia el futuro, las perspectivas de este plan de doce meses marcarán el pulso de la gobernanza minera en el país para la próxima década. Si el Ejecutivo logra articular una ventanilla única eficiente, coordinar eficazmente con las direcciones regionales de energía y minas y mantener un canal de diálogo abierto con los gremios legítimos, el Perú podría dar el salto definitivo hacia una minería artesanal responsable, integrada y sostenible. De lo contrario, se repetirá el ciclo de frustraciones que ha caracterizado a los intentos previos de formalización, perpetuando conflictos sociales y ambientales que continúan debilitando la estabilidad institucional del país.</p>
+
+[model: toolbaz-v5]
+<h2>Detalles clave, explicación y qué falta por saber</h2>
+<p>La reducción y simplificación de requisitos anunciada por el Ministerio de Energía y Minas no equivale a una amnistía ni a la legalización automática de cualquier operación. Se trata, en la práctica, de cambiar la lógica del trámite: pasar de un esquema único, pensado como una secuencia larga de permisos, a otro que reconozca las diferencias técnicas entre la minería aluvial y la filoniana. Esa distinción es relevante porque no comparten riesgos, herramientas ni impactos. La primera opera en cauces, terrazas y zonas sedimentarias, con uso intensivo de agua y, en algunos casos, mercurio; la segunda se desarrolla en vetas y galerías, con explosivos, desmontes y drenajes que deben manejarse de otro modo. La simplificación solo será creíble si reduce duplicidades sin borrar los controles esenciales.</p>
+<p>El Reinfo nació hace más de una década como un registro transitorio para ordenar a la pequeña minería y la minería artesanal. Su diseño buscaba sacar de la informalidad a operadores que, por costos, distancia o falta de títulos, no podían cumplir con todas las exigencias de una minería formal. Con los años, el registro acumuló inscripciones y prórrogas, pero no logró que la mayoría culminara el ciclo. La razón no es solo burocrática: formalizar implica resolver el derecho a usar el terreno, obtener la autorización ambiental, cumplir obligaciones laborales y tributarias, acceder a insumos legales y sostener compromisos con las comunidades. Cuando esos eslabones no encajan, el expediente avanza en el papel pero se detiene en el territorio. Por eso, el éxito del plan dependerá de mirar el proceso completo, no solo el formulario.</p>
+<p>Los instrumentos ambientales diferenciados son el corazón técnico del anuncio. Aplicar el mismo estándar a una draga en un río amazónico y a una galería en la sierra puede ser tan costoso como ineficaz. Un instrumento proporcional debería exigir, para la minería aluvial, controles sobre sedimentos, mercurio, caudales, deforestación y cierre de pozas; para la filoniana, manejo de desmontes, estabilidad de taludes, ventilación, uso de explosivos y tratamiento de aguas ácidas. La diferencia no debe confundirse con menos fiscalización. Al contrario: si se simplifica el papel, la verificación en campo y la sanción por incumplimiento tienen que ser más fuertes. De lo contrario, la reducción de requisitos se convertirá en un incentivo para operar con bajo costo ambiental y trasladar el daño a las cuencas y a las comunidades.</p>
+<p>El acceso legal a explosivos es otro punto crítico. Para la minería filoniana, sin explosivos no hay operación posible; para el Estado, sin trazabilidad no hay forma de evitar desvíos hacia la minería ilegal o el crimen organizado. Agilizar la autorización, por tanto, exige un sistema de control que vincule cada pedido a un titular, una concesión, un volumen y un destino verificable. Algo similar ocurre con la depuración del Reinfo. Separar a los mineros que pueden formalizar de los operadores ilegales es indispensable, pero requiere criterios públicos: zonas prohibidas, áreas naturales protegidas, cabeceras de cuenca, territorios sin acuerdos y antecedentes de incumplimiento. El registro no puede seguir funcionando como un paraguas para actividades que nunca serán formalizables.</p>
+<p>El anuncio deja varias preguntas abiertas. No se ha detallado cuáles serán los requisitos exactos, cómo se medirá el plazo, qué entidad emitirá cada autorización ni cómo se coordinarán el Minem, los gobiernos regionales, las autoridades ambientales y los organismos de fiscalización. Tampoco se sabe si habrá asistencia técnica y financiera para que los mineros elaboren sus instrumentos ambientales, ni cómo se resolverán los conflictos por superposición de derechos. Falta precisar, además, qué pasará con quienes no logren cumplir, si habrá sanciones proporcionales o exclusión definitiva, y cómo se evitará que una nueva prórroga reproduzca el mismo círculo. Para los 31,000 inscritos vigentes, la pregunta práctica es cuántos tienen condiciones reales de completar el proceso y cuántos necesitan acompañamiento para no quedarse otra vez en el camino.</p>
+<p>La medida será evaluada por sus resultados, no por el número de expedientes abiertos. Un indicador útil no es cuántos mineros se inscriben otra vez, sino cuántos obtienen y mantienen autorizaciones, pagan tributos, cumplen estándares ambientales y venden su producción por canales legales. También importa la mirada de las comunidades: la simplificación debe reducir riesgos sobre el agua y el territorio, no solo trámites. Si el plan logra equilibrar proporcionalidad técnica, control estatal y apoyo real, puede convertirse en un paso hacia una minería pequeña más ordenada. Si se queda en un alivio administrativo sin fiscalización ni acompañamiento, la informalidad encontrará otro camino para reproducirse.</p>
+
+[model: deepseek-v4-flash]
