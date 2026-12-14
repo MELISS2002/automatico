@@ -168,6 +168,37 @@ def _post_json(endpoint, campos):
         return r.read().decode()
 
 
+def _ruta_imagen_local(entrada):
+    """Ruta local del JPEG del articulo (imagen1.jpg), si existe."""
+    slug = entrada.get("slug", "")
+    thumb = (entrada.get("thumbnail") or "").strip()
+    nombre = os.path.basename(thumb) if thumb and not thumb.startswith(("http://", "https://", "/")) else "imagen1.jpg"
+    for cand in (os.path.join(POSTS_DIR, slug, nombre), os.path.join(POSTS_DIR, slug, "imagen1.jpg")):
+        if os.path.isfile(cand) and os.path.getsize(cand) > 10000:
+            with open(cand, "rb") as fh:
+                if fh.read(2) == b"\xff\xd8":
+                    return cand
+    return None
+
+
+def _post_multipart(endpoint, campos, archivo_campo, ruta):
+    """POST multipart/form-data (sube el archivo directo, sin depender del CDN)."""
+    boundary = "----UltimoLive" + str(int(time.time() * 1000))
+    partes = []
+    for k, v in campos.items():
+        partes.append(("--%s\r\nContent-Disposition: form-data; name=\"%s\"\r\n\r\n%s\r\n" % (boundary, k, v)).encode("utf-8"))
+    nombre = os.path.basename(ruta)
+    partes.append(("--%s\r\nContent-Disposition: form-data; name=\"%s\"; filename=\"%s\"\r\nContent-Type: image/jpeg\r\n\r\n" % (boundary, archivo_campo, nombre)).encode("utf-8"))
+    with open(ruta, "rb") as fh:
+        partes.append(fh.read())
+    partes.append(("\r\n--%s--\r\n" % boundary).encode("utf-8"))
+    cuerpo = b"".join(partes)
+    req = urllib.request.Request(endpoint, data=cuerpo, method="POST",
+                                 headers={"Content-Type": "multipart/form-data; boundary=" + boundary})
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        return r.read().decode()
+
+
 def postear_articulo(entrada, categoria, programar=None, idx=0):
     token = _cargar_token()
     slug = entrada.get("slug", "")
@@ -178,21 +209,27 @@ def postear_articulo(entrada, categoria, programar=None, idx=0):
         return True
 
     mensaje, url_share = _build_mensaje(entrada, categoria, idx)
+    local_img = _ruta_imagen_local(entrada)
     imagen = _resolver_imagen(entrada)
-    if imagen and not _imagen_valida(imagen):
+    if not local_img and imagen and not _imagen_valida(imagen):
         print(f"[warn] Imagen invalida, se publica como link: {imagen}")
         imagen = None
+    if local_img:
+        print(f"[info] Foto: subida directa desde {local_img}")
 
     def _enviar_photo(programar_ts=None):
         campos = {
-            "url": imagen,
             "caption": mensaje,
             "access_token": token,
         }
         if programar_ts:
             campos["published"] = "false"
             campos["scheduled_publish_time"] = str(int(programar_ts))
-        return _post_json(f"https://graph.facebook.com/{GRAPH_VERSION}/{PAGE_ID}/photos", campos)
+        endpoint = f"https://graph.facebook.com/{GRAPH_VERSION}/{PAGE_ID}/photos"
+        if local_img:
+            return _post_multipart(endpoint, campos, "source", local_img)
+        campos["url"] = imagen
+        return _post_json(endpoint, campos)
 
     def _enviar_link(programar_ts=None):
         campos = {
@@ -209,7 +246,7 @@ def postear_articulo(entrada, categoria, programar=None, idx=0):
     for intento in range(1, REINTENTOS + 1):
         try:
             try:
-                if imagen:
+                if local_img or imagen:
                     _enviar_photo(programar)
                 else:
                     _enviar_link(programar)
@@ -219,14 +256,14 @@ def postear_articulo(entrada, categoria, programar=None, idx=0):
                 if programar:
                     print(f"[warn] Programacion rechazada ({e.code}); publicando ya. {cuerpo[:120]}")
                     try:
-                        if imagen:
+                        if local_img or imagen:
                             _enviar_photo(None)
                         else:
                             _enviar_link(None)
                     except Exception:
                         raise
                 # si foto falla, fallback a link
-                elif imagen:
+                elif local_img or imagen:
                     print(f"[warn] Foto fallo ({e.code}); intento como link. {cuerpo[:120]}")
                     _enviar_link(programar)
                 else:

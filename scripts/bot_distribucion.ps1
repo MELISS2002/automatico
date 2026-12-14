@@ -61,12 +61,14 @@ function Get-Slugs {
     }
 }
 
-function Esperar-Url([string]$url) {
+function Esperar-Url([string]$url, [string]$slug) {
     for ($i = 1; $i -le $IntentosHttp; $i++) {
         try {
             $r = Invoke-WebRequest -Uri $url -Method Get -UseBasicParsing -TimeoutSec 20 `
                 -Headers @{ "Cache-Control" = "no-cache" }
-            if ($r.StatusCode -eq 200) { return $true }
+            # 200 != pagina real: Pages devuelve la SPA (index.html) mientras despliega.
+            # Exigir el canonical del post para no distribuir la pagina generica.
+            if ($r.StatusCode -eq 200 -and $r.Content -match [regex]::Escape("https://automatico.pages.dev/posts/$slug/")) { return $true }
         } catch { }
         Start-Sleep -Seconds $EsperaSegundos
     }
@@ -128,7 +130,7 @@ $urls = @()
 $caidas = @()
 foreach ($s in $listaSlugs) {
     $url = "$sitio/posts/$s/"
-    if (Esperar-Url $url) {
+    if (Esperar-Url $url $s) {
         Log "Online: $url"
         $urls += $url
     } else {
