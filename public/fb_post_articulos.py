@@ -204,6 +204,58 @@ def _post_multipart(endpoint, campos, archivo_campo, ruta):
         return r.read().decode()
 
 
+def _id_de_respuesta(resp):
+    try:
+        return (json.loads(resp) or {}).get("id")
+    except Exception:
+        return None
+
+
+def _ahash(buf, n=8):
+    import io
+    from PIL import Image
+    g = Image.open(io.BytesIO(buf)).convert("L").resize((n, n), Image.LANCZOS)
+    px = list(g.getdata())
+    m = sum(px) / len(px)
+    return sum(1 << i for i, v in enumerate(px) if v > m)
+
+
+def _preview_generica(post_id):
+    """True si la vista previa del post es la imagen generica del sitio (dd.webp)."""
+    try:
+        token = _cargar_token()
+        u = f"https://graph.facebook.com/{GRAPH_VERSION}/{post_id}?fields=full_picture&access_token={token}"
+        with urllib.request.urlopen(u, timeout=30) as r:
+            pic = json.load(r).get("full_picture")
+        if not pic:
+            return False
+        req = urllib.request.Request(pic, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            buf = r.read()
+        dd = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dd.webp")
+        with open(dd, "rb") as f:
+            hd = _ahash(f.read())
+        dist = bin(_ahash(buf) ^ hd).count("1")
+        print(f"[info] preview {post_id}: distancia a generica = {dist}")
+        return dist <= 3
+    except Exception as e:
+        print(f"[warn] no pude verificar la vista previa de {post_id}: {e}")
+        return False
+
+
+def _borrar_post(post_id):
+    try:
+        token = _cargar_token()
+        req = urllib.request.Request(f"https://graph.facebook.com/{GRAPH_VERSION}/{post_id}?access_token={token}", method="DELETE")
+        with urllib.request.urlopen(req, timeout=30) as r:
+            r.read()
+        print(f"[info] post {post_id} borrado para republicar.")
+        return True
+    except Exception as e:
+        print(f"[warn] no pude borrar {post_id}: {e}")
+        return False
+
+
 def postear_articulo(entrada, categoria, programar=None, idx=0):
     token = _cargar_token()
     slug = entrada.get("slug", "")
@@ -237,16 +289,36 @@ def postear_articulo(entrada, categoria, programar=None, idx=0):
         campos["url"] = imagen
         return _post_json(endpoint, campos)
 
-    def _enviar_link(programar_ts=None):
+    def _enviar_link(programar_ts=None, variante=0):
+        url_link = url_share if variante == 0 else f"{url_share}&r={variante}-{int(time.time())}"
+        msg = mensaje if variante == 0 else mensaje.replace(url_share, url_link)
         campos = {
-            "message": mensaje,
-            "link": url_share,
+            "message": msg,
+            "link": url_link,
             "access_token": token,
         }
         if programar_ts:
             campos["published"] = "false"
             campos["scheduled_publish_time"] = str(int(programar_ts))
         return _post_json(f"https://graph.facebook.com/{GRAPH_VERSION}/{PAGE_ID}/feed", campos)
+
+    def _enviar_link_verificado(programar_ts=None):
+        """Publica el link y comprueba que la tarjeta NO traiga la imagen generica.
+
+        Si Facebook cacheo una vista previa mala, borra el post y reintenta con
+        una URL variante (fuerza scrape nuevo).
+        """
+        resp = _enviar_link(programar_ts, 0)
+        for variante in (1, 2):
+            pid = _id_de_respuesta(resp)
+            if not pid or not _preview_generica(pid):
+                return resp
+            print(f"[warn] Tarjeta con imagen generica ({pid}); borro y reintento (variante {variante}).")
+            if not _borrar_post(pid):
+                return resp
+            time.sleep(3)
+            resp = _enviar_link(programar_ts, variante)
+        return resp
 
     ultimo_error = None
     for intento in range(1, REINTENTOS + 1):
@@ -255,7 +327,7 @@ def postear_articulo(entrada, categoria, programar=None, idx=0):
                 if usar_foto:
                     _enviar_photo(programar)
                 else:
-                    _enviar_link(programar)
+                    _enviar_link_verificado(programar)
             except urllib.error.HTTPError as e:
                 cuerpo = e.read().decode(errors="replace")
                 # si programacion falla, publicar ya
