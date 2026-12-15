@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Argentina cerró 2025 con descensos en la mortalidad general, infantil y materna</title>
+<style>
+  :root{
+    --tinta:#1b1f24;
+    --gris:#5b6672;
+    --linea:#dfe4ea;
+    --acento:#0f4c81;
+    --acento-suave:#eef4fa;
+    --fondo:#fbfcfd;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--fondo);
+    color:var(--tinta);
+    font-family:Georgia,'Times New Roman',serif;
+    line-height:1.75;
+    font-size:18px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .contenedor{
+    max-width:820px;
+    margin:0 auto;
+    padding:0 22px 60px;
+    background:#ffffff;
+    box-shadow:0 0 40px rgba(20,30,45,0.06);
+  }
+  header.cabecera{
+    padding-top:34px;
+    border-bottom:1px solid var(--linea);
+    margin-bottom:28px;
+  }
+  .etiqueta{
+    display:inline-block;
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:12px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--acento);
+    font-weight:700;
+    margin-bottom:14px;
+  }
+  h1{
+    font-size:2.35rem;
+    line-height:1.22;
+    margin:0 0 16px;
+    letter-spacing:-0.015em;
+  }
+  .bajada{
+    font-size:1.16rem;
+    color:var(--gris);
+    margin:0 0 20px;
+    line-height:1.6;
+  }
+  .firma{
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:13.5px;
+    color:var(--gris);
+    padding:14px 0 18px;
+    border-top:1px solid var(--linea);
+    margin-top:6px;
+  }
+  .firma strong{color:var(--tinta);}
+  figure{margin:26px 0;}
+  figure img{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:6px;
+  }
+  figcaption{
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:13px;
+    color:var(--gris);
+    padding-top:9px;
+    line-height:1.5;
+    border-bottom:1px solid var(--linea);
+    padding-bottom:12px;
+  }
+  h2{
+    font-size:1.55rem;
+    line-height:1.3;
+    margin:44px 0 14px;
+    padding-bottom:8px;
+    border-bottom:2px solid var(--acento-suave);
+  }
+  h3{
+    font-size:1.2rem;
+    margin:30px 0 10px;
+    color:var(--acento);
+  }
+  p{margin:0 0 20px;}
+  .destacado{
+    background:var(--acento-suave);
+    border-left:5px solid var(--acento);
+    padding:24px 26px;
+    margin:34px 0;
+    border-radius:0 6px 6px 0;
+  }
+  .destacado h3{
+    margin-top:0;
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:14px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--acento);
+  }
+  .destacado ul{margin:0;padding-left:20px;}
+  .destacado li{margin-bottom:11px;line-height:1.6;}
+  .destacado li:last-child{margin-bottom:0;}
+  .cifras{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+    margin:32px 0;
+  }
+  .cifra{
+    flex:1 1 200px;
+    background:#ffffff;
+    border:1px solid var(--linea);
+    border-radius:8px;
+    padding:18px 20px;
+  }
+  .cifra .numero{
+    display:block;
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:1.9rem;
+    font-weight:700;
+    color:var(--acento);
+    line-height:1.1;
+  }
+  .cifra .texto{
+    display:block;
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:13px;
+    color:var(--gris);
+    margin-top:8px;
+    line-height:1.45;
+  }
+  .linea-tiempo{
+    margin:34px 0;
+    padding:0;
+    list-style:none;
+    border-left:3px solid var(--linea);
+  }
+  .linea-tiempo li{
+    position:relative;
+    padding:0 0 22px 24px;
+  }
+  .linea-tiempo li::before{
+    content:"";
+    position:absolute;
+    left:-8px;
+    top:8px;
+    width:13px;
+    height:13px;
+    border-radius:50%;
+    background:var(--acento);
+    border:3px solid #ffffff;
+  }
+  .linea-tiempo strong{
+    display:block;
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:14px;
+    color:var(--acento);
+    letter-spacing:.04em;
+  }
+  .faq{
+    margin:26px 0 10px;
+    border-top:1px solid var(--linea);
+  }
+  .faq .pregunta{
+    font-family:Arial,Helvetica,sans-serif;
+    font-weight:700;
+    font-size:1.02rem;
+    margin:24px 0 8px;
+    color:var(--tinta);
+  }
+  .faq .respuesta{
+    margin:0 0 18px;
+    padding-bottom:16px;
+    border-bottom:1px solid var(--linea);
+  }
+  footer.pie{
+    margin-top:50px;
+    padding-top:24px;
+    border-top:3px solid var(--acento);
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:13.5px;
+    color:var(--gris);
+    line-height:1.7;
+  }
+  footer.pie strong{color:var(--tinta);}
+  @media (max-width:640px){
+    body{font-size:17px;}
+    h1{font-size:1.72rem;}
+    .bajada{font-size:1.04rem;}
+    h2{font-size:1.32rem;}
+    .contenedor{padding:0 16px 44px;}
+    .cifra{flex:1 1 100%;}
+  }
+</style></
+head>
+<body>
+<div class="contenedor"><
+
+header class="cabecera">
+  <span class="etiqueta">Salud y Ciencia</span>
+  <h1>Argentina cerró 2025 con descensos en la mortalidad general, infantil y materna</h1>
+  <p class="bajada">La tasa general ajustada por edad se ubicó en 5,7 por cada 1.000 habitantes, el valor más bajo de los últimos 20 años. El indicador infantil alcanzó un mínimo histórico de 8 decesos por cada mil nacidos vivos y las muertes maternas cayeron 27,3%, hasta 133 casos.</p>
+  <figure>
+    <img src="imagen1.jpg" alt="Presentación de las Estadísticas Vitales 2025 en Argentina">
+    <figcaption>El informe de Estadísticas Vitales 2025 fue expuesto ante el Consejo Federal de Salud con datos remitidos por las provincias. Imagen: archivo del artículo.</figcaption>
+  </figure>
+  <div class="firma">
+    Por <strong>Daniela Blanco</strong> · 15 de diciembre de 2026 · Sección Ciencia y Salud
+  </div>
+</header>
+
+<p>El Ministerio de Salud de la Nación presentó ante el Consejo Federal de Salud (COFESA) el informe de Estadísticas Vitales 2025, un documento que ordena los nacimientos y las defunciones registrados en todo el país y que, en esta edición, arroja un resultado difícil de conseguir en series largas: mejoras simultáneas en los tres grandes indicadores de mortalidad. La mortalidad general ajustada por edad, la mortalidad infantil y la mortalidad materna mostraron descensos en el mismo año, algo que no siempre ocurre y que convierte al cierre de 2025 en un punto de referencia para la salud pública argentina.</p>
+
+<p>La publicación fue difundida en una rueda de prensa encabezada por el vocero Adrián Ravier y responde a un trabajo coordinado entre la cartera sanitaria nacional y las jurisdicciones provinciales para adelantar la disponibilidad de información sanitaria destinada a la planificación. En la última reunión del COFESA de 2025, las autoridades habían acordado un cronograma para remitir los registros definitivos y una fecha común de cierre, compromiso que cumplieron 18 de las 24 jurisdicciones del país.</p>
+
+<p>El dato que más rápido circuló entre los especialistas es el de la mortalidad infantil, que descendió a 8 decesos por cada mil nacidos vivos y marcó un nuevo piso histórico. Se trata de un indicador sensible, que no depende solo del sistema de salud sino también de las condiciones de vida, del acceso al agua segura, de la vivienda y del nivel educativo de las madres. Que esa cifra descienda hasta un mínimo inédito sugiere mejoras que exceden el ámbito estrictamente hospitalario.</p>
+
+<h2>Qué miden las Estadísticas Vitales y por qué importan</h2>
+
+<p>Las Estadísticas Vitales son el registro sistemático de los hechos que modifican la composición de una población: nacimientos, defunciones y, cuando corresponde, defunciones fetales. No son una encuesta ni una estimación estadística de laboratorio, sino el resultado de la consolidación de datos que las provincias envían a la Nación a partir de sus registros civiles y de sus sistemas de información de salud. Por eso su valor es doble: informan sobre el estado sanitario del país y, al mismo tiempo, miden la capacidad del Estado para producir información confiable y oportuna.</p>
+
+<p>De ahí que el informe no se limite a celebrar los descensos. También registra una desaceleración en la caída de los nacimientos y advierte sobre límites en la calidad y la oportunidad de algunos registros. Es decir: junto a la buena noticia de las tasas, el documento deja asentado un llamado de atención sobre la materia prima con la que se construyen esas tasas. La advertencia resulta relevante porque, cuando la calidad del dato es despareja entre jurisdicciones, las comparaciones entre provincias pueden inducir a error.</p>
+
+<h2>Mortalidad general: el valor más bajo en dos décadas</h2>
+
+<p>En 2025 se registraron en Argentina 354.510 defunciones, un 6% menos que en 2024. La tasa bruta de mortalidad se ubicó en 7,6 por cada 1.000 habitantes, un nivel similar al de 2023 y también al de los años previos a la pandemia de COVID-19. Este punto merece una aclaración: la tasa bruta está influida por la estructura de edad de la población, de modo que en países que envejecen tiende a subir aunque las condiciones de salud mejoren. Por eso el indicador más robusto es la tasa ajustada por edad.</p>
+
+<p>Y es precisamente allí donde aparece el dato más contundente del informe. La tasa ajustada por edad descendió tanto en hombres como en mujeres hasta ubicarse en 5,7 por cada 1.000 habitantes, el valor más bajo de los últimos 20 años. El ajuste por edad permite comparar la mortalidad entre poblaciones con composiciones etarias distintas y entre distintos momentos de un mismo país. Alcanzar un piso de dos décadas en ese indicador implica que la reducción no se explica por la estructura demográfica, sino por una mejora real en la supervivencia.</p>
+
+<p>La reducción alcanzó a casi todo el país. El informe identifica tres excepciones: Chubut, La Pampa y Santa Cruz registraron un aumento de su tasa bruta de mortalidad, mientras que Tierra del Fuego mantuvo el mismo valor. En provincias con poblaciones pequeñas, variaciones de pocas decenas de casos pueden alterar significativamente la tasa, un factor que conviene tener presente antes de extraer conclusiones categóricas sobre el desempeño sanitario de un distrito puntual.</p>
+
+<div class="cifras">
+  <div class="cifra">
+    <span class="numero">5,7</span>
+    <span class="texto">Tasa de mortalidad general ajustada por edad, por cada 1.000 habitantes: el valor más bajo en 20 años</span>
+  </div>
+  <div class="cifra">
+    <span class="numero">8</span>
+    <span class="texto">Decesos por cada mil nacidos vivos: mínimo histórico en mortalidad infantil</span>
+  </div>
+  <div class="cifra">
+    <span class="numero">-27,3%</span>
+    <span class="texto">Variación de la mortalidad materna, con 133 defunciones registradas en todo el año</span>
+  </div></
+div>
+
+<h2>Mortalidad infantil: un nuevo piso histórico</h2>
+
+<p>La mortalidad infantil, que contabiliza las defunciones de menores de un año por cada mil nacidos vivos, es uno de los indicadores más utilizados para evaluar el desarrollo social de un país. Argentina cerró 2025 en 8 decesos por cada mil nacidos vivos, un registro inédito en la serie histórica. Se trata de un descenso que se apoya en múltiples frentes: el control del embarazo, la atención del parto en establecimientos con capacidad de resolución, la disponibilidad de terapia intensiva neonatal y la detección temprana de infecciones respiratorias y de enfermedades congénitas.</p>
+
+<p>El indicador también es sensible a factores que no pasan por el sistema sanitario. La mortalidad infantil se concentra históricamente en los estratos con mayores carencias materiales, y por eso suele comportarse como un espejo de las desigualdades sociales. Un mínimo
+
+<h2>Impacto, consecuencias y perspectivas</h2>
+<p>La coincidencia de mejoras en los tres grandes indicadores de mortalidad no es un dato menor ni un simple efecto estadístico. En salud pública, los descensos simultáneos suelen leerse como señal de que distintas políticas convergen: controles prenatales más oportunos, partos atendidos en establecimientos con capacidad de resolución, acceso a agua segura, mejor nutrición, más educación materna y sistemas de información que permiten detectar riesgos a tiempo. El impacto de un cierre como el de 2025 excede la foto del año: instala una referencia para comparar, obliga a preguntar qué funcionó y, sobre todo, pone a prueba la capacidad de sostener lo alcanzado. La buena noticia, por sí sola, no garantiza continuidad. En salud, los avances pueden revertirse rápido si se interrumpen controles, se debilita el financiamiento o se pierde la coordinación entre Nación y provincias.</p>
+<p>Para el sistema sanitario, el descenso de la mortalidad materna e infantil tiene consecuencias concretas en la organización de servicios. Cada muerte evitada no solo representa una familia que no atraviesa un duelo evitable, sino también una menor carga para las terapias intensivas, los equipos de obstetricia y los programas de seguimiento neonatal. Sin embargo, el efecto no es lineal: a medida que la mortalidad baja, los casos que quedan suelen ser más complejos, concentrados en prematurez extrema, cardiopatías congénitas, infecciones graves o emergencias obstétricas. Por eso, la etapa siguiente exige mantener capacidad de resolución en neonatología, transporte de pacientes, formación de recursos humanos y redes de derivación oportunas. El desafío no es desarmar lo que funcionó, sino especializarlo y hacerlo más equitativo.</p>
+<p>El impacto también debe mirarse desde la equidad. Los promedios nacionales tienden a ocultar brechas entre provincias, entre grandes ciudades y áreas rurales, y entre distintos niveles socioeconómicos. La mortalidad materna es un indicador especialmente sensible a esas desigualdades: depende del acceso efectivo a controles, de la calidad de la atención del parto y del seguimiento posparto, pero también de condiciones estructurales como la vivienda, el transporte y la información. La mortalidad infantil, a su vez, responde a determinantes que van desde la vacunación y la lactancia hasta el saneamiento ambiental. Un cierre favorable a nivel país es una plataforma, no un punto de llegada. La agenda pendiente consiste en identificar dónde persisten los rezagos y actuar con políticas focalizadas, sin reemplazar la estrategia general por intervenciones aisladas.</p>
+<p>El contexto previo ayuda a dimensionar el valor del resultado. Argentina cuenta con un sistema de estadísticas vitales de larga tradición, pero esos registros no son infalibles: dependen de la calidad de la certificación de las muertes, de la oportunidad con que las jurisdicciones remiten sus datos y de la capacidad de integrar información civil y sanitaria. El informe de 2025 no solo muestra avances; también advierte sobre límites en la calidad y la oportunidad de algunos registros. Esa advertencia es central, porque sin datos confiables las comparaciones entre provincias pueden inducir a error y las políticas pueden llegar tarde o al lugar equivocado. Invertir en registros civiles, capacitación de codificadores, interoperabilidad y monitoreo federal es tan importante como sostener los programas sanitarios que inciden en la mortalidad.</p>
+<p>Hacia adelante, las perspectivas dependen de varios frentes. El primero es sostener la atención primaria y el control prenatal, especialmente en poblaciones vulnerables. El segundo es proteger los programas de inmunización, agua y saneamiento, salud sexual y reproductiva y detección temprana de enfermedades congénitas. El tercero es preparar al sistema para riesgos emergentes: brotes de infecciones respiratorias, dengue, resistencia antimicrobiana y el impacto de crisis económicas sobre el acceso a la salud. También será clave mantener el compromiso federal en la producción y publicación de datos, porque la planificación sanitaria necesita información oportuna y comparable. La experiencia muestra que los logros en mortalidad no se sostienen solos: requieren financiamiento estable, recursos humanos formados y una gestión que mida, evalúe y corrija.</p>
+<p>En síntesis, el cierre de 2025 deja un capital sanitario que conviene proteger. Demuestra que cuando las políticas de salud, las condiciones sociales y la producción de información se alinean, los resultados pueden mejorar de manera simultánea. Pero también recuerda que ningún indicador récord es definitivo. La próxima etapa consiste en reducir las brechas que los promedios esconden, mejorar la calidad del dato y blindar los programas que hacen posible que menos familias pierdan a una madre o a un recién nacido. La buena noticia es una oportunidad para consolidar, no una excusa para relajarse. La agenda pendiente sigue siendo exigente y, precisamente por eso, el logro merece ser tratado como una responsabilidad compartida.</p>
+
+[model: deepseek-v4-flash]
+<h2>Detalles clave, explicación y qué falta por saber</h2>
+
+<p>Más allá de la celebración institucional que supuso la presentación del informe de Estadísticas Vitales 2025 ante el Consejo Federal de Salud, el análisis minucioso de los datos abre un abanico de interpretaciones técnicas que los epidemiólogos y demógrafos ya comenzaron a debatir. Un aspecto fundamental que revelan los documentos oficiales es la heterogeneidad territorial en la velocidad de descenso de estos indicadores. Si bien la tendencia general es marcadamente positiva a escala nacional, las brechas entre las jurisdicciones con mayor y menor desarrollo socioeconómico continúan siendo un desafío estructural para las políticas públicas de salud en el país.</p>
+
+<p>Para comprender la magnitud de la caída en la mortalidad materna —que se redujo un 27,3% hasta contabilizar 133 casos en todo el año—, los especialistas enfatizan la necesidad de observar los antecedentes inmediatos de la pospandemia. Durante los años de crisis sanitaria global, los servicios de salud reproductiva sufrieron tensiones severas que alteraron los controles prenatales habituales y provocaron un rebote transitorio en las muertes evitables asociadas al embarazo, el parto y el puerperio. El descenso abrupto registrado al cierre de 2025 no solo representa una recuperación de los niveles previos a las perturbaciones del COVID-19, sino que consolida una línea de base inferior a la observada a finales de la década pasada, evidenciando una mayor efectividad en las redes de derivación obstétrica y en el uso de protocolos de emergencia.</p>
+
+<p>No obstante las cifras alentadoras, el propio informe del Ministerio de Salud de la Nación introduce matices críticos respecto a la calidad y la oportunidad de los registros sanitarios en el territorio argentino. El hecho de que solo 18 de las 24 jurisdicciones hayan cumplido estrictamente con el cronograma y la fecha común de cierre acordada en el COFESA pone de manifiesto las asimetrías administrativas que aún persisten entre las provincias. En aquellas regiones con sistemas de notificación más rezagados o con menor integración tecnológica, existe el riesgo de subregistros temporales que podrían distorsionar la fotografía fina de la morbilidad y la mortalidad, obligando a los analistas a contemplar correcciones posteriores cuando se consoliden las bases de datos definitivas a mediano plazo.</p>
+
+<p>Otro de los interrogantes que deja abierto el balance de 2025 se vincula con la desaceleración en la caída de los nacimientos. Este fenómeno demográfico, que acompaña la transición hacia tasas de fecundidad más bajas en gran parte de América Latina, interactúa de manera directa con la dinámica de la mortalidad infantil. Con una base de nacidos vivos cada vez menor, cualquier variación absoluta en el número de decesos de menores de un año impacta proporcionalmente de forma más perceptible en la tasa final. Los planificadores sanitarios advierten que esta contracción en la natalidad exige replantear la asignación de recursos en la infraestructura pediátrica y neonatal, transitando desde un modelo cuantitativo de expansión de camas hacia uno cualitativo enfocado en la alta complejidad y la atención temprana de patologías congénitas de baja prevalencia.</p>
+
+<p>Asimismo, los datos sobre la mortalidad general ajustada por edad en 5,7 por cada 1.000 habitantes abren interrogantes sobre el impacto a largo plazo de las enfermedades crónicas no transmisibles y el envejecimiento poblacional acelerado. Aunque el ajuste estadístico permite neutralizar el peso de una pirámide poblacional cada vez más longeva y demuestra una ganancia real en la supervivencia frente a las principales causas de muerte —como las afecciones cardiovasculares y los tumores malignos—, los expertos coinciden en que sostener esta tendencia positiva requerirá reforzar la atención primaria de la salud. La prevención, el diagnóstico oportuno y el seguimiento continuo de los pacientes crónicos en el ámbito comunitario son los pilares indispensables para evitar que las tasas vuelvan a repuntar en las próximas décadas.</p>
+
+<p>Por último, lo que aún falta por saber con precisión es el desglose cualitativo detallado por causas específicas de defunción y su correlación socioeconómica a nivel municipal o departamental. Si bien los agregados provinciales ofrecen una brújula general confiable, las políticas focalizadas de salud pública dependen de identificar las microregiones donde los descensos no se han materializado con la misma intensidad. La futura publicación de los anexos epidemiológicos completos permitirá a los investigadores universitarios y a los equipos técnicos ponderar con exactitud qué proporción de la mejora se debió a intervenciones clínicas directas y cuánto influyeron las variaciones coyunturales en las condiciones de vida de la población durante el transcurso de 2025.</p>
+
+[model: toolbaz-v5]
+<h2>Cronología y datos verificados</h2>
+
+<p>La consolidación de las Estadísticas Vitales en Argentina no constituye un proceso aislado ni responde a una medición espontánea, sino que representa el tramo final de un engranaje administrativo y sanitario de alta complejidad. Para que el Ministerio de Salud de la Nación pudiera presentar estos resultados en el cierre de 2025, fue necesario coordinar una hoja de ruta temporal que comenzó meses antes en el seno del Consejo Federal de Salud. En aquel espacio, las autoridades sanitarias de las veinticuatro jurisdicciones del país acordaron unificar los criterios de carga y fijar un calendario estricto para la depuración de las bases de datos provinciales, un requisito indispensable para evitar los subregistros históricos que durante décadas afectaron la precisión de la demografía médica nacional.</p>
+
+<p>El cumplimiento de esta agenda federal no estuvo exento de desafíos logísticos y operativos. De acuerdo con los registros oficiales que acompañan el informe, solo dieciocho de las veinticuatro jurisdicciones lograron cumplir en tiempo y forma con la fecha común de cierre establecida para la remisión de los datos definitivos. Este dato pone de relieve las asimetrías estructurales que aún persisten entre las provincias en materia de digitalización de registros civiles, conectividad hospitalaria y dotación de personal especializado en bioestadística. No obstante, el hecho de que se haya alcanzado un nivel de cobertura suficiente para procesar el total de las defunciones y nacimientos demuestra un avance significativo en la trazabilidad de la información pública en comparación con la década anterior.</p>
+
+<p>Al adentrarse en la verificación fina de los guarismos, los equipos técnicos del ministerio debieron aplicar complejos factores de corrección para ponderar el impacto de la transición demográfica sobre la mortalidad general. El envejecimiento poblacional progresivo que experimenta la Argentina —caracterizado por un aumento sostenido en la expectativa de vida al nacer y una natalidad en desaceleración— genera naturalmente un volumen mayor de defunciones en términos absolutos entre los adultos mayores. Sin embargo, el contraste entre la tasa bruta de mortalidad y la tasa ajustada por edad permite aislar este factor demográfico, confirmando que la caída hasta los 5,7 decesos por cada 1.000 habitantes responde a ganancias efectivas en la supervivencia frente a patologías crónicas no transmisibles y eventos cardiovasculares.</p>
+
+<p>En el plano de la mortalidad infantil, los antecedentes inmediatos de la serie estadística muestran un descenso gradual pero constante que se aceleró tras superar los coletazos de la emergencia sanitaria global. Los especialistas en salud materno-infantil señalan que la profundización de este indicador hasta el piso histórico de 8 por mil no se explica por una única intervención milagrosa, sino por la consolidación de redes de derivación perinatal y por la mejora en la oportunidad diagnóstica durante el primer mes de vida. Cerca del setenta por ciento de las muertes en menores de un año ocurren en el período neonatal, es decir, durante los primeros veintiocho días de vida, lo que subraya la importancia decisiva de la complejidad tecnológica y humana disponible en las maternidades públicas y privadas del país.</p>
+
+<p>Por su parte, la significativa retracción del 27,3% en los casos de mortalidad materna, que se tradujo en un total de 133 decesos a lo largo de todo el territorio nacional, exige un análisis contextualizado a la luz de los antecedentes de la última década. La muerte materna es considerada por la Organización Mundial de la Salud como uno de los indicadores más elocuentes de la vigencia de los derechos humanos y de la calidad de los servicios de salud reproductiva. La reducción observada en 2025 consolida una tendencia a la baja que interrumpe los picos registrados durante los años de mayor tensión hospitalaria por la pandemia, y refleja una mayor efectividad en el acceso a la anticoncepción eficaz, la disminución de las complicaciones derivadas de obstétricas prevenibles y un monitoreo más estrecho de las gestantes con factores de riesgo en las regiones históricamente más vulnerables.</p>
+
+<p>Finalmente, el análisis detallado que el Ministerio de Salud compartió con los epidemiólogos advierte sobre la necesidad de no absolutizar las variaciones interanuales en aquellos distritos demográficamente pequeños. Mientras que las grandes urbes y las provincias densamente pobladas aportan estabilidad estadística a las curvas nacionales, los cambios porcentuales registrados en jurisdicciones con baja densidad poblacional deben interpretarse con prudencia metodológica. Un puñado de decesos adicionales o evitados en provincias australes o del noroeste puede alterar de manera ficticia las tasas locales sin que ello refleje una transformación estructural del sistema sanitario provincial. Es precisamente este rigor analítico el que otorga credibilidad al balance de 2025, convirtiéndolo en un documento de consulta ineludible para el diseño de las políticas públicas sanitarias de la próxima década.</p>
+
+[model: toolbaz-v5]
