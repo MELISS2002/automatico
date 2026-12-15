@@ -45,6 +45,12 @@ LOG_FILE = r"C:\Users\dza\AppData\Local\Cline\fb_articulos_post_log.txt"
 DELAY_SEGUNDOS = 2
 REINTENTOS = 2
 TIMEOUT = 30
+# Preferencia del usuario (2026-12-15): publicar como LINK (la tarjeta muestra la foto),
+# no como foto suelta con el resumen aparte. --foto fuerza el modo foto.
+FORZAR_FOTO = False
+# Campaña UTM del link. Cambiarla fuerza a Facebook a scrapear de nuevo la URL
+# (FB cachea la vista previa por URL exacta).
+UTM_CAMPAIGN = "diario"
 
 # CTAs y ganchos variados para no sonar robótico/repetido
 CTAS = [
@@ -145,19 +151,18 @@ def _build_mensaje(entrada, categoria, idx=0):
     slug = entrada.get("slug", "")
     title = (entrada.get("title") or slug).strip()
     excerpt = _limpiar_excerpt(entrada.get("excerpt") or "", title)
-    url_share = f"{BASE_URL}/posts/{slug}/?utm_source=facebook&utm_medium=social&utm_campaign=diario"
+    url_share = f"{BASE_URL}/posts/{slug}/?utm_source=facebook&utm_medium=social&utm_campaign={UTM_CAMPAIGN}"
     hashtags = {
         "home": "#Noticias #Actualidad #Peru #UltimoLive",
         "salud": "#Salud #Bienestar #VidaSana #UltimoLive",
         "gana": "#Economia #Finanzas #Dinero #UltimoLive",
     }.get(categoria, "#Noticias #UltimoLive")
     cta = CTAS[idx % len(CTAS)]
-    lead = LEADS.get(categoria, LEADS["home"])[idx % len(LEADS.get(categoria, LEADS["home"]))]
-    # formato: gancho + título + resumen + CTA + link + hashtags
+    # formato pedido: SOLO resumen + link (la tarjeta del link ya trae la foto y el titulo)
     if excerpt:
-        mensaje = f"{lead} {title}\n\n{excerpt}\n\n👉 {cta}\n{url_share}\n\n{hashtags}"
+        mensaje = f"{excerpt}\n\n👉 {cta}\n{url_share}\n\n{hashtags}"
     else:
-        mensaje = f"{lead} {title}\n\n👉 {cta}\n{url_share}\n\n{hashtags}"
+        mensaje = f"👉 {cta}\n{url_share}\n\n{hashtags}"
     return mensaje, url_share
 
 
@@ -214,7 +219,8 @@ def postear_articulo(entrada, categoria, programar=None, idx=0):
     if not local_img and imagen and not _imagen_valida(imagen):
         print(f"[warn] Imagen invalida, se publica como link: {imagen}")
         imagen = None
-    if local_img:
+    usar_foto = FORZAR_FOTO and bool(local_img or imagen)
+    if usar_foto and local_img:
         print(f"[info] Foto: subida directa desde {local_img}")
 
     def _enviar_photo(programar_ts=None):
@@ -246,7 +252,7 @@ def postear_articulo(entrada, categoria, programar=None, idx=0):
     for intento in range(1, REINTENTOS + 1):
         try:
             try:
-                if local_img or imagen:
+                if usar_foto:
                     _enviar_photo(programar)
                 else:
                     _enviar_link(programar)
@@ -256,14 +262,14 @@ def postear_articulo(entrada, categoria, programar=None, idx=0):
                 if programar:
                     print(f"[warn] Programacion rechazada ({e.code}); publicando ya. {cuerpo[:120]}")
                     try:
-                        if local_img or imagen:
+                        if usar_foto:
                             _enviar_photo(None)
                         else:
                             _enviar_link(None)
                     except Exception:
                         raise
                 # si foto falla, fallback a link
-                elif local_img or imagen:
+                elif usar_foto:
                     print(f"[warn] Foto fallo ({e.code}); intento como link. {cuerpo[:120]}")
                     _enviar_link(programar)
                 else:
@@ -379,7 +385,10 @@ if __name__ == "__main__":
     ap.add_argument("--limit", type=int, help="maximo de articulos a procesar")
     ap.add_argument("--dry-run", action="store_true", help="no publica, solo lista")
     ap.add_argument("--programar-horas", type=float, default=0, help="espacia N horas (Facebook scheduler); 0=inmediato")
+    ap.add_argument("--foto", action="store_true", help="publicar como foto (default: link con tarjeta)")
     args = ap.parse_args()
+
+    FORZAR_FOTO = bool(args.foto)
 
     print("PUBLICADOR DE ARTÍCULOS EN FACEBOOK")
     print("=" * 50)
