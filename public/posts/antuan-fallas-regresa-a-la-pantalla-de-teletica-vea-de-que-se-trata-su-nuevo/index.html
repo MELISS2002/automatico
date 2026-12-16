@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antuan Fallas regresa a Teletica: del triunfo en Mira quién baila a la Copa Chinamo</title>
+  <style>
+    :root {
+      --negro: #151515;
+      --grafito: #2d2d2d;
+      --gris: #6b6b6b;
+      --gris-claro: #f2f2ef;
+      --blanco: #ffffff;
+      --rojo: #a6192e;
+      --rojo-oscuro: #74101f;
+      --dorado: #b68b4c;
+      --borde: #d9d6cf;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ecebe7;
+      color: var(--negro);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--rojo);
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      background: var(--blanco);
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .topbar {
+      background: var(--negro);
+      color: var(--blanco);
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .topbar .brand {
+      font-weight: 700;
+      color: var(--blanco);
+    }
+
+    .topbar .section {
+      color: #d8d8d8;
+    }
+
+    .article-header {
+      padding: 32px 24px 0;
+    }
+
+    .kicker {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rojo);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 3.7rem);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      margin: 0 0 18px;
+      color: var(--negro);
+    }
+
+    .deck {
+      font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+      line-height: 1.55;
+      color: var(--grafito);
+      max-width: 920px;
+      margin: 0 0 20px;
+    }
+
+    .meta {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      color: var(--gris);
+      border-top: 1px solid var(--borde);
+      border-bottom: 1px solid var(--borde);
+      padding: 12px 0;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+
+    .meta strong {
+      color: var(--grafito);
+    }
+
+    figure {
+      margin: 0 0 26px;
+    }
+
+    .hero-figure {
+      margin: 0;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #ddd;
+    }
+
+    figcaption {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--gris);
+      padding: 8px 0 0;
+    }
+
+    .article-body {
+      padding: 0 24px 36px;
+    }
+
+    .article-body p {
+      font-size: 1.08rem;
+      margin: 0 0 22px;
+      color: var(--grafito);
+    }
+
+    .article-body p:first-of-type::first-letter {
+      float: left;
+      font-size: 4.2rem;
+      line-height: 0.82;
+      padding: 8px 10px 0 0;
+      color: var(--rojo);
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 40px 0 16px;
+      color: var(--negro);
+      border-top: 2px solid var(--negro);
+      padding-top: 18px;
+    }
+
+    h3 {
+      font-size: clamp(1.2rem, 2vw, 1.5rem);
+      line-height: 1.25;
+      margin: 30px 0 12px;
+      color: var(--rojo-oscuro);
+    }
+
+    .lead-in {
+      font-size: 1.2rem;
+      line-height: 1.65;
+      color: var(--negro);
+    }
+
+    blockquote {
+      margin: 28px 0;
+      padding: 20px 22px;
+      border-left: 5px solid var(--rojo);
+      background: var(--gris-claro);
+      font-size: 1.15rem;
+      line-height: 1.6;
+      color: var(--negro);
+      font-style: italic;
+    }
+
+    blockquote cite {
+      display: block;
+      margin-top: 10px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      font-style: normal;
+      color: var(--gris);
+    }
+
+    .data-box {
+      background: #f6f4ee;
+      border: 1px solid var(--borde);
+      border-top: 5px solid var(--rojo);
+      padding: 22px 24px;
+      margin: 30px 0;
+    }
+
+    .data-box h2,
+    .data-box h3 {
+      border: 0;
+      padding: 0;
+      margin-top: 0;
+    }
+
+    .data-box ul {
+      margin: 12px 0 0;
+      padding-left: 20px;
+    }
+
+    .data-box li {
+      margin-bottom: 10px;
+      color: var(--grafito);
+    }
+
+    .timeline {
+      margin: 30px 0;
+      padding: 22px 24px;
+      background: var(--negro);
+      color: var(--blanco);
+    }
+
+    .timeline h2,
+    .timeline h3 {
+      color: var(--blanco);
+      border-color: var(--dorado);
+      margin-top: 0;
+    }
+
+    .timeline ol {
+      margin: 14px 0 0;
+      padding-left: 22px;
+    }
+
+    .timeline li {
+      margin-bottom: 14px;
+      color: #ededed;
+    }
+
+    .timeline strong {
+      color: var(--dorado);
+    }
+
+    .faq {
+      margin: 34px 0 10px;
+      border-top: 2px solid var(--negro);
+      padding-top: 18px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--borde);
+      padding: 16px 0;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 8px;
+      color: var(--negro);
+      font-size: 1.15rem;
+    }
+
+    .faq-item p {
+      margin-bottom: 0;
+    }
+
+    .footer {
+      background: var(--negro);
+      color: #d8d8d8;
+      padding: 26px 24px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .footer strong {
+      color: var(--blanco);
+    }
+
+    .footer .footer-brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      color: var(--blanco);
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .footer .footer-note {
+      margin-top: 12px;
+      color: #a9a9a9;
+      font-size: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .topbar {
+        padding: 10px 16px;
+        font-size: 10px;
+      }
+
+      .article-header,
+      .article-body {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .article-body p {
+        font-size: 1rem;
+      }
+
+      .lead-in {
+        font-size: 1.08rem;
+      }
+
+      blockquote {
+        padding: 16px 18px;
+      }
+
+      .data-box,
+      .timeline {
+        padding: 18px;
+      }
+    }
+  </style>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="UltimoLive">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Antuan Fallas regresa a Teletica: del triunfo en Mira quién baila a la Copa Chinamo">
+    <meta property="og:description" content="El influencer Antuan Fallas volverá a la pantalla de Teletica este miércoles 16 de diciembre para participar en la Copa Chinamo, apenas diez días después de ganar la tercera temporada de Mira quién ba">
+    <meta property="og:url" content="https://automatico.pages.dev/posts/antuan-fallas-regresa-a-la-pantalla-de-teletica-vea-de-que-se-trata-su-nuevo/">
+    <meta property="og:image" content="https://automatico.pages.dev/posts/antuan-fallas-regresa-a-la-pantalla-de-teletica-vea-de-que-se-trata-su-nuevo/imagen1.jpg">
+    <meta property="article:published_time" content="2026-12-16T12:00:00Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Antuan Fallas regresa a Teletica: del triunfo en Mira quién baila a la Copa Chinamo">
+    <meta name="twitter:description" content="El influencer Antuan Fallas volverá a la pantalla de Teletica este miércoles 16 de diciembre para participar en la Copa Chinamo, apenas diez días después de ganar la tercera temporada de Mira quién ba">
+    <meta name="twitter:image" content="https://automatico.pages.dev/posts/antuan-fallas-regresa-a-la-pantalla-de-teletica-vea-de-que-se-trata-su-nuevo/imagen1.jpg">
+    <link rel="canonical" href="https://automatico.pages.dev/posts/antuan-fallas-regresa-a-la-pantalla-de-teletica-vea-de-que-se-trata-su-nuevo/">
+<meta name="google-adsense-account" content="ca-pub-5634091835281348"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5634091835281348" crossorigin="anonymous"></script></head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <span class="brand">Portal Viva</span>
+      <span class="section">Televisión · Entretenimiento</span>
+    </div>
+
+    <header class="article-header">
+      <div class="kicker">Regreso a la pantalla</div>
+      <h1>Antuan Fallas regresa a Teletica: del triunfo en Mira quién baila a la Copa Chinamo</h1>
+      <p class="deck">El influencer volverá a la televisión nacional este miércoles 16 de diciembre para competir en la Copa Chinamo, apenas diez días después de coronarse en la tercera temporada de Mira quién baila. Su participación en el equipo WTF lo coloca de nuevo en el centro de la programación de fin de año de Teletica.</p>
+      <div class="meta">
+        <span><strong>Por:</strong> Redacción Viva</span>
+        <span><strong>Publicado:</strong> 16 de diciembre de 2026</span>
+        <span><strong>Fuente:</strong> La Nación (Costa Rica)</span>
+      </div>
+
+      <figure class="hero-figure">
+        <img src="imagen1.jpg" alt="Antuan Fallas durante su participación en un formato de entretenimiento de Teletica">
+        <figcaption>Antuan Fallas regresa a la pantalla de Teletica con un nuevo reto tras su victoria en Mira quién baila. Imagen de referencia local.</figcaption>
+      </figure>
+    </header>
+
+    <main class="article-body">
+      <p class="lead-in">Antuan Fallas no se toma pausa. Diez días después de celebrar su victoria en la tercera temporada de Mira quién baila, el creador de contenido confirmó que volverá a la pantalla de Teletica este miércoles 16 de diciembre. Esta vez, el reto no será la pista de baile, sino la Copa Chinamo, la competencia de partidos de fútbol con figuras del entretenimiento que forma parte de la programación de fin de año de El Chinamo.</p>
+
+      <p>La noticia la dio a conocer el propio influencer a través de sus redes sociales. En una historia de Instagram, Fallas confirmó su presencia en la competencia y lo hizo con el tono cercano que lo caracteriza: “Efectivamente sí, no les había contado pero hoy jugamos la Copa Chinamo. ¿Dónde está el chinamero más animado?”. La frase, además de anunciar su participación, dejó ver que el regreso será inmediato y que el público podrá verlo otra vez muy pronto en la pantalla nacional.</p>
+
+      <p>El movimiento tiene relevancia porque ocurre en un momento de alta visibilidad para el influencer. Su consagración en Mira quién baila, uno de los formatos de entretenimiento más comentados de Teletica, lo dejó en una posición privilegiada dentro del ecosistema televisivo y digital. Ahora, la Copa Chinamo le permite extender ese momento de exposición hacia otro tipo de contenido: el deporte recreativo, la competencia por equipos y el humor de la temporada navideña.</p>
+
+      <h2>Un regreso inmediato tras el triunfo en Mira quién baila</h2>
+
+      <p>La final de la tercera temporada de Mira quién baila se realizó el pasado 6 de diciembre. En esa fecha, Antuan Fallas consiguió el triunfo, un resultado que cerró su paso por el concurso de baile y que lo consolidó como una de las figuras más populares del formato. Diez días después, el miércoles 16 de diciembre, volverá a aparecer en Teletica, pero en una faceta distinta.</p>
+
+      <p>La diferencia entre ambos programas es notable. En Mira quién baila, el foco estaba en la disciplina, la coreografía y la evolución artística de los participantes. En la Copa Chinamo, el eje es la competencia futbolística entre figuras del entretenimiento, con un componente lúdico y festivo que encaja con el ambiente de fin de año. Para Fallas, eso significa pasar de la exigencia de una pista de baile a la dinámica de un equipo, el trabajo colectivo y la exposición ante un público que no necesariamente lo sigue en redes sociales.</p>
+
+      <p>El propio influencer presentó el reto como una experiencia cercana. No habló de una competencia profesional ni de una pretensión deportiva, sino de un juego: “hoy jugamos la Copa Chinamo”. Esa manera de comunicarlo es coherente con el tono del programa y con el perfil de una figura que ha construido buena parte de su popularidad en la conversación digital, el carisma y la cercanía con su audiencia.</p>
+
+      <blockquote>
+        “Efectivamente sí, no les había contado pero hoy jugamos la Copa Chinamo. ¿Dónde está el chinamero más animado?”
+        <cite>Antuan Fallas, en una historia de Instagram</cite>
+      </blockquote>
+
+      <h2>¿Qué es la Copa Chinamo y por qué importa?</h2>
+
+      <p>La Copa Chinamo es una competencia que reúne a figuras del entretenimiento costarricense, presentadores, bailarines e influencers en una serie de encuentros futbolísticos dentro de la programación de diciembre de El Chinamo. No se trata de un torneo profesional ni de una liga deportiva convencional, sino de un formato televisivo de entretenimiento que aprovecha la popularidad de sus participantes y el clima festivo de la época.</p>
+
+      <p>Para la edición de 2026, según la información difundida, el formato regresó con ocho equipos: cuatro masculinos y cuatro femeninos. Entre ellos destaca WTF, la agrupación en la que participa Antuan Fallas junto con otras figuras conocidas. Esa estructura por equipos permite que la competencia tenga un componente de pertenencia: el público no solo sigue a una persona, también puede identificarse con un conjunto y seguir su recorrido dentro del torneo.</p>
+
+      <p>La Copa Chinamo encaja en una tradición televisiva muy reconocible: la de los programas de fin de año que mezclan celebridades, juegos y competencias ligeras. En ese contexto, el fútbol funciona como excusa para la reunión, el humor y el espectáculo. La presencia de Fallas añade un atractivo adicional porque llega con el impulso de su victoria en Mira quién baila y con una comunidad digital que sigue de cerca sus apariciones.</p>
+
+      <div class="data-box">
+        <h2>Datos clave</h2>
+        <ul>
+          <li><strong>Quién:</strong> Antuan Fallas, influencer y creador de contenido.</li>
+          <li><strong>Qué:</strong> participación en la Copa Chinamo, competencia futbolística de El Chinamo.</li>
+          <li><strong>Cuándo:</strong> miércoles 16 de diciembre.</li>
+          <li><strong>Dónde:</strong> pantalla de Teletica, dentro de la programación de fin de año.</li>
+          <li><strong>Equipo:</strong> WTF.</li>
+          <li><strong>Antecedente inmediato:</strong> victoria en la tercera temporada de Mira quién baila, cuya final se realizó el 6 de diciembre.</li>
+          <li><strong>Anuncio:</strong> el propio Fallas confirmó la noticia mediante una historia de Instagram.</li>
+          <li><strong>Formato 2026:</strong> ocho equipos, cuatro masculinos y cuatro femeninos.</li>
+        </ul>
+      </div>
+
+      <h2>El peso de una victoria reciente</h2>
+
+      <p>La secuencia de los hechos es uno de los elementos más llamativos de esta noticia. No hay una pausa prolongada ni una estrategia de silencio después del triunfo. Al contrario, Fallas pasa de ganar Mira quién baila a incorporarse a la Copa Chinamo en apenas diez días. Esa continuidad lo mantiene presente en la conversación pública y le permite capitalizar el momento de mayor atención.</p>
+
+      <p>En términos de imagen, el movimiento es estratégico. El influencer no se limita a celebrar el triunfo desde sus redes sociales; lo transforma en una nueva aparición televisiva. Así, su presencia se vuelve transversal: quienes lo siguieron por el baile pueden encontrarlo ahora en una competencia de fútbol recreativo, y quienes sintonizan El Chinamo por tradición navideña se topan con una figura que quizá no conocían.</p>
+
+      <p>Esa transversalidad es valiosa para Teletica porque conecta dos audiencias. Por un lado, el público joven y digital que sigue a Fallas en Instagram y otras plataformas. Por otro, la audiencia familiar que se reúne frente al televisor durante diciembre para ver los programas de fin de año. La Copa Chinamo funciona como un puente entre ambos mundos.</p>
+
+      <h2>Una pantalla que apuesta por el entretenimiento familiar</h2>
+
+      <p>El regreso de Antuan Fallas a Teletica también debe leerse en el contexto de la programación de diciembre. El Chinamo es un espacio asociado a la temporada navideña, a la reunión familiar y a los formatos ligeros. La Copa Chinamo se inserta en esa lógica y ofrece una competencia con caras conocidas, partidos de fútbol y un tono festivo que no exige al espectador un conocimiento deportivo profundo.</p>
+
+      <p>En ese marco, la participación de un influencer como Fallas resulta coherente. Su perfil no está ligado al deporte profesional, sino al entretenimiento y a la conexión con el público. La competencia no busca descubrir talentos futbolísticos ni producir un torneo de alto rendimiento; busca entretener, generar conversación y mantener el interés durante la temporada. Esa es la clave para entender el nuevo reto.</p>
+
+      <p>Además, la presencia de equipos masculinos y femeninos en la edición 2026 amplía el atractivo del formato. La competencia se presenta como un espacio mixto, con figuras de distintos ámbitos del entretenimiento. Esa diversidad permite que el programa llegue a públicos variados y que la conversación no se concentre únicamente en un participante o en un solo equipo.</p>
+
+      <h2>Línea de tiempo: del triunfo al nuevo desafío</h2>
+
+      <div class="timeline">
+        <h2>Los momentos clave</h2>
+        <ol>
+          <li><strong>6 de diciembre:</strong> Antuan Fallas gana la tercera temporada de Mira quién baila en la final del concurso.</li>
+          <li><strong>Días posteriores:</strong> el influencer celebra el triunfo y mantiene la conversación en sus redes sociales.</li>
+          <li><strong>Antes del 16 de diciembre:</strong> comparte en Instagram que jugará la Copa Chinamo y confirma su participación.</li>
+          <li><strong>Miércoles 16 de diciembre:</strong> vuelve a la pantalla de Teletica como parte del equipo WTF en la Copa Chinamo.</li>
+          <li><strong>Edición 2026:</strong> la competencia reúne ocho equipos, cuatro masculinos y cuatro femeninos, dentro de El Chinamo.</li>
+        </ol>
+      </div>
+
+      <h2>Impacto: visibilidad, conversación y nuevo público</h2>
+
+      <p>El primer efecto de esta participación es la continuidad. Para un influencer, la visibilidad sostenida es parte fundamental de su trabajo, y Fallas consigue mantenerla sin pasar por un periodo de inactividad. La victoria en Mira quién baila le dio un pico de atención; la Copa Chinamo le permite prolongarlo con otro formato y otro tipo de contenido.</p>
+
+      <p>El segundo efecto tiene que ver con la diversificación. Hasta ahora, el público lo asocia con el baile y con su presencia digital. La Copa Chinamo le abre la puerta a una faceta más deportiva, aunque sea en un contexto recreativo. Eso amplía su perfil y le permite mostrar otras habilidades: trabajo en equipo, sentido del humor, capacidad para adaptarse a un formato con reglas distintas y disposición para exponerse fuera de su zona de confort.</p>
+
+      <p>El tercer efecto es para Teletica. La televisora consigue unir dos de sus apuestas de entretenimiento: el éxito de Mira quién baila y la tradición de El Chinamo. Al colocar a una figura recién victoriosa en la Copa Chinamo, genera un puente narrativo entre ambos programas. Es una forma de aprovechar el impulso de un formato exitoso para alimentar otro espacio de la parrilla de fin de año.</p>
+
+      <p>Para el público, el atractivo está en la mezcla. No se trata solo de ver fútbol, sino de ver a personas conocidas enfrentarse en un contexto distinto. La gracia está en la reacción, en la competencia amistosa y en la posibilidad de ver a figuras del entretenimiento fuera de sus roles habituales. En ese sentido, la participación de Fallas encaja perfectamente con la lógica del programa.</p>
+
+      <h2>Antecedentes: una carrera que se mueve entre redes y televisión</h2>
+
+      <p>Antuan Fallas se ha consolidado como una figura del entretenimiento digital. Su presencia en redes sociales, especialmente en Instagram, le ha permitido construir una relación directa con su audiencia. Esa cercanía es una de sus principales fortalezas y explica por qué sus anuncios tienen repercusión más allá de su círculo inmediato de seguidores.</p>
+
+      <p>Su paso por Mira quién baila representó un salto hacia la pantalla televisiva. El concurso no solo lo expuso a un público más amplio, sino que lo sometió a una dinámica de competencia semanal, evaluación y expectativa. Ganar la tercera temporada fue el punto culminante de ese proceso y lo dejó con un título que ahora puede capitalizar en otros formatos.</p>
+
+      <p>La información disponible no detalla todas las apariciones previas de Fallas en televisión ni los pormenores de su trayectoria, pero sí deja claro que su regreso a Teletica no es un hecho aislado. Forma parte de una relación que se ha fortalecido con el éxito en Mira quién baila y que ahora se extiende a la Copa Chinamo. Esa continuidad sugiere que el influencer puede convertirse en una figura recurrente de la programación de entretenimiento.</p>
+
+      <h2>Lo que se sabe y lo que falta por conocer</h2>
+
+      <p>Hasta el momento, lo confirmado es que Antuan Fallas participará este miércoles 16 de diciembre en la Copa Chinamo, dentro de la pantalla de Teletica, y que lo hará como parte del equipo WTF. También está confirmado que la competencia forma parte de la programación de fin de año de El Chinamo y que, en esta edición, reúne ocho equipos: cuatro masculinos y cuatro femeninos.</p>
+
+      <p>Sin embargo, aún quedan detalles por conocer. La información difundida no especifica el calendario completo de partidos, los rivales directos de WTF, el rol exacto que tendrá Fallas dentro del equipo ni el horario preciso de su participación. Tampoco se conocen los resultados de la competencia ni si su presencia se extenderá a lo largo de todo el torneo o se limitará a una aparición inicial.</p>
+
+      <p>Esas incógnitas son parte del atractivo del formato. La Copa Chinamo se sigue en tiempo real y su desarrollo depende de los encuentros, las dinámicas del programa y las decisiones de la producción. Por eso, la confirmación de Fallas es solo el primer paso; lo que ocurra en la cancha y en la pantalla será lo que termine de definir el alcance de este nuevo reto.</p>
+
+      <h2>Preguntas frecuentes</h2>
+
+      <div class="faq">
+        <div class="faq-item">
+          <h3>¿Cuándo y dónde se verá la participación de Antuan Fallas?</h3>
+          <p>La participación está anunciada para este miércoles 16 de diciembre, en la pantalla de Teletica, dentro de la Copa Chinamo y la programación de fin de año de El Chinamo. La información disponible no precisa el horario exacto.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>¿En qué equipo competirá?</h3>
+          <p>Antuan Fallas formará parte de WTF, una de las agrupaciones que participan en la Copa Chinamo junto con otras figuras conocidas del entretenimiento costarricense.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>¿Qué ganó antes de este nuevo reto?</h3>
+          <p>El influencer ganó la tercera temporada de Mira quién baila. La final de ese concurso se realizó el pasado 6 de diciembre, diez días antes de su regreso a la pantalla con la Copa Chinamo.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>¿La Copa Chinamo es un torneo de fútbol profesional?</h3>
+          <p>No. Se trata de una competencia de entretenimiento que reúne a figuras del espectáculo, presentadores, bailarines e influencers en partidos de fútbol dentro de un programa de televisión. Su objetivo es entretener y acompañar la programación de fin de año, no competir en el ámbito deportivo profesional.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>¿Qué falta por confirmar?</h3>
+          <p>Quedan por conocerse detalles como el calendario completo, los rivales de WTF, el rol específico de Fallas en el equipo, el horario exacto de emisión y el desarrollo de la competencia. La información confirmada hasta ahora se limita a su participación y a las características generales del formato.</p>
+        </div>
+      </div>
+
+      <h2>Cómo seguir el nuevo reto y qué observar</h2>
+
+      <p>Para el público que quiera seguir de cerca la participación de Antuan Fallas, la recomendación es estar atento a la programación de Teletica y a los canales oficiales de El Chinamo. El propio influencer también ha utilizado sus redes sociales para anunciar su presencia, por lo que es probable que comparta detalles y reacciones antes y después de su participación.</p>
+
+      <p>Más allá del resultado deportivo, vale la pena observar cómo se desenvuelve Fallas en un formato de equipo. La Copa Chinamo exige coordinación, sentido del humor y capacidad para adaptarse a las reglas de un juego que no es su especialidad. Esa es, precisamente, la gracia del reto: ver a una figura conocida salir de su terreno habitual y responder ante una dinámica distinta.</p>
+
+      <p>También conviene seguir la conversación que se genere en redes sociales. El anuncio ya provocó interés entre sus seguidores y es probable que la participación produzca memes, comentarios y momentos destacados. En la lógica actual del entretenimiento, la pantalla televisiva y las plataformas digitales se retroalimentan, y este caso es un ejemplo claro de esa relación.</p>
+
+      <h2>Panorama: lo que viene después</h2>
+
+      <p>El regreso de Antuan Fallas a Teletica deja varias expectativas abiertas. La primera es su desempeño en la Copa Chinamo y la manera en que el público recibe su paso por el equipo WTF. La segunda es si esta participación se convierte en una relación más estable con la televisora, más allá de los formatos de temporada. La tercera es cómo capitaliza el impulso de su victoria en Mira quién baila durante los próximos meses.</p>
+
+      <p>Por ahora, lo concreto es que el influencer volverá a la pantalla este miércoles 16 de diciembre, apenas diez días después de su triunfo en el concurso de baile. Lo hará en un contexto festivo, con un equipo, una competencia y un público que lo observará desde distintos frentes. La Copa Chinamo le ofrece un nuevo escenario y, al mismo tiempo, le plantea un desafío: demostrar que su popularidad no depende de una sola faceta, sino de su capacidad para conectar con la audiencia en formatos diversos.</p>
+
+      <p>La noticia, confirmada por el propio Fallas en Instagram, cierra un ciclo y abre otro. Del brillo de la pista de baile al césped de la Copa Chinamo, su regreso a Teletica se presenta como uno de los movimientos más comentados de la programación de fin de año. Lo que ocurra en la cancha y en la pantalla será la próxima página de una historia que, por ahora, avanza a toda velocidad.</p>
+    <!-- ul-monetizacion-v2 --><style id="ul-mon-v2">
+.ul-promo,.ul-relacionadas,.ul-afiliados,.ul-siguenos{font-family:Arial,Helvetica,sans-serif;margin:34px 0 0;padding:0}
+.ul-promo{border:1px solid #e1e4e8;border-left:5px solid #b3121b;border-radius:10px;padding:16px 18px;background:#fbfbfc}
+.ul-promo .ul-kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#b3121b;font-weight:bold;margin:0 0 10px}
+.ul-promo a.ul-card{display:block;text-decoration:none;color:#1c1f23;padding:10px 0;border-top:1px solid #eceef1}
+.ul-promo a.ul-card:first-of-type{border-top:0}
+.ul-promo a.ul-card strong{display:block;font-size:17px;color:#7d0c13;margin-bottom:3px}
+.ul-promo a.ul-card span{display:block;font-size:14px;color:#4a5058;line-height:1.5}
+.ul-promo a.ul-card em{display:inline-block;margin-top:6px;font-style:normal;font-size:13px;font-weight:bold;color:#b3121b}
+.ul-relacionadas h2,.ul-afiliados h2{font-size:20px;color:#1c1f23;border-bottom:3px solid #b3121b;padding-bottom:8px;margin:26px 0 14px}
+.ul-relacionadas ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ul-relacionadas li a{display:flex;gap:12px;text-decoration:none;color:#1c1f23;align-items:flex-start}
+.ul-relacionadas li img{width:104px;height:70px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#eceef1}
+.ul-relacionadas li b{display:block;font-size:16px;line-height:1.35;color:#7d0c13}
+.ul-relacionadas li small{display:block;color:#4a5058;font-size:13px;line-height:1.45;margin-top:4px}
+.ul-afiliados .ul-aviso{font-size:12px;color:#6b7280;background:#f4f5f7;border-radius:8px;padding:8px 12px;margin:0 0 12px}
+.ul-afiliados a{display:block;border:1px solid #e1e4e8;border-radius:8px;padding:10px 12px;margin-bottom:10px;text-decoration:none;color:#1c1f23}
+.ul-afiliados a strong{color:#7d0c13}
+.ul-siguenos{background:#7d0c13;color:#fff;border-radius:10px;padding:16px 18px;text-align:center}
+.ul-siguenos p{margin:0 0 10px;font-size:15px}
+.ul-siguenos a{display:inline-block;background:#fff;color:#7d0c13;font-weight:bold;padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px}
+.ul-ad{margin:26px 0 0;text-align:center;min-height:0}
+@media(max-width:520px){.ul-relacionadas li img{width:86px;height:60px}}
+</style><aside class="ul-promo" aria-label="Contenido recomendado"><p class="ul-kicker">Más en UltimoLive</p><a class="ul-card" href="/pelis/"><strong>Películas y series gratis</strong><span>Miles de títulos, estrenos y clásicos en español. Sin registro.</span><em>Entrar al catálogo →</em></a><a class="ul-card" href="/"><strong>Lo último del día</strong><span>Titulares, resultados y transmisiones en vivo, actualizados a diario.</span><em>Ver portada →</em></a></aside><section class="ul-relacionadas" aria-label="Notas relacionadas"><h2>Sigue leyendo</h2><ul><li><a href="/posts/operacion-dragon-rojo-detienen-a-17-personas-que-ganaron-mas-de-37631-millones/"><img src="/posts/operacion-dragon-rojo-detienen-a-17-personas-que-ganaron-mas-de-37631-millones/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Operación Dragón Rojo: Desarticulan red internacional de contrabando de cobre robado con ganancias superiores…</b><small>Un masivo operativo policial y fiscal en el sur de Chile permitió la detención de 17 personas vinculadas a una sofistic…</small></span></a></li><li><a href="/posts/banco-de-occidente-y-corficolombiana-lideraron-acciones-mas-valorizadas-de-la/"><img src="/posts/banco-de-occidente-y-corficolombiana-lideraron-acciones-mas-valorizadas-de-la/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Banco de Occidente y Corficolombiana lideraron las alzas de una jornada bursátil marcada por la cautela local…</b><small>La Bolsa de Valores de Colombia registró una sesión de movimientos selectivos este miércoles, donde las acciones prefer…</small></span></a></li><li><a href="/posts/pdi-detuvo-al-lider-de-la-banda-los-pulpos-en-chile-estaba-en-una-casa-en-maipu/"><img src="/posts/pdi-detuvo-al-lider-de-la-banda-los-pulpos-en-chile-estaba-en-una-casa-en-maipu/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Contundente golpe al crimen organizado: PDI detiene al líder de la temida banda &quot;Los Pulpos&quot; en Maipú</b><small>En una operación coordinada con la Policía Nacional de Perú, la Brigada Investigadora de Crimen Organizado de la PDI lo…</small></span></a></li></ul></section><section class="ul-siguenos"><p>Recibe las noticias del día antes que nadie.</p><a href="https://www.facebook.com/622950457559033" target="_blank" rel="noopener">Seguir en Facebook</a></section></main>
+
+    <footer class="footer">
+      <div class="footer-brand">Portal Viva</div>
+      <p><strong>Autor:</strong> Redacción Viva</p>
+      <p><strong>Fecha de publicación:</strong> 16 de diciembre de 2026</p>
+      <p class="footer-note">Con información de La Nación (Costa Rica). Este artículo resume y reelabora datos publicados sobre la participación de Antuan Fallas en la Copa Chinamo y su victoria en Mira quién baila.</p>
+    </footer>
+  </div>
+<footer style="text-align:center;padding:20px 10px;font-size:0.85em;color:#777;border-top:1px solid #ddd;margin-top:30px"><p>Autor: ROSA EMILY | Fecha: 2026-12-16</p></footer>
+<div class="ultimolive-share">
+<style>
+.ultimolive-share{max-width:960px;margin:24px auto;padding:0 20px;font-family:Arial,Helvetica,sans-serif}
+.ultimolive-share .share-label{margin:0 0 10px;font-size:13px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.5px}
+.share-row{display:flex;flex-wrap:wrap;gap:8px}
+.share-row a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:24px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:opacity .15s}
+.share-row a:hover{opacity:.85}
+.share-wa{background:#25D366}.share-fb{background:#1877F2}.share-tw{background:#111}.share-tg{background:#0088cc}
+.back-portal{display:inline-block;margin-top:14px;font-size:13px;color:#00843d;text-decoration:none;font-weight:600}
+</style>
+<p class="share-label">Comparte este articulo</p>
+<div class="share-row">
+<a class="share-wa" href="https://wa.me/?text=Antuan%20Fallas%20regresa%20a%20Teletica%3A%20del%20triunfo%20en%20Mira%20qui%C3%A9n%20baila%20a%20la%20Copa%20Chinamo%20https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fantuan-fallas-regresa-a-la-pantalla-de-teletica-vea-de-que-se-trata-su-nuevo%2F" target="_blank" rel="noopener">WhatsApp</a>
+<a class="share-fb" href="https://www.facebook.com/dialog/share?app_id=2290800501460325&display=popup&href=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fantuan-fallas-regresa-a-la-pantalla-de-teletica-vea-de-que-se-trata-su-nuevo%2F&redirect_uri=https%3A%2F%2Fwww.facebook.com%2F" target="_blank" rel="noopener">Facebook</a>
+<a class="share-tw" href="https://twitter.com/intent/tweet?text=Antuan%20Fallas%20regresa%20a%20Teletica%3A%20del%20triunfo%20en%20Mira%20qui%C3%A9n%20baila%20a%20la%20Copa%20Chinamo&url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fantuan-fallas-regresa-a-la-pantalla-de-teletica-vea-de-que-se-trata-su-nuevo%2F" target="_blank" rel="noopener">X</a>
+<a class="share-tg" href="https://t.me/share/url?url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fantuan-fallas-regresa-a-la-pantalla-de-teletica-vea-de-que-se-trata-su-nuevo%2F&text=Antuan%20Fallas%20regresa%20a%20Teletica%3A%20del%20triunfo%20en%20Mira%20qui%C3%A9n%20baila%20a%20la%20Copa%20Chinamo" target="_blank" rel="noopener">Telegram</a>
+</div>
+<a class="back-portal" href="https://automatico.pages.dev/inicio">Volver al portal</a>
+</div>
+</body>
+</html>
