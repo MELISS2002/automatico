@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>“El desempleo es un terremoto silencioso”: Antonio Walker asume presidencia de la CPC con el empleo como principal prioridad</title>
+    <style>
+        :root {
+            --primary-color: #1a2530;
+            --secondary-color: #2c3e50;
+            --accent-color: #2980b9;
+            --light-bg: #f8f9fa;
+            --border-color: #e2e8f0;
+            --text-color: #334155;
+            --text-light: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            line-height: 1.7;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            min-height: 100vh;
+        }
+
+        header.news-header {
+            padding: 40px 40px 20px 40px;
+            border-bottom: 1px solid var(--border-color);
+            background-color: #ffffff;
+        }
+
+        .category-tag {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            line-height: 1.25;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            line-height: 1.5;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .meta-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        .author-date {
+            display: flex;
+            gap: 15px;
+        }
+
+        .featured-image-container {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .featured-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-height: 500px;
+            object-fit: cover;
+        }
+
+        .image-caption {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-align: center;
+            padding: 10px 40px;
+            background-color: #f1f5f9;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .article-content {
+            padding: 40px;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            color: var(--primary-color);
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 15px;
+        }
+
+        h3 {
+            font-size: 1.35rem;
+            color: var(--secondary-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .key-data-box {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--primary-color);
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 4px;
+        }
+
+        .key-data-box h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .key-data-box ul {
+            margin-left: 20px;
+        }
+
+        .key-data-box li {
+            margin-bottom: 10px;
+            font-size: 1.02rem;
+        }
+
+        .quote-block {
+            margin: 35px 0;
+            padding: 25px 30px;
+            background-color: #f1f5f9;
+            border-left: 5px solid var(--accent-color);
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--secondary-color);
+            line-height: 1.6;
+        }
+
+        .quote-block cite {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.95rem;
+            font-style: normal;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .faq-section {
+            margin-top: 50px;
+            border-top: 2px solid var(--border-color);
+            padding-top: 30px;
+        }
+
+        .faq-item {
+            margin-bottom: 25px;
+        }
+
+        .faq-question {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .faq-answer {
+            color: var(--text-color);
+            padding-left: 15px;
+            border-left: 2px solid var(--border-color);
+        }
+
+        footer.news-footer {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 30px 40px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer.news-footer p {
+            margin-bottom: 5px;
+        }
+
+        .footer-meta {
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            header.news-header, .article-content {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .meta-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="UltimoLive">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="“El desempleo es un terremoto silencioso”: Antonio Walker asume presidencia de la CPC con el empleo como principal prioridad">
+    <meta property="og:description" content="Con un contundente respaldo del consejo general, el exministro de Agricultura Antonio Walker asumió la testera de la Confederación de la Producción y del Comercio para el periodo 2027-2028, fijando la">
+    <meta property="og:url" content="https://automatico.pages.dev/posts/el-desempleo-es-un-terremoto-silencioso-antonio-walker-asume-presidencia-de-la/">
+    <meta property="og:image" content="https://automatico.pages.dev/posts/el-desempleo-es-un-terremoto-silencioso-antonio-walker-asume-presidencia-de-la/imagen1.jpg">
+    <meta property="article:published_time" content="2026-12-17T12:00:00Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="“El desempleo es un terremoto silencioso”: Antonio Walker asume presidencia de la CPC con el empleo como principal prioridad">
+    <meta name="twitter:description" content="Con un contundente respaldo del consejo general, el exministro de Agricultura Antonio Walker asumió la testera de la Confederación de la Producción y del Comercio para el periodo 2027-2028, fijando la">
+    <meta name="twitter:image" content="https://automatico.pages.dev/posts/el-desempleo-es-un-terremoto-silencioso-antonio-walker-asume-presidencia-de-la/imagen1.jpg">
+    <link rel="canonical" href="https://automatico.pages.dev/posts/el-desempleo-es-un-terremoto-silencioso-antonio-walker-asume-presidencia-de-la/">
+<meta name="google-adsense-account" content="ca-pub-5634091835281348"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5634091835281348" crossorigin="anonymous"></script></head>
+<body>
+    <div class="container">
+        <header class="news-header">
+            <span class="category-tag">Economía y Política</span>
+            <h1>“El desempleo es un terremoto silencioso”: Antonio Walker asume presidencia de la CPC con el empleo como principal prioridad</h1>
+            <p class="subtitle">Con un respaldo casi unánime del consejo general, el exministro de Agricultura tomó las riendas de la principal multigremial empresarial del país para el periodo 2027-2028, acompañado por Patricio Donoso en la vicepresidencia.</p>
+            <div class="meta-info">
+                <div class="author-date">
+                    <span>Por Redacción de Actualidad Económica</span>
+                    <span>•</span>
+                    <span>Actualizado el Jueves</span>
+                </div>
+                <div>Lectura de 9 minutos</div>
+            </div>
+        </header>
+
+        <div class="featured-image-container">
+            <img src="imagen1.jpg" alt="Antonio Walker asumiendo la presidencia de la Confederación de la Producción y del Comercio">
+        </div>
+        <div class="image-caption">Antonio Walker asume la testera de la CPC con el claro mandato de impulsar la recuperación económica y combatir el desempleo.</div>
+
+        <div class="article-content">
+            <p>En una jornada marcada por la definición de nuevas prioridades estratégicas para el sector privado chileno, el exministro de Agricultura y expresidente de la Sociedad Nacional de Agricultura (SNA), Antonio Walker, asumió este jueves la presidencia de la Confederación de la Producción y del Comercio (CPC) para el período 2027-2028. El nombramiento se concretó tras obtener un contundente respaldo de 73 de los 75 consejeros que participaron en el proceso de votación de la multigremial.</p>
+
+            <p>La llegada de Walker a la testera de la CPC no solo refleja un amplio consenso entre los distintos ramos que componen la organización empresarial, sino que también marca el inicio de una etapa donde la urgencia laboral ocupa el centro absoluto del debate público y privado. Sucediendo a Susana Jiménez, quien culminó su gestión haciendo hincapié en la disciplina fiscal, el crecimiento económico y el pleno empleo, Walker ha querido imprimir desde su primer discurso una impronta de acción directa frente a las problemáticas sociales y económicas más acuciantes que afectan a los ciudadanos.</p>
+
+            <h2>La crisis laboral en el centro del debate gremial</h2>
+
+            <p>Durante su intervención inaugural al mando de la multigremial, el nuevo timonel de los empresarios no escatimó en metáforas para describir la gravedad de la coyuntura que atraviesa el mercado de trabajo en el país. Con una definición que rápidamente captó la atención de los analistas y medios especializados, Walker catalogó la situación actual como una emergencia profunda.</p>
+
+            <div class="quote-block">
+                “El desempleo es un terremoto silencioso.”
+                <cite>— Antonio Walker, presidente de la CPC</cite>
+            </div>
+
+            <p>Esta caracterización, consignada originalmente por el Diario Financiero, busca ilustrar cómo la falta de oportunidades laborales deteriora de manera paulatina, constante y muchas veces invisible para las grandes cifras macroeconómicas el bienestar de los hogares. El diagnóstico presentado por el dirigente apunta a que la inestabilidad en el empleo no constituye una mera cifra estadística desvinculada de la realidad social, sino el núcleo generador de vulnerabilidad, pérdida de poder adquisitivo y fractura en la confianza generalizada hacia el futuro del país.</p>
+
+            <p>Para la multigremial, el desafío del empleo no puede abordarse de forma aislada, sino que requiere una revisión integral de los factores que limitan la inversión privada y la agilidad institucional. En este sentido, la nueva directiva encabezada por Walker ha puesto sobre la mesa la necesidad de articular un entendimiento multisectorial donde cada actor cumpla un rol claro y medible.</p>
+
+            <h2>Des responsabilidades compartidas: Estado, Gobierno y Empresa</h2>
+
+            <p>En el marco de su discurso, el recién asumido presidente de la CPC profundizó en la distribución de responsabilidades necesarias para reactivar la economía y, por consecuencia lógica, dinamizar la contratación de mano de obra. A su juicio, el éxito de cualquier política de recuperación no recae exclusivamente sobre los hombros del sector privado, ni tampoco puede delegarse de manera exclusiva en la gestión estatal.</p>
+
+            <p>Walker detalló un esquema de obligaciones cruzadas que busca exigir tanto a la administración pública como a las empresas un compromiso riguroso con la reactivación:</p>
+
+            <div class="quote-block">
+                “Al Estado le corresponde dar certezas a quienes invierten con reglas claras y estables. Al Gobierno le toca agilizar los trámites y ejecutar a tiempo la inversión pública. A las empresas nos toca invertir y contratar.”
+                <cite>— Antonio Walker</cite>
+            </div>
+
+            <p>Este desglose metodológico busca interpelar de manera directa a la institucionalidad pública en un momento donde la tramitología, los permisos sectoriales y la demora en la ejecución presupuestaria han sido recurrentemente señalados por los gremios como cuellos de botella críticos que frenan iniciativas de gran envergadura. Al mismo tiempo, interpela al empresariado a asumir su rol protagónico de asumir riesgos, inyectar capital productivo y abrir nuevas plazas laborales.</p>
+
+            <h2>Una nueva estructura institucional: reforma de estatutos</h2>
+
+            <p>La elección de Antonio Walker no fue el único hito de la jornada. El proceso eleccionario y la asamblea general estuvieron precedidos y acompañados por la aprobación formal de una modificación profunda a los estatutos de la multigremial, un cambio orgánico que moderniza la gobernanza interna de la CPC.</p>
+
+            <p>La reforma estatutaria aprobada por los consejeros introduce una novedad significativa: a partir de ahora, se permitirá la reelección del presidente de la organización por una única vez, estableciendo un límite máximo de permanencia de cuatro años en el cargo. Esta modificación busca otorgar mayor continuidad a las directrices estratégicas de largo plazo de los empresarios, permitiendo consolidar agendas de trabajo que habitualmente superan los períodos bianuales tradicionales, sin caer en la perpetuación indefinida en el liderazgo gremial.</p>
+
+            <p>Acompañando a Walker en esta nueva estructura y desafío directivo estará Patricio Donoso, expresidente de la Cámara Chilena de la Construcción (CChC), quien asumirá la vicepresidencia de la multigremial. La incorporación de Donoso aporta una perspectiva clave proveniente de uno de los sectores más dinámicos y a la vez más golpeados por la contracción de la inversión en infraestructura y vivienda en los últimos ciclos económicos.</p>
+
+            <div class="key-data-box">
+                <h3>Datos clave de la transición en la CPC</h3>
+                <ul>
+                    <li><strong>Nuevo presidente:</strong> Antonio Walker (expresidente de la Sociedad Nacional de Agricultura, SNA).</li>
+                    <li><strong>Vicepresidente:</strong> Patricio Donoso (expresidente de la Cámara Chilena de la Construcción, CChC).</li>
+                    <li><strong>Periodo de gestión:</strong> 2027-2028.</li>
+                    <li><strong>Votación de respaldo:</strong> 73 de los 75 consejeros votaron a favor.</li>
+                    <li><strong>Predecesora:</strong> Susana Jiménez, quien enfatizó la necesidad de recuperar el crecimiento y el pleno empleo.</li>
+                    <li><strong>Modificación estatutaria:</strong> Se aprobó la reelección por una única vez, con un límite máximo de cuatro años en el cargo.</li>
+                </ul>
+            </div>
+
+            <h2>El legado de Susana Jiménez y la continuidad de las demandas gremiales</h2>
+
+            <p>La llegada de Antonio Walker se produce tras el cierre de ciclo liderado por Susana Jiménez, cuya gestión estuvo marcada por una defensa constante de la disciplina fiscal, la inversión privada y la necesidad de transitar hacia un escenario de pleno empleo. Jiménez dejó la testera de la CPC reiterando que la estabilidad macroeconómica es la condición sine qua non para el desarrollo sostenido.</p><p>El traspaso de mando consolida una línea de continuidad en cuanto al diagnóstico macroeconómico, pero imprime un sello particular vinculado a la trayectoria agrícola y de mediación gremial de Walker. Su paso por el Ministerio de Agricultura y su posterior liderazgo en la SNA le otorgan un perfil de diálogo estrecho con las regiones y con sectores productivos descentralizados, un aspecto que la CPC busca potenciar en un momento donde las economías locales resienten con mayor fuerza la contracción del empleo formal.</p>
+
+            <h2>Perspectivas y desafíos hacia el futuro económico</h2>
+
+            <p>Los retos que enfrenta la nueva mesa directiva de la CPC son múltiples y complejos. Además de la urgencia del desempleo, el sector privado enfrenta un escenario internacional incierto, presiones inflacionarias moderadas pero persistentes y un debate regulatorio interno que mantiene en alerta a distintos rubros industriales, mineros, comerciales y de servicios.</p>
+
+            <p>Para los analistas económicos, la exigencia de Walker respecto a la entrega de certezas y la agilización de trámites por parte del Estado apunta al corazón de la discusión sobre la permisología y la seguridad jurídica. La capacidad del Ejecutivo y del Legislativo para sintonizar con estas demandas determinará en gran medida si el llamado del nuevo presidente de la CPC se traduce en un repunte efectivo de la inversión o si el "terremoto silencioso" del desempleo continúa socavando el tejido social y económico del país.</p>
+
+            <div class="faq-section">
+                <h2>Preguntas frecuentes (FAQ)</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">¿Quién asumió la presidencia de la CPC y por qué período?</div>
+                    <div class="faq-answer">Antonio Walker asumió la presidencia de la Confederación de la Producción y del Comercio (CPC) para el período 2027-2028, tras recibir el respaldo de 73 de los 75 consejeros participantes.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">¿Quién acompaña a Antonio Walker en la testera de la multigremial?</div>
+                    <div class="faq-answer">El exministro de Agricultura estará acompañado en la vicepresidencia por Patricio Donoso, quien es expresidente de la Cámara Chilena de la Construcción (CChC).</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué principal urgencia económica identificó Walker al asumir el cargo?</div>
+                    <div class="faq-answer">Walker identificó la crisis laboral como la máxima prioridad, calificando la situación actual del mercado de trabajo como un "terremoto silencioso" que requiere la acción coordinada del Estado y del sector privado.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué cambios importantes se aprobaron en los estatutos de la CPC?</div>
+                    <div class="faq-answer">La asamblea general aprobó una reforma a los estatutos que permite la reelección del presidente de la multigremial por una única vez, estableciendo un límite máximo de permanencia en el cargo de cuatro años.</div>
+                </div>
+            </div>
+        </div>
+
+        <h2>Contexto y antecedentes</h2>
+<p>La llegada de Antonio Walker a la presidencia de la Confederación de la Producción y del Comercio se produce en un momento en que el debate económico chileno ha dejado de girar exclusivamente en torno a las grandes cifras macroeconómicas para concentrarse en lo que ocurre dentro de los hogares. La CPC, como articuladora de las principales ramas productivas del país, ha sido históricamente un interlocutor central entre el empresariado y el Estado. Sin embargo, el contexto actual le exige algo más que representar intereses sectoriales: debe explicar cómo el sector privado contribuye a resolver una crisis laboral que se ha vuelto persistente, heterogénea y difícil de leer con un solo indicador. La metáfora del sismo lento resulta útil porque el desempleo no siempre se manifiesta como un derrumbe repentino; muchas veces avanza mediante jornadas más cortas, empleos informales, búsquedas que se abandonan y trayectorias laborales que se interrumpen. Ese deterioro acumulado es el telón de fondo de la nueva conducción gremial.</p>
+<p>Para entender la urgencia del empleo hay que mirar los antecedentes recientes de la economía chilena. El mercado laboral venía mostrando brechas estructurales antes de la pandemia: alta informalidad en ciertos sectores, baja participación laboral femenina, desempleo juvenil superior al promedio y fuertes desigualdades territoriales. Luego se sumaron los efectos del estallido social, la crisis sanitaria, los retiros de fondos previsionales, el aumento de la inflación y el posterior endurecimiento de la política monetaria. Ese cóctel dejó a muchas empresas, especialmente a las pequeñas y medianas, con menos capacidad de inversión, más deuda y mayor cautela a la hora de contratar. Aunque la actividad económica ha mostrado señales de ajuste, el empleo suele reaccionar con retraso: las firmas primero recuperan márgenes, ordenan sus finanzas y solo después abren nuevas plazas. Por eso, incluso cuando las cifras agregadas mejoran, la percepción de los trabajadores puede seguir siendo negativa.</p>
+<p>El contexto macroeconómico también explica por qué el empleo se ha convertido en la prioridad declarada de la multigremial. La inversión privada, motor relevante de la creación de puestos de trabajo, ha estado condicionada por la incertidumbre regulatoria, la lentitud de los permisos sectoriales y la demora en la ejecución de proyectos públicos. A esto se suma un escenario global menos dinámico, con menores perspectivas de crecimiento para varias economías y cadenas de suministro que aún se reacomodan. En ese marco, el desempleo no es solo un problema de quienes buscan trabajo: es un factor que reduce consumo, aumenta la vulnerabilidad financiera de las familias, presiona las cuentas fiscales y erosiona la confianza social. La imagen del terremoto silencioso alude precisamente a que sus efectos se sienten en la vida cotidiana mucho antes de que aparezcan como una emergencia política. La nueva presidencia de la CPC tendrá que traducir ese diagnóstico en propuestas concretas y verificables.</p>
+<p>Los antecedentes muestran que el problema laboral chileno tiene rostros diversos. El desempleo juvenil, la informalidad y la baja participación de mujeres con responsabilidades de cuidado son fenómenos que no se corrigen solo con crecimiento económico. También afectan a trabajadores mayores que enfrentan dificultades para reinsertarse, a personas con baja calificación formal y a regiones cuya estructura productiva depende de pocos sectores. Por eso, especialistas laborales advierten que una estrategia efectiva requiere combinar inversión, capacitación pertinente, intermediación laboral, acceso a cuidado infantil y políticas de formalización. No basta con crear puestos: importa su calidad, estabilidad y acceso. Para el empresariado, el desafío es evitar que la discusión se reduzca a un intercambio de responsabilidades y avanzar hacia mesas técnicas con el Gobierno, los municipios y las universidades. La CPC puede jugar un rol útil si convierte la prioridad del empleo en una agenda medible, con metas por sector y por territorio.</p>
+<p>Históricamente, la CPC ha defendido la libertad de emprender, la certeza jurídica y la inversión privada como condiciones para el desarrollo. Esa posición sigue presente en el diagnóstico actual, pero el escenario exige matices. La evidencia comparada indica que el empleo no se decreta ni depende de un único actor: se genera cuando confluyen demanda, confianza, financiamiento, productividad y reglas claras. También requiere políticas activas de empleo que ayuden a conectar a las personas con las vacantes existentes. En los últimos años, los gremios han insistido en la necesidad de destrabar proyectos y simplificar trámites; ahora deberán mostrar resultados también en materia de capacitación, reconversión laboral y apoyo a las pymes, que son una fuente relevante de puestos de trabajo. La credibilidad de la nueva conducción dependerá de que esas propuestas no queden en declaraciones, sino que se traduzcan en indicadores públicos y en acuerdos con otros actores.</p>
+<p>El panorama inmediato plantea una prueba de madurez para el diálogo social. La economía chilena enfrenta transformaciones de fondo —digitalización, transición energética, envejecimiento poblacional y cambios en el comercio global— que modificarán la demanda de habilidades y la estructura del empleo. Si la discusión se queda en la coyuntura, el país perderá la oportunidad de anticipar esos cambios. La presidencia de Walker será evaluada por su capacidad de tender puentes entre sectores que no siempre coinciden, por la calidad de su interlocución con el Gobierno y por su disposición a aceptar diagnósticos incómodos. El empleo, ese terremoto silencioso que no aparece siempre en primera plana, exige respuestas sostenidas en el tiempo. La CPC tiene ahora la oportunidad de demostrar que su prioridad no es solo enunciativa, sino que se traduce en una contribución concreta a la recuperación de puestos de trabajo y a la confianza de los hogares chilenos.</p>
+
+[model: deepseek-v4-flash]
+<h2>Impacto, consecuencias y perspectivas</h2>
+<p>La primera consecuencia de instalar la crisis laboral en el centro de la agenda gremial es un cambio en el termómetro con que el empresariado y la opinión pública medirán su propio desempeño. Hasta ahora, la discusión económica solía ordenarse en torno al crecimiento, la inversión o la disciplina fiscal; el empleo aparecía como un resultado esperado. La nueva conducción de la CPC busca invertir esa lógica: la creación de puestos de trabajo deja de ser un efecto colateral y se convierte en el indicador central de éxito. Eso tiene un efecto inmediato sobre la rendición de cuentas. Las empresas que adhieren al discurso deberán explicar cuánto invierten, dónde lo hacen y cómo traducen esa inversión en contrataciones formales. El Gobierno, por su parte, quedará expuesto a una vara más exigente en materia de permisos, ejecución de obra pública y coordinación intersectorial. La consecuencia más visible, en el corto plazo, será un escrutinio cruzado: no bastará con diagnosticar la gravedad del desempleo; habrá que mostrar resultados verificables.</p>
+<p>En el plano del debate público, el impacto puede ser doble. Por un lado, la CPC gana centralidad como interlocutor en la discusión laboral, lo que le permite influir en la agenda de reformas, en el diseño de incentivos a la contratación y en la simplificación regulatoria. Por otro, esa mayor visibilidad entraña un riesgo de legitimidad: si la ciudadanía percibe que el discurso sobre el empleo se limita a demandar mejores condiciones para invertir sin asumir compromisos concretos de contratación, la brecha de confianza entre empresa y sociedad podría ampliarse. La perspectiva depende de la capacidad de la multigremial para transformar el diagnóstico en propuestas técnicas, medibles y públicas. Mesas de trabajo con el Ejecutivo, indicadores sectoriales de vacantes y contratación, y una agenda de transparencia sobre inversión y empleo serían señales en esa dirección. Sin ellas, el riesgo es que la prioridad declarada se diluya en la coyuntura política.</p>
+<p>Las consecuencias sectoriales serán desiguales. La construcción, la agricultura, el comercio y los servicios intensivos en mano de obra suelen ser los primeros en resentir la contracción de la demanda y los últimos en recuperar contrataciones cuando la confianza se estabiliza. La incorporación de una mirada desde la infraestructura y la vivienda aporta una señal sobre dónde podrían concentrarse los mayores esfuerzos de reactivación, pero también recuerda que esos sectores arrastran cadenas de proveedores y empleo indirecto. En paralelo, los grupos con mayor dificultad de inserción —jóvenes que buscan su primer empleo, mujeres que enfrentan brechas de participación, trabajadores con baja calificación y personas en territorios alejados de los polos de inversión— podrían quedar fuera de una recuperación que, si no es inclusiva, terminará siendo frágil. El desempleo prolongado no solo reduce ingresos: deteriora habilidades, aumenta la informalidad y erosiona la salud mental de los hogares.</p>
+<p>Desde la perspectiva económica, el desafío consiste en evitar que la prioridad por el empleo se convierta en una expectativa sin sustento. La inversión privada es una condición necesaria, pero no suficiente: requiere reglas estables, financiamiento, demanda y una institucionalidad que no agregue costos innecesarios a cada proyecto. La ejecución de la inversión pública, tantas veces retrasada por trámites y cambios de prioridades, también incide en la confianza de los inversionistas y en la creación de empleo directo e indirecto. Sin cifras exactas sobre la evolución futura, lo que la evidencia regional sugiere es que las recuperaciones laborales sostenidas suelen combinar tres elementos: certidumbre regulatoria, capacitación pertinente y mecanismos de intermediación laboral que conecten vacantes con personas disponibles. Si esos componentes no se articulan, el discurso sobre el empleo puede quedar atrapado entre la buena intención y la frustración.</p>
+<p>El impacto institucional también merece atención. Una conducción empresarial con horizonte más largo puede dar continuidad a una agenda de empleo que, por definición, no rinde frutos en pocos meses. Esa continuidad es una ventaja para negociar con el Gobierno y para sostener compromisos de inversión, pero exige una contraparte clara: métricas públicas, evaluación periódica y disposición a corregir el rumbo. La cohesión entre gremios será otro factor decisivo. La CPC representa intereses diversos —industria, comercio, construcción, agricultura, servicios— y cada sector enfrenta ciclos distintos. Si la prioridad laboral se traduce en una agenda común, la multigremial puede fortalecer su rol de articulador; si prevalecen las demandas particulares, el mensaje se fragmentará y perderá eficacia frente a la opinión pública.</p>
+<p>En términos sociales y políticos, la principal consecuencia de tratar el desempleo como una crisis de largo aliento es que desplaza la discusión desde las cifras macroeconómicas hacia la experiencia cotidiana de las familias. Ese desplazamiento es relevante porque el empleo condiciona el consumo, la estabilidad de los hogares, la confianza en las instituciones y la percepción de futuro. Una sociedad que ve truncadas sus expectativas laborales tiende a volverse más volátil y más exigente con quienes prometen soluciones. Por eso, la perspectiva más realista no es la de una recuperación automática, sino la de una disputa por la credibilidad: el Gobierno necesitará demostrar gestión, las empresas deberán acreditar inversión y contratación, y la CPC tendrá que probar que su liderazgo no se agota en declaraciones. El verdadero test será si esa prioridad se convierte en empleos formales, mejor remunerados y sostenibles, o si queda como un diagnóstico repetido.</p>
+
+[model: deepseek-v4-flash]
+<!-- ul-monetizacion-v2 --><style id="ul-mon-v2">
+.ul-promo,.ul-relacionadas,.ul-afiliados,.ul-siguenos{font-family:Arial,Helvetica,sans-serif;margin:34px 0 0;padding:0}
+.ul-promo{border:1px solid #e1e4e8;border-left:5px solid #b3121b;border-radius:10px;padding:16px 18px;background:#fbfbfc}
+.ul-promo .ul-kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#b3121b;font-weight:bold;margin:0 0 10px}
+.ul-promo a.ul-card{display:block;text-decoration:none;color:#1c1f23;padding:10px 0;border-top:1px solid #eceef1}
+.ul-promo a.ul-card:first-of-type{border-top:0}
+.ul-promo a.ul-card strong{display:block;font-size:17px;color:#7d0c13;margin-bottom:3px}
+.ul-promo a.ul-card span{display:block;font-size:14px;color:#4a5058;line-height:1.5}
+.ul-promo a.ul-card em{display:inline-block;margin-top:6px;font-style:normal;font-size:13px;font-weight:bold;color:#b3121b}
+.ul-relacionadas h2,.ul-afiliados h2{font-size:20px;color:#1c1f23;border-bottom:3px solid #b3121b;padding-bottom:8px;margin:26px 0 14px}
+.ul-relacionadas ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ul-relacionadas li a{display:flex;gap:12px;text-decoration:none;color:#1c1f23;align-items:flex-start}
+.ul-relacionadas li img{width:104px;height:70px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#eceef1}
+.ul-relacionadas li b{display:block;font-size:16px;line-height:1.35;color:#7d0c13}
+.ul-relacionadas li small{display:block;color:#4a5058;font-size:13px;line-height:1.45;margin-top:4px}
+.ul-afiliados .ul-aviso{font-size:12px;color:#6b7280;background:#f4f5f7;border-radius:8px;padding:8px 12px;margin:0 0 12px}
+.ul-afiliados a{display:block;border:1px solid #e1e4e8;border-radius:8px;padding:10px 12px;margin-bottom:10px;text-decoration:none;color:#1c1f23}
+.ul-afiliados a strong{color:#7d0c13}
+.ul-siguenos{background:#7d0c13;color:#fff;border-radius:10px;padding:16px 18px;text-align:center}
+.ul-siguenos p{margin:0 0 10px;font-size:15px}
+.ul-siguenos a{display:inline-block;background:#fff;color:#7d0c13;font-weight:bold;padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px}
+.ul-ad{margin:26px 0 0;text-align:center;min-height:0}
+@media(max-width:520px){.ul-relacionadas li img{width:86px;height:60px}}
+</style><aside class="ul-promo" aria-label="Contenido recomendado"><p class="ul-kicker">Más en UltimoLive</p><a class="ul-card" href="/pelis/"><strong>Películas y series gratis</strong><span>Miles de títulos, estrenos y clásicos en español. Sin registro.</span><em>Entrar al catálogo →</em></a><a class="ul-card" href="/"><strong>Lo último del día</strong><span>Titulares, resultados y transmisiones en vivo, actualizados a diario.</span><em>Ver portada →</em></a></aside><section class="ul-relacionadas" aria-label="Notas relacionadas"><h2>Sigue leyendo</h2><ul><li><a href="/posts/tomas-rau-presento-su-renuncia-al-ministerio-del-trabajo-hubo-diferencias-de/"><img src="/posts/tomas-rau-presento-su-renuncia-al-ministerio-del-trabajo-hubo-diferencias-de/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Tomás Rau renuncia al Ministerio del Trabajo tras nueve meses en el cargo y acusa diferencias de política eco…</b><small>El ministro del Trabajo, Tomás Rau, presentó su renuncia al cargo en medio de rumores sobre un ajuste de gabinete y un…</small></span></a></li><li><a href="/posts/banco-central-confirma-recesion-para-2026-ajusta-a-la-baja-pib-2027-y-dice-que/"><img src="/posts/banco-central-confirma-recesion-para-2026-ajusta-a-la-baja-pib-2027-y-dice-que/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Banco Central confirma recesión para 2026, ajusta a la baja PIB 2027 y dice que mayores costos laborales y te…</b><small>El Banco Central entregó un complejo panorama económico en su Informe de Política Monetaria de diciembre, confirmando u…</small></span></a></li><li><a href="/posts/canciller-visita-de-presidente-de-corea-abre-oportunidades-de-inversion-para-el/"><img src="/posts/canciller-visita-de-presidente-de-corea-abre-oportunidades-de-inversion-para-el/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Canciller: visita de presidente de Corea abre oportunidades de inversión para el Perú</b><small>Noticia: Canciller: visita de presidente de Corea abre oportunidades de inversión para el Perú</small></span></a></li></ul></section><section class="ul-siguenos"><p>Recibe las noticias del día antes que nadie.</p><a href="https://www.facebook.com/622950457559033" target="_blank" rel="noopener">Seguir en Facebook</a></section><footer class="news-footer">
+            <p>© 2027 Portal de Noticias Económicas y de Actualidad.</p>
+            <p class="footer-meta">Redacción periodística especializada basada en fuentes oficiales e informes gremiales.</p>
+        </footer>
+    </div>
+<footer style="text-align:center;padding:20px 10px;font-size:0.85em;color:#777;border-top:1px solid #ddd;margin-top:30px"><p>Autor: ROSA EMILY | Fecha: 2026-12-17</p></footer>
+<div class="ultimolive-share">
+<style>
+.ultimolive-share{max-width:960px;margin:24px auto;padding:0 20px;font-family:Arial,Helvetica,sans-serif}
+.ultimolive-share .share-label{margin:0 0 10px;font-size:13px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.5px}
+.share-row{display:flex;flex-wrap:wrap;gap:8px}
+.share-row a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:24px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:opacity .15s}
+.share-row a:hover{opacity:.85}
+.share-wa{background:#25D366}.share-fb{background:#1877F2}.share-tw{background:#111}.share-tg{background:#0088cc}
+.back-portal{display:inline-block;margin-top:14px;font-size:13px;color:#00843d;text-decoration:none;font-weight:600}
+</style>
+<p class="share-label">Comparte este articulo</p>
+<div class="share-row">
+<a class="share-wa" href="https://wa.me/?text=%E2%80%9CEl%20desempleo%20es%20un%20terremoto%20silencioso%E2%80%9D%3A%20Antonio%20Walker%20asume%20presidencia%20de%20la%20CPC%20con%20el%20empleo%20como%20principal%20prioridad%20https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fel-desempleo-es-un-terremoto-silencioso-antonio-walker-asume-presidencia-de-la%2F" target="_blank" rel="noopener">WhatsApp</a>
+<a class="share-fb" href="https://www.facebook.com/dialog/share?app_id=2290800501460325&display=popup&href=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fel-desempleo-es-un-terremoto-silencioso-antonio-walker-asume-presidencia-de-la%2F&redirect_uri=https%3A%2F%2Fwww.facebook.com%2F" target="_blank" rel="noopener">Facebook</a>
+<a class="share-tw" href="https://twitter.com/intent/tweet?text=%E2%80%9CEl%20desempleo%20es%20un%20terremoto%20silencioso%E2%80%9D%3A%20Antonio%20Walker%20asume%20presidencia%20de%20la%20CPC%20con%20el%20empleo%20como%20principal%20prioridad&url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fel-desempleo-es-un-terremoto-silencioso-antonio-walker-asume-presidencia-de-la%2F" target="_blank" rel="noopener">X</a>
+<a class="share-tg" href="https://t.me/share/url?url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fel-desempleo-es-un-terremoto-silencioso-antonio-walker-asume-presidencia-de-la%2F&text=%E2%80%9CEl%20desempleo%20es%20un%20terremoto%20silencioso%E2%80%9D%3A%20Antonio%20Walker%20asume%20presidencia%20de%20la%20CPC%20con%20el%20empleo%20como%20principal%20prioridad" target="_blank" rel="noopener">Telegram</a>
+</div>
+<a class="back-portal" href="https://automatico.pages.dev/inicio">Volver al portal</a>
+</div>
+</body>
+</html>
