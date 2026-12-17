@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El norte peruano en alerta: lluvias intensas azotan Piura y Tumbes y el Ejército habilita un puente terrestre en Chulucanas</title>
+<meta name="description" content="Alerta por lluvias intensas en Tumbes, Piura y Lambayeque. El Ejército habilitó un puente terrestre en Paccha, Chulucanas. Datos del Senamhi y aviso hidrológico del río Ucayali.">
+<style>
+  :root{
+    --tinta:#1c1c1c;
+    --gris:#4a4a4a;
+    --gris-claro:#6f6f6f;
+    --linea:#dcd7cf;
+    --papel:#ffffff;
+    --fondo:#f4f1ec;
+    --acento:#8a1f1f;
+    --acento-suave:#f3e6e2;
+    --azul:#1f3d5c;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    padding:0;
+    background:var(--fondo);
+    color:var(--tinta);
+    font-family:Georgia,"Times New Roman",Times,serif;
+    font-size:18px;
+    line-height:1.75;
+  }
+  .envoltorio{
+    max-width:820px;
+    margin:0 auto;
+    background:var(--papel);
+    box-shadow:0 0 32px rgba(0,0,0,0.08);
+  }
+  header.cabecera{
+    padding:38px 26px 26px 26px;
+    border-bottom:1px solid var(--linea);
+  }
+  .etiqueta{
+    display:inline-block;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:12px;
+    letter-spacing:2.2px;
+    text-transform:uppercase;
+    color:var(--acento);
+    font-weight:700;
+    margin-bottom:16px;
+  }
+  h1{
+    font-size:38px;
+    line-height:1.18;
+    margin:0 0 18px 0;
+    letter-spacing:-0.4px;
+    font-weight:700;
+  }
+  .bajada{
+    font-size:20px;
+    line-height:1.55;
+    color:var(--gris);
+    margin:0 0 22px 0;
+    font-style:italic;
+  }
+  .firma{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13px;
+    color:var(--gris-claro);
+    letter-spacing:0.4px;
+    border-top:1px solid var(--linea);
+    padding-top:14px;
+  }
+  .firma strong{color:var(--tinta);}
+  figure{
+    margin:0;
+  }
+  figure.destacada img{
+    width:100%;
+    height:auto;
+    display:block;
+  }
+  figcaption{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13px;
+    color:var(--gris-claro);
+    line-height:1.5;
+    padding:10px 26px 0 26px;
+    margin-bottom:0;
+  }
+  .cuerpo{
+    padding:30px 26px 10px 26px;
+  }
+  p{
+    margin:0 0 20px 0;
+  }
+  .entradilla p:first-child::first-letter{
+    float:left;
+    font-size:66px;
+    line-height:0.82;
+    padding:6px 10px 0 0;
+    color:var(--acento);
+    font-weight:700;
+  }
+  h2{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:26px;
+    line-height:1.3;
+    margin:44px 0 16px 0;
+    padding-top:14px;
+    border-top:3px solid var(--tinta);
+    letter-spacing:-0.2px;
+  }
+  h3{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:20px;
+    line-height:1.35;
+    margin:30px 0 12px 0;
+    color:var(--azul);
+  }
+  strong{font-weight:700;}
+  .caja-datos{
+    background:var(--acento-suave);
+    border-left:6px solid var(--acento);
+    padding:24px 24px 10px 24px;
+    margin:34px 0;
+  }
+  .caja-datos h2{
+    border-top:none;
+    padding-top:0;
+    margin:0 0 14px 0;
+    font-size:20px;
+    text-transform:uppercase;
+    letter-spacing:1.4px;
+    color:var(--acento);
+  }
+  .caja-datos ul{
+    margin:0 0 14px 0;
+    padding-left:20px;
+  }
+  .caja-datos li{
+    margin-bottom:12px;
+    line-height:1.6;
+    font-size:17px;
+  }
+  .caja-datos li:last-child{margin-bottom:0;}
+  .linea-tiempo{
+    margin:34px 0;
+    padding:6px 0 6px 24px;
+    border-left:2px solid var(--linea);
+  }
+  .linea-tiempo h2{
+    border-top:none;
+    padding-top:0;
+    margin-top:0;
+  }
+  .hito{
+    position:relative;
+    padding:0 0 22px 0;
+  }
+  .hito::before{
+    content:"";
+    position:absolute;
+    left:-31px;
+    top:9px;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:var(--acento);
+    border:2px solid var(--papel);
+    box-shadow:0 0 0 2px var(--acento);
+  }
+  .hito .hora{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    color:var(--acento);
+    display:block;
+    margin-bottom:4px;
+  }
+  .hito p{margin:0;font-size:17px;}
+  .cita{
+    border-left:4px solid var(--azul);
+    padding:6px 0 6px 20px;
+    margin:30px 0;
+    font-size:20px;
+    line-height:1.6;
+    color:var(--azul);
+    font-style:italic;
+  }
+  .faq{
+    background:#faf8f5;
+    border:1px solid var(--linea);
+    padding:26px 24px 8px 24px;
+    margin:36px 0;
+  }
+  .faq h2{
+    border-top:none;
+    padding-top:0;
+    margin-top:0;
+    font-size:23px;
+  }
+  .faq h3{
+    font-size:18px;
+    margin:22px 0 8px 0;
+    color:var(--tinta);
+  }
+  .faq p{font-size:17px;margin-bottom:16px;}
+  footer.pie{
+    margin-top:40px;
+    padding:26px;
+    background:#1c1c1c;
+    color:#c9c4bc;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+  footer.pie strong{color:#ffffff;}
+  footer.pie .creditos{
+    border-top:1px solid #3a3a3a;
+    margin-top:14px;
+    padding-top:14px;
+    font-size:12.5px;
+    color:#9b968e;
+  }
+  @media (max-width:640px){
+    body{font-size:17px;}
+    header.cabecera{padding:26px 18px 20px 18px;}
+    h1{font-size:29px;}
+    .bajada{font-size:18px;}
+    .cuerpo{padding:24px 18px 6px 18px;}
+    h2{font-size:22px;}
+    h3{font-size:18px;}
+    figcaption{padding:10px 18px 0 18px;}
+    .caja-datos{padding:20px 18px 8px 18px;}
+    .faq{padding:20px 18px 4px 18px;}
+    .entradilla p:first-child::first-letter{font-size:54px;}
+    footer.pie{padding:20px 18px;}
+  }
+</style>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="UltimoLive">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="El norte peruano en alerta: lluvias intensas azotan Piura y Tumbes y el Ejército habilita un puente terrestre en Chulucanas">
+    <meta property="og:description" content="El Senamhi registró 73.5 mm de lluvia en El Tigre (Tumbes) y 41.9 mm en Chulucanas (Piura) entre el 16 y el 17 de diciembre, en medio de una alerta por lluvias intensas que abarca también Lambayeque. ">
+    <meta property="og:url" content="https://automatico.pages.dev/posts/lluvias-por-el-fenomeno-de-el-nino-en-peru-alerta-en-piura-y-tumbes/">
+    <meta property="og:image" content="https://automatico.pages.dev/posts/lluvias-por-el-fenomeno-de-el-nino-en-peru-alerta-en-piura-y-tumbes/imagen1.jpg">
+    <meta property="article:published_time" content="2026-12-17T12:00:00Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="El norte peruano en alerta: lluvias intensas azotan Piura y Tumbes y el Ejército habilita un puente terrestre en Chulucanas">
+    <meta name="twitter:description" content="El Senamhi registró 73.5 mm de lluvia en El Tigre (Tumbes) y 41.9 mm en Chulucanas (Piura) entre el 16 y el 17 de diciembre, en medio de una alerta por lluvias intensas que abarca también Lambayeque. ">
+    <meta name="twitter:image" content="https://automatico.pages.dev/posts/lluvias-por-el-fenomeno-de-el-nino-en-peru-alerta-en-piura-y-tumbes/imagen1.jpg">
+    <link rel="canonical" href="https://automatico.pages.dev/posts/lluvias-por-el-fenomeno-de-el-nino-en-peru-alerta-en-piura-y-tumbes/">
+</head>
+<body>
+<div class="envoltorio">
+
+  <header class="cabecera">
+    <span class="etiqueta">Emergencia climática · Costa norte y selva</span>
+    <h1>El norte peruano en alerta: lluvias intensas azotan Piura y Tumbes y el Ejército habilita un puente terrestre en Chulucanas</h1>
+    <p class="bajada">El Senamhi registró 73.5 mm de lluvia en El Tigre (Tumbes) y 41.9 mm en Chulucanas (Piura) entre el 16 y el 17 de diciembre, en el marco de una alerta por lluvias intensas que abarca también Lambayeque. Las Fuerzas Armadas montaron un paso provisional en Paccha para auxiliar a personal aislado, mientras en Loreto el río Ucayali mantiene un aviso hidrológico de nivel amarillo.</p>
+    <div class="firma">
+      Por <strong>Redacción EC</strong> · Sección Perú · Actualizado el 17 de diciembre, 13:02 h
+    </div>
+  </header>
+
+  <figure class="destacada">
+    <img src="imagen1.jpg" alt="Lluvias intensas y crecida de ríos en el norte del Perú">
+    <figcaption>Las intensas lluvias y los desbordes de ríos han puesto en alerta a los departamentos del norte peruano. La emergencia obligó a las autoridades a habilitar pasos provisionales y a reforzar el monitoreo de cauces.</figcaption>
+  </figure>
+
+  <div class="cuerpo entradilla">
+
+    <p>El agua volvió a convertirse en el principal factor de riesgo para miles de familias en la costa norte del Perú. En cuestión de horas, entre el 16 y el 17 de diciembre, los registros de lluvia se dispararon en dos puntos especialmente sensibles: El Tigre, en Tumbes, donde el Servicio Nacional de Meteorología e Hidrología del Perú (Senamhi) midió 73.5 milímetros, y Chulucanas, en Piura, con 41.9 milímetros. No son cifras aisladas ni anecdóticas: son la expresión local de un patrón de precipitaciones que, asociado al Fenómeno de El Niño, ha puesto en estado de vigilancia a buena parte del norte del país y ha obligado a mover maquinaria, tropas y logística de emergencia.</p>
+
+    <p>La alerta emitida por lluvias intensas cubre a Tumbes, Piura y Lambayeque, tres departamentos cuya geografía —quebradas secas que se activan de golpe, suelos saturados, cuencas de respuesta rápida y zonas urbanas asentadas sobre antiguos cauces— convierte cualquier episodio de precipitación fuerte en un asunto de seguridad pública. A ello se suma un detalle que ilustra la gravedad operativa del momento: la Primera División de Ejército habilitó un puente terrestre en Paccha, en el distrito de Chulucanas, para auxiliar y trasladar a personal que quedó aislado por las lluvias.</p>
+
+    <p>La emergencia, además, no se limita al litoral. En Loreto, el río Ucayali, a la altura de Requena, mantiene un aviso hidrológico de nivel amarillo, con un umbral de 128.16 metros sobre el nivel del mar y un leve ascenso, vigente hasta las 18:00 horas del 17 de diciembre. Es decir, mientras el norte costeño lidia con el exceso de agua que cae desde el cielo, la selva observa con atención cómo suben sus grandes ríos. Dos caras del mismo fenómeno climático que, en un país con la diversidad geográfica del Perú, se traduce en riesgos simultáneos y muy distintos entre sí.</p>
+
+    <h2>Qué está pasando exact
+
+<h2>Contexto y antecedentes</h2>
+<p>Los antecedentes inmediatos de esta crisis se remontan a los avisos emitidos por la Comisión Multisectorial Encargada del Estudio Nacional del Fenómeno El Niño (Enfen), que desde el invierno pasado advirtió sobre la consolidación de un evento de características entre moderadas y fuertes. A diferencia de otros años donde el impacto se concentró exclusivamente en el verano austral, el actual ciclo ha mostrado una alteración en los patrones estacionales, adelantando precipitaciones de consideración en zonas donde históricamente el suelo permanece seco durante el tramo final del año. Esta anomalía térmica en el mar frente a la costa norte genera una mayor evaporación y, en consecuencia, nubes de gran desarrollo vertical que descargan volúmenes extraordinarios de agua en cuestión de pocas horas, colapsando los precarios sistemas de drenaje urbano y rural.</p>
+
+<p>A nivel de infraestructura, la vulnerabilidad actual es el resultado acumulado de décadas de déficit en la ejecución de obras de prevención definitivas. Cada vez que El Niño azota el norte peruano, las zonas urbanas de Piura y Tumbes replican los mismos problemas estructurales: asentamientos humanos ubicados en los cauces naturales de las quebradas, redes de alcantarillado obsoletas que colapsan ante el primer aniego, y vías de comunicación vitales —como la carretera que conecta Chulucanas con otros distritos— que quedan interrumpidas por la crecida de los ríos y la activación de torrenteras. La instalación de puentes provisionales por parte del Ejército, si bien es una respuesta táctica indispensable para evitar el aislamiento total de las comunidades, evidencia la fragilidad de una red vial que requiere soluciones de ingeniería más robustas para soportar la dinámica fluvial de la región.</p>
+
+<p>Por otro lado, la situación descrita en la región oriental del país, específicamente en la cuenca del río Ucayali en Loreto, demuestra que las consecuencias de las alteraciones climáticas globales no se restringen únicamente a la costa norte. En la Amazonía peruana, el ciclo hidrológico responde a regímenes de lluvias en las cabeceras de cuenca andinas y a la dinámica de los grandes afluentes. Un aviso hidrológico de nivel amarillo, aunque representa una alerta de menor gravedad que el naranja o el rojo, sirve como un termómetro temprano de que los volúmenes de agua están experimentando variaciones atípicas. Las comunidades ribereñas y las poblaciones flotantes de la selva baja deben lidiar permanentemente con las fluctuaciones de los caudales, los cuales afectan la agricultura de subsistencia, la navegabilidad fluvial y el acceso a servicios básicos de salud y educación.</p>
+
+<p>Es importante señalar que la gestión de riesgos en el Perú ha evolucionado hacia un enfoque multisectorial, aunque en la práctica cotidiana los gobiernos locales y regionales suelen enfrentar severas limitaciones presupuestarias y logísticas para ejecutar planes de contingencia eficaces. La experiencia acumulada tras las devastadoras emergencias de años anteriores dejó lecciones aprendidas sobre la importancia de la descolmatación oportuna de ríos, la limpieza de drenes y el almacenamiento estratégico de bienes de ayuda humanitaria. No obstante, la magnitud de la actual temporada de lluvias pone nuevamente a prueba la efectividad de estos mecanismos de coordinación entre el gobierno central, las Fuerzas Armadas, los ministerios competentes y las autoridades comunales.</p>
+
+<p>Finalmente, los pronósticos climáticos a mediano plazo indican que la vigilancia no deberá disminuir en los próximos meses, ya que el periodo estival —tradicionalmente el más lluvioso en la costa norte y la sierra occidental— aún está por desarrollarse en su plenitud. Los tomadores de decisiones y los organismos técnicos coinciden en que la clave para mitigar los daños recae en la capacidad de anticipación y en la difusión oportuna de alertas tempranas hacia la ciudadanía. La población, por su parte, enfrenta el reto de convivir con la incertidumbre climática, adaptando sus prácticas productivas y habitacionales a una nueva realidad donde los eventos extremos son cada vez más frecuentes e intensos debido a la interacción entre la variabilidad natural del Fenómeno de El Niño y los efectos del cambio climático global.</p>
+
+[model: toolbaz-v5]
+<h2>Impacto, consecuencias y perspectivas</h2>
+
+<p>Más allá de la emergencia logística y la inmediata respuesta militar en las zonas afectadas, el verdadero impacto del Fenómeno de El Niño en departamentos como Piura y Tumbes se mide en los daños profundos que inflige al tejido socioeconómico local. Las precipitaciones pluviales, al superar con creces los umbrales históricos para estas épocas del año, erosionan de manera acelerada las bases productivas de la región norteña. La agricultura, que constituye uno de los motores económicos fundamentales de esta parte del país, se encuentra en una situación de extrema vulnerabilidad. Cultivos de agroexportación y de consumo interno, como el limón, el banano orgánico, el mango y el arroz, sufren tanto por el exceso de aniegos en los campos de cultivo como por la proliferación de plagas y hongos que proliferan aceleradamente bajo las condiciones de alta humedad y temperaturas elevadas asociadas a este evento climático.</p>
+
+<p>A esta merma en el rendimiento agrícola se le suma una interrupción severa en las cadenas de suministro y comercialización. Cuando las rutas de transporte terrestre colapsan —como ha ocurrido de forma reiterada en los accesos hacia Chulucanas y en diversos tramos de la red vial que conecta la costa con los valles interiores—, los agricultores pierden la capacidad de trasladar sus productos perecibles hacia los mercados locales y de exportación. Esta desconexión física genera pérdidas económicas incalculables que impactan directamente en los ingresos de miles de familias campesinas, las cuales dependen exclusivamente de sus cosechas estacionales. Asimismo, el encarecimiento del transporte y la escasez temporal de ciertos productos básicos en los mercados urbanos de Piura y Tumbes empiezan a reflejarse en el incremento de los precios de la canasta familiar, golpeando con mayor dureza a los sectores socioeconómicos más vulnerables.</p>
+
+<p>En el ámbito urbano, las consecuencias de las lluvias intensas exponen una crisis sanitaria latente que acompaña tradicionalmente a las inundaciones. El colapso de los sistemas de alcantarillado y la mezcla de las aguas pluviales con aguas servidas generan focos infecciosos en calles y asentamientos humanos. Esta situación incrementa de manera exponencial el riesgo de brotes de enfermedades endémicas y transmitidas por vectores, especialmente el dengue, el zika y la chikungunya, cuyo mosquito transmisor encuentra en los recipientes con agua estancada y en los charcos urbanos el hábitat ideal para su reproducción masiva. Las postas médicas y los centros de salud locales, que a menudo carecen de la infraestructura adecuada y de los insumos suficientes para contingencias de esta magnitud, se ven rápidamente desbordados por la afluencia de pacientes con cuadros gastrointestinales, infecciones respiratorias y fiebres asociadas a estas patologías.</p>
+
+<p>Mirando hacia el futuro inmediato, las perspectivas climáticas y operativas exigen mantener los sistemas de vigilancia en su máxima capacidad de respuesta. Los pronósticos emitidos por las instituciones técnico-científicas indican que las condiciones cálidas del mar frente al litoral peruano persistirán durante los próximos meses, lo que significa que el ciclo de precipitaciones extraordinarias no es un evento aislado, sino el preludio de un periodo prolongado de inestabilidad atmosférica. Esta realidad obliga a las autoridades de los tres niveles de gobierno —nacional, regional y local— a replantear la eficacia de sus protocolos de actuación, pasando de una gestión puramente reactiva, centrada en la entrega de ayuda humanitaria y la habilitación temporal de pasos provisionales, hacia una estrategia sostenida de reducción del riesgo de desastres que priorice la reubicación de poblaciones en alto riesgo y la ejecución de proyectos de infraestructura resiliente.</p>
+
+<p>En conclusión, el episodio actual de lluvias y desbordes en el norte y la selva peruana funciona como una severa advertencia sobre los costos de la vulnerabilidad estructural y el cambio climático global. La capacidad del Estado para articular una respuesta rápida, eficiente y coordinada no solo se pone a prueba en la contingencia diaria de rescatar personas aisladas o reparar caminos dañados, sino en la planificación a largo plazo. Garantizar la seguridad alimentaria, proteger la salud pública y salvaguardar la vida de millones de peruanos frente a los embates recurrentes de El Niño exige una transformación radical en la forma en que se ocupan los territorios y se gestionan los recursos hídricos en el Perú.</p>
+
+[model: toolbaz-v5]
+<h2>Detalles clave, explicación y qué falta por saber</h2>
+
+<p>Para comprender la magnitud de la crisis que atraviesa el norte peruano, es fundamental analizar el comportamiento específico de las precipitaciones registradas por el Servicio Nacional de Meteorología e Hidrología del Perú (Senamhi). Los volúmenes acumulados en pocas horas, como los reportados en El Tigre y Chulucanas, no solo representan un desafío meteorológico por la cantidad de agua caída, sino también por la velocidad con la que los suelos alcanzan su punto de saturación. Cuando la tierra pierde su capacidad de infiltración, cualquier lluvia posterior, por ligera que parezca, se convierte de inmediato en escorrentía superficial, alimentando la crecida de quebradas secas que durante años han permanecido inactivas pero que forman parte de la red de drenaje natural de la región.</p>
+
+<p>Este fenómeno pone en evidencia la compleja interacción entre la atmósfera y el océano Pacífico oriental. Las anomalías térmicas superficiales frente a las costas de Piura y Tumbes actúan como un motor continuo de humedad y energía. Al calentarse el mar más de lo habitual, se incrementa la evaporación, lo que alimenta la formación de sistemas nubosos densos que descargan lluvias torrenciales focalizadas. A diferencia de las precipitaciones generalizadas de la sierra, las lluvias asociadas a El Niño en la costa suelen ser convectivas, violentas y de corta duración, pero con una capacidad destructiva enorme debido a la fragilidad de los asentamientos humanos y la falta de diques de contención adecuados en los cauces principales.</p>
+
+<p>Desde la perspectiva de la infraestructura pública y la conectividad regional, la intervención del Ejército mediante el puente terrestre provisional en Paccha refleja la respuesta táctica típica ante la interrupción de vías. Sin embargo, este tipo de soluciones de emergencia evidencian una vulnerabilidad estructural crónica. Las carreteras y los puentes de la costa norte del Perú han enfrentado históricamente problemas de diseño frente a avenidas extraordinarias de agua. Cada vez que una quebrada se activa, las rutas que comunican zonas agrícolas de alta producción con los mercados urbanos quedan cortadas, generando no solo pérdidas económicas millonarias para los agricultores locales, sino también serios inconvenientes para el abastecimiento de alimentos y el traslado de pacientes hacia centros médicos de mayor complejidad.</p>
+
+<p>En paralelo, la situación en la Amazonía peruana, ilustrada por el aviso hidrológico en el río Ucayali a la altura de Requena, introduce una variable crucial para entender el alcance nacional de las alteraciones climáticas. Aunque el nivel amarillo indica un estado de vigilancia moderada, la dinámica de los ríos amazónicos responde a un efecto retardado respecto a lo que ocurre en las cumbres andinas y la vertiente occidental. Las lluvias intensas que hoy golpean la costa y los Andes occidentales eventualmente alteran el balance hídrico general del territorio. En la selva baja, las poblaciones ribereñas y las comunidades nativas dependen estrechamente de la previsibilidad de los ciclos de crecientes y vaciantes para sus actividades de subsistencia, pesca y transporte fluvial, por lo que cualquier alteración en los niveles habituales altera de forma directa su seguridad alimentaria y su dinámica comunitaria.</p>
+
+<p>A pesar de los esfuerzos desplegados por los comités de defensa civil y las entidades técnicas, existen diversos interrogantes y desafíos pendientes de resolver en el corto y mediano plazo. Uno de los vacíos más críticos radica en la capacidad real de respuesta descentralizada de los gobiernos locales, muchos de los cuales carecen de la maquinaria pesada necesaria para realizar trabajos preventivos de descolmatación antes de que se inicien los períodos de lluvias más intensas. Asimismo, persiste la incertidumbre sobre la efectividad de los planes de reubicación urbana para las familias que habitan en zonas de alto riesgo no mitigable, como los lechos de las quebradas y las fajas marginales de los ríos, donde año tras año se repiten los mismos escenarios de pérdidas materiales y afectación personal.</p>
+
+<p>Finalmente, queda por saber cómo evolucionará el fenómeno climático durante las próximas semanas y si los pronósticos estacionales se mantendrán dentro de los rangos moderados o si experimentarán una intensificación que obligue a elevar el nivel de alerta a naranja o rojo en más regiones del país. Las autoridades sanitarias y de gestión de riesgos también vigilan de cerca el impacto indirecto de las inundaciones, como la proliferación de vectores transmisores de enfermedades debido al estancamiento de agua en zonas urbanas y rurales. La coordinación interinstitucional y la oportuna transferencia de recursos financieros se perfilan como los factores determinantes para mitigar el impacto humanitario de una emergencia que, una vez más, pone a prueba la resiliencia del norte y la selva peruana frente a la variabilidad climática global.</p>
+
+[model: toolbaz-v5]
+<h2>Voces expertas y posiciones en debate</h2>
+
+<p>La recurrencia de las emergencias provocadas por el Fenómeno de El Niño en el norte del Perú ha reabierto un profundo debate entre la comunidad científica, los planificadores urbanos y las autoridades gubernamentales acerca de la eficacia de las políticas de prevención y respuesta del Estado. Mientras que los organismos técnicos como el Senamhi y el Enfen han perfectedo sus sistemas de monitoreo y modelamiento predictivo, logrando emitir alertas con mayor anticipación, diversos especialistas en gestión de riesgos coinciden en que el talón de Aquiles del país no radica en la falta de pronósticos meteorológicos, sino en la deficiente implementación de medidas estructurales a nivel subnacional.</p>
+
+<p>Desde la perspectiva de la academia y de los colegios profesionales de ingenieros, el principal punto de fricción se centra en el enfoque tradicionalmente reactivo con el que se manejan los presupuestos públicos. Históricamente, los recursos financieros se movilizan de manera masiva cuando la catástrofe ya es inminente o cuando las poblaciones han quedado aisladas —como evidencian los recientes trabajos del Ejército en Chulucanas—, relegando a un segundo plano la inversión en proyectos de ingeniería de largo aliento. Los expertos sostienen que la construcción de defensas ribereñas definitivas, la reubicación planificada de asentamientos humanos en zonas de alto riesgo y el rediseño integral de los sistemas de drenaje pluvial en ciudades como Piura y Tumbes continúan postergados debido a la burocracia, la alta rotación de autoridades y la falta de continuidad en las políticas públicas.</p>
+
+<p>Por otro lado, los gobiernos locales y regionales suelen esgrimir argumentos vinculados a las limitaciones presupuestarias y a los complejos marcos normativos para la ejecución de obras públicas. Muchos alcaldes y gobernadores argumentan que los procedimientos actuales para la declaratoria de emergencia y la posterior transferencia de fondos son excesivamente lentos, lo que impide realizar trabajos de descolmatación y limpieza de quebradas antes de que inicien las precipitaciones estacionales. Asimismo, existe una tensión constante entre la necesidad de proteger a las comunidades y la resistencia de sectores de la población a abandonar zonas altamente vulnerables, donde han construido sus viviendas y desarrollado sus actividades económicas durante décadas sin contar con títulos de propiedad ni servicios básicos formales.</p>
+
+<p>En el ámbito de la meteorología y la climatología, los investigadores debaten también sobre la complejidad que introduce el cambio climático global en los patrones tradicionales del Fenómeno de El Niño. Los modelos predictivos que funcionaban con relativa precisión en décadas pasadas ahora enfrentan desafíos debido a la variabilidad térmica de los océanos y a la interacción con otros fenómenos atmosféricos, lo que dificulta determinar con exactitud milimétrica el volumen y la distribución espacial de las lluvias. Esta incertidumbre científica obliga a los expertos a abogar por un principio de precaución reforzado, donde las alertas tempranas deban traducirse de manera automática en la evacuación preventiva de las zonas identificadas como críticas por los mapas de peligro.</p>
+
+<p>Finalmente, diversos colectivos ciudadanos y organizaciones no gubernamentales han puesto sobre la mesa la urgencia de incorporar el enfoque de derechos humanos y participación comunitaria en la gestión del riesgo de desastres. Desde esta óptica, las poblaciones afectadas no deben ser vistas únicamente como receptoras pasivas de ayuda humanitaria —como carpas, alimentos y puentes provisionales—, sino como actores fundamentales en la formulación de los planes de contingencia local. Las discusiones actuales apuntan a que, sin una articulación real entre el saber técnico científico, la voluntad política del gobierno central y el empoderamiento de las comunidades organizadas, el norte peruano seguirá condenado a repetir un ciclo interminable de reconstrucción y emergencia cada vez que las aguas cálidas de El Niño alteren el clima del Pacífico.</p>
+
+[model: toolbaz-v5]
