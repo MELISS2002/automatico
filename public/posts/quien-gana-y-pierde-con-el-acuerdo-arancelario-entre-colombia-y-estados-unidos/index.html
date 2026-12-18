@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aranceles: quién gana y quién pierde con el acuerdo entre Colombia y Estados Unidos</title>
+<style>
+  :root{
+    --tinta:#1c2321;
+    --gris:#5b6663;
+    --linea:#d9dfdc;
+    --acento:#0f4c5c;
+    --acento-suave:#eef4f4;
+    --fondo:#fbfbf9;
+    --destacado:#f4f1e8;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--fondo);
+    color:var(--tinta);
+    font-family:Georgia,'Times New Roman',serif;
+    font-size:18px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .contenedor{
+    max-width:840px;
+    margin:0 auto;
+    padding:0 22px 60px;
+  }
+  header.cabecera{
+    border-bottom:1px solid var(--linea);
+    background:#fff;
+    padding:38px 0 30px;
+    margin-bottom:34px;
+  }
+  .kicker{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:12px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--acento);
+    font-weight:700;
+    margin-bottom:14px;
+  }
+  h1{
+    font-size:2.35rem;
+    line-height:1.18;
+    margin:0 0 18px;
+    letter-spacing:-.01em;
+    font-weight:700;
+  }
+  .bajada{
+    font-size:1.14rem;
+    color:var(--gris);
+    line-height:1.6;
+    margin:0 0 22px;
+    font-family:'Helvetica Neue',Arial,sans-serif;
+  }
+  .firma{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:13px;
+    color:var(--gris);
+    letter-spacing:.02em;
+    border-top:1px solid var(--linea);
+    padding-top:14px;
+  }
+  figure{margin:30px 0;}
+  figure img{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:4px;
+  }
+  figcaption{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:13px;
+    color:var(--gris);
+    padding:10px 2px 0;
+    line-height:1.5;
+    border-bottom:1px solid var(--linea);
+    padding-bottom:12px;
+  }
+  h2{
+    font-size:1.5rem;
+    margin:44px 0 14px;
+    line-height:1.3;
+    letter-spacing:-.005em;
+    border-left:5px solid var(--acento);
+    padding-left:14px;
+  }
+  h3{
+    font-size:1.16rem;
+    margin:30px 0 10px;
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    color:var(--acento);
+  }
+  p{margin:0 0 20px;}
+  a{color:var(--acento);}
+  .destacado{
+    background:var(--destacado);
+    border:1px solid #e2dcc9;
+    border-radius:6px;
+    padding:26px 26px 18px;
+    margin:36px 0;
+  }
+  .destacado h3{
+    margin-top:0;
+    color:var(--tinta);
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    font-size:.82rem;
+  }
+  .destacado ul{margin:0;padding-left:20px;}
+  .destacado li{
+    margin-bottom:12px;
+    font-size:1rem;
+    line-height:1.6;
+  }
+  .cita{
+    border-left:4px solid var(--acento);
+    background:var(--acento-suave);
+    padding:20px 24px;
+    margin:30px 0;
+    font-size:1.05rem;
+    font-style:italic;
+    color:#243433;
+    border-radius:0 6px 6px 0;
+  }
+  .cita span{
+    display:block;
+    margin-top:10px;
+    font-style:normal;
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:13px;
+    color:var(--gris);
+    letter-spacing:.02em;
+  }
+  .faq{
+    background:#fff;
+    border:1px solid var(--linea);
+    border-radius:6px;
+    padding:8px 26px 22px;
+    margin:34px 0;
+  }
+  .faq h3{
+    color:var(--tinta);
+    margin-top:24px;
+    margin-bottom:6px;
+    font-size:1.05rem;
+  }
+  .faq p{font-size:.98rem;color:#3a4644;margin-bottom:6px;}
+  .linea-tiempo{
+    border-top:2px solid var(--acento);
+    margin:34px 0;
+    padding-top:6px;
+  }
+  .linea-tiempo .item{
+    display:flex;
+    gap:16px;
+    padding:14px 0;
+    border-bottom:1px dashed var(--linea);
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:.95rem;
+    line-height:1.6;
+  }
+  .linea-tiempo .item strong{
+    flex:0 0 118px;
+    color:var(--acento);
+    font-size:.82rem;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    padding-top:3px;
+  }
+  footer.pie{
+    margin-top:56px;
+    border-top:3px solid var(--acento);
+    padding-top:22px;
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:13px;
+    color:var(--gris);
+    line-height:1.7;
+  }
+  footer.pie strong{color:var(--tinta);}
+  @media (max-width:600px){
+    body{font-size:17px;}
+    h1{font-size:1.72rem;}
+    .bajada{font-size:1.02rem;}
+    h2{font-size:1.26rem;}
+    .linea-tiempo .item{flex-direction:column;gap:4px;}
+    .linea-tiempo .item strong{flex:none;}
+  }
+</style>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="UltimoLive">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Aranceles: quién gana y quién pierde con el acuerdo entre Colombia y Estados Unidos">
+    <meta property="og:description" content="La Casa Blanca eliminará el arancel adicional de 12,5% para flores, textiles, confecciones y aceite de palma, y lo reducirá a 10% para otros productos colombianos. El alivio es celebrado por el sector">
+    <meta property="og:url" content="https://automatico.pages.dev/posts/quien-gana-y-pierde-con-el-acuerdo-arancelario-entre-colombia-y-estados-unidos/">
+    <meta property="og:image" content="https://automatico.pages.dev/posts/quien-gana-y-pierde-con-el-acuerdo-arancelario-entre-colombia-y-estados-unidos/imagen1.jpg">
+    <meta property="article:published_time" content="2026-12-18T12:00:00Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Aranceles: quién gana y quién pierde con el acuerdo entre Colombia y Estados Unidos">
+    <meta name="twitter:description" content="La Casa Blanca eliminará el arancel adicional de 12,5% para flores, textiles, confecciones y aceite de palma, y lo reducirá a 10% para otros productos colombianos. El alivio es celebrado por el sector">
+    <meta name="twitter:image" content="https://automatico.pages.dev/posts/quien-gana-y-pierde-con-el-acuerdo-arancelario-entre-colombia-y-estados-unidos/imagen1.jpg">
+    <link rel="canonical" href="https://automatico.pages.dev/posts/quien-gana-y-pierde-con-el-acuerdo-arancelario-entre-colombia-y-estados-unidos/">
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="contenedor" style="padding-bottom:0;">
+    <div class="kicker">Economía · Comercio exterior</div>
+    <h1>Aranceles: quién gana y quién pierde con el acuerdo entre Colombia y Estados Unidos</h1>
+    <p class="bajada">La Casa Blanca eliminará el arancel adicional de 12,5% para las flores, los textiles, las confecciones y el aceite de palma, y lo reducirá a 10% para otros productos nacionales. El alivio es celebrado por el sector floricultor, pero los gremios advierten que el arroz, el azúcar y la ganadería lechera podrían pagar la factura de un pacto de dos velocidades.</p>
+    <div class="firma">Por Redacción Economía · Bogotá</div>
+  </div>
+</header>
+
+<figure>
+  <img src="imagen1.jpg" alt="Contenedores y carga en una zona portuaria de exportación">
+  <figcaption>El acuerdo arancelario con Estados Unidos redefine las condiciones de acceso para buena parte de la oferta exportable colombiana. Foto: archivo.</figcaption>
+</figure>
+
+<div class="contenedor">
+
+  <p>El anuncio llegó con la forma de una buena noticia y, en efecto, lo es para una parte del aparato productivo colombiano. El acuerdo arancelario que la Casa Blanca cerró con Colombia contempla la eliminación del arancel adicional de 12,5% que Washington había impuesto sobre varios productos nacionales —entre ellos las flores, los textiles, las confecciones y el aceite de palma— y la reducción a 10% para otros bienes. Sin embargo, apenas se conocieron los detalles, el entusiasmo inicial se partió en dos: mientras los floricultores respiran, los arroceros, los azucareros y los ganaderos lecheros revisan con lupa las contraprestaciones que, según advierten los gremios, el país habría aceptado para destrabar el acceso a su principal mercado de exportación.</p>
+
+  <p>La razón de fondo es simple de enunciar y compleja de administrar: Estados Unidos es el destino de uno de cada tres dólares que Colombia vende al exterior. Esa dependencia convierte cualquier negociación arancelaria en un asunto de interés nacional, pero también en un terreno donde no todos los sectores pesan lo mismo ni salen igual de favorecidos. El resultado es un acuerdo de dos velocidades, con ganadores identificables y con perdedores que aún no han terminado de calcular el costo.</p>
+
+  <h2>Un acuerdo de dos velocidades: qué dice exactamente el texto</h2>
+
+  <p>De acuerdo con la información divulgada por el diario económico La República, el convenio contempla dos movimientos paralelos. Por un lado, la eliminación del arancel adicional de 12,5% para un grupo de productos nacionales entre los que figuran las flores, los textiles, las confecciones y el aceite de palma. Por otro, la reducción de ese arancel a 10% para otros bienes que no quedaron cubiertos por la exención total. Es decir: no se trata de un regreso al punto de partida, sino de un esquema escalonado en el que unos sectores recuperan condiciones cercanas a la normalidad y otros siguen cargando con un sobrecosto.</p>
+
+  <p>Ese matiz es decisivo. Un arancel adicional no es un detalle técnico: se traduce directamente en el precio final que paga el importador estadounidense y, por esa vía, en la competitividad del producto colombiano frente a proveedores de otros países. Para bienes con márgenes ajustados, como los textiles y las confecciones, un 10% residual puede ser la diferencia entre cerrar un contrato y perderlo. Para las flores, la eliminación total del recargo llega en un momento especialmente delicado, después de meses de acumulación de presiones financieras.</p>
+
+  <p>El carácter parcial del alivio explica por qué la reacción del sector agropecuario ha sido descrita como agridulce. A primera vista, que el socio comercial más importante reduzca sus barreras de entrada debería ser motivo de celebración unánime. Pero los gremios han advertido sobre las condiciones pactadas, que podrían no resultar favorables para sectores como el arrocero, el azucarero y el de ganadería lechera, entre otros. El acuerdo, visto así, no es una foto fija de ganancias, sino un intercambio: acceso para unas cadenas, concesiones para otras.</p>
+
+  <h2>Flores: el alivio que llega justo a tiempo</h2>
+
+  <p>El sector floricultor es, sin discusión, el gran beneficiario del anuncio. Colombia vende entre US$2.500 millones y US$3.000 millones anuales en flores al exterior, y cerca del 80% de ese monto llega a Estados Unidos. Es decir, la mayor parte de la industria depende de un solo mercado, lo que convierte cualquier perturbación arancelaria en un riesgo sistémico para la actividad.</p>
+
+  <p>El exministro de Agricultura Andrés Valencia fue uno de los primeros en dimensionar el impacto. Según explicó, las flores estaban siendo afectadas simultáneamente por el arancel adicional, por la revaluación del peso y por los incrementos en los costos laborales derivados del alza de 23% en el salario mínimo. Tres golpes en el mismo ejercicio contable: uno externo, uno cambiario y uno interno. En ese contexto, la eliminación del recargo aduanero funciona como un desahogo para una industria que opera con ciclos cortos, productos perecederos y márgenes que no admiten muchos errores.</p>
+
+  <div class="cita">
+    "Por lo menos esa eliminación de ese arancel a las flores es muy positiva para ellos."
+    <span>Andrés Valencia, exministro de Agricultura</span>
+  </div>
+
+  <p>La lectura fue respaldada por Jorge Bedoya, presidente de la Sociedad de Agricultores, quien calificó la medida como una excelente noticia para el sector agropecuario y, en particular, para las flores, a las que describió como un gran respiro. Bedoya añadió una cifra que ayuda a entender la dimensión social del asunto: la actividad floricultora involucra a más de 240.000 colaboradores. No se trata solo de exportaciones; se trata de empleo formal concentrado en regiones donde las alternativas laborales son limitadas, con una proporción significativa de trabajadoras rurales y madres cabeza de hogar.</p>
+
+  <p>Ese componente laboral es el que convierte el alivio arancelario en algo más que un dato de comercio exterior. Si el arancel se hubiera mantenido, la presión sobre los costos habría recaído
+
+<h2>Contexto y antecedentes</h2>
+
+<p>Para comprender la magnitud de este nuevo entendimiento comercial entre Washington y Bogotá, es necesario remontarse a la arquitectura de las relaciones bilaterales que se consolidó tras la firma y entrada en vigencia del Tratado de Libre Comercio (TLC). Dicho acuerdo, que comenzó a regir hace más de una década, prometía un escenario de certidumbre jurídica y aranceles a la baja para la gran mayoría de los bienes producidos en el territorio nacional. Sin embargo, el comercio internacional rara vez se mantiene estático bajo las reglas firmadas en el papel, y las dinámicas macroeconómicas globales, sumadas a los cambios en las prioridades políticas de la Casa Blanca, han puesto a prueba la resiliencia del pacto original en repetidas ocasiones.</p>
+
+<p>En los últimos años, el proteccionismo comercial estadounidense y las tensiones geopolíticas globales reintrodujeron herramientas de política comercial que muchos creían superadas, tales como los recargos arancelarios extraordinarios y las medidas de salvaguardia. Bajo la justificación de proteger la industria y el empleo local frente a supuestas distorsiones de mercado, la administración estadounidense implementó aranceles adicionales de carácter transversal que terminaron afectando a socios estratégicos de la región andina. Para Colombia, que históricamente ha mantenido una alianza diplomática y comercial estrecha con Estados Unidos, la imposición sorpresiva de ese 12,5% adicional cayó como un balde de agua fría, alterando los flujos de caja de los exportadores y reavivando el debate sobre la dependencia excesiva de un solo mercado.</p>
+
+<p>Los antecedentes inmediatos de este nuevo ajuste arancelario se encuentran en una intensa agenda de reuniones bilaterales, misiones diplomáticas y mesas de concertación técnica lideradas tanto por el sector privado como por las carteras ministeriales de Comercio Exterior y Agricultura. Durante meses, los gremios productivos colombianos advirtieron sobre el deterioro progresivo de la competitividad frente a competidores de Centroamérica, Asia y otros países de Sudamérica que no enfrentaban las mismas penalizaciones en el mercado norteamericano. Las alertas gremiales no se limitaron a enviar comunicados públicos; incluyeron estudios de impacto económico que demostraban cómo el recargo no solo castigaba al productor nacional, sino que terminaba encareciendo los bienes para el consumidor final en estados clave de la Unión Americana.</p>
+
+<p>A este panorama de fricciones comerciales se sumó un factor interno de enorme peso: la volatilidad macroeconómica colombiana. La devaluación y posterior revaluación de la tasa de cambio, unida a la inflación acumulada de los años anteriores y a los incrementos en los costos de producción —incluyendo combustibles, fertilizantes importados y materias primas—, generaron una tormenta perfecta para el agro y la industria manufacturera. En este contexto, el arancel adicional estadounidense no era una molestia menor, sino una amenaza existencial para líneas de producción enteras que operan con márgenes estrechos. La negociación que hoy desemboca en la eliminación parcial del recargo se gestó, por tanto, en medio de la urgencia por evitar el cierre masivo de empresas exportadoras y la consiguiente destrucción de empleos formales en las regiones.</p>
+
+<p>No obstante, la historia de los acuerdos comerciales entre ambas naciones demuestra que cada concesión suele venir acompañada de contrapartidas complejas. Históricamente, sectores altamente sensibles como el arrocero, el lechero y el azucarero han estado en el centro de las controversias cada vez que se revisan o amplían los términos del intercambio comercial. Los productores nacionales de estos bienes han señalado reiteradamente en el pasado que la apertura a los excedentes agrícolas subsidiados de Estados Unidos pone en riesgo la seguridad alimentaria y la subsistencia de cientos de miles de familias campesinas. Por esta razón, el trasfondo de la actual negociación refleja una constante histórica: la tensión permanente entre la vocación exportadora de la economía colombiana —enfocada en nichos altamente rentables como las flores o el aceite de palma— y la defensa de los mercados internos de consumo masivo.</p>
+
+<p>Mirando hacia el futuro, este pacto de dos velocidades obliga a los analistas económicos y a los hacedores de política pública a replantear la estrategia de inserción internacional del país. La dependencia de Estados Unidos, aunque justificada por la cercanía geográfica, la logística y el tamaño de su economía, sigue representando un talón de Aquiles ante cualquier cambio abrupto en la administración norteamericana o en sus normativas comerciales. Con este antecedente sobre la mesa, el gran desafío para Colombia no es únicamente celebrar los alivios puntuales conseguidos para ciertos sectores, sino acelerar la diversificación de su oferta exportable hacia nuevos mercados en Europa, Asia y América Latina, blindando así su aparato productivo frente a los vaivenes del proteccionismo global.</p>
+
+[model: toolbaz-v5]
+<h2>Impacto, consecuencias y perspectivas</h2>
+
+<p>A mediano plazo, la reconfiguración de este escenario arancelario obliga a repensar la estrategia de inserción internacional de Colombia más allá de la coyuntura diplomática con Washington. La dependencia histórica del mercado estadounidense, si bien garantiza un volumen de absorción difícil de replicar en otras latitudes, expone a la economía colombiana a los vaivenes políticos y a los cambios repentinos en la agenda comercial de la Casa Blanca. Los antecedentes demuestran que cualquier modificación unilateral en las reglas del juego arancelario puede desestabilizar cadenas de suministro enteras en cuestión de semanas, evidenciando la vulnerabilidad estructural de depender excesivamente de un único socio estratégico para los productos no minero-energéticos.</p>
+
+<p>Desde la perspectiva macroeconómica, el alivio en sectores clave como la floricultura y el aceite de palma ofrece un respiro temporal a la cuenta corriente y a la generación de divisas, compensando parcialmente el desplome histórico que han sufrido otras categorías de exportación tradicionales. Sin embargo, los analistas económicos advierten que el verdadero desafío radica en la capacidad de translación de estos beneficios hacia la productividad interna. Si las empresas exportadoras utilizan este margen de maniobra única y exclusivamente para recomponer sus balances financieros tras los recientes choques cambiarios y laborales, se perderá la oportunidad histórica de reinvertir en innovación tecnológica, optimización logística y diversificación de mercados alternativos en Europa, Asia o América Latina.</p>
+
+<p>En la otra cara de la moneda, la situación de los denominados perdedores del acuerdo —como el arroz, la ganadería lechera y el sector azucarero— pone de manifiesto una tensión histórica que atraviesa la política comercial colombiana: la asimetría entre los grandes beneficiarios de las exportaciones y aquellos sectores encargados de garantizar la seguridad alimentaria y el abastecimiento interno. Los gremios de la producción nacional agropecuaria han señalado reiteradamente que competir en desventaja frente a los excedentes internacionales, altamente subsidiados en sus países de origen, amenaza con desplazar a miles de pequeños y medianos productores locales de las cadenas de valor, profundizando la informalidad y la precariedad en el campo colombiano.</p>
+
+<p>Las consecuencias sociales de esta asimetría no tardarán en hacerse sentir en las regiones rurales donde se concentra la producción de estos alimentos básicos. A diferencia de las grandes empresas floricultoras, que cuentan con estructuras corporativas robustas para absorber los golpes del mercado, la economía campesina y los medianos productores de leche y granos operan con márgenes sumamente estrechos y una escasa capacidad de resiliencia financiera ante la apertura de cupos de importación o la reducción de barreras protectoras. Esto podría traducirse, según advierten los líderes sectoriales, en una mayor concentración de la tierra, procesos acelerados de migración hacia los centros urbanos y un incremento en las tensiones sociales en el ámbito agrario.</p>
+
+<p>Mirando hacia adelante, las perspectivas para el comercio bilateral exigen un monitoreo constante y una diplomacia comercial mucho más activa por parte del Gobierno nacional. No basta con celebrar la exención temporal de aranceles para ciertos rubros; es imperativo diseñar políticas públicas de acompañamiento, reconversión productiva y blindaje fitosanitario para aquellos eslabones de la cadena agropecuaria que han quedado expuestos a una mayor competencia externa. La gran pregunta que queda abierta para los tomadores de decisiones en Bogotá es si este acuerdo de dos velocidades representa un mal menor necesario para destrabar la agenda comercial o si constituye el preludio de una fragmentación profunda del sector agropecuario nacional.</p>
+
+<p>En conclusión, el equilibrio final de este entendimiento arancelario con Estados Unidos solo podrá evaluarse con rigor a lo largo de los próximos años, cuando se observe si las divisas generadas por los ganadores logran dinamizar de manera indirecta al conjunto de la economía o si, por el contrario, el costo pagado en términos de soberanía alimentaria y desprotección rural termina pesando más en la balanza del desarrollo nacional. Lo cierto es que el comercio exterior colombiano sigue navegando en aguas turbulentas, donde cada victoria sectorial parece ir inexorablemente acompañada de una factura que alguien, tarde o temprano, deberá pagar.</p>
+
+[model: toolbaz-v5]
+<h2>Cronologia y datos verificados</h2>
+<p>Para comprender a cabalidad el alcance del actual escenario arancelario, resulta indispensable repasar la hoja de ruta que ha marcado la relación comercial bilateral durante los últimos años. Las tensiones en materia de comercio exterior entre Bogotá y Washington no surgieron de la noche a la mañana; por el contrario, son el resultado de un largo proceso de revisión de los acuerdos vigentes, donde la administración estadounidense ha puesto bajo la lupa diversos componentes de la balanza comercial. Desde la firma del Tratado de Libre Comercio (TLC), el intercambio de bienes y servicios experimentó una dinamización notable, pero también puso en evidencia las asimetrías estructurales entre una economía industrializada de escala global y una nación en desarrollo con una fuerte dependencia de materias primas y productos agrícolas tradicionales.</p>
+
+<p>El punto de inflexión más reciente se gestó cuando la Casa Blanca comenzó a implementar medidas proteccionistas orientadas a salvaguardar su propia producción interna frente a lo que consideraba prácticas desleales o desequilibrios de mercado. Fue en ese contexto que se introdujo de manera sorpresiva el arancel adicional de 12,5%, una decisión que sacudió los cimientos de los exportadores colombianos que ya operaban bajo las reglas del TLC. Esta sobretasa no solo alteró los flujos monetarios proyectados por los empresarios locales, sino que generó una profunda incertidumbre jurídica y comercial, obligando a los gremios de la producción a desplegar una ofensiva diplomática y técnica ante las autoridades estadounidenses para mitigar el impacto sobre su competitividad.</p>
+
+<p>Durante los meses previos al anuncio de este nuevo entendimiento, la mesa de negociación bilateral operó bajo un hermetismo considerable. Los ministerios de Comercio, Industria y Turismo, junto con la cartera de Agricultura, mantuvieron conversaciones constantes con la Oficina del Representante de Comercio de Estados Unidos (USTR). Mientras los funcionarios gubernamentales intentaban blindar los sectores más vulnerables de la economía nacional, los sindicatos y asociaciones empresariales elaboraban informes técnicos detallando cómo el recargo aduanero estaba erosionando los márgenes de ganancia. Estas cifras fueron clave para demostrar que la continuidad del gravamen ponía en riesgo miles de empleos directos en zonas rurales de departamentos como Cundinamarca y Antioquia, principales bastiones de la industria floricultora.</p>
+
+<p>A pesar del alivio que representa la eliminación de la tarifa extra para las flores y el aceite de palma, los analistas económicos insisten en que la letra pequeña del documento revela concesiones significativas por parte de Colombia. La arquitectura de este tipo de acuerdos comerciales suele exigir reciprocidad, lo que significa que para obtener el desmonte de barreras en productos de exportación estrella, el país ha tenido que flexibilizar su postura en áreas sensibles de su mercado interno. Aunque los detalles exactos sobre cuotas de importación y cronogramas de desgravación siguen siendo analizados por los equipos jurídicos de los gremios, la percepción generalizada en los círculos económicos es que el costo político y sectorial del pacto recae de manera desproporcionada sobre los pequeños productores locales.</p>
+
+<p>Mirando hacia el futuro inmediato, el desafío para el Gobierno nacional consistirá en implementar planes de contingencia eficaces para aquellos renglones productivos que no alcanzaron la exención total o que se enfrentan a una mayor competencia extranjera en el mercado doméstico. La experiencia histórica de los tratados de libre comercio en América Latina demuestra que la apertura comercial, si no viene acompañada de subsidios inteligentes, asistencia técnica y modernización tecnológica, tiende a profundizar las brechas entre la agroindustria exportadora de alta eficiencia y la agricultura campesina de subsistencia. El reto, por tanto, no se limita a celebrar la reapertura total de las puertas en el norte, sino a garantizar que los eslabones más débiles de la cadena productiva nacional no terminen pagando el precio definitivo de la inserción global del país.</p>
+
+[model: toolbaz-v5]
+<h2>Voces expertas y posiciones en debate</h2>
+<p>El acuerdo arancelario no ha cerrado el debate: lo ha reabierto en otros términos. Para una parte de los analistas, la eliminación del recargo de 12,5% para flores, textiles, confecciones y aceite de palma demuestra pragmatismo y capacidad de negociación; para otra, confirma que el comercio bilateral sigue dependiendo de decisiones políticas que pueden cambiar de un momento a otro. La discusión de fondo no es solo cuánto se paga por entrar al mercado estadounidense, sino bajo qué reglas, con qué garantías y a cambio de qué concesiones. Desde la academia se insiste en que un arancel adicional no es un dato aislado: modifica precios relativos, contratos, inversiones y expectativas. Por eso, incluso los sectores favorecidos piden que el alivio no se lea como un cheque en blanco, sino como una señal que debe sostenerse en el tiempo.</p>
+<p>Una de las preocupaciones más repetidas entre especialistas en comercio exterior es la arquitectura jurídica del entendimiento. El TLC entre Colombia y Estados Unidos, vigente desde 2012, estableció un marco de acceso preferencial, pero el recargo adicional demostró que ese marco puede ser alterado por decisiones ejecutivas y por la coyuntura política. La pregunta que flota es si el nuevo acuerdo introduce garantías estables o si se trata de un paraguas temporal. Los expertos reclaman claridad sobre listas de productos, reglas de origen, procedimientos aduaneros y requisitos sanitarios, porque en la práctica un beneficio arancelario puede diluirse si persisten demoras, inspecciones costosas o criterios cambiantes. También advierten que la incertidumbre jurídica encarece la planificación de largo plazo y desincentiva inversiones que tardan años en madurar.</p>
+<p>En el frente sectorial, las posiciones reflejan intereses distintos y capacidades desiguales. Los exportadores de flores, textiles y confecciones valoran el alivio porque compiten con márgenes ajustados y con proveedores de otros países que no cargan el mismo sobrecosto. Para ellos, la prioridad es recuperar previsibilidad, mantener empleo y defender participación de mercado. En contraste, los gremios de arroz, azúcar y ganadería lechera temen que el acceso obtenido por unas cadenas se pague con concesiones en productos sensibles o con una mayor exposición a importaciones subsidiadas. El debate no es menor: mientras unos piden compensaciones directas y fondos de transición, otros exigen que cualquier concesión se acompañe de asistencia técnica, reconversión productiva y reglas claras de defensa comercial. La discusión sobre quién paga la factura ya no se plantea en abstracto, sino con nombres de sectores y regiones.</p>
+<p>Los economistas también dividen aguas entre el alivio de corto plazo y la agenda estructural. Unos sostienen que reducir el arancel mejora la competitividad inmediata, sostiene empleos formales y envía una señal positiva a los inversionistas. Otros responden que el episodio revela una dependencia excesiva de un solo mercado y que el país no puede seguir resolviendo sus problemas de competitividad con gestiones arancelarias. La revaluación del peso, los costos laborales, la logística y la baja diversificación productiva siguen siendo desafíos que ningún acuerdo bilateral resuelve por sí solo. Desde esta perspectiva, la discusión debería centrarse en cómo diversificar destinos, agregar valor y mejorar la productividad, en lugar de celebrar o lamentar cada movimiento de Washington. La pregunta es si Colombia aprovechará el respiro para invertir en esos frentes o si lo usará solo para apagar incendios.</p>
+<p>Hay además una lectura geopolítica. Para varios analistas, el uso de aranceles como herramienta de presión confirma que el comercio ya no se negocia únicamente con criterios técnicos. Estados Unidos combina intereses económicos con objetivos políticos, migratorios y de seguridad, y eso obliga a Colombia a diseñar una estrategia más amplia que la de un simple acuerdo sectorial. Algunos ven en la coyuntura una oportunidad de nearshoring y de atraer inversión; otros advierten que el bilateralismo puede debilitar la coordinación regional y exponer al país a cambios abruptos de humor político. La recomendación de los expertos es combinar la defensa bilateral con el respeto a las reglas multilaterales y con una agenda regional que reduzca la vulnerabilidad frente a decisiones unilaterales.</p>
+<p>El último punto del debate es la gobernanza del acuerdo. Los especialistas coinciden en que no basta con anunciar la reducción del arancel: hace falta medir sus efectos, publicar información oportuna y evaluar qué ocurre con empleo, precios, inversión y recaudo. También piden mesas de seguimiento con participación de gremios, trabajadores, academias y autoridades regionales, porque los impactos no se distribuyen de manera homogénea. La discusión sobre ganadores y perdedores no debería cerrarse con una foto del anuncio, sino con una evaluación periódica y con políticas de compensación para quienes enfrentan costos de ajuste. Si el acuerdo se acompaña de transparencia, diversificación y protección a los sectores vulnerables, puede convertirse en una oportunidad; si se deja librado solo a la coyuntura, las asimetrías que hoy se discuten probablemente se profundicen.</p>
+
+[model: deepseek-v4-flash]
