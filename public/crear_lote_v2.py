@@ -114,6 +114,7 @@ def limpiar_seccion(resp, titulo=""):
         import html as _html
         sec = _html.unescape(sec)
     sec = re.sub(r"^```(?:html)?\s*|\s*```$", "", sec).strip()
+    sec = re.sub(r"[ \t]*\[model:[^\]\r\n]*\][ \t]*", "", sec, flags=re.I)
     m = re.search(r"<h2[\s\S]*", sec, re.I)
     if m:
         sec = m.group(0)
@@ -239,7 +240,7 @@ def guardar(respuesta, art, reemplazar=False):
     html = re.sub(r"^```(?:html)?\s*\n?", "", html.strip())
     html = re.sub(r"\n?```$", "", html.strip())
     # algunos backends (toolbaz) devuelven HTML escapado (&lt;html&gt;...) o con sufijo [model:...]
-    html = re.sub(r"\n?\[model:[^\]]+\]\s*$", "", html.strip(), flags=re.IGNORECASE)
+    html = re.sub(r"[ \t]*\[model:[^\]\r\n]*\][ \t]*", "", html, flags=re.IGNORECASE)
     if "&lt;html" in html.lower() or "&lt;!doctype" in html.lower() or (html.count("&lt;") > 10 and "<html" not in html.lower()):
         import html as _html
         html = _html.unescape(html)
