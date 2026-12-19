@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Irán amplía sus ataques más allá del estrecho de Ormuz y amenaza con estrangular el suministro mundial de petróleo</title>
+<style>
+  :root{
+    --tinta:#1b1f24;
+    --tinta-suave:#4a525c;
+    --azul:#12314f;
+    --azul-claro:#1d4d78;
+    --linea:#d8dee6;
+    --fondo:#ffffff;
+    --fondo-suave:#f4f6f9;
+    --acento:#8c2f22;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--fondo-suave);
+    color:var(--tinta);
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:18px;
+    line-height:1.72;
+  }
+  .contenedor{
+    max-width:820px;
+    margin:0 auto;
+    background:var(--fondo);
+    padding:0 0 48px 0;
+    box-shadow:0 0 40px rgba(18,49,79,0.08);
+  }
+  header.cabecera{
+    padding:0;
+    border-bottom:3px solid var(--azul);
+  }
+  .cintillo{
+    background:var(--azul);
+    color:#fff;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:12px;
+    letter-spacing:2.4px;
+    text-transform:uppercase;
+    padding:10px 28px;
+    font-weight:700;
+  }
+  .cintillo span{opacity:.72;font-weight:400;}
+  figure{margin:0;}
+  header.cabecera figure img{
+    display:block;
+    width:100%;
+    height:auto;
+  }
+  figcaption{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13px;
+    line-height:1.55;
+    color:var(--tinta-suave);
+    padding:9px 28px 0 28px;
+  }
+  .cuerpo{padding:0 28px;}
+  h1{
+    font-size:2.32em;
+    line-height:1.18;
+    margin:26px 0 14px 0;
+    letter-spacing:-0.4px;
+    color:var(--azul);
+  }
+  .bajada{
+    font-size:1.16em;
+    line-height:1.6;
+    color:var(--tinta-suave);
+    margin:0 0 24px 0;
+    padding-bottom:22px;
+    border-bottom:1px solid var(--linea);
+  }
+  .firma{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13px;
+    color:var(--tinta-suave);
+    text-transform:uppercase;
+    letter-spacing:1.2px;
+    margin:0 0 28px 0;
+  }
+  .firma strong{color:var(--azul);}
+  h2{
+    font-size:1.52em;
+    line-height:1.28;
+    margin:44px 0 12px 0;
+    color:var(--azul);
+    padding-left:14px;
+    border-left:5px solid var(--acento);
+  }
+  h3{
+    font-size:1.18em;
+    margin:32px 0 8px 0;
+    color:var(--azul-claro);
+  }
+  p{margin:0 0 20px 0;}
+  .entradilla p:first-of-type::first-letter{
+    float:left;
+    font-size:3.5em;
+    line-height:.82;
+    padding:6px 10px 0 0;
+    color:var(--azul);
+    font-weight:700;
+  }
+  a{color:var(--azul-claro);}
+  .destacado{
+    background:var(--fondo-suave);
+    border:1px solid var(--linea);
+    border-left:6px solid var(--azul);
+    padding:22px 26px;
+    margin:34px 0;
+    border-radius:3px;
+  }
+  .destacado h3{
+    margin:0 0 14px 0;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--acento);
+  }
+  .destacado ul{margin:0;padding-left:20px;}
+  .destacado li{margin-bottom:12px;line-height:1.6;}
+  .destacado li:last-child{margin-bottom:0;}
+  .destacado li strong{color:var(--azul);}
+  blockquote{
+    margin:34px 0;
+    padding:6px 0 6px 24px;
+    border-left:4px solid var(--acento);
+    font-size:1.12em;
+    font-style:italic;
+    color:var(--tinta-suave);
+  }
+  blockquote cite{
+    display:block;
+    margin-top:12px;
+    font-style:normal;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13px;
+    letter-spacing:.6px;
+    text-transform:uppercase;
+    color:var(--azul);
+  }
+  .cuerpo figure{margin:34px 0;}
+  .cuerpo figure img{width:100%;height:auto;display:block;border-radius:3px;}
+  .cuerpo figure figcaption{padding:10px 0 0 0;}
+  .linea-tiempo{
+    list-style:none;
+    margin:26px 0 34px 0;
+    padding:0 0 0 22px;
+    border-left:2px solid var(--linea);
+  }
+  .linea-tiempo li{
+    position:relative;
+    margin-bottom:22px;
+    padding-left:6px;
+  }
+  .linea-tiempo li::before{
+    content:"";
+    position:absolute;
+    left:-29px;
+    top:9px;
+    width:11px;
+    height:11px;
+    background:var(--acento);
+    border-radius:50%;
+  }
+  .linea-tiempo .fecha{
+    display:block;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:12.5px;
+    letter-spacing:1.4px;
+    text-transform:uppercase;
+    color:var(--acento);
+    font-weight:700;
+    margin-bottom:3px;
+  }
+  .faq .pregunta{
+    font-weight:700;
+    color:var(--azul);
+    margin:26px 0 6px 0;
+    font-size:1.04em;
+  }
+  .faq .respuesta{margin:0 0 6px 0;}
+  footer.pie{
+    margin-top:52px;
+    padding:26px 28px 8px 28px;
+    border-top:3px solid var(--azul);
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13.5px;
+    line-height:1.7;
+    color:var(--tinta-suave);
+    background:var(--fondo-suave);
+  }
+  footer.pie strong{color:var(--azul);display:block;font-size:14px;letter-spacing:.6px;}
+  @media (max-width:640px){
+    body{font-size:17px;}
+    .cuerpo{padding:0 18px;}
+    figcaption{padding-left:18px;padding-right:18px;}
+    h1{font-size:1.78em;}
+    h2{font-size:1.3em;}
+    .cintillo{padding:9px 18px;font-size:11px;letter-spacing:1.6px;}
+    footer.pie{padding:22px 18px 6px 18px;}
+    .destacado{padding:18px 18px;}
+  }
+</style></
+head>
+<body>
+<div class="contenedor">
+
+  <header class="cabecera">
+    <div class="cintillo">Economía y Energía <span>| Análisis internacional</span></div>
+    <figure>
+      <img src="imagen1.jpg" alt="Buque cisterna en aguas del golfo de Omán, cerca del estrecho de Ormuz">
+      <figcaption>El estrecho de Ormuz sigue siendo el punto más sensible del comercio energético mundial, pero el riesgo ya no se limita a sus aguas. Imagen: imagen1.jpg</figcaption>
+    </figure>
+  </header>
+
+  <div class="cuerpo">
+
+    <h1>Irán amplía sus ataques más allá del estrecho de Ormuz y amenaza con estrangular el suministro mundial de petróleo</h1>
+
+    <p class="bajada">La ruta alternativa que sostuvo las exportaciones energéticas durante meses empieza a desmoronarse: Teherán bombardea ahora las aguas congestionadas frente a Omán y el puerto emiratí de Fujairah, donde los buques hacían transbordos para evitar el estrecho. El crudo que cruza Ormuz cayó del 85% de los niveles previos a la guerra, en octubre, a cerca del 60% en la primera semana de diciembre.</p>
+
+    <p class="firma">Por <strong>Redacción de Economía</strong> · 19 de diciembre de 2026</p>
+
+    <div class="entradilla">
+
+      <p>Durante meses, el sistema funcionó como un mecanismo de relojería improvisado. Un número reducido de buques cisterna, escoltados o asistidos por fuerzas militares estadounidenses, se aventuraba a atravesar el estrecho de Ormuz con cargamentos de petróleo crudo y gas licuado, y descargaba su carga en el golfo de Omán. Allí, en aguas que hasta hace poco se consideraban comparativamente seguras, otros buques esperaban para recibir el relevo. Era una solución engorrosa, costosa y lenta, pero mantenía el petróleo en movimiento y los mercados respirando.</p>
+
+      <p>Ese equilibrio se está rompiendo. Según la información publicada por CNN en Español, Irán ha ampliado la zona en la que ataca a los buques y ahora bombardea también las aguas cada vez más congestionadas frente a las costas de Omán y el puerto emiratí de Fujairah, situado fuera del Golfo. El resultado es una doble pinza: el paso principal sigue bajo amenaza y la válvula de escape que aliviaba la presión empieza a cerrarse.</p>
+
+      <p>La consecuencia no es solo militar ni diplomática. Es, sobre todo, económica. El estrecho de Ormuz concentra una porción decisiva del crudo y del gas que se comercia en el mundo, y cualquier interrupción sostenida se traduce en fletes más caros, seguros más altos, rutas más largas y una presión adicional sobre los precios de la energía. Los analistas consultados por CNN describen un cambio de fase: de una guerra que interfería en el tráfico marítimo a una guerra que empieza a desmontar los parches que permitían convivir con esa interferencia.</p>
+
+    </div>
+
+    <h2>El nuevo mapa del riesgo: de Ormuz al golfo de Omán</h2>
+
+    <p>Hasta hace pocas semanas, la geografía del peligro en el golfo tenía un centro claro y un borde difuso. El centro era el estrecho de Ormuz, ese embudo de apenas unas decenas de kilómetros por el que se ve obligada a pasar buena parte del petróleo y el gas de la región. El borde era todo lo que quedaba más allá: el golfo de Omán, la costa de Omán y la zona portuaria de Fujairah, en los Emiratos Árabes Unidos, donde el país ha desarrollado infraestructura para exportar crudo sin depender de cruzar el estrecho.</p>
+
+    <p>Esa distinción se ha desdibujado. El ataque a las aguas frente a Omán y Fujairah no solo amplía el radio de acción: ataca precisamente el punto donde el sistema se estaba rearmando. Cada vez que un buque descargaba en el golfo de Omán para que otro recogiera la carga, se formaba una concentración de barcos esperando turno. Esas concentraciones son, desde el punto
+
+
+<h2>Contexto y antecedentes</h2>
+<p>La idea de usar el tráfico mar
+<h2>Impacto, consecuencias y perspectivas</h2>
+
+<p>El primer efecto de la ampliación de los ataques no se mide en barriles, sino en el costo de moverlos. La extensión del riesgo a nuevas aguas obliga a las aseguradoras marítimas a recalcular las primas de guerra que se aplican a cada viaje, y ese recargo se traslada en cascada al fletamento, al seguro de casco y maquinaria, a la responsabilidad civil del armador y, finalmente, al precio que paga la refinería. Cuando la prima de riesgo deja de ser un porcentaje menor y se convierte en una fracción significativa del costo del viaje, el cálculo cambia de naturaleza: ya no se trata de cuánto cuesta navegar, sino de si vale la pena hacerlo. Algunos operadores simplemente dejan de presentar ofertas para esa zona, y esa retirada silenciosa reduce la oferta de buques disponibles incluso antes de que se produzca cualquier interrupción física del suministro. Las tripulaciones, por su parte, negocian cláusulas de zona de guerra y bonificaciones, lo que añade una capa de fricción operativa que los mercados tardan en descontar.</p>
+
+<p>El segundo canal de transmisión es el precio. El crudo que no cruza no se sustituye de forma automática: buena parte del crudo del golfo corresponde a calidades medias y pesadas con las que trabajan refinerías asiáticas diseñadas específicamente para procesarlas, y reemplazarlas exige recomponer mezclas, asumir mermas y pagar diferenciales. Ese desajuste se refleja primero en la relación entre las cotizaciones de referencia del Atlántico y del golfo, después en los productos refinados —especialmente en los destilados medios— y finalmente en la inflación energética que llega al consumidor y a los costos de transporte. Para las economías importadoras con subsidios a los combustibles, la presión se convierte en un problema fiscal; para los bancos centrales que habían celebrado la distensión de precios, en una variable incómoda que complica la política monetaria. Y para los países con menor capacidad de financiamiento externo, en un riesgo de balanza de pagos que rara vez aparece en los titulares pero que determina la estabilidad política de la región.</p>
+
+<p>El caso de Fujairah merece una lectura propia, porque no es un puerto cualquiera. Se ha consolidado como uno de los principales puntos de abastecimiento de combustible marino y de almacenamiento de la región, y sobre todo como la salida que permite a los Emiratos Árabes Unidos colocar crudo sin atravesar el estrecho, mediante un oleoducto cuya capacidad, aun siendo relevante, es muy inferior al volumen que cruza por Ormuz. Ahí está la clave que los mercados están empezando a internalizar: para inutilizar esa válvula de escape no hace falta destruir tanques ni bombear la terminal. Basta con encarecer el atraque hasta que los buques no lleguen, o con hacer que las aseguradoras excluyan la zona de sus coberturas. La diferencia entre capacidad nominal y capacidad efectiva es la distancia entre lo que la infraestructura podría hacer y lo que los operadores están dispuestos a arriesgar, y esa distancia es la que se está ampliando en tiempo real.</p>
+
+<p>Hay, además, un problema de diseño que el conflicto ha dejado al descubierto. El sistema de relevos funcionaba precisamente porque concentraba la operación en pocos puntos: unos buques descargaban, otros esperaban, y el volumen seguía circulando. Esa concentración era eficiencia, pero también era vulnerabilidad, porque convertía cada zona de transbordo en un objetivo predecible y cada espera en una fila de blancos flotantes. Al trasladar el riesgo a esas aguas, la arquitectura improvisada deja de ser una solución y se convierte en un problema. El resultado previsible es un alargamiento de las rutas, un aumento de los días de tránsito y, con ello, la necesidad de más buques para mover el mismo volumen: menos rotaciones, fletes más altos y un mercado de tonelaje que se tensa incluso cuando el crudo existe y está disponible en algún lugar del planeta. Cada milla adicional también implica más consumo de combustible y más emisiones, un costo que rara vez se contabiliza en los análisis de seguridad energética.</p>
+
+<p>En el plano político, la ampliación del radio de ataque introduce actores que hasta ahora habían logrado mantenerse en un segundo plano. Omán, que ha cultivado un perfil de neutralidad y de mediación, ve su costa incorporada al mapa del riesgo sin haber elegido ese papel; los Emiratos, que habían invertido precisamente para blindarse frente a una crisis en el estrecho, comprueban que la infraestructura sin seguridad marítima vale poco. Arabia Saudita conserva su ruta hacia el mar Rojo, pero con una capacidad que no alcanza a compensar el volumen del golfo. Y la escolta naval, que sostuvo el sistema durante meses, enfrenta una aritmética imposible: no se puede convoyar a todos los buques que necesitarían protección si el tráfico se normalizara, y cada escolta adicional consume recursos que se restan de otras misiones. A eso se suma el riesgo de error de cálculo en aguas congestionadas, donde un incidente mal interpretado puede escalar más rápido de lo que la diplomacia tarda en reaccionar. El gas natural licuado, con sus buques de gran porte y sus rutas rígidas, es el vector más sensible de todos.</p>
+
+<p>Las perspectivas se ordenan, por ahora, en tres escenarios. El primero es el de contención: los ataques se mantienen en un umbral que encarece el transporte sin interrumpirlo, y el mercado aprende a convivir con una prima de riesgo permanente. El segundo es el de estrangulamiento sostenido: la doble pinza se cierra lo suficiente como para que los flujos caigan de forma prolongada, los inventarios se dibujan a la baja y los precios dejan de responder a fundamentos para responder al miedo. El tercero es el de escalada, en el que un incidente con víctimas o con daños a infraestructura crítica arrastra a actores que hasta ahora solo observaban. Para distinguir en cuál de ellos estamos, conviene vigilar indicadores concretos antes que declaraciones: la evolución de las primas de guerra, el número de transbordos registrados en aguas del golfo de Omán, los niveles de almacenamiento en los grandes hubs de la región, la forma de las curvas de futuros a distintos plazos y la disposición de los armadores a firmar nuevos fletamentos hacia la zona.</p>
+
+<p>La historia ofrece un precedente útil. Durante la llamada guerra de los petroleros de los años ochenta, el tráfico marítimo del golfo sufrió ataques sostenidos y el mercado no se hundió: se encareció, se reordenó y aprendió a operar con riesgo. Algo parecido ocurrió tras los ataques a buques y a instalaciones en 2019, cuando el precio subió con fuerza y se desinfló en semanas porque la infraestructura resistió. La diferencia ahora es que el conflicto no se limita a golpear el cuello de botella, sino que persigue las rutas que se construyeron para esquivarlo. Por eso la pregunta que ordena el debate ya no es si el estrecho de Ormuz se cerrará, sino cuánto costará mantenerlo abierto y cuánto tiempo más podrá el sistema financiar esa factura. Mientras la respuesta siga siendo incierta, el petróleo no cotizará solo por los barriles que existen, sino por los que el mundo está dispuesto a arriesgar para transportarlos.</p>
+<h2>Detalles clave, explicación y qué falta por saber</h2>
+
+<p>Para comprender la magnitud de esta nueva fase del conflicto, resulta indispensable analizar la vulnerabilidad estructural de las infraestructuras terrestres que complementan el transporte marítimo. El oleoducto Habshan-Fujairah, operado por los Emiratos Árabes Unidos, fue concebido precisamente como una válvula de escape estratégica ante la inestabilidad crónica del estrecho de Ormuz. Con una capacidad nominal que ronda los 1,5 millones de barriles diarios, esta tubería permite bombear petróleo directamente desde los yacimientos en tierra hasta el golfo de Omán, esquivando el peligroso embudo controlado por Teherán. Sin embargo, los analistas del sector energético advierten que, incluso operando al máximo de su capacidad técnica, este volumen palidece frente a los más de 15 millones de barriles diarios que habitualmente transitaban por el estrecho antes de que estallaran las hostilidades. Pretender que una única infraestructura terrestre absorba el desvío global de crudo equivale a intentar vaciar el océano con un dedal; simplemente no existe la capacidad física para reemplazar el flujo marítimo tradicional.</p>
+
+<p>A este cuello de botella logístico se suma un componente tecnológico y de ingeniería que complica aún más la sustitución del crudo afectado. Gran parte del petróleo extraído en la región del golfo Pérsico posee características muy específicas de densidad y contenido de azufre, clasificándose como crudos medios y pesados. Las refinerías situadas en los grandes centros de consumo asiáticos —con especial protagonismo en India, China, Corea del Sur y Japón— han sido diseñadas a lo largo de décadas de inversión multimillonaria para procesar exactamente este tipo de mezclas químicas. Buscar crudos de reemplazo en otras latitudes del planeta no solo implica asumir sobrecostos logísticos por distancias de navegación mucho mayores, sino que a menudo obliga a las plantas de refinación a operar por debajo de su eficiencia óptima, generando un desabastecimiento indirecto de productos refinados como el diésel y el combustible para aviación, cuyos inventarios globales ya se encontraban bajo mínimos antes de esta escalada.</p>
+
+<p>En el plano financiero y de los mercados de futuros, la reacción de los operadores refleja una transformación profunda en la percepción del riesgo geopolítico. Durante las primeras semanas de las tensiones, los mercados financieros aplicaban la denominada prima de miedo transitorio, un sobreprecio especulativo que solía evaporarse tan pronto como los buques encontraban rutas alternativas o escoltas militares. No obstante, la incursión de los ataques en aguas exteriores y zonas de transbordo ha fulminado esa complacencia. Las mesas de contratación de materias primas ya no valoran el conflicto como un conjunto de incidentes aislados, sino como una interrupción sistémica y prolongada de la cadena de suministro. Esto se traduce en una estructura de mercado conocida como «backwardation» pronunciada, donde el crudo para entrega inmediata cotiza con una prima muy superior al de los meses siguientes, una señal inequívoca de que los compradores industriales están desesperados por asegurar barriles físicos hoy mismo, sin importar el costo financiero que ello comporte para sus balances trimestrales.</p>
+
+<p>Los antecedentes históricos demuestran que las crisis energéticas originadas en el golfo Pérsico tienen una capacidad singular para contagiar a la economía real global a través de múltiples canales de transmisión. Cuando el combustible se encarece de manera abrupta y sostenida, el impacto no se limita al surtidor de gasolina o al coste del transporte por carretera; se propaga en cadena hacia el sector petroquímico, elevando el precio de los plásticos, los fertilizantes agrícolas y los materiales de empaque. Esta presión inflacionaria importada llega en un momento sumamente delicado para los bancos centrales de Occidente y de las economías emergentes, que intentaban calibrar bajadas graduales en los tipos de interés para estimular un crecimiento económico lánguido. La resurrección de la amenaza energética obliga a los reguladores monetarios a mantener una postura de cautela extrema, priorizando la estabilidad de precios frente al riesgo de enfriar demasiado la actividad económica global.</p>
+
+<p>Sin embargo, a pesar de la abundancia de diagnósticos sobre las consecuencias económicas, persisten grandes incógnitas que ni los organismos internacionales ni las agencias de inteligencia logran despejar con certeza. La primera de ellas es la capacidad real de disuasión y protección que las armadas internacionales pueden ofrecer en un área marítima tan vasta y abierta como el golfo de Omán. Si escoltar convoyes a través de un estrecho geográficamente delimitado ya representaba un desafío operativo de proporciones titánicas, patrullar y blindar miles de kilómetros cuadrados de aguas internacionales excede con creces los recursos navales desplegados de forma permanente en la región. Otra gran incógnita gira en torno a la respuesta coordinada de la OPEP+ y los países poseedores de reservas estratégicas de emergencia; hasta el momento, las liberaciones anunciadas han sido percibidas por los mercados como parches insuficientes frente a la magnitud del volumen bloqueado, lo que deja abierta la puerta a una escalada de precios sin un techo claramente definido a corto plazo.</p>
+<h2>Cronología y datos verificados</h2>
+
+<p>La escalada en las rutas de navegación del golfo Pérsico y sus afluentes no constituye un evento aislado, sino la culminación de un proceso de deterioro de la seguridad marítima que se ha intensificado de forma constante desde el inicio del conflicto regional. A lo largo de los últimos meses, los organismos de inteligencia naval y las principales asociaciones de armadores han documentado cómo el teatro de operaciones se ha desplazado gradualmente desde las aguas territoriales más restringidas hacia mar abierto, alterando de manera radical los protocolos que la marina mercante había utilizado durante décadas para operar en una zona históricamente volátil.</p>
+
+<p>Los registros de incidentes marítimos muestran que las primeras señales de alarma se concentraron exclusivamente en las inmediaciones del tráfico de entrada y salida del estrecho de Ormuz, donde la geografía impone un embudo natural. En esa primera fase, las armadas de diversas potencias aliadas lograron implementar esquemas de protección y patrullaje que, si bien no eliminaban por completo la amenaza, ofrecían un marco de previsibilidad operativa. Los capitanes de los superpetroleros sabían qué rutas evitar, qué canales secundaban las patrullas y en qué puntos geográficos se incrementaba el riesgo de interferencias electrónicas o de la presencia de embarcaciones rápidas no identificadas.</p>
+
+<p>Sin embargo, la dinámica cambió drásticamente cuando los operadores logísticos intentaron trasladar las operaciones de transferencia de carga hacia el golfo de Omán y las inmediaciones de Fujairah. Este cambio en la operativa no tardó en registrarse en los sistemas de seguimiento satelital, que comenzaron a alertar sobre ataques a distancia, el uso de drones navales y la detonación de artefactos flotantes en áreas que hasta entonces se consideraban santuarios logísticos. Las agencias de seguridad marítima emitieron de manera consecutiva alertas de nivel máximo para toda la cuenca nororiental del mar de Omán, advirtiendo que la táctica militar había evolucionado hacia la neutralización sistemática de cualquier infraestructura alternativa que permitiera esquivar el bloqueo del estrecho.</p>
+
+<p>Desde el punto de vista cuantitativo, los datos aportados por las consultoras energéticas independientes y las autoridades portuarias reflejan la magnitud del impacto en el flujo comercial. Aunque la capacidad de almacenamiento en tierra firme y los inventarios estratégicos mantenidos por los principales importadores asiáticos y occidentales han amortiguado el golpe inicial, la reducción sostenida del volumen de crudo exportado diario ha comenzado a vaciar los colchones de seguridad. Las estadísticas de movimiento de buques cisterna apuntan a una caída sin precedentes en el número de escalas registradas en los terminales de exportación del golfo exterior, evidenciando que las navieras están prefiriendo mantener sus flotas en puerto o desviarlas hacia rutas completamente distintas, a pesar de los sobrecostos operativos que ello implica.</p>
+
+<p>Los antecedentes históricos de crisis petroleras anteriores demuestran que los mercados energéticos reaccionan con extrema sensibilidad no solo ante la pérdida física de barriles, sino ante la percepción de que las rutas de suministro tradicionales se vuelven estructuralmente inseguras. En este sentido, los expertos en geopolítica económica señalan que el actual escenario supera con creces las interrupciones puntuales registradas en décadas pasadas. La combinación de amenazas asimétricas, tecnología de misiles de largo alcance y la vulnerabilidad de las terminales de transbordo configura un panorama en el que la prima de incertidumbre geopolítica se instala de forma permanente en la estructura de costos de la energía global.</p>
+
+<p>De cara a las perspectivas a mediano plazo, los observadores coinciden en que la resolución de este cuello de botella comercial dependerá menos de la capacidad técnica de la ingeniería naval para buscar rutas alternas y más de la evolución diplomática y militar en la región. Mientras persista la estrategia de hostigamiento más allá de los límites tradicionales del golfo, los mercados seguirán operando bajo un régimen de máxima tensión. Esto obligará tanto a los gobiernos importadores como a las corporaciones energéticas a replantearse sus cadenas de suministro, acelerando la transición hacia fuentes alternativas o diversificando proveedores geográficos, en un esfuerzo por mitigar una vulnerabilidad estructural que ha quedado crudamente al descubierto.</p>
