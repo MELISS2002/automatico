@@ -330,6 +330,11 @@ def postear_articulo(entrada, categoria, programar=None, idx=0):
                     _enviar_link_verificado(programar)
             except urllib.error.HTTPError as e:
                 cuerpo = e.read().decode(errors="replace")
+                # token invalido (190/460): no tiene sentido reintentar cada post
+                if e.code == 400 and ('"code":190' in cuerpo or "code\\\":190" in cuerpo or "has been invalidated" in cuerpo):
+                    _log(f"FAIL-TOKEN {url} :: {cuerpo[:200]}")
+                    print("[stop] Token de Facebook invalido (190). Se detiene el lote hasta renovarlo.")
+                    raise SystemExit(3)
                 # si programacion falla, publicar ya
                 if programar:
                     print(f"[warn] Programacion rechazada ({e.code}); publicando ya. {cuerpo[:120]}")
