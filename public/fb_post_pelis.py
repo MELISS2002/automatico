@@ -199,6 +199,16 @@ def postear(token, peli):
             # 368 = rate limit/spam block -> parar para no quemar la cuenta.
             if "368" in cuerpo or "rate limit" in cuerpo.lower() or "Limitamos la frecuencia" in cuerpo:
                 return False, "RATE_LIMIT_368 " + cuerpo[:300]
+            # token invalidado (190/460): publicar via Composio MCP en vez de fallar
+            if '"code":190' in cuerpo or '"code": 190' in cuerpo or "has been invalidated" in cuerpo:
+                try:
+                    import fb_composio
+                    ok, info = fb_composio.publicar_link(PAGE_ID, mensaje, peli["url"])
+                except Exception as _e:
+                    ok, info = False, str(_e)
+                if ok:
+                    return True, None
+                return False, "TOKEN_190 composio: " + str(info)[:300]
             if e.code in (400, 403):
                 return False, "HTTP %d %s" % (e.code, cuerpo[:300])
             time.sleep(10)

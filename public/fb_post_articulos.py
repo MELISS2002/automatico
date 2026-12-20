@@ -330,10 +330,22 @@ def postear_articulo(entrada, categoria, programar=None, idx=0):
                     _enviar_link_verificado(programar)
             except urllib.error.HTTPError as e:
                 cuerpo = e.read().decode(errors="replace")
-                # token invalido (190/460): no tiene sentido reintentar cada post
+                # token invalido (190/460): no se puede reintentar por Graph API, se publica via Composio MCP
                 if e.code == 400 and ('"code":190' in cuerpo or "code\\\":190" in cuerpo or "has been invalidated" in cuerpo):
                     _log(f"FAIL-TOKEN {url} :: {cuerpo[:200]}")
-                    print("[stop] Token de Facebook invalido (190). Se detiene el lote hasta renovarlo.")
+                    print("[warn] Token de Facebook invalido (190): publicando via Composio MCP.")
+                    try:
+                        import fb_composio
+                        ok, info = fb_composio.publicar_link(PAGE_ID, mensaje, url_share)
+                    except Exception as _e:
+                        ok, info = False, str(_e)
+                    if ok:
+                        _marcar_publicado(url)
+                        _log(f"OK-COMPOSIO {url} :: {info}")
+                        print(f"[ok] Publicado en Facebook via Composio: {title}")
+                        return True
+                    _log(f"FAIL-COMPOSIO {url} :: {info}")
+                    print(f"[stop] No se pudo publicar en Facebook: {info}")
                     raise SystemExit(3)
                 # si programacion falla, publicar ya
                 if programar:
