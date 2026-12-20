@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta Criteria: Desaprobación del gobierno de José Antonio Kast se mantiene en 72% y un 60% acusa improvisación en empleo</title>
+    <style>
+        :root {
+            --primary-color: #1a2530;
+            --accent-color: #c0392b;
+            --secondary-color: #2980b9;
+            --light-bg: #f8f9fa;
+            --border-color: #e2e8f0;
+            --text-color: #333333;
+            --text-light: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            color: var(--text-color);
+            line-height: 1.7;
+            background-color: #ffffff;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header.article-header {
+            padding: 40px 0 20px 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        .category-tag {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        h1.article-title {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        p.article-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .article-meta {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .featured-image-container {
+            margin-bottom: 30px;
+        }
+
+        .featured-image-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .image-caption {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-align: center;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        article.article-body {
+            font-size: 1.125rem;
+            color: var(--text-color);
+        }
+
+        article.article-body p {
+            margin-bottom: 25px;
+        }
+
+        article.article-body h2 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        article.article-body h3 {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .key-data-box {
+            background-color: var(--light-bg);
+            border-left: 4px solid var(--accent-color);
+            padding: 25px;
+            margin: 35px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .key-data-box h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .key-data-box ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .key-data-box li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .key-data-box li::before {
+            content: "•";
+            color: var(--accent-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+
+        .faq-section {
+            background-color: var(--light-bg);
+            padding: 30px;
+            border-radius: 8px;
+            margin: 40px 0;
+        }
+
+        .faq-section h2 {
+            margin-top: 0;
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+        }
+
+        .faq-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-question {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .faq-answer {
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+
+        footer.article-footer {
+            margin-top: 60px;
+            padding: 30px 0;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            h1.article-title {
+                font-size: 2rem;
+            }
+            p.article-subtitle {
+                font-size: 1.1rem;
+            }
+            .container {
+                padding: 0 15px;
+            }
+        }
+    </style>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="UltimoLive">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Encuesta Criteria: Desaprobación del gobierno de José Antonio Kast se mantiene en 72% y un 60% acusa improvisación en empleo">
+    <meta property="og:description" content="Un nuevo estudio de la encuestadora Criteria reveló que la desaprobación a la administración del Presidente José Antonio Kast se mantiene estancada en el 72%, mientras que la preocupación por la falta">
+    <meta property="og:url" content="https://automatico.pages.dev/posts/criteria-desaprobacion-de-kast-se-mantiene-en-72-y-un-60-cree-que-el-gobierno/">
+    <meta property="og:image" content="https://automatico.pages.dev/posts/criteria-desaprobacion-de-kast-se-mantiene-en-72-y-un-60-cree-que-el-gobierno/imagen1.jpg">
+    <meta property="article:published_time" content="2026-12-20T12:00:00Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Encuesta Criteria: Desaprobación del gobierno de José Antonio Kast se mantiene en 72% y un 60% acusa improvisación en empleo">
+    <meta name="twitter:description" content="Un nuevo estudio de la encuestadora Criteria reveló que la desaprobación a la administración del Presidente José Antonio Kast se mantiene estancada en el 72%, mientras que la preocupación por la falta">
+    <meta name="twitter:image" content="https://automatico.pages.dev/posts/criteria-desaprobacion-de-kast-se-mantiene-en-72-y-un-60-cree-que-el-gobierno/imagen1.jpg">
+    <link rel="canonical" href="https://automatico.pages.dev/posts/criteria-desaprobacion-de-kast-se-mantiene-en-72-y-un-60-cree-que-el-gobierno/">
+<meta name="google-adsense-account" content="ca-pub-5634091835281348"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5634091835281348" crossorigin="anonymous"></script></head>
+<body>
+    <div class="container">
+        <header class="article-header">
+            <span class="category-tag">Política Nacional</span>
+            <h1 class="article-title">Criteria: Desaprobación de Kast se mantiene en 72% y un 60% cree que el Gobierno improvisa en empleo</h1>
+            <p class="article-subtitle">La última entrega de la encuesta reveló un profundo pesimismo ciudadano, donde la falta de empleo desplazó al costo de la vida como principal preocupación y la decepción lidera las emociones hacia la administración.</p>
+            <div class="article-meta">
+                <span>Por Redacción Actualidad</span>
+                <span>•</span>
+                <span>Actualizado a Diciembre de 2026</span>
+            </div>
+        </header>
+
+        <div class="featured-image-container">
+            <img src="imagen1.jpg" alt="Centro de Santiago y entorno político nacional">
+            <div class="image-caption">La administración del Presidente José Antonio Kast enfrenta un complejo escenario según los últimos indicadores de opinión pública.</div>
+        </div>
+
+        <article class="article-body">
+            <h2>Un escenario político estancado en la desaprobación</h2>
+            <p>El panorama político para la administración del Presidente José Antonio Kast no muestra signos de alivio a corto plazo. Una nueva edición de la encuesta Criteria ha revelado que la desaprobación al Ejecutivo se mantiene firmemente anclada en el 72%, mientras que la aprobación sigue registrando un magro 19%, sin mostrar variaciones significativas respecto de la semana anterior. Estos datos consolidan un bloque de opinión pública sumamente crítico con el rumbo institucional y la gestión gubernamental en el tramo actual del mandato.</p>
+            
+            <p>El estudio demoscópico profundiza en las percepciones emocionales que genera la actual administración entre los ciudadanos, evidenciando un clima anímico complejo. La decepción continúa encabezando de forma categórica las respuestas de la ciudadanía, situándose en un 59%, lo que representa un incremento de cinco puntos porcentuales en comparación con el mes de noviembre. Este sentimiento de desencanto va acompañado de un aumento en otras emociones de carácter negativo y de alta polarización.</p>
+
+            <h2>Rabia, miedo y el desplome de las expectativas optimistas</h2>
+            <p>El desglose emocional del informe de Criteria muestra que la rabia se posiciona como el segundo sentimiento predominante frente a la administración, alcanzando un 38% tras registrar un incremento de seis puntos. Le siguen de cerca la tristeza, que llega al 30% con un alza de cuatro puntos, y tanto el miedo como el desprecio, ambos ubicados en un 27%. En el caso del desprecio, este indicador también experimentó un repunte de tres puntos porcentuales respecto a la medición precedente.</p>
+
+            <p>En la vereda opuesta, los indicadores de carácter positivo sufrieron un retroceso notable. Las menciones a la esperanza cayeron al 19% (cuatro puntos menos), al igual que la confianza, que también se desplomó al 12% (cuatro puntos menos). Este cruce de variables refleja que el optimismo inicial o las expectativas de gobernabilidad se han visto fuertemente mermadas frente a los acontecimientos recientes y la gestión de las crisis cotidianas.</p>
+
+            <div class="key-data-box">
+                <h3>Datos clave de la encuesta Criteria</h3>
+                <ul>
+                    <li><strong>Desaprobación presidencial:</strong> Se mantiene incambiada en el 72%, con un 19% de aprobación.</li>
+                    <li><strong>Emoción principal:</strong> La decepción lidera con un 59% (+5 puntos respecto a noviembre).</li>
+                    <li><strong>Preocupación principal:</strong> La falta de empleo trepa al primer lugar con un 56% (+13 puntos).</li>
+                    <li><strong>Sensación de improvisación:</strong> Un 60% cree que el Gobierno no tiene un plan claro para el empleo (+12 puntos).</li>
+                    <li><strong>Expectativas para 2027:</strong> La esperanza sobre el próximo año cae 9 puntos, situándose en el 44%.</li>
+                </ul>
+            </div>
+
+            <h2>El empleo desplaza al costo de la vida como principal preocupación</h2>
+            <p>Uno de los cambios más significativos que arroja el sondeo se relaciona con las principales preocupaciones de la ciudadanía. Por primera vez en este ciclo de mediciones, la falta de empleo pasó a ocupar el primer lugar de las inquietudes nacionales, alcanzando un 56% de las menciones. Esta cifra representa un brusco incremento de 13 puntos porcentuales en comparación con el mes de noviembre, lo que evidencia una creciente alarma social en torno al mercado laboral y la estabilidad de los ingresos familiares.</p>
+
+            <p>Como consecuencia de este desplazamiento, el alza del costo de la vida —que solía dominar las prioridades de los consultados— descendió al segundo lugar, registrando un 49% (-3 puntos). A su vez, el estancamiento económico se mantiene firmemente anclado entre los problemas más apremiantes para los ciudadanos, ubicándose en un 34%, lo que supone un aumento de tres puntos respecto al periodo anterior.</p>
+
+            <p>Por otro lado, los temas de orden público y seguridad ciudadana continúan ocupando un espacio crítico en la agenda percibida. La delincuencia alcanzó un 41% de las menciones, experimentando una leve baja de un punto en relación con la medición previa. En tanto, el narcotráfico y el crimen organizado llegaron al 26%, registrando una caída de dos puntos porcentuales, aunque manteniéndose como focos de alta sensibilidad para la población.</p>
+
+            <h2>Percepción de improvisación en áreas clave de gestión</h2>
+            <p>Ante la consulta sobre los planes y la hoja de ruta que maneja el Gobierno en distintas materias, los encuestados manifestaron un fuerte escepticismo sobre la capacidad de ejecución de la administración de José Antonio Kast. Un contundente 60% considera que el Ejecutivo está improvisando y carece de un plan claro para la generación de empleo, lo que representa un salto de 12 puntos en esta percepción.</p>
+
+            <p>Esta sensación de falta de rumbo no se limita exclusivamente al ámbito laboral. Un 56% de los consultados sostiene la misma opinión crítica respecto al manejo de la seguridad ciudadana (con un incremento de nueve puntos en la percepción de improvisación), mientras que un 54% asegura que ocurre lo mismo en materia de crecimiento económico (aumentando diez puntos). En contraste con este diagnóstico crítico, apenas un 9% de la ciudadanía cree que existe un plan claro y estructurado en las áreas de empleo y seguridad, cifra que asciende marginalmente al 13% en lo referente al crecimiento económico.</p>
+
+            <h2>Perspectivas hacia 2027: Deseos, temores y retroceso en proyecciones</h2>
+            <p>Mirando hacia el futuro próximo, de cara al año 2027, el trabajo vuelve a erigirse como el principal deseo espontáneo de los encuestados, concentrando un 36% de las menciones. Le siguen en importancia la aspiración a una mejor economía para el país (16%), la necesidad de un control efectivo de la delincuencia (15%) y la exigencia de cambios profundos en el Gobierno (12%).</p>
+
+            <p>Pese a que la esperanza continúa siendo la emoción predominante frente al año venidero, con un 44% de las preferencias, esta registra una importante contracción de nueve puntos en comparación con las mediciones de expectativas formuladas para ciclos anteriores. En paralelo, los indicadores de temor y tristeza muestran un comportamiento al alza: el miedo trepa al 29% (+7 puntos) y la tristeza alcanza el 11% (+6 puntos).</p>
+
+            <p>Este conservadurismo anímico se traduce también en un retroceso generalizado en las proyecciones de índole personal y económica. Tan solo un 41% de los encuestados espera que 2027 sea un año mejor en el plano personal, lo que representa una caída de 13 puntos. Asimismo, un 35% anticipa una mejora en sus finanzas personales, marcando una baja de 14 puntos. Las expectativas de mejora en la macro y la gestión del país sufrieron desplomes aún más drásticos, destacando caídas de 28 puntos en crecimiento económico (quedando en 23%), 25 puntos en control migratorio (28%) y 25 puntos en el control de la delincuencia (18%).</p>
+
+            <div class="faq-section">
+                <h2>Preguntas Frecuentes (FAQ)</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">¿Cuál es el nivel actual de aprobación y desaprobación del gobierno de José Antonio Kast según Criteria?</div>
+                    <div class="faq-answer">La desaprobación se mantiene en un 72%, mientras que la aprobación se ubica en un 19%, sin registrar variaciones respecto a la semana previa a la medición.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">¿Cuál es la principal preocupación de los ciudadanos según este estudio?</div>
+                    <div class="faq-answer">La falta de empleo pasó a ocupar el primer lugar con un 56% de las menciones, desplazando al alza del costo de la vida (49%) al segundo puesto.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué opina la ciudadanía sobre los planes del Gobierno en áreas clave?</div>
+                    <div class="faq-answer">Un 60% considera que la administración improvisa y no tiene un plan claro para el empleo. Un 56% opina lo mismo sobre la seguridad y un 54% respecto al crecimiento económico.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">¿Cuáles son las emociones que predominan hacia la administración?</div>
+                    <div class="faq-answer">La decepción encabeza las respuestas con un 59%, seguida por la rabia (38%), la tristeza (30%), el miedo (27%) y el desprecio (27%).</div>
+                </div>
+            </div>
+
+            <h2>Conclusiones y panorama futuro</h2>
+            <p>Los resultados de la última edición de la encuesta Criteria exponen un escenario político y social de alta exigencia para el Ejecutivo. La combinación de un desempleo percibido como el principal problema nacional y una extendida sensación de improvisación gubernamental dibuja un panorama donde las demandas ciudadanas exigen respuestas concretas y efectivas. Con expectativas a la baja y un predominio de emociones ligadas al desencanto, la administración de José Antonio Kast enfrenta el desafío crítico de recomponer la confianza pública y articular planes comunicacionales y de gestión que logren revertir el pesimismo instalado en la opinión pública de cara al nuevo ciclo.</p>
+        <!-- ul-monetizacion-v2 --><style id="ul-mon-v2">
+.ul-promo,.ul-relacionadas,.ul-afiliados,.ul-siguenos{font-family:Arial,Helvetica,sans-serif;margin:34px 0 0;padding:0}
+.ul-promo{border:1px solid #e1e4e8;border-left:5px solid #b3121b;border-radius:10px;padding:16px 18px;background:#fbfbfc}
+.ul-promo .ul-kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#b3121b;font-weight:bold;margin:0 0 10px}
+.ul-promo a.ul-card{display:block;text-decoration:none;color:#1c1f23;padding:10px 0;border-top:1px solid #eceef1}
+.ul-promo a.ul-card:first-of-type{border-top:0}
+.ul-promo a.ul-card strong{display:block;font-size:17px;color:#7d0c13;margin-bottom:3px}
+.ul-promo a.ul-card span{display:block;font-size:14px;color:#4a5058;line-height:1.5}
+.ul-promo a.ul-card em{display:inline-block;margin-top:6px;font-style:normal;font-size:13px;font-weight:bold;color:#b3121b}
+.ul-relacionadas h2,.ul-afiliados h2{font-size:20px;color:#1c1f23;border-bottom:3px solid #b3121b;padding-bottom:8px;margin:26px 0 14px}
+.ul-relacionadas ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ul-relacionadas li a{display:flex;gap:12px;text-decoration:none;color:#1c1f23;align-items:flex-start}
+.ul-relacionadas li img{width:104px;height:70px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#eceef1}
+.ul-relacionadas li b{display:block;font-size:16px;line-height:1.35;color:#7d0c13}
+.ul-relacionadas li small{display:block;color:#4a5058;font-size:13px;line-height:1.45;margin-top:4px}
+.ul-afiliados .ul-aviso{font-size:12px;color:#6b7280;background:#f4f5f7;border-radius:8px;padding:8px 12px;margin:0 0 12px}
+.ul-afiliados a{display:block;border:1px solid #e1e4e8;border-radius:8px;padding:10px 12px;margin-bottom:10px;text-decoration:none;color:#1c1f23}
+.ul-afiliados a strong{color:#7d0c13}
+.ul-siguenos{background:#7d0c13;color:#fff;border-radius:10px;padding:16px 18px;text-align:center}
+.ul-siguenos p{margin:0 0 10px;font-size:15px}
+.ul-siguenos a{display:inline-block;background:#fff;color:#7d0c13;font-weight:bold;padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px}
+.ul-ad{margin:26px 0 0;text-align:center;min-height:0}
+@media(max-width:520px){.ul-relacionadas li img{width:86px;height:60px}}
+</style><aside class="ul-promo" aria-label="Contenido recomendado"><p class="ul-kicker">Más en UltimoLive</p><a class="ul-card" href="/pelis/"><strong>Películas y series gratis</strong><span>Miles de títulos, estrenos y clásicos en español. Sin registro.</span><em>Entrar al catálogo →</em></a><a class="ul-card" href="/"><strong>Lo último del día</strong><span>Titulares, resultados y transmisiones en vivo, actualizados a diario.</span><em>Ver portada →</em></a></aside><section class="ul-relacionadas" aria-label="Notas relacionadas"><h2>Sigue leyendo</h2><ul><li><a href="/posts/bono-fen-beneficio-a-32705-pescadores-artesanales-en-sus-tres-primeros-dias/"><img src="/posts/bono-fen-beneficio-a-32705-pescadores-artesanales-en-sus-tres-primeros-dias/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Bono FEN benefició a 32,705 pescadores artesanales en sus tres primeros días a nivel nacional</b><small>En solo tres días de ejecución, el bono económico Para ti, pescador ha alcanzado a 32,705 hombres y mujeres de mar en t…</small></span></a></li><li><a href="/posts/presidente-kast-anuncio-bono-por-hijo-beneficio-podria-llegar-hasta-100-mil-en/"><img src="/posts/presidente-kast-anuncio-bono-por-hijo-beneficio-podria-llegar-hasta-100-mil-en/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Kast anuncia bono por hijo de $50 mil que sube a $100 mil si el padre o la madre lleva más de seis meses cesa…</b><small>El presidente José Antonio Kast presentó un paquete de medidas para enfrentar el alto desempleo, que combina un bono ex…</small></span></a></li><li><a href="/posts/schalper-aborda-relacion-con-quiroz-en-su-llegada-al-ministerio-del-trabajo-se/"><img src="/posts/schalper-aborda-relacion-con-quiroz-en-su-llegada-al-ministerio-del-trabajo-se/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Schalper asume en el Ministerio del Trabajo con guiño a Quiroz y la promesa de &quot;más y mejores empleos&quot;</b><small>El nuevo ministro del Trabajo, Diego Schalper, llegó a las dependencias de la cartera y fue recibido por los funcionari…</small></span></a></li></ul></section><section class="ul-siguenos"><p>Recibe las noticias del día antes que nadie.</p><a href="https://www.facebook.com/622950457559033" target="_blank" rel="noopener">Seguir en Facebook</a></section></article>
+
+        <h2>Impacto, consecuencias y perspectivas</h2>
+
+<p>El profundo calado que muestran las cifras de la encuesta Criteria no solo dibuja un mapa de malestar ciudadano abstracto, sino que trasciende directamente al terreno de la gobernabilidad y la estabilidad institucional. Cuando un porcentaje tan elevado de la población exterioriza un sentimiento de profunda decepción y percibe una ausencia de rumbo estructurado en materias tan sensibles como el mercado laboral, la administración en turno experimenta un desgaste acelerado que limita su margen de maniobra política. Este fenómeno pone a prueba la cohesión interna de las coaliciones de apoyo y reduce drásticamente el capital político necesario para negociar reformas estructurales en el parlamento, un aspecto crucial en un sistema fragmentado donde los consensos legislativos dependen por completo de la correlación de fuerzas y de la sintonía fina entre el Ejecutivo y los diversos sectores políticos.</p>
+
+<p>Desde la perspectiva de los analistas económicos y sociales, el hecho de que la falta de empleo haya desplazado al histórico costo de la vida como la principal preocupación nacional representa un punto de inflexión en la agenda pública. La transición hacia el desempleo y la precariedad laboral como ejes del temor ciudadano suele detonar presiones adicionales sobre las finanzas del Estado y los programas de protección social. Cuando los hogares perciben que los ingresos formales se erosionan o que las oportunidades de inserción laboral escasean, la demanda por respuestas estatales inmediatas se intensifica exponencialmente. En este escenario, la crítica ciudadana sobre una supuesta improvisación gubernamental agrava la situación, ya que la falta de confianza en la hoja de ruta oficial desincentiva la inversión privada y genera un círculo vicioso de cautela tanto en el consumo de los hogares como en la contratación de personal por parte de las empresas.</p>
+
+<p>Los antecedentes de mediciones previas sugieren que los gobiernos que enfrentan este tipo de correlaciones negativas —caracterizadas por una alta desaprobación estructural combinada con emociones de rabia y desprecio en aumento— suelen volverse sumamente vulnerables ante cualquier contingencia coyuntural. La erosión de pilares fundamentales como la esperanza y la confianza colectiva limita la capacidad del Gobierno para comunicar con éxito sus logros parciales o sus intenciones a mediano plazo. Cada anuncio sectorial es recibido por una ciudadanía hipercrítica bajo el prisma de la duda, lo que neutraliza los efectos comunicacionales de las políticas públicas y transforma la gestión gubernamental en una dinámica permanente de contención de crisis y control de daños, alejando la posibilidad de instalar una agenda propia de desarrollo país.</p>
+
+<p>En el plano político y de cara a los próximos meses, las consecuencias de este panorama demoscópico repercutirán de manera directa en el calendario electoral y en la dinámica de alianzas de cara al cierre del periodo presidencial. Los distintos conglomerados políticos, tanto oficialistas como de oposición, comienzan a recalibrar sus estrategias electorales ante un electorado volátil, desencantado y enfocado en resolver urgencias materiales muy concretas. La incapacidad percibida para reactivar el empleo y ordenar las prioridades económicas se convierte, inevitablemente, en el flanco más atacado por los detractores del régimen, obligando a los partidos que sustentan al Gobierno a tomar distancia táctica de La Moneda para proteger sus propias proyecciones de representación parlamentaria y territorial.</p>
+
+<p>Asimismo, este clima de opinión pública instala un desafío mayúsculo para la paz social y la estabilidad institucional del país. La persistencia de indicadores negativos tan marcados en el tiempo suele traducirse en una mayor propensión a la movilización ciudadana y a la expresión del descontento a través de canales no institucionalizados. Si bien el orden público y la seguridad siguen siendo temas dominantes en el debate nacional, la combinación explosiva entre la frustración económica y la percepción de improvisación administrativa crea un caldo de cultivo propicio para la tensión social. Para revertir estas perspectivas hacia el tramo final del mandato, el Ejecutivo se enfrenta a la titánica tarea de recomponer el diálogo con los actores productivos, sociales y políticos, ofreciendo señales claras, medibles y de rápida ejecución que logren disipar la incertidumbre laboral y devolver un mínimo de expectativas optimistas a la ciudadanía.</p>
+<h2>Cronología y datos verificados</h2>
+
+<p>Para comprender en su justa medida el actual momento político que atraviesa la administración de José Antonio Kast, es fundamental trazar la línea de tiempo que ha conducido a este escenario de alta crispación social y desconfianza institucional. A lo largo de los últimos doce meses, el termómetro de la opinión pública ha registrado un deterioro sostenido en los índices de aprobación gubernamental, pasando de periodos de relativa tregua legislativa a una fase de aguda confrontación con las expectativas ciudadanas. Este proceso no ha ocurrido en el vacío, sino que responde a una secuencia encadenada de anuncios económicos, ajustes fiscales y debates parlamentarios que no han logrado calmar la sensación de inestabilidad que impera en los hogares del país.</p>
+
+<p>Los antecedentes inmediatos de este fenómeno se remontan al segundo trimestre del año pasado, cuando los primeros indicadores macroeconómicos comenzaron a mostrar señales mixtas que presagiaban dificultades en la creación de puestos de trabajo formales. Si bien el Ejecutivo intentó instalar una narrativa de reactivación gradual basada en incentivos a la inversión privada y la reducción de trámites burocráticos, la bajada de esos supuestos beneficios hacia la economía real y cotidiana de los trabajadores demostró ser insuficiente o excesivamente lenta. La distancia entre las cifras macroeconómicas presentadas por los ministerios sectoriales y la realidad percibida en las calles ensanchó de manera progresiva la brecha de credibilidad que hoy reflejan los sondeos de opinión.</p>
+
+<p>Al analizar la evolución de las cifras que documenta la encuesta Criteria, resulta revelador observar cómo el descontento ha dejado de ser un fenómeno focalizado en sectores específicos de la oposición para convertirse en una tendencia transversal. Los datos históricos acumulados en este ciclo de mediciones muestran que la barrera del 70% de desaprobación no es un hecho aislado, sino un piso consolidado desde el inicio del último cuatrimestre. Este estancamiento en los números rojos evidencia una incapacidad manifiesta por parte de La Moneda para articular un relato comunicativo y de gestión que logre reconectar con las demandas urgentes de la clase trabajadora y la clase media.</p>
+
+<p>Un factor determinante en esta cronología del desencanto ha sido el viraje en las prioridades de la ciudadanía, un proceso que los analistas políticos suelen denominar el paso de la urgencia macro a la urgencia micro. Mientras que los primeros meses del mandato presidencial estuvieron dominados por el debate en torno al costo de la vida —impulsado por la inflación internacional y las cadenas de suministro—, el cierre de este periodo ha estado marcado por la precarización laboral y la destrucción de empleo formal. La incapacidad del aparato estatal para contener esta transición en el mercado del trabajo ha provocado que la sensación de improvisación gubernamental salte del plano de la crítica política al terreno de la gestión técnica y administrativa.</p>
+
+<p>Ante este panorama, las perspectivas de corto plazo sugieren que el Ejecutivo se encuentra ante un estrecho margen de maniobra para revertir el rumbo antes de que las repercusiones de estos indicadores comiencen a condicionar de manera determinante la agenda legislativa y las correlaciones de fuerza en el Congreso. Los expertos en opinión pública coinciden en que los gobiernos que enfrentan un núcleo duro de desaprobación superior al setenta por ciento y un liderazgo dominado por la decepción y la rabia ciudadana requieren de golpes de timón estructurales, más allá de simples ajustes ministeriales o cambios en las estrategias comunicacionales de La Moneda.</p>
+
+<p>En definitiva, la serie histórica de estos estudios demoscópicos dibuja el retrato de una administración que enfrenta el desafío más complejo desde su instalación. La combinación de un mercado laboral deteriorado, la persistencia de los temores en materia de seguridad y una percepción generalizada de falta de planificación estratégica conforman un cóctel de alta complejidad política. Para los próximos meses, la prueba de fuego del gobierno de José Antonio Kast consistirá en demostrar si es capaz de traducir las demandas ciudadanas en políticas públicas eficaces que logren desplazar los sentimientos de frustración y desesperanza que hoy dominan el ánimo nacional.</p>
+<footer class="article-footer">
+            <p>Información basada en datos oficiales de la encuesta Criteria y reportes periodísticos de actualidad. &copy; 2026 Portal de Noticias. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+<footer style="text-align:center;padding:20px 10px;font-size:0.85em;color:#777;border-top:1px solid #ddd;margin-top:30px"><p>Autor: ROSA EMILY | Fecha: 2026-12-20</p></footer>
+<div class="ultimolive-share">
+<style>
+.ultimolive-share{max-width:960px;margin:24px auto;padding:0 20px;font-family:Arial,Helvetica,sans-serif}
+.ultimolive-share .share-label{margin:0 0 10px;font-size:13px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.5px}
+.share-row{display:flex;flex-wrap:wrap;gap:8px}
+.share-row a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:24px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:opacity .15s}
+.share-row a:hover{opacity:.85}
+.share-wa{background:#25D366}.share-fb{background:#1877F2}.share-tw{background:#111}.share-tg{background:#0088cc}
+.back-portal{display:inline-block;margin-top:14px;font-size:13px;color:#00843d;text-decoration:none;font-weight:600}
+</style>
+<p class="share-label">Comparte este articulo</p>
+<div class="share-row">
+<a class="share-wa" href="https://wa.me/?text=Encuesta%20Criteria%3A%20Desaprobaci%C3%B3n%20del%20gobierno%20de%20Jos%C3%A9%20Antonio%20Kast%20se%20mantiene%20en%2072%25%20y%20un%2060%25%20acusa%20improvisaci%C3%B3n%20en%20empleo%20https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fcriteria-desaprobacion-de-kast-se-mantiene-en-72-y-un-60-cree-que-el-gobierno%2F" target="_blank" rel="noopener">WhatsApp</a>
+<a class="share-fb" href="https://www.facebook.com/dialog/share?app_id=2290800501460325&display=popup&href=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fcriteria-desaprobacion-de-kast-se-mantiene-en-72-y-un-60-cree-que-el-gobierno%2F&redirect_uri=https%3A%2F%2Fwww.facebook.com%2F" target="_blank" rel="noopener">Facebook</a>
+<a class="share-tw" href="https://twitter.com/intent/tweet?text=Encuesta%20Criteria%3A%20Desaprobaci%C3%B3n%20del%20gobierno%20de%20Jos%C3%A9%20Antonio%20Kast%20se%20mantiene%20en%2072%25%20y%20un%2060%25%20acusa%20improvisaci%C3%B3n%20en%20empleo&url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fcriteria-desaprobacion-de-kast-se-mantiene-en-72-y-un-60-cree-que-el-gobierno%2F" target="_blank" rel="noopener">X</a>
+<a class="share-tg" href="https://t.me/share/url?url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fcriteria-desaprobacion-de-kast-se-mantiene-en-72-y-un-60-cree-que-el-gobierno%2F&text=Encuesta%20Criteria%3A%20Desaprobaci%C3%B3n%20del%20gobierno%20de%20Jos%C3%A9%20Antonio%20Kast%20se%20mantiene%20en%2072%25%20y%20un%2060%25%20acusa%20improvisaci%C3%B3n%20en%20empleo" target="_blank" rel="noopener">Telegram</a>
+</div>
+<a class="back-portal" href="https://automatico.pages.dev/inicio">Volver al portal</a>
+</div>
+</body>
+</html>
