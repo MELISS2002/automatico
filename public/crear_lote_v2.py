@@ -314,6 +314,9 @@ def guardar(respuesta, art, reemplazar=False):
             patron = r"<figure[^>]*>(?:(?!</figure>)[\s\S])*?imagen%d\.jpg(?:(?!</figure>)[\s\S])*?</figure>" % j
             html = re.sub(patron, "", html, flags=re.I)
             html = re.sub(r"<img[^>]+src=\"imagen%d\.jpg\"[^>]*>" % j, "", html, flags=re.I)
+    # rutas absolutas: la SPA inyecta este HTML en otra ruta y "imagen1.jpg" daria 404
+    html = re.sub(r'src="(?:\./)?(imagen\d+\.(?:jpg|jpeg|png|webp))"',
+                  lambda m: f'src="/posts/{slug}/{m.group(1)}"', html, flags=re.I)
     p = os.path.join(carpeta, "index.html")
     with open(p, "w", encoding="utf-8") as f:
         f.write(html)
