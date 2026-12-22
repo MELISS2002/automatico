@@ -78,7 +78,11 @@ function App() {
     try {
       const response = await fetch(path);
       if (!response.ok) throw new Error('HTTP error ' + response.status);
-      return cleanArticleHTML(await response.text());
+      const raw = await response.text();
+      // El HTML del post ya trae su propio bloque de compartir; en la app se usa
+      // el componente ShareButtons, asi que se quita aqui para no duplicarlo.
+      const sinShare = raw.replace(/<p class="share-label">Comparte este articulo<\/p>\s*<div class="share-row">[\s\S]*?<\/div>/gi, '');
+      return cleanArticleHTML(sinShare);
     } catch (error) {
       console.error('Error cargando contenido:', error);
       return '<p>Error al cargar el artículo</p>';
