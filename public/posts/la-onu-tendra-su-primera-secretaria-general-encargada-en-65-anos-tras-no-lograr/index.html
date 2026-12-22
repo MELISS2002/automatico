@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La ONU tendrá su primera secretaria general encargada en 65 años tras el bloqueo del Consejo de Seguridad</title>
+<style>
+  :root{
+    --azul:#12355b;
+    --azul-claro:#1f5f8b;
+    --gris:#f4f5f7;
+    --texto:#1e1e1e;
+    --borde:#d9dee5;
+    --acento:#b8860b;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    padding:0;
+    background:#eef1f4;
+    color:var(--texto);
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:18px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .contenedor{
+    max-width:880px;
+    margin:0 auto;
+    background:#ffffff;
+    box-shadow:0 0 24px rgba(0,0,0,0.08);
+  }
+  header.cabecera{
+    background:var(--azul);
+    color:#ffffff;
+    padding:0;
+  }
+  .kicker{
+    display:inline-block;
+    background:var(--acento);
+    color:#fff;
+    font-family:Helvetica,Arial,sans-serif;
+    font-size:12px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    padding:6px 12px;
+    margin:28px 28px 0 28px;
+    font-weight:bold;
+  }
+  header.cabecera h1{
+    font-family:Helvetica,Arial,sans-serif;
+    font-size:38px;
+    line-height:1.2;
+    margin:18px 28px 14px 28px;
+    font-weight:800;
+    letter-spacing:-0.5px;
+  }
+  .bajada{
+    font-size:20px;
+    line-height:1.55;
+    margin:0 28px 24px 28px;
+    color:#dbe6f0;
+    font-style:italic;
+  }
+  .meta{
+    font-family:Helvetica,Arial,sans-serif;
+    font-size:13px;
+    color:#b9cbdb;
+    margin:0 28px;
+    padding-bottom:22px;
+    letter-spacing:0.4px;
+  }
+  figure{
+    margin:0;
+  }
+  figure img{
+    display:block;
+    width:100%;
+    height:auto;
+  }
+  figcaption{
+    font-family:Helvetica,Arial,sans-serif;
+    font-size:13px;
+    color:#5a6672;
+    padding:10px 28px 0 28px;
+    line-height:1.5;
+  }
+  .cuerpo{
+    padding:34px 28px 10px 28px;
+  }
+  .cuerpo p{
+    margin:0 0 22px 0;
+    text-align:justify;
+  }
+  .cuerpo h2{
+    font-family:Helvetica,Arial,sans-serif;
+    font-size:26px;
+    line-height:1.3;
+    color:var(--azul);
+    margin:42px 0 16px 0;
+    padding-bottom:8px;
+    border-bottom:3px solid var(--borde);
+    font-weight:800;
+  }
+  .cuerpo h3{
+    font-family:Helvetica,Arial,sans-serif;
+    font-size:20px;
+    line-height:1.35;
+    color:var(--azul-claro);
+    margin:30px 0 12px 0;
+    font-weight:700;
+  }
+  .destacado{
+    background:var(--gris);
+    border-left:6px solid var(--azul);
+    padding:22px 24px 10px 24px;
+    margin:32px 0;
+    border-radius:2px;
+  }
+  .destacado h3{
+    margin-top:0;
+    color:var(--azul);
+    font-size:19px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+  }
+  .destacado ul{
+    margin:0 0 14px 0;
+    padding-left:20px;
+  }
+  .destacado li{
+    margin-bottom:12px;
+    line-height:1.65;
+  }
+  .cita{
+    border-left:4px solid var(--acento);
+    padding:6px 0 6px 20px;
+    margin:30px 0;
+    font-style:italic;
+    color:#3a4652;
+    font-size:19px;
+  }
+  .linea-tiempo{
+    background:#fbfcfd;
+    border:1px solid var(--borde);
+    padding:24px;
+    margin:32px 0;
+    border-radius:3px;
+  }
+  .linea-tiempo h3{
+    margin-top:0;
+  }
+  .linea-tiempo ul{
+    list-style:none;
+    padding-left:0;
+    margin:0;
+  }
+  .linea-tiempo li{
+    position:relative;
+    padding-left:26px;
+    margin-bottom:16px;
+    line-height:1.6;
+  }
+  .linea-tiempo li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:9px;
+    width:11px;
+    height:11px;
+    background:var(--azul-claro);
+    border-radius:50%;
+  }
+  .faq{
+    background:#f7f9fb;
+    border:1px solid var(--borde);
+    padding:26px;
+    margin:36px 0;
+    border-radius:3px;
+  }
+  .faq h2{
+    margin-top:0;
+    border-bottom:none;
+  }
+  .faq h3{
+    margin-top:22px;
+    font-size:18px;
+    color:var(--azul);
+  }
+  .faq p{
+    margin-bottom:14px;
+  }
+  footer.pie{
+    background:var(--azul);
+    color:#cdd9e4;
+    font-family:Helvetica,Arial,sans-serif;
+    font-size:14px;
+    padding:30px 28px;
+    margin-top:40px;
+    line-height:1.7;
+  }
+  footer.pie strong{
+    color:#ffffff;
+    display:block;
+    font-size:16px;
+    margin-bottom:6px;
+  }
+  @media (max-width:640px){
+    body{font-size:17px;}
+    header.cabecera h1{font-size:27px;margin:14px 18px 12px 18px;}
+    .bajada{font-size:17px;margin:0 18px 18px 18px;}
+    .kicker{margin:20px 18px 0 18px;}
+    .meta{margin:0 18px;}
+    .cuerpo{padding:26px 18px 8px 18px;}
+    .cuerpo h2{font-size:22px;}
+    .cuerpo h3{font-size:18px;}
+    figcaption{padding:10px 18px 0 18px;}
+    footer.pie{padding:24px 18px;}
+  }</
+style>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="UltimoLive">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="La ONU tendrá su primera secretaria general encargada en 65 años tras el bloqueo del Consejo de Seguridad">
+    <meta property="og:description" content="El Consejo de Seguridad no logró consensuar un sucesor para António Guterres y solo pudo recomendar a Pollard como secretaria general encargada por dos meses. El estancamiento se produjo después de qu">
+    <meta property="og:url" content="https://automatico.pages.dev/posts/la-onu-tendra-su-primera-secretaria-general-encargada-en-65-anos-tras-no-lograr/">
+    <meta property="og:image" content="https://automatico.pages.dev/posts/la-onu-tendra-su-primera-secretaria-general-encargada-en-65-anos-tras-no-lograr/imagen1.jpg">
+    <meta property="article:published_time" content="2026-12-22T12:00:00Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="La ONU tendrá su primera secretaria general encargada en 65 años tras el bloqueo del Consejo de Seguridad">
+    <meta name="twitter:description" content="El Consejo de Seguridad no logró consensuar un sucesor para António Guterres y solo pudo recomendar a Pollard como secretaria general encargada por dos meses. El estancamiento se produjo después de qu">
+    <meta name="twitter:image" content="https://automatico.pages.dev/posts/la-onu-tendra-su-primera-secretaria-general-encargada-en-65-anos-tras-no-lograr/imagen1.jpg">
+    <link rel="canonical" href="https://automatico.pages.dev/posts/la-onu-tendra-su-primera-secretaria-general-encargada-en-65-anos-tras-no-lograr/">
+</head>
+<body>
+<div class="contenedor">
+
+  <header class="cabecera">
+    <span class="kicker">Naciones Unidas</span>
+    <h1>La ONU tendrá su primera secretaria general encargada en 65 años tras el bloqueo del Consejo de Seguridad</h1>
+    <p class="bajada">El órgano no logró consensuar un sucesor para António Guterres y solo pudo recomendar a Pollard como líder interina por dos meses. El estancamiento se produjo después de que el Reino Unido bloqueara a Lana Nusseibeh y Estados Unidos y Rusia se opusieran a Rebeca Grynspan.</p>
+    <p class="meta">Sección Mundo · Naciones Unidas · Actualizado el 22 de diciembre de 2026</p>
+    <figure>
+      <img src="/posts/la-onu-tendra-su-primera-secretaria-general-encargada-en-65-anos-tras-no-lograr/imagen1.jpg" alt="Sede de las Naciones Unidas en Nueva York, escenario del bloqueo en la elección del secretario general">
+      <figcaption>La sede de la ONU en Nueva York afronta una transición inédita en su cúpula. La Asamblea General deberá pronunciarse sobre el nombramiento interino de Pollard.</figcaption>
+    </figure>
+  </header>
+
+  <main class="cuerpo">
+
+    <p>La Organización de las Naciones Unidas se dispone a escribir un capítulo que no tenía precedentes recientes en su historia institucional. El Consejo de Seguridad, el órgano encargado de recomendar al secretario general, no consiguió ponerse de acuerdo para designar al sucesor de António Guterres y, como salida de emergencia, acordó recomendar a Pollard, actual secretaria general adjunta de Estrategia de Gestión, Políticas y Cumplimiento, como secretaria general encargada. Se trata de la primera vez en 65 años que la organización queda bajo un liderazgo interino de este tipo, una situación que no se producía desde 1961, cuando el entonces secretario general en funciones asumió el cargo tras la muerte de Dag Hammarskjöld en un accidente aéreo.</p>
+
+    <p>El desenlace, conocido este lunes, no es un simple trámite administrativo. Supone el reconocimiento explícito de que las cinco potencias con derecho a veto no fueron capaces de acordar un nombre en un momento especialmente delicado para la organización: su mandato de diez años al frente de la Secretaría General concluye el 31 de diciembre, su presupuesto está cada vez más cuestionado y su autoridad política se encuentra sometida a una presión creciente en varios frentes simultáneos. La ONU llega así al cambio de año sin un titular pleno de la máxima responsabilidad ejecutiva y con un arreglo temporal que, por definición, nace con fecha de caducidad.</p>
+
+    <h2>Un bloqueo sin precedentes en el Consejo de Seguridad</h2>
+
+    <p>Según la información difundida por CNN, el órgano de quince miembros solo pudo recomendar a Pollard bajo dos condiciones muy concretas: que ocupe el puesto durante dos meses y que no sea considerada para el cargo permanente una vez concluido ese periodo. Es decir, la comunidad internacional acepta una solución de continuidad administrativa, pero cierra de antemano la puerta a que esa interinidad se convierta en una candidatura de hecho. La fórmula busca preservar la equidad de la carrera sucesoria, aunque deja abierta la pregunta central: qué ocurrirá cuando se cumpla ese plazo de sesenta días si el Consejo sigue sin alcanzar un consenso.</p>
+
+    <p>El origen del estancamiento no está en la falta de candidaturas, sino en el uso —o el anuncio de uso— del veto por parte de los miembros permanentes. Dos mujeres con trayectorias destacadas quedaron fuera de juego por objeciones de peso. El Reino Unido se opuso a Lana Nusseibeh, una destacada diplomática de los Emiratos Árabes Unidos. Por su parte, Estados Unidos y Rusia bloquearon a Rebeca Grynspan, alta funcionaria costarricense de la ONU, según informó a CNN una fuente diplomática cercana al asunto. Dos bloqueos de naturaleza distinta que, sumados, vaciaron el espacio de maniobra del Consejo.</p>
+
+    <p>El resultado es una paradoja institucional: el órgano diseñado para articular la voluntad de las grandes potencias se declaró incapaz de hacerlo en la decisión más relevante que le corresponde adoptar periódicamente. Y lo hizo, además, en un contexto en el que la propia ONU había pedido explícitamente a los Estados miembros que apostaran por candidaturas femeninas y por la diversidad regional.</p>
+
+    <h2>Quién es Pollard y qué significa el cargo de "encargada"</h2>
+
+    <p>Pollard no es una desconocida en los pasillos de la sede neoyorquina. Actualmente se desempeña como secretaria general adjunta de Estrategia de Gestión, Políticas y Cumplimiento, una de las vicepresidencias operativas más sensibles de la estructura burocrática de la organización. A lo largo de sus décadas de trayectoria en la ONU ha ocupado diversos cargos en el ámbito financiero, lo que la sitúa como una figura con conocimiento profundo de los engranajes administrativos y presupuestarios del sistema.</p>
+
+    <p>Ese perfil técnico explica en buena medida por qué su nombre resultó aceptable para todas las partes en un momento de bloqueo. No es una candidata política con respaldo regional ni una figura con ambiciones declaradas al cargo permanente —la recomendación excluye expresamente esa posibilidad—, sino una alta funcionaria capaz de garantizar la continuidad operativa mientras se desata el nudo político. En la práctica, la ONU opta por un perfil gestor para atravesar una crisis de naturaleza política.</p>
+
+    <p>Sin embargo, la distinción entre un secretario general pleno y un secretario general encargado no es menor. El titular del cargo ejerce funciones de buenos oficios, mediación y representación política que van mucho más allá de la administración cotidiana. Un liderazgo interino, limitado a dos meses y sin posibilidad de proyección, difícilmente podrá desplegar esa capacidad en un periodo en el que la organización afronta expedientes abiertos de alta sensibilidad.</p>
+
+    <div class="destacado">
+      <h3>Datos clave</h3>
+      <ul>
+        <li><strong>Primera vez en 65 años:</strong> el último liderazgo interino de la ONU se remonta a 1961, cuando el cargo en funciones se asumió tras
+
+
+<h2>Contexto y antecedentes</h2>
+
+<p>La Carta de las Naciones Unidas dedica al máximo cargo ejecutivo un solo artículo, el 97, y lo hace con una sobriedad que explica buena parte de los problemas actuales: el secretario general es "el más alto funcionario administrativo" de la organización y su nombramiento corresponde a la Asamblea General "a recomendación del Consejo de Seguridad". Nada más. El texto fundacional no fija la duración del mandato, no describe el procedimiento de selección, no exige un concurso de méritos ni establece criterios de reparto geográfico. Todo lo que rodea a la elección —mandatos de cinco años renovables, campañas discretas, sondeos oficiosos, vetos cruzados— es producto de la costumbre y de la correlación de fuerzas entre las potencias, no de la letra escrita. Esa indefinición, que durante décadas funcionó como un mecanismo flexible, es la misma que ahora deja a la institución sin titular pleno al filo del cambio de año.</p>
+
+<p>El cuello de botella es estructural. Como la recomendación del Consejo requiere nueve votos y ningún veto de sus cinco miembros permanentes, cualquier candidato necesita el visto bueno simultáneo de Washington, Londres, París, Moscú y Pekín, además del respaldo de los diez miembros electos. La historia del cargo es, en buena medida, la historia de esos desencuentros. En 1981, el intento de Kurt Waldheim de obtener un tercer mandato se topó con una cadena de vetos de China que solo se desbloqueó cuando surgió el nombre de Javier Pérez de Cuéllar. En 1996, el veto estadounidense a la reelección de Boutros Boutros-Ghali abrió paso a Kofi Annan. Cada elección ha combinado la negociación política con los sondeos oficiosos —las papeletas de "alentar" o "desalentar"— que el Consejo celebra a puerta cerrada desde hace más de cuatro décadas y que, en la práctica,
+<h2>Impacto, consecuencias y perspectivas</h2>
+
+<p>La designación de una secretaría general encargada, aunque prevista en los manuales de procedimiento de la organización, marca un punto de inflexión profundo en la diplomacia multilateral del siglo XXI. El impacto inmediato de este vacío de liderazgo titular se proyecta directamente sobre la capacidad operativa de la Secretaría General, una estructura que gestiona misiones de paz complejas en cuatro continentes, coordina respuestas humanitarias de emergencia y sostiene la arquitectura global del derecho internacional. Con un interinato limitado inicialmente a dos meses, la capacidad de la ONU para tomar decisiones estratégicas de largo plazo se ve severamente restringida, ya que un liderazgo provisional carece por naturaleza del capital político necesario para impulsar reformas estructurales o mediar con autoridad indiscutible en crisis geopolíticas de primer orden.</p>
+
+<p>Desde una perspectiva institucional, este episodio pone de manifiesto las profundas fracturas que atraviesan el Consejo de Seguridad. El uso sistemático —y en ocasiones abusivo— del derecho de veto por parte de los miembros permanentes ha convertido el proceso de selección en un juego de suma cero, donde la capacidad de bloqueo prevalece sobre la búsqueda de consensos globales. Este bloqueo no solo afecta a la elección del máximo representante de la organización, sino que erosiona la legitimidad de todo el sistema de gobernanza global. Cuando las potencias mundiales son incapaces de ponerse de acuerdo sobre quién debe custodiar la Carta de las Naciones Unidas, se debilita la confianza de los Estados miembros —especialmente de las naciones del Sur Global— en la eficacia y la neutralidad del organismo multilateral.</p>
+
+<p>Los antecedentes históricos demuestran que las transiciones forzadas o los vacíos de poder en la cúpula de la ONU suelen coincidir con momentos de máxima tensión internacional. En 1961, la trágica muerte de Dag Hammarskjöld obligó a un reajuste drástico que transformó la naturaleza de la secretaría y obligó a replantear el papel de los Estados pequeños y medianos en la diplomacia de las Naciones Unidas. Hoy, el desafío no es la pérdida física de un líder, sino la parálisis derivada de una polarización geopolítica extrema que recuerda a los momentos más gélidos de la Guerra Fría, pero adaptada a un tablero multipolar donde las alianzas son fluidas y los intereses nacionales se imponen con frecuencia sobre el bien común global.</p>
+
+<p>Las consecuencias económicas y administrativas de esta situación tampoco deben subestimarse. La Secretaría General desempeña un papel indispensable en la negociación y aprobación del presupuesto bienal, la asignación de recursos para el mantenimiento de la paz y la gestión del personal civil en zonas de conflicto. Un liderazgo interino, sujeto a un plazo tan breve como el estipulado para Pollard, se encuentra en una posición de extrema debilidad para negociar con los comités presupuestarios de la Asamblea General. Esto podría traducirse en retrasos en la financiación de programas esenciales, congelación de contrataciones y una ralentización generalizada de la maquinaria burocrática en un momento en que las demandas humanitarias globales alcanzan niveles récord.</p>
+
+<p>Asimismo, este vacío en la cúspide plantea interrogantes cruciales sobre el futuro del proceso de selección y la presión sostenida de diversos sectores para democratizarlo. Durante años, la sociedad civil y numerosos Estados miembros han exigido mayor transparencia, audiencias públicas a los candidatos y un papel más activo de la Asamblea General para evitar que el Consejo de Seguridad monopolice una decisión que concierne a toda la comunidad internacional. El fracaso actual podría servir como catalizador definitivo para acelerar las demandas de reforma del propio Consejo, un debate que lleva décadas empantanado debido a la negativa de los cinco miembros permanentes a diluir sus privilegios institucionales.</p>
+
+<p>De cara a los próximos meses, la mirada de los observadores internacionales estará fijada en la capacidad de la administración interina para mantener a flote las operaciones cotidianas mientras las capitales del mundo reanudan las negociaciones diplomáticas. El reto para los Estados miembros será doble: por un lado, superar las líneas rojas que impidieron el consenso en esta primera fase; por otro, encontrar un perfil de liderazgo que no solo satisfaga los vetos cruzados de las grandes potencias, sino que posea la talla moral y política necesaria para revitalizar el multilateralismo en una era marcada por conflictos intratables y desafíos globales sin precedentes.</p>
+<h2>Cronología y datos verificados</h2>
+
+<p>La elección del secretario general es, sobre el papel, uno de los procedimientos más escuetos de todo el derecho internacional. El artículo 97 de la Carta de las Naciones Unidas se limita a establecer que el titular será nombrado por la Asamblea General a recomendación del Consejo de Seguridad. Traducido a votos: nueve de los quince miembros del Consejo deben respaldar un nombre y ninguno de los cinco permanentes puede oponerse; después, la Asamblea, con 193 Estados, lo refrenda por mayoría simple. La rigidez de esa regla explica por qué el proceso real nunca ocurre en los documentos oficiales, sino en las llamadas encuestas indicativas que el Consejo celebra a puerta cerrada. Desde 1981 se utilizan papeletas codificadas por colores que expresan «aliento», «desaliento» o «sin opinión» sobre cada candidatura. Es en ese espacio informal, sin actas públicas ni plazos reglamentarios, donde se decide todo y donde también se atasca todo. La parálisis que hoy afronta la organización no es, por tanto, un accidente procedimental: es el resultado previsible de un mecanismo que exige unanimidad entre potencias con intereses contrapuestos y que no contempla ningún desempate.</p>
+
+<p>El antecedente de 1961 merece una precisión que suele pasarse por alto: la Carta no prevé en ningún artículo la figura del secretario general encargado. Cuando Dag Hammarskjöld murió en un accidente aéreo en septiembre de 1961, el Consejo de Seguridad se sumió en un bloqueo que se prolongó durante semanas. La salida no vino del Consejo, sino de la Asamblea General, que en noviembre de ese año aprobó una resolución designando al diplomático birmano U Thant como secretario general en funciones. La fórmula fue una invención política para ganar tiempo, no un instrumento previsto por los redactores de la Carta. De ahí que la distinción entre «interino» y «encargado» sea más política que jurídica: ambas expresiones describen un mismo hecho, la ausencia de un titular pleno investido con el mandato ordinario. Y de ahí también que cualquier arreglo de este tipo dependa, en última instancia, de que la Asamblea lo vote y de que las grandes potencias se
+<h2>Voces expertas y posiciones en debate</h2>
+<p>La reacción en los pasillos de la sede neoyorquina osciló entre el alivio y la incomodidad. Para veteranos diplomáticos, la fórmula interina evita el vacío estatutario y permite que la maquinaria administrativa siga funcionando, pero deja al descubierto una parálisis que no se resolverá con un nombre temporal. Varios analistas consultados coinciden en que la distinción entre una secretaria general encargada y una secretaria general electa no es semántica: condiciona la capacidad de arbitraje político, la formación del equipo de dirección y la relación con los Estados miembros. “Se gana tiempo, no legitimidad”, resume la lectura de un antiguo funcionario de la Secretaría, para quien el arreglo transmite la imagen de una organización que administra la emergencia mientras las grandes potencias siguen sin ponerse de acuerdo sobre el rumbo.</p>
+<p>El primer foco de debate es el Consejo de Seguridad. Con quince miembros y cinco potencias con derecho a veto, la recomendación exige nueve votos y ningún veto. Los expertos recuerdan que no existe una regla escrita que obligue a los P5 a explicar sus bloqueos en este proceso, aunque desde 2022 la Asamblea General puede convocar un debate automático cuando se ejerce el veto en el Consejo. Esa herramienta tiene un alcance práctico limitado en una selección de secretario general, pero alimenta la exigencia de transparencia. Países medianos, grupos regionales y organizaciones de la sociedad civil reclaman que las candidaturas se presenten públicamente, que haya audiencias y que los vetos se justifiquen ante los 193 Estados miembros. Para estos sectores, el problema no es solo el nombre bloqueado, sino un método de elección que concentra la decisión en cinco capitales y deja a la Asamblea General con un margen casi simbólico.</p>
+<p>El segundo eje es el género y la geografía. Que dos candidaturas femeninas hayan quedado fuera de la fase final ha reavivado la discusión sobre el techo de cristal en la cúpula de la ONU. Organizaciones feministas señalan que la interinidad no rompe ese techo: lo aplaza. Aunque la Organización ha tenido mujeres en puestos de alta responsabilidad —presidencias de la Asamblea General, agencias especializadas y vicecretarías—, nunca ha estado dirigida por una secretaria general electa. La rotación regional es otro punto sensible. No está codificada en la Carta, pero funciona como norma política: América Latina, Asia, África y Europa del Este han reclamado turnos sucesivos. Varios expertos advierten que un arreglo interino puede congelar esas aspiraciones y reabrir viejas fracturas entre
