@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El PSOE cierra con todas las izquierdas un pacto que sienta a ERC en la Mesa del Congreso y al Frente Amplio en la del Senado</title>
+<style>
+  :root{
+    --tinta:#14171c;
+    --tinta-suave:#3d444e;
+    --gris:#6b7280;
+    --linea:#d9dee5;
+    --fondo:#f6f7f9;
+    --papel:#ffffff;
+    --acento:#8c1d2b;
+    --acento-suave:#f3e6e8;
+    --azul:#1f3a5f;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    padding:0;
+    background:var(--fondo);
+    color:var(--tinta);
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:18px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .contenedor{
+    max-width:860px;
+    margin:0 auto;
+    padding:0 22px;
+  }
+  .marco{
+    background:var(--papel);
+    max-width:960px;
+    margin:32px auto 48px;
+    padding:0 0 40px;
+    box-shadow:0 2px 18px rgba(20,23,28,0.08);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  header.cabecera{
+    padding:40px 44px 0;
+  }
+  .etiqueta{
+    display:inline-block;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--acento);
+    font-weight:700;
+    border-bottom:2px solid var(--acento);
+    padding-bottom:6px;
+    margin-bottom:22px;
+  }
+  h1{
+    font-size:2.35rem;
+    line-height:1.18;
+    margin:0 0 20px;
+    letter-spacing:-0.01em;
+    color:var(--tinta);
+  }
+  .bajada{
+    font-size:1.22rem;
+    line-height:1.62;
+    color:var(--tinta-suave);
+    margin:0 0 26px;
+    font-style:italic;
+  }
+  .firma{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13.5px;
+    color:var(--gris);
+    border-top:1px solid var(--linea);
+    border-bottom:1px solid var(--linea);
+    padding:12px 0;
+    margin-bottom:26px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 20px;
+    justify-content:space-between;
+  }
+  .firma strong{color:var(--tinta);font-weight:700;}
+  figure{
+    margin:0 0 34px;
+  }
+  figure img{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:4px;
+    background:#e7eaee;
+  }
+  figcaption{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13px;
+    color:var(--gris);
+    line-height:1.55;
+    padding:10px 2px 0;
+    border-bottom:1px solid var(--linea);
+    padding-bottom:12px;
+  }
+  .cuerpo{
+    padding:0 44px;
+  }
+  .cuerpo p{
+    margin:0 0 22px;
+  }
+  .cuerpo > p:first-of-type::first-letter{
+    float:left;
+    font-size:4.1rem;
+    line-height:0.82;
+    padding:6px 12px 0 0;
+    color:var(--acento);
+    font-weight:700;
+  }
+  h2{
+    font-size:1.62rem;
+    line-height:1.28;
+    margin:44px 0 18px;
+    padding-top:8px;
+    color:var(--azul);
+    letter-spacing:-0.005em;
+  }
+  h3{
+    font-size:1.24rem;
+    line-height:1.34;
+    margin:34px 0 14px;
+    color:var(--tinta);
+  }
+  .destacado{
+    background:var(--acento-suave);
+    border-left:5px solid var(--acento);
+    padding:24px 26px;
+    margin:34px 0;
+    border-radius:0 4px 4px 0;
+  }
+  .destacado h3{
+    margin:0 0 14px;
+    font-size:1.12rem;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--acento);
+  }
+  .destacado ul{
+    margin:0;
+    padding-left:20px;
+  }
+  .destacado li{
+    margin-bottom:11px;
+    line-height:1.6;
+    font-size:1rem;
+  }
+  .destacado li:last-child{margin-bottom:0;}
+  .cronologia{
+    background:#f2f4f7;
+    border:1px solid var(--linea);
+    border-radius:6px;
+    padding:26px 28px;
+    margin:34px 0;
+  }
+  .cronologia h3{
+    margin:0 0 18px;
+    font-size:1.08rem;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--azul);
+  }
+  .cronologia ol{
+    margin:0;
+    padding-left:22px;
+  }
+  .cronologia li{
+    margin-bottom:14px;
+    line-height:1.62;
+    font-size:1rem;
+    color:var(--tinta-suave);
+  }
+  .cronologia li:last-child{margin-bottom:0;}
+  .cronologia strong{color:var(--tinta);}
+  blockquote{
+    margin:32px 0;
+    padding:6px 0 6px 26px;
+    border-left:4px solid var(--azul);
+    font-size:1.12rem;
+    line-height:1.66;
+    color:var(--tinta-suave);
+    font-style:italic;
+  }
+  blockquote p{margin:0;}
+  .faq{
+    margin:38px 0 10px;
+  }
+  .faq .pregunta{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-weight:700;
+    font-size:1.05rem;
+    color:var(--azul);
+    margin:26px 0 8px;
+    line-height:1.45;
+  }
+  .faq .respuesta{
+    margin:0 0 8px;
+    color:var(--tinta-suave);
+  }
+  footer.pie{
+    margin-top:48px;
+    padding:26px 44px 0;
+    border-top:3px solid var(--tinta);
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13.5px;
+    color:var(--gris);
+    line-height:1.7;
+  }
+  footer.pie p{margin:0 0 8px;}
+  footer.pie strong{color:var(--tinta);}
+  @media (max-width:680px){
+    body{font-size:17px;}
+    .marco{margin:0;border-radius:0;box-shadow:none;}
+    header.cabecera{padding:26px 20px 0;}
+    .cuerpo{padding:0 20px;}
+    footer.pie{padding:22px 20px 0;}
+    h1{font-size:1.72rem;}
+    h2{font-size:1.36rem;}
+    .bajada{font-size:1.08rem;}
+    .cuerpo > p:first-of-type::first-letter{font-size:3.2rem;}
+    .destacado, .cronologia{padding:20px;}
+  }
+</style>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="UltimoLive">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="El PSOE cierra con todas las izquierdas un pacto que sienta a ERC en la Mesa del Congreso y al Frente Amplio en la del Senado">
+    <meta property="og:description" content="Las formaciones de izquierda han alcanzado un acuerdo para votar de manera coordinada este miércoles y actuar como bloque frente a PP y Vox, que ya han sellado su propio reparto de poder en ambas Cáma">
+    <meta property="og:url" content="https://automatico.pages.dev/posts/pacto-del-psoe-con-todas-las-izquierdas-erc-tendra-por-primera-vez-un-puesto-en/">
+    <meta property="og:image" content="https://automatico.pages.dev/posts/pacto-del-psoe-con-todas-las-izquierdas-erc-tendra-por-primera-vez-un-puesto-en/imagen1.jpg">
+    <meta property="article:published_time" content="2026-12-22T12:00:00Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="El PSOE cierra con todas las izquierdas un pacto que sienta a ERC en la Mesa del Congreso y al Frente Amplio en la del Senado">
+    <meta name="twitter:description" content="Las formaciones de izquierda han alcanzado un acuerdo para votar de manera coordinada este miércoles y actuar como bloque frente a PP y Vox, que ya han sellado su propio reparto de poder en ambas Cáma">
+    <meta name="twitter:image" content="https://automatico.pages.dev/posts/pacto-del-psoe-con-todas-las-izquierdas-erc-tendra-por-primera-vez-un-puesto-en/imagen1.jpg">
+    <link rel="canonical" href="https://automatico.pages.dev/posts/pacto-del-psoe-con-todas-las-izquierdas-erc-tendra-por-primera-vez-un-puesto-en/">
+</head>
+<body>
+<div class="marco">
+
+  <header class="cabecera">
+    <span class="etiqueta">Política · Cortes Generales</span>
+    <h1>El PSOE cierra con todas las izquierdas un pacto que sienta a ERC en la Mesa del Congreso y al Frente Amplio en la del Senado</h1>
+    <p class="bajada">Las formaciones progresistas votarán de manera coordinada este miércoles para colocar a sus representantes en los órganos de gobierno de ambas Cámaras. El acuerdo, que implica a 154 diputados, responde al reparto de poder ya pactado por PP y Vox, que presidirán el Congreso y el Senado y contarán con mayoría absoluta en sus Mesas.</p>
+    <div class="firma">
+      <span><strong>Redacción</strong> · Sección de Política</span>
+      <span>Madrid · 22 de diciembre de 2026</span>
+    </div>
+    <figure>
+      <img src="/posts/pacto-del-psoe-con-todas-las-izquierdas-erc-tendra-por-primera-vez-un-puesto-en/imagen1.jpg" alt="Sesión en el Congreso de los Diputados con los escaños ocupados durante una votación">
+      <figcaption>El hemiciclo del Congreso de los Diputados, durante una jornada de votación. Las izquierdas han acordado coordinar sus 154 diputados en la sesión de este miércoles. Imagen: imagen1.jpg</figcaption>
+    </figure>
+  </header>
+
+  <div class="cuerpo">
+
+    <p>Las izquierdas han decidido dejar de contar sus fuerzas por separado. El PSOE y el resto de formaciones progresistas han alcanzado un acuerdo para que sus 154 diputados voten de manera coordinada en la sesión de este miércoles, la cita en la que se constituyen los órganos de
+
+
+<h2>Contexto y antecedentes</h2>
+<p>La Mesa del Congreso es el órgano
+<h2>Impacto, consecuencias y perspectivas</h2>
+
+<p>La consumación de este pacto transversal entre el Partido Socialista y el conjunto de las formaciones situadas a la izquierda del tablero político no constituye un mero trámite administrativo para la constitución de las Cámaras, sino que redefine de manera sustancial la arquitectura de poder institucional para la nueva legislatura. Al asegurar una presencia inédita para Esquerra Republicana de Catalunya (ERC) en la Mesa del Congreso y garantizar un asiento estratégico para el bloque plurinacional en la del Senado, el bloque progresista traslada al plano de la gobernanza parlamentaria una geometría variable que venía ensayándose en la pasada legislatura, pero que ahora adquiere un carácter orgánico y permanente.</p>
+
+<p>Desde una perspectiva estrictamente numérica, la articulación de estos 154 diputados bajo una misma directriz de voto supone un dique de contención frente a la mayoría absoluta que el Partido Partido Popular y Vox se han garantizado en ambos órganos de gobierno. La Mesa, lejos de ser un mero apéndice burocrático, detenta competencias de vital relevancia como la calificación de iniciativas, la admisión a trámite de proposiciones de ley, la ampliación o reducción de los plazos de enmiendas y el control sobre la propia agenda legislativa. Contar con voces afines en su seno otorga al Ejecutivo y a sus socios parlamentarios una capacidad de anticipación y defensa operativa que neutraliza cualquier intento de bloqueo sistemático por parte de la derecha.</p>
+
+<p>En el plano político y simbólico, la inclusión de ERC en la Mesa del Congreso representa un hito histórico en las relaciones de gobernabilidad del Estado. Nunca antes la formación republicana había alcanzado un puesto ejecutivo en el órgano rector de la Cámara Baja. Este movimiento, más allá de la correlación de fuerzas, profundiza en la normalización de la vía del diálogo y la integración institucional de los partidos independentistas catalanes. Para el PSOE, este gesto consolida la apuesta por la legislatura de la distensión, integrando de forma plena en las estructuras del Estado a actores que tradicionalmente se situaban en la periferia de la gobernabilidad institucional.</p>
+
+<p>Asimismo, la incorporación del Frente Amplio en la Mesa del Senado responde a la necesidad de blindar la presencia de la izquierda alternativa en la Cámara Alta, un escenario tradicionalmente adverso para las fuerzas progresistas debido al sesgo territorial de su composición y a la sólida implantación del Partido Popular en la mayor parte de los territorios rurales y autonómicos. Este espacio de representación permitirá a las fuerzas a la izquierda de los socialistas fiscalizar con mayor solvencia la tramitación de los vetos y las enmiendas que el Senado, haciendo uso de su autonomía, intente devolver al Congreso a lo largo de los próximos meses.</p>
+
+<p>Las consecuencias de este acuerdo ya se dejan sentir en el clima de negociación que impregna la Carrera de San Jerónimo. La fluidez con la que se ha tejido esta entente demuestra que, a pesar de las legítimas discrepancias ideológicas y la diversidad de agendas territoriales que coexisten en el espacio progresista, existe una conciencia colectiva sobre la fragilidad de la aritmética parlamentaria. La lección extraída de los meses previos es inequívoca: la fragmentación de la izquierda en los órganos de control se traduce en una pérdida neta de influencia política. Con esta coordinación, los partidos firmantes blindan su capacidad de maniobra legislativa.</p>
+
+<p>De cara al horizonte político inmediato, las perspectivas apuntan a una legislatura de alta tensión dialéctica y jurídica en las Mesas de ambas Cámaras. La convivencia forzosa entre una mayoría conservadora en la presidencia y el secretariado y una minoría progresista fuertemente cohesionada augura debates continuos sobre la legalidad y la oportunidad de las iniciativas parlamentarias. Sin embargo, el pacto alcanzado dota a las izquierdas de los instrumentos necesarios para no ser convidadas de piedra en la tramitación de las leyes, asegurando que cada debate, cada veto y cada calendario cuente con la participación directa de todas las sensibilidades que sustentan el arco progresista.</p>
+<h2>Cronología y datos verificados</h2>
+
+<p>La gestación de este acuerdo transversal no responde a un movimiento improvisado de última hora, sino que es el resultado de intensas semanas de conversaciones discretas entre los equipos negociadores de las diferentes formaciones progresistas. Los contactos comenzaron a intensificarse de manera notable tras la constatación definitiva de los resultados electorales, un escenario que dejó un tablero parlamentario sumamente fragmentado donde ningún bloque disponía de una hegemonía automática. Desde el primer momento, los socialistas asumieron que la gobernabilidad de la legislatura no solo dependería de los grandes acuerdos de investidura, sino de la arquitectura jurídica y de control que se tejiera desde el mismo día de la constitución de las Cortes Generales, un paso previo considerado vital por los estrategas parlamentarios para evitar sorpresas normativas durante el mandato.</p>
+
+<p>A lo largo del proceso de diálogo, uno de los nudos gordianos que requirió mayor esfuerzo diplomático fue la distribución de los asientos específicos en las Mesas de ambas Cámaras. La Mesa del Congreso de los Diputados, compuesta tradicionalmente por la presidencia, cuatro vicepresidencias y cuatro secretarías, se convirtió en el epicentro de las aspiraciones de los socios del bloque progresista. Para Esquerra Republicana de Catalunya, la exigencia de entrar a formar parte de este órgano ejecutivo respondía a una larga reivindicación histórica de visibilidad y peso institucional. Las conversaciones requirieron cesiones milimétricas por parte del Partido Socialista, que debió reequilibrar sus propias expectativas de representación interna para hacer hueco a sus socios catalanes sin desestabilizar el frágil equilibrio de fuerzas acordado con el resto de formaciones de la izquierda plurinacional.</p>
+
+<p>Paralelamente, la negociación en torno a la Mesa del Senado avanzó por cauces complementarios pero con dinámicas diferenciadas debido a la particular naturaleza de la Cámara Alta. Si bien el Congreso concentra el núcleo de la producción legislativa ordinaria y la investidura presidencial, el Senado posee potestades de veto y enmienda que pueden ralentizar significativamente la acción del Gobierno. Ante la evidente correlación de fuerzas desfavorable para las izquierdas en este hemiciclo —marcado por una sólida mayoría territorial del Partido Popular—, la inclusión del Frente Amplio en la Mesa senatorial se planificó como un movimiento de contención estratégica. Este destino orgánico busca dotar a las fuerzas situadas a la izquierda del PSOE de una atalaya desde la cual fiscalizar con luz y taquígrafos los plazos de tramitación y la admisión de escritos que puedan ser utilizados como herramientas de desgaste político por la bancada conservadora.</p>
+
+<p>El calendario institucional fijado para este trascendental movimiento prevé que la votación se desarrolle de forma estrictamente sincronizada durante la sesión constitutiva de este miércoles. Los 154 diputados que integran el bloque firmante han recibido directrices precisas sobre el sentido y el orden de sus emisiones de voto, un mecanismo de disciplina interna diseñado para blindar las candidaturas pactadas frente a cualquier intento de maniobra táctica o transfuguismo por parte de los bloques adversarios. La experiencia acumulada en votaciones anteriores, donde la falta de coordinación milimétrica en los puestos de secretaría y vicepresidencia propició derrotas dolorosas para el flanco progresista, ha servido de acicate para blindar el procedimiento con simulacros y ensayos previos realizados en los despachos de los distintos grupos parlamentarios durante los días anteriores.</p>
+
+<p>Desde el punto de vista operativo, la integración de ERC y del Frente Amplio en los órganos de gobierno de ambas cámaras alterará de forma sensible el funcionamiento cotidiano de la burocracia parlamentaria. Las Mesas no se limitan a debatir cuestiones de calado político general, sino que deciden sobre el día a día administrativo: la contratación de servicios, la organización de las comisiones de investigación, la distribución de los espacios de trabajo para los gabinetes y la asignación de los turnos de palabra en los plenos más concurridos. Al contar con representantes directos en estas estructuras de decisión, las formaciones firmantes del pacto se aseguran de que sus sensibilidades territoriales y sectoriales tengan voz propia en la resolución de los asuntos logísticos y reglamentarios que marcan el compás de la actividad legislativa.</p>
+
+<p>Este pacto orgánico consolida, en definitiva, una nueva etapa en las relaciones entre el Gobierno y sus socios parlamentarios, trasladando el concepto de la geometría variable desde el debate de los proyectos de ley hasta la mismísima fontanería del Estado. La inclusión por primera vez de un partido independentista catalán en la dirección del Congreso y la consolidación de un frente unitario en el Senado dibujan un escenario donde la estabilidad institucional ya no se fía a la improvisación de las mayorías absolutas tradicionales, sino a la fontanería fina de un bloque de 154 escaños decidido a actuar como un actor perfectamente sincronizado. Las consecuencias de esta alianza estructural se proyectarán a lo largo de toda la legislatura, condicionando cada debate, cada veto y cada calendario que emane de las Cortes Generales.</p>
+<h2>Voces expertas y posiciones en debate</h2>
+
+<p>La materialización de este acuerdo transversal ha provocado una inmediata reacción en el ecosistema de analistas políticos y observadores parlamentarios, quienes coinciden en señalar que la configuración de las Mesas trasciende con creces el mero reparto de sillones para convertirse en el pilar sobre el que se sustentará la estabilidad de toda la legislatura. Desde los ámbitos académicos especializados en Derecho Constitucional y Ciencia Política, se subraya que la presencia de fuerzas soberanistas e independentistas en los órganos rectores de las Cortes Generales introduce una mutación significativa en la cultura institucional española. Varios catedráticos han apuntado que, históricamente, las Mesas del Congreso y del Senado se habían concebido bajo criterios de estricta centralidad estatal y bipartidista, por lo que la entrada de Esquerra Republicana de Catalunya representa un paso sin precedentes hacia el reconocimiento efectivo de la plurinacionalidad en el corazón mismo del poder legislativo.</p>
+
+<p>Sin embargo, este optimismo institucional expresado por los sectores afines a la coalición gubernamental contrasta frontalmente con la lectura radicalmente opuesta que emana desde las bancadas de la derecha y de los círculos jurídicos más conservadores. El Partido Popular y Vox no han tardado en calificar la operación como una "cesión inaceptable" ante los socios independentistas, argumentando que se desnaturalizan las funciones arbitrales que deben regir los órganos de gobierno de la Cámara. Según esta corriente de opinión crítica, la inclusión de ERC y del Frente Amplio en unas plazas tan sensibles compromete la neutralidad institucional, ya que los partidos encargados de calificar la legalidad y la constitucionalidad de las iniciativas legislativas pasan a ser, al mismo tiempo, actores directamente interesados en la tramitación de leyes de amnistía, descentralización o referendos autonómicos.</p>
+
+<p>Por su parte, las formaciones firmantes del pacto defienden la legitimidad democrática de la entente apelando a la pluralidad emanada de las urnas. Los portavoces parlamentarios de los partidos de izquierda han insistido en que la composición de las Mesas debe reflejar fielmente el mosaico social y territorial del país, y no una visión edulcorada o reduccionista del hemiciclo. Desde las filas socialistas se argumenta que la integración institucional es la vía más eficaz para reconducir el conflicto político hacia loscauces estrictamente parlamentarios, restando argumentos a la confrontación extrarradio y dotando al Estado de herramientas integradoras. En este sentido, se recuerda que la gobernabilidad en un sistema fragmentado exige generosidad táctica y cintura política para articular mayorías complejas que eviten la parálisis del Estado.</p>
+
+<p>A pie de calle y en los pasillos de la Carrera de San Jerónimo, los corrillos de los letrados de las Cortes y de los periodistas acreditados analizan también la letra pequeña de cómo afectará este equilibrio de fuerzas al día a día administrativo. Los expertos en procedimiento parlamentario recuerdan que la Mesa no solo decide el calendario, sino que tiene la potestad de admitir a trámite o rechazar iniciativas amparándose en criterios técnicos y jurídicos. Con una presidencia conservadora pero una correlación de fuerzas plural en el seno de los secretariados y las vicepresidencias, se vislumbra un escenario de fricción constante donde cada dictamen técnico será analizado con lupa y, muy probablemente, recurrido ante los tribunales. Esta judicialización de la vida parlamentaria se perfila como uno de los mayores retos para los servicios jurídicos de la Cámara en los próximos años.</p>
+
+<p>Finalmente, los analistas económicos y de riesgo político han puesto el foco en la lectura que los mercados y los socios europeos harán de esta arquitectura institucional. Para los sectores económicos más liberales, la dependencia de una izquierda plural cohesionada y con voz directa en los órganos de control genera ciertas cautelas respecto a la predictibilidad fiscal y regulatoria, especialmente en lo concerniente a la aprobación de presupuestos y grandes reformas estructurales. No obstante, los portavoces económicos del bloque progresista restan importancia a estos temores, defendiendo que la solidez de un pacto que agrupa a 154 diputados garantiza precisamente lo contrario: una hoja de ruta estable, previsible y blindada frente a la crispación, capaz de sacar adelante las cuentas públicas y consolidar la agenda social sin sobresaltos imprevistos.</p>
