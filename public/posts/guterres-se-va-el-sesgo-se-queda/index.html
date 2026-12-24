@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guterres se va, el sesgo se queda: el balance de una década marcada por la polarización en la ONU</title>
+    <style>
+        :root {
+            --primary-color: #1a252c;
+            --secondary-color: #c0392b;
+            --accent-color: #34495e;
+            --text-color: #2c3e50;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --border-color: #dcdde1;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: var(--card-bg);
+            padding: 50px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border-radius: 4px;
+        }
+
+        header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .category {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 25px;
+        }
+
+        .meta-info {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.9rem;
+            color: #95a5a6;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 0;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        figure {
+            margin: 35px 0;
+            text-align: center;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        figcaption {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            margin-top: 10px;
+        }
+
+        h2 {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            margin-top: 50px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--secondary-color);
+            padding-left: 15px;
+        }
+
+        h3 {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 1.25rem;
+            color: var(--accent-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        .key-data-box {
+            background-color: #f1f2f6;
+            border-left: 4px solid var(--accent-color);
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .key-data-box h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .key-data-box ul {
+            margin: 0;
+            padding-left: 20px;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 1rem;
+        }
+
+        .key-data-box li {
+            margin-bottom: 12px;
+        }
+
+        .faq-section {
+            background-color: #fafafa;
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            margin-top: 50px;
+            border-radius: 4px;
+        }
+
+        .faq-item {
+            margin-bottom: 25px;
+        }
+
+        .faq-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-question {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .faq-answer {
+            font-size: 1rem;
+            color: var(--text-color);
+            margin: 0;
+        }
+
+        footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.85rem;
+            color: #95a5a6;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="UltimoLive">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Guterres se va, el sesgo se queda: el balance de una década marcada por la polarización en la ONU">
+    <meta property="og:description" content="El secretario general de la ONU, António Guterres, concluye diez años en el cargo dejando un legado de profunda controversia y polarización. Su gestión en Oriente Medio ha sido calificada de parcial e">
+    <meta property="og:url" content="https://automatico.pages.dev/posts/guterres-se-va-el-sesgo-se-queda/">
+    <meta property="og:image" content="https://automatico.pages.dev/posts/guterres-se-va-el-sesgo-se-queda/imagen1.jpg">
+    <meta property="article:published_time" content="2026-12-24T12:00:00Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Guterres se va, el sesgo se queda: el balance de una década marcada por la polarización en la ONU">
+    <meta name="twitter:description" content="El secretario general de la ONU, António Guterres, concluye diez años en el cargo dejando un legado de profunda controversia y polarización. Su gestión en Oriente Medio ha sido calificada de parcial e">
+    <meta name="twitter:image" content="https://automatico.pages.dev/posts/guterres-se-va-el-sesgo-se-queda/imagen1.jpg">
+    <link rel="canonical" href="https://automatico.pages.dev/posts/guterres-se-va-el-sesgo-se-queda/">
+<meta name="google-adsense-account" content="ca-pub-5634091835281348"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5634091835281348" crossorigin="anonymous"></script></head>
+<body>
+    <div class="container">
+        <header>
+            <span class="category">Opinión Internacional / Análisis</span>
+            <h1>Guterres se va, el sesgo se queda: el balance de una década marcada por la polarización en la ONU</h1>
+            <p class="subtitle">Parcialidad inmisericorde ante la masacre de Hamas, declaraciones criminalizadoras e instrumentos excepcionales contra Israel marcan el final de diez años de mandato sin menciones a las víctimas del 7 de octubre.</p>
+            <div class="meta-info">
+                <span>Por Pilar Rahola</span>
+                <span>Publicado: 24 de diciembre de 2026</span>
+            </div>
+        </header>
+
+        <figure>
+            <img src="/posts/guterres-se-va-el-sesgo-se-queda/imagen1.jpg" alt="António Guterres durante una rueda de prensa en Manila, Filipinas, en noviembre de 2026.">
+            <figcaption>El secretario general de la ONU, António Guterres, en una imagen de archivo de noviembre de 2026.</figcaption>
+        </figure>
+
+        <main>
+            <p>Ni en el momento del adiós es capaz de mantener una cierta neutralidad, ni siquiera una mínima conmiseración. António Guterres deja la Secretaría General de la Organización de las Naciones Unidas (ONU) después de diez años en el cargo, y en todos ellos ha marcado a fuego un sesgo ideológico que, para amplios sectores de la diplomacia y el análisis internacional, ha desprestigiado a la organización como referente global de imparcialidad y derechos humanos.</p>
+
+            <p>Hoy, la ONU bajo la dirección saliente de Guterres ya no es una casa común que pertenezca a todos ni represente a todos por igual. Su gestión ha dejado una profunda brecha, señalando de manera persistente con el estigma a aquellos Estados que no encajan en sus coordenadas ideológicas, con Israel colocado de forma sistemática y preferente en su particular lista negra. El punto culminante de esta deriva se evidenció con crudeza en su última comparecencia pública ante los medios de comunicación antes de abandonar el cargo.</p>
+
+            <h2>La rueda de prensa de despedida: un manual de parcialidad</h2>
+
+            <p>La rueda de prensa de despedida del diplomático portugués funcionó como un auténtico manual de tendenciosidad, en estricta coherencia con la línea general que ha mantenido durante su mandato respecto al complejo y doloroso conflicto de Oriente Medio. Durante su intervención, nombró a Gaza y a los palestinos de manera reiterada, haciendo gala de una solidaridad ostentosa, pero omitió de forma deliberada y absoluta nombrar ni una sola vez a las víctimas del fatídico 7 de octubre de 2023, así como a Hamas o al resto de los actores culpables de la masacre perpetrada en territorio israelí.</p>
+
+            <p>La situación alcanzó cotas aún más evidentes cuando un periodista presente en la sala le cuestionó directamente sobre el preocupante auge global del antisemitismo. Lejos de abordar el problema con la gravedad institucional que requería, Guterres optó por desviar el tema de manera zafia para evitar responder a la cuestión. Este comportamiento no hizo sino recordar el tono que marcó desde el primer momento su reacción a los atentados, cuando en octubre de 2023 afirmó públicamente que el ataque de Hamas “no pasó en el vacío”, un argumento que, en la práctica, convertía discursivamente a las víctimas en victimarias.</p>
+
+            <h2>Instrumentos excepcionales y doble rasero</h2>
+
+            <p>Aquel pronunciamiento inicial no fue una excepción aislada, sino el pistoletazo de salida para un sinfín de gestos, resoluciones y presiones institucionales dirigidas de manera casi monomaníaca contra Israel. El nivel de hostilidad diplomática llegó a tal punto que Guterres no dudó en invocar el artículo 99 de la Carta de las Naciones Unidas, un recurso de carácter verdaderamente excepcional en toda la historia de la organización, para presionar de forma urgente al Consejo de Seguridad en busca de un alto el fuego incondicional, mientras la organización terrorista Hamas mantenía secuestradas en los túneles de Gaza a más de 130 personas inocentes.</p>
+
+            <p>El sesgo temporal y operativo también quedó patente en la gestión de las atrocidades cometidas durante los ataques. A pesar de los múltiples testimonios y evidencias sobre violencia sexual sistemática, Guterres tardó dos años enteros en situar formalmente a Hamas en la lista de entidades asociadas a la violencia sexual en conflictos. Y cuando finalmente lo hizo, introdujo elementos que ponían bajo sospecha al propio Estado de Israel, equiparando en la práctica a un Estado democrático con una organización terrorista internacional de carácter fundamentalista.</p>
+
+            <p>En el summum del exceso institucional, la administración de Guterres añadió al ejército de Israel en la ignominiosa lista de fuerzas que vulneran de manera sistemática los derechos de los niños en situaciones de conflicto armado, situando a las fuerzas armadas israelíes exactamente al mismo nivel y en el mismo plano que organizaciones criminales y terroristas de la talla de ISIS y Boko Haram.</p>
+
+            <div class="key-data-box">
+                <h3>Datos clave de una gestión controvertida</h3>
+                <ul>
+                    <li><strong>Duración del mandato:</strong> Diez años al frente de la Secretaría General de la ONU.</li>
+                    <li><strong>El punto de inflexión:</strong> Declaraciones de octubre de 2023 afirmando que el ataque de Hamas "no pasó en el vacío".</li>
+                    <li><strong>Omisión deliberada:</strong> Cero menciones a las víctimas del 7-O o a Hamas en su rueda de prensa de despedida de noviembre de 2026.</li>
+                    <li><strong>Uso excepcional:</strong> Invocación del artículo 99 de la Carta de la ONU para presionar por un alto el fuego mientras persistían los rehenes.</li>
+                    <li><strong>Equiparación institucional:</strong> Inclusión del ejército israelí en listados de vulneración de derechos de la infancia al lado de ISIS y Boko Haram.</li>
+                </ul>
+            </div>
+
+            <h2>El escándalo de la UNRWA: la cúspide de la opacidad</h2>
+
+            <p>Si todas las decisiones diplomáticas y los pronunciamientos públicos descritos revisten una gravedad incuestionable, el escándalo mayúsculo en torno a la Agencia de Naciones Unidas para los Refugiados de Palestina en Oriente Próximo (UNRWA) supera con creces cualquier otro episodio de su mandato. No debe olvidarse que se trata de un organismo intrínsecamente dependiente de la estructura de la ONU, cuyo comisionado general es nombrado de forma directa por el propio secretario general.</p>
+
+            <p>Las evidencias acumuladas contra la agencia fueron abrumadoras. Estuvo plenamente probada la implicación directa de miembros del personal de la UNRWA en los brutales ataques del 7 de octubre, un hecho que la propia organización internacional terminó reconociendo al admitir que varios de sus trabajadores podrían haber participado activamente en las atrocidades. Asimismo, la administración de Guterres recibió un informe detallado por parte de Estados Unidos que incluía una lista con más de 100 miembros de la agencia con presuntos vínculos orgánicos con el entramado terrorista de Hamas.</p>
+
+            <p>A esta preocupante infiltración humana se sumaron pruebas físicas irrefutables: se descubrió una infraestructura de túneles y un centro de datos estratégico de Hamas ubicado directamente bajo la sede principal de la UNRWA en la Franja de Gaza. Adicionalmente, diversos informes elaborados por organizaciones independientes como IMPACT-se documentaron de manera exhaustiva el uso continuado en las escuelas de la agencia de manuales y libros de texto que glorificaban el martirio, fomentaban el odio explícito y destilaban antisemitismo.</p>
+
+            <p>Ante semejante cúmulo de irregularidades, pruebas de complicidad y riesgos para la seguridad internacional, la respuesta institucional de António Guterres no consistió en ordenar una depuración profunda, una auditoría externa independiente o una reestructuración drástica de la agencia. Muy al contrario, su postura fue la de blindarla, reforzarla políticamente y exigir con insistencia a la comunidad internacional que mantuviera e incrementara su financiación económica.</p>
+
+            <h2>Antecedentes y el futuro de una organización en crisis</h2>
+
+            <p>La salida de Guterres deja abiertas profundas heridas en la arquitectura multilateral del planeta. La ONU, concebida tras la Segunda Guerra Mundial como un foro neutral para el entendimiento entre naciones y la preservación de la paz internacional, afronta una crisis de legitimidad sin precedentes. La percepción de que los organismos multilaterales han sido cooptados por agendas ideológicas particulares y sesgos geopolíticos regionalistas debilita su capacidad de mediación y resolución de conflictos.</p>
+
+            <p>El balance de estos diez años demuestra que el problema trasciende a la figura individual del secretario general; se ha instalado una cultura institucional donde el doble rasero y la selectividad punitiva se han convertido en norma. Cuando quien debe velar por la objetividad de la Carta fundacional elige mirar hacia otro lado ante el terrorismo y convierte a las democracias en el blanco principal de sus críticas desproporcionadas, los cimientos de la diplomacia global se resquebrajan irremediablemente.</p>
+
+            <div class="faq-section">
+                <h3>Preguntas frecuentes (FAQ)</h3>
+                
+                <div class="faq-item">
+                    <div class="faq-question">¿Cuánto tiempo duró António Guterres en el cargo de secretario general de la ONU?</div>
+                    <p class="faq-answer">António Guterres estuvo al frente de la Secretaría General de la Organización de las Naciones Unidas durante un periodo total de diez años.</p>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué ocurrió en la rueda de prensa de despedida de Guterres respecto a las víctimas del 7 de octubre?</div>
+                    <p class="faq-answer">Durante su comparecencia final de despedida en noviembre de 2026, Guterres habló reiteradamente sobre Gaza y los palestinos, pero omitió por completo nombrar a las víctimas del 7 de octubre o mencionar a Hamas.</p>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué pruebas se presentaron contra la agencia UNRWA durante su mandato?</div>
+                    <p class="faq-answer">Se documentó la participación de personal de la agencia en el 7-O, un informe de EE. UU. con más de 100 nombres vinculados a Hamas, un centro de datos terrorista bajo la sede en Gaza y libros de texto escolares con contenido antisemita.</p>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">¿Cómo respondió Guterres ante las evidencias de infiltración en la UNRWA?</div>
+                    <p class="faq-answer">En lugar de ordenar una depuración exhaustiva de la agencia, Guterres optó por respaldarla firmemente y solicitó a la comunidad internacional que continuara financiándola.</p>
+                </div>
+            </div>
+
+            <h2>Perspectivas: lo que viene tras la marcha del secretario general</h2>
+
+            <p>Con la salida oficial de António Guterres de la Secretaría General, la gran incógnita que se abre para la comunidad internacional es si la organización será capaz de recuperar la neutralidad perdida o si el sesgo institucional arraigado durante su década de mandato perdurará en las estructuras burocráticas de la casa. Los Estados miembros que defienden el multilateralismo basado en reglas objetivas y no en la doble moral exigen un cambio de rumbo urgente.</p>
+
+            <p>El desafío para el sucesor en el cargo no será menor. Restañar la credibilidad de la ONU requerirá un ejercicio de autocrítica profunda, transparencia administrativa y un compromiso renovado con los principios fundacionales de la Carta, alejándose definitivamente de las agendas ideológicas que han convertido a la principal organización del planeta en un escenario de polarización y parcialidad.</p>
+        <!-- ul-monetizacion-v2 --><style id="ul-mon-v2">
+.ul-promo,.ul-relacionadas,.ul-afiliados,.ul-siguenos{font-family:Arial,Helvetica,sans-serif;margin:34px 0 0;padding:0}
+.ul-promo{border:1px solid #e1e4e8;border-left:5px solid #b3121b;border-radius:10px;padding:16px 18px;background:#fbfbfc}
+.ul-promo .ul-kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#b3121b;font-weight:bold;margin:0 0 10px}
+.ul-promo a.ul-card{display:block;text-decoration:none;color:#1c1f23;padding:10px 0;border-top:1px solid #eceef1}
+.ul-promo a.ul-card:first-of-type{border-top:0}
+.ul-promo a.ul-card strong{display:block;font-size:17px;color:#7d0c13;margin-bottom:3px}
+.ul-promo a.ul-card span{display:block;font-size:14px;color:#4a5058;line-height:1.5}
+.ul-promo a.ul-card em{display:inline-block;margin-top:6px;font-style:normal;font-size:13px;font-weight:bold;color:#b3121b}
+.ul-relacionadas h2,.ul-afiliados h2{font-size:20px;color:#1c1f23;border-bottom:3px solid #b3121b;padding-bottom:8px;margin:26px 0 14px}
+.ul-relacionadas ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ul-relacionadas li a{display:flex;gap:12px;text-decoration:none;color:#1c1f23;align-items:flex-start}
+.ul-relacionadas li img{width:104px;height:70px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#eceef1}
+.ul-relacionadas li b{display:block;font-size:16px;line-height:1.35;color:#7d0c13}
+.ul-relacionadas li small{display:block;color:#4a5058;font-size:13px;line-height:1.45;margin-top:4px}
+.ul-afiliados .ul-aviso{font-size:12px;color:#6b7280;background:#f4f5f7;border-radius:8px;padding:8px 12px;margin:0 0 12px}
+.ul-afiliados a{display:block;border:1px solid #e1e4e8;border-radius:8px;padding:10px 12px;margin-bottom:10px;text-decoration:none;color:#1c1f23}
+.ul-afiliados a strong{color:#7d0c13}
+.ul-siguenos{background:#7d0c13;color:#fff;border-radius:10px;padding:16px 18px;text-align:center}
+.ul-siguenos p{margin:0 0 10px;font-size:15px}
+.ul-siguenos a{display:inline-block;background:#fff;color:#7d0c13;font-weight:bold;padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px}
+.ul-ad{margin:26px 0 0;text-align:center;min-height:0}
+@media(max-width:520px){.ul-relacionadas li img{width:86px;height:60px}}
+</style><aside class="ul-promo" aria-label="Contenido recomendado"><p class="ul-kicker">Más en UltimoLive</p><a class="ul-card" href="/pelis/"><strong>Películas y series gratis</strong><span>Miles de títulos, estrenos y clásicos en español. Sin registro.</span><em>Entrar al catálogo →</em></a><a class="ul-card" href="/"><strong>Lo último del día</strong><span>Titulares, resultados y transmisiones en vivo, actualizados a diario.</span><em>Ver portada →</em></a></aside><section class="ul-relacionadas" aria-label="Notas relacionadas"><h2>Sigue leyendo</h2><ul><li><a href="/posts/raphael-telepasion-que-ver-esta-nochebuena-en-television/"><img src="/posts/raphael-telepasion-que-ver-esta-nochebuena-en-television/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Raphael, ‘Telepasión’ y la tradición imbatible: qué ver en televisión esta Nochebuena</b><small>Las principales cadenas de televisión despliegan sus tradicionales propuestas de entretenimiento para la noche del 24 d…</small></span></a></li><li><a href="/posts/gobierno-oficializa-salida-de-cristian-muga-de-enap-a-menos-de-9-meses-de-ser/"><img src="/posts/gobierno-oficializa-salida-de-cristian-muga-de-enap-a-menos-de-9-meses-de-ser/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Gobierno oficializa la salida de Cristián Muga de ENAP tras menos de nueve meses en el cargo por incompatibil…</b><small>El Presidente José Antonio Kast solicitó la renuncia de Cristián Muga a la presidencia del directorio de la Empresa Nac…</small></span></a></li><li><a href="/posts/are-female-athletes-being-left-behind-in-battle-for-brand-power/"><img src="/posts/are-female-athletes-being-left-behind-in-battle-for-brand-power/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>La paradoja de la visibilidad: por qué las atletas ocupan la cima pero pierden terreno en el poder de las mar…</b><small>Un reciente informe de SportsPro sitúa a la tenista Aryna Sabalenka y a la esquiadora Eileen Gu en lo más alto de su li…</small></span></a></li></ul></section><section class="ul-siguenos"><p>Recibe las noticias del día antes que nadie.</p><a href="https://www.facebook.com/622950457559033" target="_blank" rel="noopener">Seguir en Facebook</a></section></main>
+
+        <h2>Impacto, consecuencias y perspectivas</h2>
+<p>Para comprender la profundidad de esta brecha institucional es necesario analizar los antecedentes que transformaron gradualmente a las agencias de la ONU en escenarios de confrontación ideológica permanente. Durante los últimos diez años, el peso demográfico y político de determinados bloques regionales, respaldados por complejas alianzas diplomáticas, logró desplujar el foco de los derechos humanos universales hacia agendas de marcado carácter punitivo contra Estados específicos. En este engranaje, la Secretaría General, lejos de actuar como un contrapeso neutral y un fiel guardián de la Carta fundacional, optó por la capitulación táctica ante dichas mayorías, priorizando la aparente pacificación burocrática frente al rigor moral y la defensa intransigente de los principios rectores del derecho internacional humanitario.</p>
+
+<p>Este sesgo operativo ha tenido un coste financiero y político de dimensiones considerables. Varios Estados miembros, tradicionalmente entre los principales contribuyentes netos al presupuesto de la organización, han comenzado a cuestionar de forma abierta la rentabilidad y la justicia distributiva de sus aportaciones económicas a organismos que, a su juicio, han perdido el norte institucional. La instrumentalización de agencias técnicas y humanitarias para fines de presión política genera un profundo escepticismo en los parlamentos de numerosas democracias liberales, donde cada vez resulta más difícil justificar ante los contribuyentes la financiación de estructuras burocráticas percibidas no solo como ineficaces, sino como activamente hostiles hacia sus valores democráticos y sus aliados estratégicos.</p>
+
+<p>En el plano puramente humanitario, la politización de la ayuda y de los organismos encargados de distribuirla ha provocado un sufrimiento añadido e innecesario sobre el terreno. El caso paradigmático de la UNRWA ilustra cómo la falta de supervisión estricta, la opacidad administrativa y la connivencia estructural con dinámicas políticas locales pueden corromper la misión original de una agencia internacional. Al convertir la ayuda a los refugiados en un bastión de perpetuación del conflicto en lugar de una herramienta para su resolución pacífica, la ONU bajo la batuta de Guterres abdicó de su deber primordial: exigir rendición de cuentas a las estructuras de poder locales y proteger de verdad a las poblaciones vulnerables de la instrumentalización terrorista y militar.</p>
+
+<p>De cara al futuro, la sucesión en la Secretaría General se presenta como un desafío colosal y un momento de profunda encrucijada para el multilateralismo global. Quien asuma las riendas de la organización heredará una casa dividida, donde la confianza mutua se encuentra bajo mínimos históricos y la polarización bloquea sistemáticamente cualquier intento de respuesta coordinada ante las verdaderas crisis globales, desde las pandemias hasta las hambrunas y los conflictos armados enquistados. Restañar esta herida institucional exigirá un liderazgo valiente, dispuesto a devolver a la ONU a los cauces estrictos de su mandato fundacional, donde la vara de medir los derechos humanos y las violaciones del derecho internacional sea rigurosamente universal, ciega ante las ideologías y firme frente al terror.</p>
+
+<p>En definitiva, el balance de esta década marcada por la polarización deja una dolorosa lección sobre los peligros de desvirtuar los grandes consensos globales en aras de un pragmatismo diplomático cortoplacista. La ONU corre el riesgo real de volverse irrelevante si permite que los sesgos ideológicos de sus dirigentes eclipsen su misión de servicio a la comunidad internacional en su conjunto. La marcha de Guterres cierra un capítulo oscuro, pero el sesgo institucional se enquista en los pasillos de Nueva York y Ginebra, exigiendo un esfuerzo titánico por parte de la comunidad internacional democrática para exigir reformas profundas que devuelvan a la organización el prestigio, la imparcialidad y la autoridad moral que el mundo libre tanto necesita.</p>
+<h2>Detalles clave, explicación y qué falta por saber</h2>
+
+<p>La tormenta institucional que rodea a la UNRWA no se limita a un par de filtraciones aisladas o a errores administrativos puntuales, sino que destapa una preocupante connivencia estructural e ideológica que el liderazgo de António Guterres ha preferido minimizar o directamente ignorar. Cuando diversos servicios de inteligencia aportaron pruebas documentales sobre la participación de empleados de la agencia en las matanzas y secuestros del 7 de octubre, la respuesta inicial del aparato central de la ONU estuvo marcada por la lentitud, el escepticismo defensivo y una profunda reticencia a asumir responsabilidades políticas. En lugar de ordenar una investigación independiente de carácter inmediato y exhaustivo que depurara responsabilidades hasta las últimas consecuencias, la secretaría general optó por circunscribir el problema a un puñado de manzanas podridas, protegiendo un statu quo burocrático que lleva décadas perpetuando el conflicto en lugar de contribuir a su resolución definitiva.</p>
+
+<p>Los antecedentes de esta deriva institucional hunden sus raíces en la singularidad jurídica y operativa de la propia UNRWA, un organismo creado en 1949 que, a diferencia de ACNUR —la agencia de la ONU para el resto de los refugiados del mundo—, perpetúa el estatus de refugiado de generación en generación de manera hereditaria. Esta anomalía jurídica ha convertido a la agencia no solo en un proveedor de servicios educativos y sanitarios, sino en un actor político con intereses propios donde, según han denunciado reiteradamente diversas organizaciones de derechos humanos, los manuales escolares empleados en sus centros han fomentado históricamente la incitación al odio, la glorificación del martirio y la deshumanización de la población israelí. La persistencia de estos contenidos educativos bajo la supervisión económica y diplomática de la ONU evidencia que el sesgo no es una anécdota coyuntural, sino un problema sistémico profundamente arraigado en los engranajes de la organización.</p>
+
+<p>Ante la gravedad de las revelaciones, varios países donantes decidieron suspender temporalmente sus aportaciones financieras a la agencia, exigiendo auditorías externas y reformas estructurales profundas. Sin embargo, la reacción de la cúpula de la ONU consistió en ejercer una intensa presión diplomática para reanudar los fondos con la máxima urgencia, esgrimiendo el argumento humanitario como un escudo infranqueable para blindar a la institución de cualquier escrutinio fiscal o político rigurosor. Esta estrategia de presión permanente demostró que, para la dirección saliente, la preservación del aparato burocrático de la UNRWA era una prioridad innegociable, incluso por encima de la credibilidad ética de las Naciones Unidas y de la necesaria rendición de cuentas ante los contribuyentes internacionales que sostienen económicamente la organización.</p>
+
+<p>Lo que queda por saber en este complejo tablero es el alcance real y definitivo de la infiltración de organizaciones terroristas en las estructuras civiles de la ONU en la región, así como el grado de conocimiento que los altos mandos directivos tenían sobre el uso de infraestructuras humanitarias —incluidas escuelas, almacenes y hospitales— para fines militares, el almacenamiento de armamento y la excavación de túneles subterráneos. Las investigaciones independientes que se han exigido con insistencia desde múltiples foros parlamentarios occidentales se han estrellado sistemáticamente contra el muro de opacidad y blindaje burocrático que caracteriza a la diplomacia internacional, dejando en el aire interrogantes fundamentales sobre la viabilidad de reformar una organización aparentemente impermeable a la autocrítica.</p>
+
+<p>De cara al futuro inmediato, la salida de António Guterres abre un periodo de profunda incertidumbre y de obligada reflexión sobre el rumbo estratégico que debe tomar la diplomacia multilateral. El sucesor que ocupe la Secretaría General heredará una institución profundamente fracturada, donde la confianza de Israel y de amplios sectores democráticos occidentales se encuentra bajo mínimos históricos. Restañar esta brecha no requerirá meros gestos cosméticos ni comunicados redactados bajo el difuso lenguaje de la diplomacia de pasillo, sino una revisión profunda de los dobles raseros, una condena inequívoca del terrorismo sin matices ni coartadas ideológicas y, sobre todo, la recuperación de la neutralidad como principio rector indispensable para que la ONU vuelva a ser el foro universal de paz y concordia para el que fue concebida en su fundación.</p>
+<h2>Voces expertas y posiciones en debate</h2>
+
+<p>La alargada sombra dejada por la gestión de António Guterres al frente de la Secretaría General ha desatado un profundo debate en el seno de la diplomacia internacional, dividiendo a analistas, gobiernos y observadores institucionales. Para un sector considerable de expertos en relaciones internacionales, la deriva adoptada por la Organización de las Naciones Unidas durante esta década no es un accidente táctico ni el resultado de coyunturas aisladas, sino la culminación de un proceso estructural de pérdida de neutralidad. Estos críticos sostienen que la institución ha claudicado ante mayorías automáticas y bloques geopolíticos que utilizan los foros multilaterales no para arbitrar conflictos con equidad, sino para librar batallas ideológicas y de desgaste contra democracias occidentales, con un foco obsesivo y desproporcionado en el Estado de Israel.</p>
+
+<p>Desde esta perspectiva analítica, el peligro más grave de este legado radica en la erosión de la credibilidad moral de la organización. Los defensores de esta postura argumentan que cuando un organismo internacional llamado a velar por los derechos humanos y la paz global aplica un doble rasero flagrante —silenciando atrocidades terroristas mientras moviliza todos los resortes burocráticos y normativos para condenar a una sola nación democrática—, la arquitectura de la seguridad colectiva construida tras la Segunda Guerra Mundial entra en barrena. Para estos especialistas, la figura del secretario general debería haber actuado como un muro de contención frente a las pasiones partidistas, pero Guterres optó, según sus detractores, por plegarse a dinámicas de bloques que han convertido a la Asamblea General y a diversas agencias especializadas en cámaras de eco hostiles.</p>
+
+<p>En el extremo opuesto de la balanza se sitúan aquellos sectores, diplomáticos y Gobiernos que defienden la labor del secretario general saliente, enmarcándola en la defensa inclaudicable del derecho internacional humanitario y de los derechos de las poblaciones más vulnerables. Quienes respaldan su gestión sostienen que Guterres ha actuado en todo momento guiado por los informes de agencias sobre el terreno, las resoluciones de los órganos competentes de la ONU y la necesidad imperiosa de visibilizar el sufrimiento humanitario masivo en zonas de conflicto prolongado. Para sus defensores, señalar las devastadoras consecuencias de las operaciones militares sobre la población civil palestina no constituye un sesgo ideológico, sino un mandato ineludible de la Carta de las Naciones Unidas en pro de la protección de la infancia y los civiles desarmados.</p>
+
+<p>Asimismo, los partidarios de la administración saliente argumentan que la enorme presión diplomática ejercida por la secretaría general respondía a una voluntad de desbloquear situaciones humanitarias catastróficas que exigían una respuesta urgente de la comunidad internacional. Desde este punto de vista, el uso de herramientas excepcionales como el artículo 99 o la inclusión de actores estatales en listas de vigilancia se justifican como llamadas de atención necesarias ante crisis humanitarias sin precedentes. A los ojos de este sector, la resistencia a las políticas de Guterres por parte de Israel y sus aliados occidentales es vista como un intento de blindar a los gobiernos de escrutinios internacionales y de deslegitimar los informes elaborados por expertos independientes bajo el paraguas de las Naciones Unidas.</p>
+
+<p>Sin embargo, el debate trasciende la mera polarización táctica y toca el núcleo mismo de la gobernanza global y el multilateralismo contemporáneo. Diversos institutos de análisis geopolítico han señalado que la crisis institucional provocada por estos diez años deja un vacío difícil de gestionar para el sucesor en el cargo. La falta de consenso sobre qué constituye una intervención verdaderamente neutral y la percepción generalizada de que la ONU se ha convertido en un actor sesgado complican enormemente la labor de mediación en futuras crisis globales. Cuando las partes en conflicto desconfían de la imparcialidad del principal mediador internacional, las vías diplomáticas para alcanzar soluciones pacíficas se reducen drásticamente, dejando espacio únicamente a la confrontación y al endurecimiento de las posturas enconadas.</p>
+
+<p>En definitiva, el balance de la década que ahora concluye deja a la organización ante una encrucijada histórica. La sucesión en la Secretaría General no solo obligará a repensar los nombramientos y las prioridades operativas de la casa, sino que pondrá a prueba la capacidad de la comunidad internacional para rescatar a las Naciones Unidas de los particularismos ideológicos. Mientras unos exigen una profunda autocrítica y un retorno estricto a la imparcialidad fundacional para recuperar el prestigio perdido, otros defienden la continuidad de una línea activista enfocada en la denuncia de los desequilibrios de poder global. El debate está servido, pero el desgaste acumulado augura que coser la brecha institucional será uno de los retos más complejos de la próxima era diplomática.</p>
+<footer>
+            <p>Artículo periodístico redactado y publicado en base a hechos de actualidad internacional. Todos los derechos reservados &copy; 2026.</p>
+        </footer>
+    </div>
+<div class="ultimolive-share">
+<style>
+.ultimolive-share{max-width:960px;margin:24px auto;padding:0 20px;font-family:Arial,Helvetica,sans-serif}
+.ultimolive-share .share-label{margin:0 0 10px;font-size:13px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.5px}
+.share-row{display:flex;flex-wrap:wrap;gap:8px}
+.share-row a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:24px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:opacity .15s}
+.share-row a:hover{opacity:.85}
+.share-wa{background:#25D366}.share-fb{background:#1877F2}.share-tw{background:#111}.share-tg{background:#0088cc}
+.back-portal{display:inline-block;margin-top:14px;font-size:13px;color:#00843d;text-decoration:none;font-weight:600}
+</style>
+<p class="share-label">Comparte este articulo</p>
+<div class="share-row">
+<a class="share-wa" href="https://wa.me/?text=Guterres%20se%20va%2C%20el%20sesgo%20se%20queda%3A%20el%20balance%20de%20una%20d%C3%A9cada%20marcada%20por%20la%20polarizaci%C3%B3n%20en%20la%20ONU%20https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fguterres-se-va-el-sesgo-se-queda%2F" target="_blank" rel="noopener">WhatsApp</a>
+<a class="share-fb" href="https://www.facebook.com/dialog/share?app_id=2290800501460325&display=popup&href=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fguterres-se-va-el-sesgo-se-queda%2F&redirect_uri=https%3A%2F%2Fwww.facebook.com%2F" target="_blank" rel="noopener">Facebook</a>
+<a class="share-tw" href="https://twitter.com/intent/tweet?text=Guterres%20se%20va%2C%20el%20sesgo%20se%20queda%3A%20el%20balance%20de%20una%20d%C3%A9cada%20marcada%20por%20la%20polarizaci%C3%B3n%20en%20la%20ONU&url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fguterres-se-va-el-sesgo-se-queda%2F" target="_blank" rel="noopener">X</a>
+<a class="share-tg" href="https://t.me/share/url?url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fguterres-se-va-el-sesgo-se-queda%2F&text=Guterres%20se%20va%2C%20el%20sesgo%20se%20queda%3A%20el%20balance%20de%20una%20d%C3%A9cada%20marcada%20por%20la%20polarizaci%C3%B3n%20en%20la%20ONU" target="_blank" rel="noopener">Telegram</a>
+</div>
+<a class="back-portal" href="https://automatico.pages.dev/inicio">Volver al portal</a>
+</div>
+</body>
+</html>
