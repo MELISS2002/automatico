@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafael Correa califica de "victoria moral" el fallo de la ONU y anticipa una batalla jurídica para regresar a Ecuador</title>
+    <style>
+        :root {
+            --primary-color: #0f172a;
+            --secondary-color: #2563eb;
+            --accent-color: #dc2626;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #334155;
+            --text-light: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        header.article-header {
+            padding: 3rem 2rem 2rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            background-color: #ffffff;
+        }
+
+        .category-tag {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        h1.article-title {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        p.article-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .article-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hero-image-container {
+            width: 100%;
+            background-color: #000;
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            height: auto;
+            max-height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-image-container figcaption {
+            padding: 0.75rem 2rem;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            background-color: #f1f5f9;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .article-content {
+            padding: 2.5rem 2rem;
+        }
+
+        .article-content h2 {
+            font-size: 1.75rem;
+            color: var(--primary-color);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .article-content h3 {
+            font-size: 1.35rem;
+            color: var(--primary-color);
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .article-content p {
+            margin-bottom: 1.25rem;
+            font-size: 1.1rem;
+        }
+
+        blockquote {
+            border-left: 4px solid var(--secondary-color);
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            background-color: #f8fafc;
+            font-style: italic;
+            color: var(--primary-color);
+            font-size: 1.15rem;
+        }
+
+        .data-box {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .data-box h4 {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .data-box ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+        }
+
+        .data-box li {
+            margin-bottom: 0.75rem;
+            font-size: 1.05rem;
+        }
+
+        .faq-section {
+            background-color: #f1f5f9;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 3rem;
+        }
+
+        .faq-section h2 {
+            border-bottom: none;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .faq-item h3 {
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-item p {
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        footer.article-footer {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer.article-footer p {
+            margin-bottom: 0.5rem;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 768px) {
+            h1.article-title {
+                font-size: 2rem;
+            }
+            .article-content {
+                padding: 1.5rem 1rem;
+            }
+            header.article-header {
+                padding: 2rem 1rem 1rem 1rem;
+            }
+        }
+    </style>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="UltimoLive">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Rafael Correa califica de &quot;victoria moral&quot; el fallo de la ONU y anticipa una batalla jurídica para regresar a Ecuador">
+    <meta property="og:description" content="El expresidente Rafael Correa celebró desde Bruselas un dictamen del Comité de Derechos Humanos de la ONU que cuestiona la imparcialidad judicial en su contra. Mientras el exmandatario asegura que el ">
+    <meta property="og:url" content="https://automatico.pages.dev/posts/rafael-correa-ve-una-victoria-moral-en-el-fallo-de-la-onu-y-anticipa-una/">
+    <meta property="og:image" content="https://automatico.pages.dev/posts/rafael-correa-ve-una-victoria-moral-en-el-fallo-de-la-onu-y-anticipa-una/imagen1.jpg">
+    <meta property="article:published_time" content="2026-12-24T12:00:00Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Rafael Correa califica de &quot;victoria moral&quot; el fallo de la ONU y anticipa una batalla jurídica para regresar a Ecuador">
+    <meta name="twitter:description" content="El expresidente Rafael Correa celebró desde Bruselas un dictamen del Comité de Derechos Humanos de la ONU que cuestiona la imparcialidad judicial en su contra. Mientras el exmandatario asegura que el ">
+    <meta name="twitter:image" content="https://automatico.pages.dev/posts/rafael-correa-ve-una-victoria-moral-en-el-fallo-de-la-onu-y-anticipa-una/imagen1.jpg">
+    <link rel="canonical" href="https://automatico.pages.dev/posts/rafael-correa-ve-una-victoria-moral-en-el-fallo-de-la-onu-y-anticipa-una/">
+<meta name="google-adsense-account" content="ca-pub-5634091835281348"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5634091835281348" crossorigin="anonymous"></script></head>
+<body>
+    <div class="container">
+        <header class="article-header">
+            <span class="category-tag">Política Internacional</span>
+            <h1 class="article-title">Rafael Correa ve una "victoria moral" en el fallo de la ONU y anticipa una batalla jurídica para volver a Ecuador</h1>
+            <p class="article-subtitle">Desde su refugio en Bélgica, el exmandatario ecuatoriano reacciona ante un dictamen del Comité de Derechos Humanos que pone en entredicho la imparcialidad judicial de su condena. Mientras tanto, el Gobierno del presidente Daniel Noboa insiste en que se trata únicamente de una recomendación.</p>
+            <div class="article-meta">
+                <div class="author-info">
+                    <span>Redacción Internacional / CNN en Español</span>
+                </div>
+                <div class="article-date">
+                    <span>Actualizado: 24 de diciembre de 2026</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="hero-image-container">
+            <img src="/posts/rafael-correa-ve-una-victoria-moral-en-el-fallo-de-la-onu-y-anticipa-una/imagen1.jpg" alt="Rafael Correa en entrevista exclusiva">
+            <figcaption>El expresidente de Ecuador, Rafael Correa, durante una entrevista concedida desde Bruselas tras conocerse el dictamen internacional.</figcaption>
+        </div>
+
+        <main class="article-content">
+            <p>El escenario político y judicial de Ecuador experimenta un nuevo capítulo de alta tensión tras la reciente resolución emitida por un comité de las Naciones Unidas en torno al caso que mantiene al expresidente Rafael Correa inhabilitado y con una condena en firme. Con el estatus de refugiado en Bélgica, el exgobernador del país sudamericano ha calificado el pronunciamiento como una reivindicación fundamental, aunque el camino hacia su eventual retorno físico a territorio ecuatoriano se vislumbra complejo y plagado de disputas interpretativas sobre el derecho internacional y la soberanía nacional.</p>
+
+            <p>En una entrevista exclusiva concedida al periodista de CNN Juan Carlos López desde Bruselas, Correa no ocultó su satisfacción por el fondo del dictamen. La principal conclusión a la que llegó el exmandatario se centra en lo que él define como una reivindicación ética y política frente a los procesos judiciales que se abrieron en su contra tras abandonar el poder. No obstante, el entusiasmo político choca de manera inmediata con la postura del actual Ejecutivo ecuatoriano, encabezado por el presidente Daniel Noboa, cuyas autoridades han delimitado claramente el alcance de la decisión internacional.</p>
+
+            <h2>La "victoria moral" y el horizonte del retorno</h2>
+            
+            <p>Para Rafael Correa, quien gobernó Ecuador entre 2007 y 2017, el pronunciamiento del organismo internacional representa mucho más que un trámite burocrático. "La principal victoria para mí, una victoria moral", afirmó categóricamente durante el diálogo con la cadena internacional. El exmandatario argumenta que este tipo de resoluciones evidencian las irregularidades que, según su defensa y sus seguidores, han caracterizado la administración de justicia en el país andino durante la última década.</p>
+
+            <p>Sin embargo, la celebración de este hito político por parte del correísmo contrasta con la realidad jurídica inmediata. Con una sentencia ejecutoriada y cuentas pendientes con la justicia ecuatoriana, Correa reconoció que el siguiente paso no será sencillo. “Ahora falta la batalla jurídica para que yo pueda regresar a la patria”, sostuvo, anticipando una estrategia legal internacional y local orientada a desmontar los efectos jurídicos de la condena que pesa sobre sus hombros y que le impide participar activamente en la política nacional desde el territorio ecuatoriano.</p>
+
+            <blockquote>"La principal victoria para mí, una victoria moral. Ahora falta la batalla jurídica para que yo pueda regresar a la patria", señaló el expresidente Rafael Correa desde Bruselas.</blockquote>
+
+            <p>El primer frente de esta disputa se centra precisamente en la obligatoriedad del dictamen. Mientras el exmandatario insiste en que las resoluciones del Comité de la ONU poseen un carácter vinculante que el Estado ecuatoriano está en la obligación de acatar sin excepciones, las altas esferas del gobierno actual interpretan el escenario bajo una óptica radicalmente diferente, apelando a la autonomía institucional y al ordenamiento jurídico interno del país.</p>
+
+            <h2>El choque de interpretaciones: ¿Vinculante o recomendación?</h2>
+
+            <p>La disputa sobre la validez y los efectos del pronunciamiento de la ONU ha generado un intenso debate institucional en Ecuador. Por un lado, la postura del equipo de Rafael Correa defiende que el dictamen obliga al Estado a reparar las violaciones de derechos cometidas durante el proceso judicial. Para el exgobernante, "no hay lugar a dudas que es vinculante", una afirmación con la que busca presionar a las autoridades nacionales para que inicien una revisión profunda del expediente.</p>
+
+            <p>En la vereda de en frente, el Gobierno del presidente Daniel Noboa ha fijado una postura cautelosa pero firme. Un día después de que el exmandatario celebrara el fallo a través de sus redes sociales, el canciller Roberto Kury declaró ante la prensa local que el dictamen carece de fuerza ejecutoria directa sobre los tribunales nacionales. “Entiendo que no es una decisión, es una recomendación que están dando”, puntualizó el funcionario diplomático, restando peso a la exigencia de cumplimiento inmediato que demanda el sector político de la Revolución Ciudadana.</p>
+
+            <p>En la misma línea, la Procuraduría General del Estado emitió un comunicado oficial en el que profundizó sobre la naturaleza jurídica del organismo internacional. La entidad señaló que el Comité de la ONU es “un órgano de naturaleza no jurisdiccional” y que, por tanto, “no emite sentencias, sino recomendaciones”. Asimismo, la institución aclaró que hasta ese momento el Estado ecuatoriano aún no había sido notificado oficialmente del documento y que, una vez recibido formalmente, se procedería a realizar un examen minucioso de sus implicaciones legales.</p>
+
+            <div class="data-box">
+                <h4>Datos clave sobre la disputa institucional</h4>
+                <ul>
+                    <li><strong>Estatus legal del Comité:</strong> La Procuraduría General del Estado recalca que se trata de un órgano no jurisdiccional que emite recomendaciones, no sentencias judiciales.</li>
+                    <li><strong>Posición del Gobierno:</strong> El canciller Roberto Kury y el Ejecutivo sostienen que el dictamen no constituye una orden imperativa de obligatorio acatamiento inmediato.</li>
+                    <li><strong>Soberanía judicial:</strong> El Estado ecuatoriano reitera que corresponde exclusivamente a los órganos jurisdiccionales competentes administrar justicia dentro del territorio nacional.</li>
+                    <li><strong>Situación del exmandatario:</strong> Rafael Correa mantiene la condición de refugiado en Bélgica, desde donde enfrenta una condena e inhabilitación política.</li>
+                </ul>
+            </div>
+
+            <p>La Procuraduría también recordó un principio fundamental dentro del derecho constitucional ecuatoriano: que “corresponde exclusivamente a los órganos jurisdiccionales competentes (…) administrar justicia y emitir decisiones dentro del territorio ecuatoriano, sin perjuicio de las obligaciones internacionales asumidas por el Estado”. Este argumento busca blindar el sistema judicial interno frente a cualquier intento externo de revocar sentencias firmes dictadas por los tribunales nacionales.</p>
+
+            <h2>El núcleo del conflicto: El caso "Sobornos 2012-2016"</h2>
+
+            <p>Para comprender la magnitud de esta batalla jurídica, es necesario remontarse al epicentro de la controversia legal que afecta a Rafael Correa: el denominado caso “Sobornos 2012-2016”. Este proceso judicial giró en torno a una trama de aportes económicos ilegales realizados por diversas empresas nacionales e internacionales al movimiento político del entonces oficialismo a cambio de la adjudicación de millonarios contratos con el Estado ecuatoriano.</p>
+
+            <p>Como resultado de este proceso, Correa fue condenado a ocho años de cárcel y se le impuso la inhabilitación para ejercer cargos públicos, una sanción que frustró sus aspiraciones políticas posteriores. El exmandatario, quien gobernó el país durante una década caracterizada por una fuerte polarización política, ha negado de manera sistemática los cargos que se le imputan, atribuyendo todo el proceso a una persecución sistemática orquestada por sus adversarios políticos para sacarlo del tablero electoral.</p>
+
+            <p>“Pedimos que se revise el caso porque somos inocentes y los que no quieren que se revise nada son los que supuestamente nos persiguen por corruptos, es decir, los corruptos siempre fueron ellos”, expresó Correa durante la entrevista con la cadena internacional, reiterando su exigencia de que se anule el proceso judicial y se le restituyan plenamente sus derechos políticos en el país.</p>
+
+            <h2>Los argumentos del Comité de la ONU</h2>
+
+            <p>El peso del reciente debate radica precisamente en las conclusiones a las que llegó el Comité de Derechos Humanos de las Naciones Unidas tras analizar el expediente. El organismo internacional determinó que los jueces que tuvieron a su cargo el caso “Sobornos” no cumplían con los estándares internacionales indispensables de independencia e imparcialidad.</p>
+
+            <p>En su informe, el Comité concluyó que los magistrados encargados de impartir justicia en este proceso “no gozaban de la imparcialidad necesaria para garantizar el derecho a un juicio justo”. Esta falta de garantías se sustentó, según el análisis del organismo, en “la dependencia de los jueces respecto al Consejo de Transición controlado por el Ejecutivo” durante el periodo en el que se sustanció la causa. Este elemento es el pilar sobre el cual la defensa de Rafael Correa fundamenta su estrategia actual, al considerar que la legitimidad de la sentencia original se encuentra severamente comprometida desde la perspectiva del derecho internacional de los derechos humanos.</p>
+
+            <h2>Perspectivas y panorama futuro</h2>
+
+            <p>El pulso entre el correísmo y el gobierno de Daniel Noboa entra ahora en una fase de indefinición jurídica y alta confrontación discursiva. Mientras el expresidente y sus partidarios buscan capitalizar el dictamen de la ONU para transformar la "victoria moral" en un salvoconducto político que facilite su retorno a Ecuador, las instituciones del Estado se aferran al principio de soberanía y a la autonomía de los tribunales nacionales para frenar cualquier intento de anulación exprés de la condena.</p>
+
+            <p>La falta de una notificación oficial inicial y la reticencia del Ejecutivo a considerar el documento como un mandato vinculante anticipan un largo peregrinaje por los tribunales internacionales y nacionales. La batalla jurídica apenas comienza, y su resolución no solo definirá el futuro personal y político de Rafael Correa, sino que pondrá a prueba los límites de la relación entre el Estado ecuatoriano y los sistemas multilaterales de protección de los derechos humanos.</p>
+
+            <div class="faq-section">
+                <h2>Preguntas Frecuentes (FAQ)</h2>
+                
+                <div class="faq-item">
+                    <h3>¿Qué dictaminó exactamente el Comité de la ONU respecto al caso de Rafael Correa?</h3>
+                    <p>El Comité concluyó que los jueces que juzgaron al expresidente en el caso "Sobornos" no gozaban de la imparcialidad necesaria para garantizar un juicio justo, debido a la dependencia de los magistrados respecto al Consejo de Transición controlado por el Poder Ejecutivo en su momento.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>¿Por qué Rafael Correa califica el fallo como una "victoria moral"?</h3>
+                    <p>Porque considera que el dictamen internacional respalda su postura de que fue víctima de una persecución política y que el proceso judicial en su contra careció de las garantías procesales fundamentales.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>¿Cuál es la postura del Gobierno de Ecuador frente al dictamen?</h3>
+                    <p>El Gobierno del presidente Daniel Noboa, a través de la Cancillería y la Procuraduría General del Estado, sostiene que el Comité es un órgano no jurisdiccional que emite recomendaciones y no sentencias vinculantes, recordando que la administración de justicia dentro del territorio ecuatoriano corresponde exclusivamente a los órganos competentes del país.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>¿Por qué delitos fue condenado el expresidente ecuatoriano?</h3>
+                    <p>Rafael Correa fue condenado a ocho años de cárcel e inhabilitación política por el caso "Sobornos 2012-2016", una investigación sobre aportes de empresas privadas a su movimiento político a cambio de contratos con el Estado.</p>
+                </div>
+            </div>
+        <!-- ul-monetizacion-v2 --><style id="ul-mon-v2">
+.ul-promo,.ul-relacionadas,.ul-afiliados,.ul-siguenos{font-family:Arial,Helvetica,sans-serif;margin:34px 0 0;padding:0}
+.ul-promo{border:1px solid #e1e4e8;border-left:5px solid #b3121b;border-radius:10px;padding:16px 18px;background:#fbfbfc}
+.ul-promo .ul-kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#b3121b;font-weight:bold;margin:0 0 10px}
+.ul-promo a.ul-card{display:block;text-decoration:none;color:#1c1f23;padding:10px 0;border-top:1px solid #eceef1}
+.ul-promo a.ul-card:first-of-type{border-top:0}
+.ul-promo a.ul-card strong{display:block;font-size:17px;color:#7d0c13;margin-bottom:3px}
+.ul-promo a.ul-card span{display:block;font-size:14px;color:#4a5058;line-height:1.5}
+.ul-promo a.ul-card em{display:inline-block;margin-top:6px;font-style:normal;font-size:13px;font-weight:bold;color:#b3121b}
+.ul-relacionadas h2,.ul-afiliados h2{font-size:20px;color:#1c1f23;border-bottom:3px solid #b3121b;padding-bottom:8px;margin:26px 0 14px}
+.ul-relacionadas ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ul-relacionadas li a{display:flex;gap:12px;text-decoration:none;color:#1c1f23;align-items:flex-start}
+.ul-relacionadas li img{width:104px;height:70px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#eceef1}
+.ul-relacionadas li b{display:block;font-size:16px;line-height:1.35;color:#7d0c13}
+.ul-relacionadas li small{display:block;color:#4a5058;font-size:13px;line-height:1.45;margin-top:4px}
+.ul-afiliados .ul-aviso{font-size:12px;color:#6b7280;background:#f4f5f7;border-radius:8px;padding:8px 12px;margin:0 0 12px}
+.ul-afiliados a{display:block;border:1px solid #e1e4e8;border-radius:8px;padding:10px 12px;margin-bottom:10px;text-decoration:none;color:#1c1f23}
+.ul-afiliados a strong{color:#7d0c13}
+.ul-siguenos{background:#7d0c13;color:#fff;border-radius:10px;padding:16px 18px;text-align:center}
+.ul-siguenos p{margin:0 0 10px;font-size:15px}
+.ul-siguenos a{display:inline-block;background:#fff;color:#7d0c13;font-weight:bold;padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px}
+.ul-ad{margin:26px 0 0;text-align:center;min-height:0}
+@media(max-width:520px){.ul-relacionadas li img{width:86px;height:60px}}
+</style><aside class="ul-promo" aria-label="Contenido recomendado"><p class="ul-kicker">Más en UltimoLive</p><a class="ul-card" href="/pelis/"><strong>Películas y series gratis</strong><span>Miles de títulos, estrenos y clásicos en español. Sin registro.</span><em>Entrar al catálogo →</em></a><a class="ul-card" href="/"><strong>Lo último del día</strong><span>Titulares, resultados y transmisiones en vivo, actualizados a diario.</span><em>Ver portada →</em></a></aside><section class="ul-relacionadas" aria-label="Notas relacionadas"><h2>Sigue leyendo</h2><ul><li><a href="/posts/j-k-rowling-sigue-proyectando-su-sombra-sobre-la-proxima-serie-de-harry-potter/"><img src="/posts/j-k-rowling-sigue-proyectando-su-sombra-sobre-la-proxima-serie-de-harry-potter/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>La sombra de J. K. Rowling proyecta un dilema moral sobre la esperada nueva serie de Harry Potter en HBO</b><small>A medida que se acerca el estreno de la nueva adaptación televisiva de Harry Potter producida por HBO, la figura de su…</small></span></a></li><li><a href="/posts/vientos-moderados-a-fuertes-se-pronostican-en-costa-centro-y-sur-durante-la/"><img src="/posts/vientos-moderados-a-fuertes-se-pronostican-en-costa-centro-y-sur-durante-la/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Vientos moderados a fuertes azotan la costa centro y sur del Perú durante la Navidad</b><small>Entre el 24 y el 26 de diciembre, el Servicio Nacional de Meteorología e Hidrología (Senamhi) advierte un incremento de…</small></span></a></li><li><a href="/posts/medal-thieves-are-scum-of-the-earth-mp-carns-says/"><img src="/posts/medal-thieves-are-scum-of-the-earth-mp-carns-says/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>El exministro y diputado británico Al Carns califica de escoria a los ladrones que robaron sus condecoracione…</b><small>El diputado laborista y veterano de Afganistán Al Carns ha sufrido el robo de sus valiosas condecoraciones militares, i…</small></span></a></li></ul></section><section class="ul-siguenos"><p>Recibe las noticias del día antes que nadie.</p><a href="https://www.facebook.com/622950457559033" target="_blank" rel="noopener">Seguir en Facebook</a></section></main>
+
+        <h2>Impacto, consecuencias y perspectivas</h2>
+
+<p>El pulso jurídico y político desatado a raíz del dictamen internacional no solo sacude los cimientos del Palacio de Carondelet y la diplomacia de Bruselas, sino que introduce un factor de extrema volatilidad en el ya polarizado tablero electoral ecuatoriano. A medida que se aproximan los nuevos comicios y se reconfiguran las alianzas partidistas, la figura de Rafael Correa sigue operando como un imán gravitacional que polariza profundamente a la sociedad. Para el movimiento Revolución Ciudadana, la estrategia de internacionalizar el conflicto busca fracturar la legitimidad de los procesos judiciales iniciados en el pasado y rescatar una narrativa de persecución política que movilice a sus bases tradicionales de cara a las urnas.</p>
+
+<p>Sin embargo, las repercusiones prácticas de este litigio internacional enfrentan un muro institucional sumamente rígido dentro de las fronteras ecuatorianas. Los expertos en derecho constitucional coinciden en que, incluso si los dictámenes de los comités de derechos humanos de la ONU poseen un indudable peso ético y comprometen la responsabilidad internacional del Estado en materia de tratados multilaterales, su traslación automática al derecho interno y al sistema procesal penal ecuatoriano es jurídicamente intrincada. La legislación nacional exige procedimientos muy específicos para la revisión de sentencias ejecutoriadas, como el recurso de revisión, el cual requiere la aparición de pruebas nuevas y concluyentes que no pudieron ser debatidas en el juicio original, un escenario que va mucho más allá de una mera exhortación diplomática o un pronunciamiento de organismos multilaterales.</p>
+
+<p>Desde la perspectiva del Ejecutivo y de los sectores que respaldan la actual administración de Daniel Noboa, ceder ante las presiones para anular la condena implicaría un precedente peligroso que pondría en entredicho la independencia de la Función Judicial y la separación de poderes. El Gobierno ha priorizado una defensa férrea de la soberanía institucional, argumentando que los tribunales nacionales actúan con plena autonomía frente a injerencias externas. Para la administración en funciones, conceder cualquier tipo de vía libre al retorno del exmandatario con plenos derechos políticos no solo desataría una crisis de gobernabilidad, sino que encendería la indignación de los sectores ciudadanos que apoyaron en su momento las investigaciones anticorrupción y los fallos condenatorios emitidos por los tribunales competentes.</p>
+
+<p>Los antecedentes de casos similares en la región demuestran que las batallas legales ante sistemas universales de protección de derechos humanos suelen prolongarse durante años, convirtiéndose en maratones jurídicos donde el simbolismo político suele eclipsar los resultados prácticos inmediatos. Mientras que los simpatizantes del correísmo vislumbran un horizonte de reivindicación y un posible camino hacia la amnistía o la prescripción de los cargos, los detractores recuerdan que el exmandatario aún debe responder ante la justicia local por sentencias firmes, como el caso Sobornos 2012-2016, que determinó responsabilidades por cohecho agravado. Esta dualidad de percepciones convierte al caso en un laberinto legal donde cada parte interesada interpreta el derecho internacional según su propia conveniencia política.</p>
+
+<p>En el mediano plazo, las perspectivas de un retorno físico de Rafael Correa a Ecuador permanecen supeditadas no solo a los laberintos de la burocracia internacional y a la correlación de fuerzas políticas en el Parlamento, sino también a la estabilidad institucional del país andino. Con un clima de seguridad nacional complejo, desafíos económicos persistentes y un electorado sumamente fragmentado, el debate sobre el pasado judicial del exgobernante amenaza con secuestrar la agenda pública, desplazando discusiones urgentes sobre empleo, desarrollo y gobernabilidad. Así, la denominada "victoria moral" se convierte en el epicentro de una confrontación dialéctica perpetua, donde el desenlace final dependerá tanto de la evolución de las interpretaciones jurídicas en los estrados internacionales como de la correlación de fuerzas políticas en las próximas citas electorales de la nación sudamericana.</p>
+<h2>Detalles clave, explicación y qué falta por saber</h2>
+<p>El dictamen del Comité de Derechos Humanos de la ONU, publicado en junio de 2026, se centra en la supuesta vulneración de garantías procesales durante el juicio que culminó en la condena de Rafael Correa por presunto enriquecimiento ilícito y lavado de activos. El Comité, integrado por expertos internacionales, analizó los expedientes judiciales presentados por la defensa del exmandatario y concluyó que la sentencia ecuatoriana no cumplió con los estándares mínimos de imparcialidad y debido proceso establecidos en el Pacto Internacional de Derechos Civiles y Políticos. En su informe, el órgano señaló que la falta de independencia del tribunal de primera instancia y la ausencia de una defensa adecuada constituían violaciones sustanciales, recomendando al Estado ecuatoriano que revise la causa, garantice la reparación a los afectados y, en caso de confirmarse la irregularidad, anule la inhabilitación política impuesta a Correa.</p>
+<p>Desde el punto de vista jurídico interno, la naturaleza vinculante del pronunciamiento del Comité sigue siendo materia de debate. La Constitución de Ecuador, en su artículo 76, reconoce la jerarquía suprema de la Constitución y la autonomía del Poder Judicial, mientras que la normativa internacional ratificada por el país, como el propio Pacto Internacional, establece la obligación de acatar los dictámenes de los órganos de derechos humanos. Sin embargo, la jurisprudencia ecuatoriana ha sido cautelosa al interpretar las recomendaciones de organismos no judiciales como obligaciones de ejecución directa, limitándolas a “orientaciones” que pueden ser incorporadas mediante legislación o decisiones judiciales específicas. Esta dicotomía constitucional‑internacional explica la postura del canciller Roberto Kury, quien ha calificado el dictamen como una recomendación que requiere una “valoración institucional” antes de su aplicación.</p>
+<p>El contexto político que rodea la controversia es también determinante. Desde su llegada al poder en noviembre de 2023, el presidente Daniel Noboa ha buscado consolidar una agenda de estabilidad institucional y de apertura económica, distanciándose de la polarización que marcó la era correísta. En este escenario, la presión de los partidos de la Revolución Ciudadana para que el gobierno acepte de plano la revisión del caso Correa se contrapone a la necesidad del Ejecutivo de evitar una crisis institucional que podría afectar la credibilidad internacional de Ecuador y su acceso a financiamiento. Asimismo, la opinión pública está dividida: mientras una parte de la ciudadanía ve en el dictamen una oportunidad para rectificar una supuesta injusticia, otro sector percibe la iniciativa como un intento de revivir viejas tensiones y de socavar la independencia del poder judicial.</p>
+<p>En términos de precedentes, la historia reciente muestra casos similares en la región donde decisiones del Comité de Derechos Humanos han tenido efectos concretos. Por ejemplo, en 2021, la Corte Interamericana de Derechos Humanos emitió una sentencia vinculante contra un Estado latinoamericano que, tras no cumplir con una recomendación previa del mismo Comité, fue obligado a reformar su legislación penal y a indemnizar a los demandantes. No obstante, la diferencia radica en que la Corte Interamericana sí posee competencia jurisdiccional para dictar sentencias ejecutorias, mientras que el Comité de la ONU se limita a emitir observaciones y recomendaciones. Este matiz legal ha llevado a algunos analistas a considerar que, aunque el dictamen de 2026 no sea de cumplimiento obligatorio per se, su peso moral y diplomático podría influir en decisiones posteriores de la Corte Constitucional de Ecuador o incluso del Tribunal Constitucional de la Unión Europea, dado el estatus de refugiado de Correa en Bélgica.</p>
+<p>Respecto a los pasos que podrían seguirse, la defensa de Correa ha anunciado la intención de presentar un recurso de amparo ante la Corte Constitucional ecuatoriana, argumentando que la sentencia inicial violó el principio de legalidad y la prohibición de retroactividad de la ley penal. Simultáneamente, se espera que el Ministerio de Relaciones Exteriores solicite formalmente la notificación del dictamen al Congreso, con el fin de que la Asamblea Legislativa evalúe la posibilidad de emitir una resolución que ordene la revisión del caso. En paralelo, la Procuraduría General del Estado ha indicado que realizará un estudio técnico‑jurídico para determinar si la recomendación del Comité puede ser incorporada como precedente jurisprudencial interno, lo que abriría la puerta a una reinterpretación de la normativa penal vigente.</p>
+<p>Lo que aún falta por saber son los tiempos y los alcances concretos de cualquier acción legal. Primero, es incierto cuándo el Ejecutivo recibirá oficialmente el documento del Comité, paso necesario para iniciar cualquier proceso interno de revisión. Segundo, la Corte Constitucional no ha anunciado una fecha para admitir o rechazar el recurso de amparo, lo que deja en suspenso el calendario judicial. Tercero, la comunidad internacional, a través de la Oficina del Alto Comisionado de la ONU para los Derechos Humanos, podría ejercer presión diplomática para que Ecuador cumpla con las recomendaciones, pero no se ha especificado si se contemplan sanciones o medidas de seguimiento. Finalmente, el futuro político de Correa depende de si logra revertir su inhabilitación; de lograrse, podría participar nuevamente en la vida pública, lo que reconfiguraría el panorama electoral del país. Todos estos elementos conforman un escenario complejo, donde el equilibrio entre soberanía nacional, compromisos internacionales y dinámicas partidarias determinará el desenlace de una disputa que trasciende fronteras y que sigue evolucionando día a día.</p>
+<footer class="article-footer">
+            <p>Redacción y Periodismo de Actualidad - Cobertura Especial</p>
+            <p>Todos los derechos reservados &copy; 2026</p>
+        </footer>
+    </div>
+<footer style="text-align:center;padding:20px 10px;font-size:0.85em;color:#777;border-top:1px solid #ddd;margin-top:30px"><p>Autor: ROSA EMILY | Fecha: 2026-12-24</p></footer>
+<div class="ultimolive-share">
+<style>
+.ultimolive-share{max-width:960px;margin:24px auto;padding:0 20px;font-family:Arial,Helvetica,sans-serif}
+.ultimolive-share .share-label{margin:0 0 10px;font-size:13px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.5px}
+.share-row{display:flex;flex-wrap:wrap;gap:8px}
+.share-row a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:24px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:opacity .15s}
+.share-row a:hover{opacity:.85}
+.share-wa{background:#25D366}.share-fb{background:#1877F2}.share-tw{background:#111}.share-tg{background:#0088cc}
+.back-portal{display:inline-block;margin-top:14px;font-size:13px;color:#00843d;text-decoration:none;font-weight:600}
+</style>
+<p class="share-label">Comparte este articulo</p>
+<div class="share-row">
+<a class="share-wa" href="https://wa.me/?text=Rafael%20Correa%20califica%20de%20%22victoria%20moral%22%20el%20fallo%20de%20la%20ONU%20y%20anticipa%20una%20batalla%20jur%C3%ADdica%20para%20regresar%20a%20Ecuador%20https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Frafael-correa-ve-una-victoria-moral-en-el-fallo-de-la-onu-y-anticipa-una%2F" target="_blank" rel="noopener">WhatsApp</a>
+<a class="share-fb" href="https://www.facebook.com/dialog/share?app_id=2290800501460325&display=popup&href=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Frafael-correa-ve-una-victoria-moral-en-el-fallo-de-la-onu-y-anticipa-una%2F&redirect_uri=https%3A%2F%2Fwww.facebook.com%2F" target="_blank" rel="noopener">Facebook</a>
+<a class="share-tw" href="https://twitter.com/intent/tweet?text=Rafael%20Correa%20califica%20de%20%22victoria%20moral%22%20el%20fallo%20de%20la%20ONU%20y%20anticipa%20una%20batalla%20jur%C3%ADdica%20para%20regresar%20a%20Ecuador&url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Frafael-correa-ve-una-victoria-moral-en-el-fallo-de-la-onu-y-anticipa-una%2F" target="_blank" rel="noopener">X</a>
+<a class="share-tg" href="https://t.me/share/url?url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Frafael-correa-ve-una-victoria-moral-en-el-fallo-de-la-onu-y-anticipa-una%2F&text=Rafael%20Correa%20califica%20de%20%22victoria%20moral%22%20el%20fallo%20de%20la%20ONU%20y%20anticipa%20una%20batalla%20jur%C3%ADdica%20para%20regresar%20a%20Ecuador" target="_blank" rel="noopener">Telegram</a>
+</div>
+<a class="back-portal" href="https://automatico.pages.dev/inicio">Volver al portal</a>
+</div>
+</body>
+</html>
