@@ -7,7 +7,7 @@
      despliegues. Debe ejecutarse antes de cualquier recurso. -->
 <script>
 (function () {
-  var ROUTE = /^(detalle|peliculas|series|episodios|genero|pais|tag|animes|tendencias|imdb|home|privacidad|terminos|cookies|contacto|legal|css|js|data|index\.html)$/i;
+  var ROUTE = /^(detalle|peliculas|series|episodios|genero|pais|tag|animes|tendencias|estrenos|buscar|imdb|home|privacidad|terminos|cookies|contacto|legal|css|js|data|index\.html)$/i;
   var parts = location.pathname.split("/").filter(Boolean);
   var root = null;
   for (var i = 0; i < parts.length; i++) {
@@ -27,8 +27,8 @@
 </script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-<meta name="description" content="Página no encontrada - PelisLatinoHD" />
-<title>No encontrado - PelisLatinoHD</title>
+<meta name="description" content="Página no encontrada - UltimoLive" />
+<title>No encontrado - UltimoLive</title>
 <link rel="icon" href="https://image.tmdb.org/t/p/w500/aQOWdgUUtm2PpT7WFCak9g1MkSH.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,12 +45,14 @@
     <div class="hbox">
       <div class="mob-bars" id="mob-bars" aria-label="Menú"><span></span><span></span><span></span></div>
       <div class="logo">
-        <a href="./"><h1 class="text">Pelis<span class="hl">Latino</span>HD</h1></a>
+        <a href="./"><h1 class="text">Ultimo<span class="hl">Live</span></h1></a>
       </div>
       <div class="head-main-nav">
         <ul class="main-header">
           <li class="search-mob"><form id="searchform-mob"><input type="text" id="s-mob" placeholder="Buscar..." /><button type="submit" class="search-button"><span class="fas fa-search"></span></button></form></li>
           <li><a href="tendencias">Tendencias</a></li>
+          <li><a href="./"><span class="fas fa-filter"></span> Buscar</a></li>
+          <li><a href="estrenos">Estrenos</a></li>
           <li><a href="peliculas" data-route="peliculas">Películas</a></li>
           <li class="has-sub">
             <a href="series" data-route="series">Series <span class="caret">&#9662;</span></a>
@@ -84,7 +86,7 @@
 
   <footer class="main">
     <div class="fbox">
-      <p>PelisLatinoHD — Réplica estática de demo. Este proyecto no aloja ni transmite contenido.</p>
+      <p>UltimoLive — Réplica estática de demo. Este proyecto no aloja ni transmite contenido.</p>
     </div>
   </footer>
 </div>

@@ -17,6 +17,10 @@
 /animes/* /pelis/index.html 200
 /tendencias /pelis/index.html 200
 /tendencias/* /pelis/index.html 200
+/estrenos /pelis/index.html 200
+/estrenos/* /pelis/index.html 200
+/buscar /pelis/index.html 200
+/buscar/* /pelis/index.html 200
 /episodios /pelis/index.html 200
 /episodios/* /pelis/index.html 200
 /genero/* /pelis/genero/:splat 200

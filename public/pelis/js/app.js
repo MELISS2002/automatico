@@ -1,4 +1,4 @@
-// PelisLatinoHD clone - static SPA (hash router)
+// UltimoLive clone - static SPA (hash router)
 // Replicates the real site: home slider + modules, paginated listings,
 // genre/country/tag pages, series episodes, inline players, responsive menus.
 
@@ -315,16 +315,22 @@ function getRouteParts() {
   const cleanPath = window.location.pathname
     .replace(/^\/+|\/+$/g, "");
 
-  if (cleanPath) return cleanPath.split("/").filter(Boolean);
-
-  return window.location.hash
+  let parts = cleanPath ? cleanPath.split("/").filter(Boolean) : window.location.hash
     .replace(/^#\/?/, "")
     .split("/")
     .filter(Boolean);
+
+  // En el despliegue integrado la seccion vive bajo /pelis/: se descarta el
+  // prefijo para que el router resuelva las rutas internas correctamente.
+  if (parts.length && parts[0] === "pelis") parts = parts.slice(1);
+
+  return parts;
 }
 
+const PELIS_BASE = /^\/pelis(\/|$)/.test(window.location.pathname) ? "/pelis" : "";
+
 function routeUrl(path) {
-  return `/${String(path).replace(/^\/+/, "")}`;
+  return `${PELIS_BASE}/${String(path).replace(/^\/+/, "")}`;
 }
 
 async function loadData() {
@@ -542,6 +548,11 @@ async function route() {
     case "episodios": return renderEpisodesPage(parts[1]);
     case "tendencias": return renderTendencias(parts[1]);
     case "estrenos": return renderEstrenos(parts[1]);
+    case "buscar": {
+      const qs = window.location.search || "";
+      history.replaceState({}, "", PELIS_BASE + "/" + (qs || ""));
+      return renderHome();
+    }
     case "imdb": return renderIMDb(parts[1]);
     case "animes": return renderTag("anime", parts[1]);
     case "tag": return parts[1] ? renderTagByName(parts[1], parts[2]) : renderHome();
@@ -558,6 +569,17 @@ async function route() {
 
 // ------------- Home -------------
 function renderHome() {
+  const params = getQueryParams();
+  const qText = (params.q || "").trim();
+  const tipo = (params.tipo || "").trim();
+  const genero = (params.genero || "").trim();
+  const anio = (params.anio || params.year || "").trim();
+  const hasFilter = !!(qText || tipo || genero || anio);
+
+  if (hasFilter) {
+    return renderBuscar({ basePath: PELIS_BASE + "/", title: "Películas y Series" });
+  }
+
   const movies = CATALOG.movies;
   const series = CATALOG.series;
 
@@ -573,6 +595,7 @@ function renderHome() {
   let html = "";
   html += renderSlider("", recommended);
   html += ad468x60Home;
+  html += buildFilterBlock({ q: "", tipo: "", genero: "", anio: "" }, PELIS_BASE + "/");
   html += renderModule("Películas Latino HD", movies.slice(0, HOME_ITEMS), "/peliculas", `<span class="fas fa-film"></span>`, true);
   html += `
     <section class="module">
@@ -592,6 +615,7 @@ function renderHome() {
   root.innerHTML = html;
   initSlider();
   adMount();
+  bindFilterForm(PELIS_BASE + "/");
 }
 
 // ------------- Listing (paged grid) -------------
@@ -758,20 +782,20 @@ function renderCountry(slug, seg2, seg3) {
 function updateLegalSEO(kind) {
   const seo = {
     privacidad: {
-      title: "Política de Privacidad | PelisLatinoHD",
-      description: "Conoce cómo PelisLatinoHD puede procesar datos técnicos, utilizar servicios de terceros y proteger la privacidad de sus visitantes."
+      title: "Política de Privacidad | UltimoLive",
+      description: "Conoce cómo UltimoLive puede procesar datos técnicos, utilizar servicios de terceros y proteger la privacidad de sus visitantes."
     },
     terminos: {
-      title: "Términos de Uso | PelisLatinoHD",
-      description: "Consulta las condiciones de uso de PelisLatinoHD, el alcance del sitio, los enlaces externos, la publicidad y las responsabilidades del visitante."
+      title: "Términos de Uso | UltimoLive",
+      description: "Consulta las condiciones de uso de UltimoLive, el alcance del sitio, los enlaces externos, la publicidad y las responsabilidades del visitante."
     },
     cookies: {
-      title: "Política de Cookies | PelisLatinoHD",
-      description: "Conoce qué son las cookies, cómo pueden utilizarse en PelisLatinoHD y cómo gestionar tus preferencias desde el navegador."
+      title: "Política de Cookies | UltimoLive",
+      description: "Conoce qué son las cookies, cómo pueden utilizarse en UltimoLive y cómo gestionar tus preferencias desde el navegador."
     },
     contacto: {
-      title: "Contacto | PelisLatinoHD",
-      description: "Encuentra el correo de contacto de PelisLatinoHD para consultas sobre privacidad, derechos de autor, publicidad y funcionamiento del sitio."
+      title: "Contacto | UltimoLive",
+      description: "Encuentra el correo de contacto de UltimoLive para consultas sobre privacidad, derechos de autor, publicidad y funcionamiento del sitio."
     }
   };
   const data = seo[kind] || seo.privacidad;
@@ -1138,27 +1162,194 @@ function highlightNav() {
   });
 }
 
+// ------------- Buscar / Filtros -------------
+function getQueryParams() {
+  const out = {};
+  const src = window.location.search || (window.location.hash.includes("?") ? window.location.hash.slice(window.location.hash.indexOf("?")) : "");
+  const sp = new URLSearchParams(src.replace(/^\?/, ""));
+  sp.forEach((v, k) => { out[k] = v; });
+  return out;
+}
+
+function normalizeText(s) {
+  return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+function filterOptionsData(selected) {
+  const genero = selected.genero || "";
+  const anio = selected.anio || "";
+  const tipo = selected.tipo || "";
+  const yearsSet = new Set();
+  allItems().forEach((it) => { if (it.year) yearsSet.add(String(it.year)); });
+  const years = Array.from(yearsSet).sort((a, b) => Number(b) - Number(a));
+  const genres = (CATALOG.genresList || []).slice().sort((a, b) => String(a.name).localeCompare(String(b.name), "es"));
+
+  const genreOptions = ['<option value="">Todos los géneros</option>']
+    .concat(genres.map((g) => `<option value="${esc(g.slug || g.id)}" ${String(genero) === String(g.slug) || String(genero) === String(g.id) ? "selected" : ""}>${esc(g.name)}</option>`))
+    .join("");
+  const yearOptions = ['<option value="">Todos los años</option>']
+    .concat(years.map((y) => `<option value="${esc(y)}" ${String(anio) === String(y) ? "selected" : ""}>${esc(y)}</option>`))
+    .join("");
+  const tipoOptions = [
+    { v: "", l: "Películas y series" },
+    { v: "movie", l: "Solo películas" },
+    { v: "series", l: "Solo series" },
+  ].map((o) => `<option value="${o.v}" ${tipo === o.v ? "selected" : ""}>${o.l}</option>`).join("");
+  return { genres, genreOptions, yearOptions, tipoOptions };
+}
+
+function buildFilterBlock(selected, basePath) {
+  const { genreOptions, yearOptions, tipoOptions } = filterOptionsData(selected);
+  const clearHref = basePath || "/";
+  return `
+    <form id="buscar-form" class="buscar-filtros">
+      <div class="bf-field bf-q">
+        <label for="bf-q">Nombre</label>
+        <input id="bf-q" name="q" type="text" placeholder="Ej: Avatar, Batman..." value="${esc(selected.q || "")}" />
+      </div>
+      <div class="bf-field">
+        <label for="bf-tipo">Tipo</label>
+        <select id="bf-tipo" name="tipo">${tipoOptions}</select>
+      </div>
+      <div class="bf-field">
+        <label for="bf-genero">Género</label>
+        <select id="bf-genero" name="genero">${genreOptions}</select>
+      </div>
+      <div class="bf-field">
+        <label for="bf-anio">Año</label>
+        <select id="bf-anio" name="anio">${yearOptions}</select>
+      </div>
+      <div class="bf-field bf-actions">
+        <button type="submit" class="bf-btn">Filtrar</button>
+        <a class="bf-clear" href="${esc(clearHref)}">Limpiar</a>
+      </div>
+    </form>`;
+}
+
+function bindFilterForm(basePath) {
+  const form = document.getElementById("buscar-form");
+  if (!form) return;
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const params = {
+      q: (fd.get("q") || "").toString().trim(),
+      tipo: (fd.get("tipo") || "").toString().trim(),
+      genero: (fd.get("genero") || "").toString().trim(),
+      anio: (fd.get("anio") || "").toString().trim(),
+    };
+    const qs = buildBuscarQuery(params);
+    navigateTo((basePath || PELIS_BASE + "/") + qs);
+  });
+}
+
+function renderBuscar(opts) {
+  const basePath = (opts && opts.basePath) || PELIS_BASE + "/buscar";
+  const title = (opts && opts.title) || "Buscar";
+  const q = getQueryParams();
+  const qText = (q.q || "").trim();
+  const tipo = (q.tipo || "").trim(); // movie | series | ''
+  const genero = (q.genero || "").trim();
+  const anio = (q.anio || q.year || "").trim();
+  const page = parseInt(q.page, 10) || 1;
+
+  const { genres } = filterOptionsData({ genero, anio, tipo });
+
+  // filtrar
+  let items = tipo === "movie" ? [...CATALOG.movies] : tipo === "series" ? [...CATALOG.series] : allItems();
+  if (qText) {
+    const nq = normalizeText(qText);
+    items = items.filter((x) => normalizeText(x.title).includes(nq) || normalizeText(x.originalTitle || "").includes(nq));
+  }
+  if (genero) {
+    const gMatch = genres.find((g) => String(g.slug) === String(genero) || String(g.id) === String(genero) || normalizeText(g.name) === normalizeText(genero));
+    if (gMatch) {
+      items = items.filter((x) => (x.genres || []).map(String).includes(String(gMatch.id)));
+    } else {
+      const ng = normalizeText(genero);
+      items = items.filter((x) => (x.genres || []).some((id) => normalizeText(genreName(id)).includes(ng)));
+    }
+  }
+  if (anio) {
+    items = items.filter((x) => String(x.year || "") === String(anio));
+  }
+  items.sort((a, b) => (b.year || 0) - (a.year || 0) || (b.rating || 0) - (a.rating || 0));
+
+  const pages = Math.max(1, Math.ceil(items.length / PER_PAGE));
+  const p = Math.min(Math.max(1, page), pages);
+  const slice = items.slice((p - 1) * PER_PAGE, p * PER_PAGE);
+  const grid = items.length
+    ? `<div class="items">${withGridAds(slice.map(card))}</div>${paginationBuscar(items.length, p, { q: qText, tipo, genero, anio }, basePath)}`
+    : `<div class="empty">Sin resultados. Prueba con otro año, género o nombre.</div>`;
+
+  const resumen = [
+    tipo === "movie" ? "Películas" : tipo === "series" ? "Series" : "Películas y series",
+    genero ? (genres.find((g) => String(g.slug) === String(genero) || String(g.id) === String(genero))?.name || genero) : null,
+    anio || null,
+    qText ? `"${qText}"` : null,
+  ].filter(Boolean).join(" · ");
+
+  root.innerHTML = `
+    <h1 class="page-title"><span class="fas fa-filter"></span> ${esc(title)}</h1>
+    <p class="count-results">${items.length} títulos${resumen ? ` · ${esc(resumen)}` : ""}</p>
+    ${buildFilterBlock({ q: qText, tipo, genero, anio }, basePath)}
+    ${grid}`;
+  adMount();
+  bindFilterForm(basePath);
+}
+
+function buildBuscarQuery({ q, tipo, genero, anio, page }) {
+  const sp = new URLSearchParams();
+  if (q) sp.set("q", q);
+  if (tipo) sp.set("tipo", tipo);
+  if (genero) sp.set("genero", genero);
+  if (anio) sp.set("anio", anio);
+  if (page && Number(page) > 1) sp.set("page", String(page));
+  const s = sp.toString();
+  return s ? `?${s}` : "";
+}
+
+function paginationBuscar(total, current, params, basePath) {
+  const base = basePath || PELIS_BASE + "/";
+  const pages = Math.max(1, Math.ceil(total / PER_PAGE));
+  if (pages <= 1) return "";
+  const mk = (p, label, cls = "") => {
+    const href = base + buildBuscarQuery({ ...params, page: p });
+    const active = p === current ? " class=\"active\"" : "";
+    return `<li${active}><a class="${cls}" href="${href}" data-page="${p}">${label}</a></li>`;
+  };
+  const out = [];
+  if (current > 1) out.push(mk(current - 1, "« Anterior", "prev"));
+  const windowSize = 2;
+  const from = Math.max(1, current - windowSize);
+  const to = Math.min(pages, current + windowSize);
+  if (from > 1) { out.push(mk(1, "1")); if (from > 2) out.push('<li class="dots"><span>...</span></li>'); }
+  for (let p = from; p <= to; p++) out.push(mk(p, String(p)));
+  if (to < pages) { if (to < pages - 1) out.push('<li class="dots"><span>...</span></li>'); out.push(mk(pages, String(pages))); }
+  if (current < pages) out.push(mk(current + 1, "Siguiente »", "next"));
+  return `<ul class="pagination">${out.join("")}</ul>`;
+}
+
 // ------------- Search -------------
+function navigateTo(href) {
+  history.pushState({}, "", href);
+  window.scrollTo(0, 0);
+  route();
+  highlightNav();
+}
+
 function initSearch() {
   const form = document.getElementById("searchform");
   const formMob = document.getElementById("searchform-mob");
   const s = document.getElementById("s");
 
   const doSearch = (q) => {
-    q = q.trim().toLowerCase();
+    q = (q || "").trim();
     if (!q) {
-      history.pushState({}, "", "/");
-      route();
+      navigateTo(PELIS_BASE + "/");
       return;
     }
-    const res = allItems().filter(
-      (x) => x.title.toLowerCase().includes(q) || (x.originalTitle || "").toLowerCase().includes(q)
-    );
-    root.innerHTML = `
-      <h1 class="page-title">Resultados para "${esc(q)}"</h1>
-      <p class="count-results">${res.length} títulos</p>
-      ${res.length ? `<div class="items">${res.map(card).join("")}</div>` : `<div class="empty">Sin resultados.</div>`}`;
-    highlightNav();
+    navigateTo(PELIS_BASE + "/buscar" + buildBuscarQuery({ q }));
   };
 
   if (form) form.addEventListener("submit", (e) => { e.preventDefault(); doSearch(s.value); });
