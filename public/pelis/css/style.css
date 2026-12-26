@@ -1037,3 +1037,82 @@ footer.main {
 .cv-srv:hover .cv-play { color: #fff; }
 .cv-nota { color: var(--muted); padding: 6px 2px; }
 .cv-nota.cv-error { color: #ff8b8b; }
+
+/* ---------- Buscador / filtros (Nombre, Tipo, Género, Año) ---------- */
+.buscar-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 16px 0 22px;
+}
+.buscar-filtros .bf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 160px;
+  min-width: 150px;
+}
+.buscar-filtros .bf-field.bf-q { flex: 2 1 240px; }
+.buscar-filtros .bf-field.bf-actions {
+  flex: 0 0 auto;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-width: auto;
+  padding-bottom: 1px;
+}
+.buscar-filtros label {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.buscar-filtros input,
+.buscar-filtros select {
+  background: var(--bg-darkest);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  width: 100%;
+  transition: border-color .2s;
+}
+.buscar-filtros input::placeholder { color: #7b8494; }
+.buscar-filtros input:focus,
+.buscar-filtros select:focus { border-color: var(--primary); }
+.buscar-filtros .bf-btn {
+  background: var(--red);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-weight: 700;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: .2s;
+}
+.buscar-filtros .bf-btn:hover { filter: brightness(1.15); }
+.buscar-filtros .bf-clear {
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: underline;
+}
+.buscar-filtros .bf-clear:hover { color: var(--text); }
+.pagination li.active a {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+@media (max-width: 700px) {
+  .buscar-filtros { padding: 12px; }
+  .buscar-filtros .bf-field { flex: 1 1 100%; }
+}
