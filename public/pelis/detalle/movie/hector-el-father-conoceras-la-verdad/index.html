@@ -1,63 +1,76 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-
 <meta property="og:type" content="video.movie">
-<meta property="og:site_name" content="UltimoLive">
+<meta property="og:site_name" content="PelisLatinoHD">
 <meta property="og:title" content="Héctor el Father: Conocerás la verdad">
 <meta property="og:description" content="Esta autobiografía de Héctor Delgado recorre desde su niñez hasta convertirse en uno de los mayores exponentes del género urbano, pero los resultados de esa vida no le complacieron y le llevaron a intentar quitarse la vida. Tras ser víctim…">
 <meta property="og:image" content="https://image.tmdb.org/t/p/w780/wOjGF5mwHmIvfqg0La81wu3wvjS.jpg">
-<meta property="og:url" content="https://automatico.pages.dev/detalle/movie/hector-el-father-conoceras-la-verdad/">
+<meta property="og:url" content="https://pelis.plisplus.workers.dev/detalle/movie/hector-el-father-conoceras-la-verdad/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Héctor el Father: Conocerás la verdad">
 <meta name="twitter:description" content="Esta autobiografía de Héctor Delgado recorre desde su niñez hasta convertirse en uno de los mayores exponentes del género urbano, pero los resultados de esa vida no le complacieron y le llevaron a intentar quitarse la vida. Tras ser víctim…">
 <meta name="twitter:image" content="https://image.tmdb.org/t/p/w780/wOjGF5mwHmIvfqg0La81wu3wvjS.jpg">
+<!-- Raíz del despliegue: "/" en dominio propio y "/pelis/" en GitHub Pages
+     (project site). Se deduce del primer segmento conocido de la ruta y se
+     aplica antes de pedir CSS/JS, de modo que los assets resuelvan en ambos
+     despliegues. Debe ejecutarse antes de cualquier recurso. -->
 <script>
 (function () {
-  var host = location.hostname;
-  // Standalone deploy (pelis.plisplus.workers.dev or any host with "pelis") uses root base.
-  // Integrated deploy under the main site uses /pelis/ base.
-  var base = (host === 'localhost' || host === '127.0.0.1')
-    ? '/pelis/'
-    : (host.indexOf('pelis') !== -1 ? '/' : '/pelis/');
-  document.write('<base href="' + base + '">');
+  var ROUTE = /^(detalle|peliculas|series|episodios|genero|pais|tag|animes|tendencias|estrenos|imdb|home|privacidad|terminos|cookies|contacto|legal|css|js|data|index\.html)$/i;
+  var parts = location.pathname.split("/").filter(Boolean);
+  var root = null;
+  for (var i = 0; i < parts.length; i++) {
+    if (ROUTE.test(parts[i])) {
+      root = i ? "/" + parts.slice(0, i).join("/") + "/" : "/";
+      break;
+    }
+  }
+  if (!root) {
+    if (!parts.length) root = "/";
+    else if (parts.length === 1) root = "/" + parts[0] + "/";          // raíz de un despliegue en subruta
+    else if (/\.github\.io$/i.test(location.hostname)) root = "/" + parts[0] + "/"; // URL inventada en Pages
+    else root = "/";
+  }
+  document.write('<base href="' + root + '">');
 })();
 </script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 <meta name="description" content="Esta autobiografía de Héctor Delgado recorre desde su niñez hasta convertirse en uno de los mayores exponentes del género urbano, pero los resultados de esa vida no le complacieron y le llevaron a intentar quitarse la vida. Tras ser víctim…" />
-<title>Héctor el Father: Conocerás la verdad - UltimoLive</title>
+<title>Héctor el Father: Conocerás la verdad - PelisLatinoHD</title>
 <link rel="icon" href="https://image.tmdb.org/t/p/w500/aQOWdgUUtm2PpT7WFCak9g1MkSH.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/style.css" />
 <meta name="amp-consent-blocking" content="amp-ad"><script async custom-element="amp-consent" src="https://cdn.ampproject.org/v0/amp-consent-0.1.js"></script><script async custom-element="amp-iframe" src="https://cdn.ampproject.org/v0/amp-iframe-0.1.js"></script><script async custom-element="amp-ad" src="https://cdn.ampproject.org/v0/amp-ad-0.1.js"></script>
 <!-- SEO y Robots Tags -->
 <meta name="robots" content="index, follow" />
 <link rel="preconnect" href="https://youcefyakhoo.github.io/pelis/" />
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5634091835281348" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Movie", "name": "Héctor el Father: Conocerás la verdad", "description": "Esta autobiografía de Héctor Delgado recorre desde su niñez hasta convertirse en uno de los mayores exponentes del género urbano, pero los resultados de esa vida no le complacieron y le llevaron a intentar quitarse la vida. Tras ser víctima de un tiroteo en una gasolinera de Puerto Rico, dejó de ganarse al menos 200.000 dólares por presentación y ser “devoto de Jesús”.", "image": "https://image.tmdb.org/t/p/w780/wOjGF5mwHmIvfqg0La81wu3wvjS.jpg", "url": "https://automatico.pages.dev/detalle/movie/hector-el-father-conoceras-la-verdad/", "datePublished": "2018", "director": [{"@type": "Person", "name": "Joel Antonio Colón"}], "actor": [{"@type": "Person", "name": "Héctor \"El Father\""}, {"@type": "Person", "name": "Lian Machín"}, {"@type": "Person", "name": "Rainier Quintana"}, {"@type": "Person", "name": "Daddy Yankee"}, {"@type": "Person", "name": "Wisin"}, {"@type": "Person", "name": "Tito El Bambino"}], "genre": ["Documental", "Drama"], "aggregateRating": {"@type": "AggregateRating", "ratingValue": 7.833, "ratingCount": 111, "bestRating": 10, "worstRating": 0}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://automatico.pages.dev/inicio"}, {"@type": "ListItem", "position": 2, "name": "Películas", "item": "https://automatico.pages.dev/peliculas"}, {"@type": "ListItem", "position": 3, "name": "Héctor el Father: Conocerás la verdad", "item": "https://automatico.pages.dev/detalle/movie/hector-el-father-conoceras-la-verdad/"}]}</script><link rel="canonical" href="https://automatico.pages.dev/detalle/movie/hector-el-father-conoceras-la-verdad/" /><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿De qué trata Héctor el Father: Conocerás la verdad?", "acceptedAnswer": {"@type": "Answer", "text": "Esta autobiografía de Héctor Delgado recorre desde su niñez hasta convertirse en uno de los mayores exponentes del género urbano, pero los resultados de esa vida no le complacieron y le llevaron a intentar quitarse la vida. Tras ser víctima de un tiroteo en una gasolinera de Puerto Rico, dejó de ganarse al menos 200.000 dólares por presentación y ser “devoto de Jesús”."}}, {"@type": "Question", "name": "¿Quién dirige Héctor el Father: Conocerás la verdad?", "acceptedAnswer": {"@type": "Answer", "text": "Héctor el Father: Conocerás la verdad es dirigida por Joel Antonio Colón."}}, {"@type": "Question", "name": "¿En qué año se estrenó Héctor el Father: Conocerás la verdad?", "acceptedAnswer": {"@type": "Answer", "text": "Héctor el Father: Conocerás la verdad se estrenó en 2018."}}, {"@type": "Question", "name": "¿Qué género es Héctor el Father: Conocerás la verdad?", "acceptedAnswer": {"@type": "Answer", "text": "Héctor el Father: Conocerás la verdad pertenece a los géneros: Documental, Drama."}}, {"@type": "Question", "name": "¿Qué calificación tiene Héctor el Father: Conocerás la verdad?", "acceptedAnswer": {"@type": "Answer", "text": "Héctor el Father: Conocerás la verdad tiene una calificación de 7.833 sobre 10."}}, {"@type": "Question", "name": "¿Dónde ver Héctor el Father: Conocerás la verdad online?", "acceptedAnswer": {"@type": "Answer", "text": "Puedes ver Héctor el Father: Conocerás la verdad en UltimoLive: https://automatico.pages.dev/detalle/movie/hector-el-father-conoceras-la-verdad/"}}]}</script></head>
+<script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
+</head>
 <body>
 <div id="app">
   <header id="header" class="main">
     <div class="hbox">
       <div class="mob-bars" id="mob-bars" aria-label="Menú"><span></span><span></span><span></span></div>
       <div class="logo">
-        <a href="/"><h1 class="text">Ultimo<span class="hl">Live</span></h1></a>
+        <a href="./"><h1 class="text">Pelis<span class="hl">Latino</span>HD</h1></a>
       </div>
       <div class="head-main-nav">
         <ul class="main-header">
           <li class="search-mob"><form id="searchform-mob"><input type="text" id="s-mob" placeholder="Buscar..." /><button type="submit" class="search-button"><span class="fas fa-search"></span></button></form></li>
-          <li><a href="/tendencias">Tendencias</a></li>
-          <li><a href="/peliculas" data-route="peliculas">Películas</a></li>
+          <li><a href="tendencias">Tendencias</a></li>
+          <li><a href="estrenos">Estrenos</a></li>
+          <li><a href="peliculas" data-route="peliculas">Películas</a></li>
           <li class="has-sub">
-            <a href="/series" data-route="series">Series <span class="caret">&#9662;</span></a>
+            <a href="series" data-route="series">Series <span class="caret">&#9662;</span></a>
             <ul class="sub-menu">
-              <li><a href="/series">Temporadas</a></li>
+              <li><a href="series">Temporadas</a></li>
             </ul>
           </li>
-          <li><a href="/animes">Animes</a></li>
+          <li><a href="animes">Animes</a></li>
           <li class="has-sub">
             <a href="javascript:void(0)">Géneros <span class="caret">&#9662;</span></a>
             <ul class="sub-menu" id="genres-menu"></ul>
@@ -66,7 +79,7 @@
             <a href="javascript:void(0)">País <span class="caret">&#9662;</span></a>
             <ul class="sub-menu" id="countries-menu"></ul>
           </li>
-          <li><a href="/episodios">Episodios</a></li>
+          <li><a href="episodios">Episodios</a></li>
         </ul>
       </div>
       <div class="search">
@@ -85,22 +98,13 @@
 
   <footer class="main">
     <div class="fbox">
-      <p>© 2026 UltimoLive. Todos los derechos reservados. <a href="/privacy-policy">Privacidad</a> · <a href="/terms">Términos</a> · <a href="/contact">Contacto</a></p>
+      <p>PelisLatinoHD — Réplica estática de demo. Este proyecto no aloja ni transmite contenido.</p>
     </div>
   </footer>
 </div>
 <div class="ad-slot ad-sticky-mobile" id="div-gpt-ad-mobile"></div>
-
+<script src="js/gam.js"></script>
 <script src="js/app.js"></script>
-<amp-consent id="googlefc" layout="nodisplay" type="googlefc"><script type="application/json">{"clientConfig":{"publisherIdentifier":"pub-5634091835281348"}}</script></amp-consent>
-<noscript class="seo-static-noscript">
-<article>
-<h1>Héctor el Father: Conocerás la verdad</h1>
-<p>Esta autobiografía de Héctor Delgado recorre desde su niñez hasta convertirse en uno de los mayores exponentes del género urbano, pero los resultados de esa vida no le complacieron y le llevaron a intentar quitarse la vida. Tras ser víctima de un tiroteo en una gasolinera de Puerto Rico, dejó de ganarse al menos 200.000 dólares por presentación y ser “devoto de Jesús”.</p>
-<p><strong>Director:</strong> Joel Antonio Colón · <strong>Año:</strong> 2018 · <strong>Géneros:</strong> Documental, Drama</p>
-<p><strong>Reparto:</strong> Héctor &quot;El Father&quot;, Lian Machín, Rainier Quintana, Daddy Yankee, Wisin, Tito El Bambino</p>
-<p><a href="/peliculas">Ver más Películas</a></p>
-<p><strong>También te puede interesar:</strong> <a href="/detalle/movie/al-descubierto-el-tiroteo-en-hawthorne-hill/">Al descubierto: El tiroteo en Hawthorne Hill</a> · <a href="/detalle/movie/predators/">Predators</a> · <a href="/detalle/movie/the-vatican-exorcisms/">The Vatican Exorcisms</a> · <a href="/detalle/movie/criptoestafas/">Criptoestafas</a> · <a href="/detalle/movie/gravity-falls-between-the-pines/">Gravity Falls: Between the Pines</a> · <a href="/detalle/movie/al-descubierto-en-el-reino-unido-el-liverpool-y-el-milagro-de-estambul/">Al descubierto en el Reino Unido: El Liverpool y el milagro de Estambul</a></p>
-</article>
-</noscript></body>
+<amp-consent id="googlefc" layout="nodisplay" type="googlefc"><script type="application/json">{"clientConfig":{"publisherIdentifier":"pub-6095359188442879"}}</script></amp-consent>
+</body>
 </html>

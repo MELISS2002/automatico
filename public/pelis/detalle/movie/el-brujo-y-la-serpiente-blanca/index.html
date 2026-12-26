@@ -1,63 +1,76 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-
 <meta property="og:type" content="video.movie">
-<meta property="og:site_name" content="UltimoLive">
+<meta property="og:site_name" content="PelisLatinoHD">
 <meta property="og:title" content="El brujo y la serpiente blanca">
 <meta property="og:description" content="La historia de la película se basa en la leyenda china y se centra en un joven estudiante (Raymond Lam) que se enamora de una bella mujer (Huang Shengyi), sin saber que ella es una serpiente blanca que ha tomado forma humana. Un monje llam…">
 <meta property="og:image" content="https://image.tmdb.org/t/p/w780/oIXnmpQXADWUF8JXSjKNlSw78qk.jpg">
-<meta property="og:url" content="https://automatico.pages.dev/detalle/movie/el-brujo-y-la-serpiente-blanca/">
+<meta property="og:url" content="https://pelis.plisplus.workers.dev/detalle/movie/el-brujo-y-la-serpiente-blanca/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="El brujo y la serpiente blanca">
 <meta name="twitter:description" content="La historia de la película se basa en la leyenda china y se centra en un joven estudiante (Raymond Lam) que se enamora de una bella mujer (Huang Shengyi), sin saber que ella es una serpiente blanca que ha tomado forma humana. Un monje llam…">
 <meta name="twitter:image" content="https://image.tmdb.org/t/p/w780/oIXnmpQXADWUF8JXSjKNlSw78qk.jpg">
+<!-- Raíz del despliegue: "/" en dominio propio y "/pelis/" en GitHub Pages
+     (project site). Se deduce del primer segmento conocido de la ruta y se
+     aplica antes de pedir CSS/JS, de modo que los assets resuelvan en ambos
+     despliegues. Debe ejecutarse antes de cualquier recurso. -->
 <script>
 (function () {
-  var host = location.hostname;
-  // Standalone deploy (pelis.plisplus.workers.dev or any host with "pelis") uses root base.
-  // Integrated deploy under the main site uses /pelis/ base.
-  var base = (host === 'localhost' || host === '127.0.0.1')
-    ? '/pelis/'
-    : (host.indexOf('pelis') !== -1 ? '/' : '/pelis/');
-  document.write('<base href="' + base + '">');
+  var ROUTE = /^(detalle|peliculas|series|episodios|genero|pais|tag|animes|tendencias|estrenos|imdb|home|privacidad|terminos|cookies|contacto|legal|css|js|data|index\.html)$/i;
+  var parts = location.pathname.split("/").filter(Boolean);
+  var root = null;
+  for (var i = 0; i < parts.length; i++) {
+    if (ROUTE.test(parts[i])) {
+      root = i ? "/" + parts.slice(0, i).join("/") + "/" : "/";
+      break;
+    }
+  }
+  if (!root) {
+    if (!parts.length) root = "/";
+    else if (parts.length === 1) root = "/" + parts[0] + "/";          // raíz de un despliegue en subruta
+    else if (/\.github\.io$/i.test(location.hostname)) root = "/" + parts[0] + "/"; // URL inventada en Pages
+    else root = "/";
+  }
+  document.write('<base href="' + root + '">');
 })();
 </script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 <meta name="description" content="La historia de la película se basa en la leyenda china y se centra en un joven estudiante (Raymond Lam) que se enamora de una bella mujer (Huang Shengyi), sin saber que ella es una serpiente blanca que ha tomado forma humana. Un monje llam…" />
-<title>El brujo y la serpiente blanca - UltimoLive</title>
+<title>El brujo y la serpiente blanca - PelisLatinoHD</title>
 <link rel="icon" href="https://image.tmdb.org/t/p/w500/aQOWdgUUtm2PpT7WFCak9g1MkSH.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/style.css" />
 <meta name="amp-consent-blocking" content="amp-ad"><script async custom-element="amp-consent" src="https://cdn.ampproject.org/v0/amp-consent-0.1.js"></script><script async custom-element="amp-iframe" src="https://cdn.ampproject.org/v0/amp-iframe-0.1.js"></script><script async custom-element="amp-ad" src="https://cdn.ampproject.org/v0/amp-ad-0.1.js"></script>
 <!-- SEO y Robots Tags -->
 <meta name="robots" content="index, follow" />
 <link rel="preconnect" href="https://youcefyakhoo.github.io/pelis/" />
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5634091835281348" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Movie", "name": "El brujo y la serpiente blanca", "description": "La historia de la película se basa en la leyenda china y se centra en un joven estudiante (Raymond Lam) que se enamora de una bella mujer (Huang Shengyi), sin saber que ella es una serpiente blanca que ha tomado forma humana. Un monje llamado Fahai (Jet Li) interviene para salvar el alma de joven encerrando a la serpiente blanca en un pozo profundo. Nuevo remake de un clásico de la Shaw Brothers. La cinta original de 1962, White Snake, ya tuvo una adaptación en 1993 titulada Green Snake que dirigio Tsui Hark y protagonizó entre otros, Maggie Cheung.", "image": "https://image.tmdb.org/t/p/w780/oIXnmpQXADWUF8JXSjKNlSw78qk.jpg", "url": "https://automatico.pages.dev/detalle/movie/el-brujo-y-la-serpiente-blanca/", "datePublished": "2011", "director": [{"@type": "Person", "name": "程小東"}, {"@type": "Person", "name": "陳志良"}], "actor": [{"@type": "Person", "name": "李连杰"}, {"@type": "Person", "name": "文章"}, {"@type": "Person", "name": "林峯"}, {"@type": "Person", "name": "黄圣依"}, {"@type": "Person", "name": "蔡卓妍"}, {"@type": "Person", "name": "徐若瑄"}, {"@type": "Person", "name": "姜武"}, {"@type": "Person", "name": "楊千嬅"}], "genre": ["Acción", "Fantasía"], "aggregateRating": {"@type": "AggregateRating", "ratingValue": 6.5, "ratingCount": 310, "bestRating": 10, "worstRating": 0}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://automatico.pages.dev/inicio"}, {"@type": "ListItem", "position": 2, "name": "Películas", "item": "https://automatico.pages.dev/peliculas"}, {"@type": "ListItem", "position": 3, "name": "El brujo y la serpiente blanca", "item": "https://automatico.pages.dev/detalle/movie/el-brujo-y-la-serpiente-blanca/"}]}</script><link rel="canonical" href="https://automatico.pages.dev/detalle/movie/el-brujo-y-la-serpiente-blanca/" /><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿De qué trata El brujo y la serpiente blanca?", "acceptedAnswer": {"@type": "Answer", "text": "La historia de la película se basa en la leyenda china y se centra en un joven estudiante (Raymond Lam) que se enamora de una bella mujer (Huang Shengyi), sin saber que ella es una serpiente blanca que ha tomado forma humana. Un monje llamado Fahai (Jet Li) interviene para salvar el alma de joven encerrando a la serpiente blanca en un pozo profundo. Nuevo remake de un clásico de la Shaw Brothers. La cinta original de 1962, White Snake, ya tuvo una adaptación en 1993 titulada Green Snake que dirigio Tsui Hark y protagonizó entre otros, Maggie Cheung."}}, {"@type": "Question", "name": "¿Quién dirige El brujo y la serpiente blanca?", "acceptedAnswer": {"@type": "Answer", "text": "El brujo y la serpiente blanca es dirigida por 程小東."}}, {"@type": "Question", "name": "¿En qué año se estrenó El brujo y la serpiente blanca?", "acceptedAnswer": {"@type": "Answer", "text": "El brujo y la serpiente blanca se estrenó en 2011."}}, {"@type": "Question", "name": "¿Qué género es El brujo y la serpiente blanca?", "acceptedAnswer": {"@type": "Answer", "text": "El brujo y la serpiente blanca pertenece a los géneros: Acción, Fantasía."}}, {"@type": "Question", "name": "¿Qué calificación tiene El brujo y la serpiente blanca?", "acceptedAnswer": {"@type": "Answer", "text": "El brujo y la serpiente blanca tiene una calificación de 6.5 sobre 10."}}, {"@type": "Question", "name": "¿Dónde ver El brujo y la serpiente blanca online?", "acceptedAnswer": {"@type": "Answer", "text": "Puedes ver El brujo y la serpiente blanca en UltimoLive: https://automatico.pages.dev/detalle/movie/el-brujo-y-la-serpiente-blanca/"}}]}</script></head>
+<script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
+</head>
 <body>
 <div id="app">
   <header id="header" class="main">
     <div class="hbox">
       <div class="mob-bars" id="mob-bars" aria-label="Menú"><span></span><span></span><span></span></div>
       <div class="logo">
-        <a href="/"><h1 class="text">Ultimo<span class="hl">Live</span></h1></a>
+        <a href="./"><h1 class="text">Pelis<span class="hl">Latino</span>HD</h1></a>
       </div>
       <div class="head-main-nav">
         <ul class="main-header">
           <li class="search-mob"><form id="searchform-mob"><input type="text" id="s-mob" placeholder="Buscar..." /><button type="submit" class="search-button"><span class="fas fa-search"></span></button></form></li>
-          <li><a href="/tendencias">Tendencias</a></li>
-          <li><a href="/peliculas" data-route="peliculas">Películas</a></li>
+          <li><a href="tendencias">Tendencias</a></li>
+          <li><a href="estrenos">Estrenos</a></li>
+          <li><a href="peliculas" data-route="peliculas">Películas</a></li>
           <li class="has-sub">
-            <a href="/series" data-route="series">Series <span class="caret">&#9662;</span></a>
+            <a href="series" data-route="series">Series <span class="caret">&#9662;</span></a>
             <ul class="sub-menu">
-              <li><a href="/series">Temporadas</a></li>
+              <li><a href="series">Temporadas</a></li>
             </ul>
           </li>
-          <li><a href="/animes">Animes</a></li>
+          <li><a href="animes">Animes</a></li>
           <li class="has-sub">
             <a href="javascript:void(0)">Géneros <span class="caret">&#9662;</span></a>
             <ul class="sub-menu" id="genres-menu"></ul>
@@ -66,7 +79,7 @@
             <a href="javascript:void(0)">País <span class="caret">&#9662;</span></a>
             <ul class="sub-menu" id="countries-menu"></ul>
           </li>
-          <li><a href="/episodios">Episodios</a></li>
+          <li><a href="episodios">Episodios</a></li>
         </ul>
       </div>
       <div class="search">
@@ -85,22 +98,13 @@
 
   <footer class="main">
     <div class="fbox">
-      <p>© 2026 UltimoLive. Todos los derechos reservados. <a href="/privacy-policy">Privacidad</a> · <a href="/terms">Términos</a> · <a href="/contact">Contacto</a></p>
+      <p>PelisLatinoHD — Réplica estática de demo. Este proyecto no aloja ni transmite contenido.</p>
     </div>
   </footer>
 </div>
 <div class="ad-slot ad-sticky-mobile" id="div-gpt-ad-mobile"></div>
-
+<script src="js/gam.js"></script>
 <script src="js/app.js"></script>
-<amp-consent id="googlefc" layout="nodisplay" type="googlefc"><script type="application/json">{"clientConfig":{"publisherIdentifier":"pub-5634091835281348"}}</script></amp-consent>
-<noscript class="seo-static-noscript">
-<article>
-<h1>El brujo y la serpiente blanca</h1>
-<p>La historia de la película se basa en la leyenda china y se centra en un joven estudiante (Raymond Lam) que se enamora de una bella mujer (Huang Shengyi), sin saber que ella es una serpiente blanca que ha tomado forma humana. Un monje llamado Fahai (Jet Li) interviene para salvar el alma de joven encerrando a la serpiente blanca en un pozo profundo. Nuevo remake de un clásico de la Shaw Brothers. La cinta original de 1962, White Snake, ya tuvo una adaptación en 1993 titulada Green Snake que dirigio Tsui Hark y protagonizó entre otros, Maggie Cheung.</p>
-<p><strong>Director:</strong> 程小東 · <strong>Año:</strong> 2011 · <strong>Géneros:</strong> Acción, Fantasía</p>
-<p><strong>Reparto:</strong> 李连杰, 文章, 林峯, 黄圣依, 蔡卓妍, 徐若瑄</p>
-<p><a href="/peliculas">Ver más Películas</a></p>
-<p><strong>También te puede interesar:</strong> <a href="/detalle/movie/super-agente-86-contra-la-bomba-que-desnuda/">Súper agente 86 contra la bomba que desnuda</a> · <a href="/detalle/movie/tokyo-revengers-live-action/">Tokyo Revengers (Live Action)</a> · <a href="/detalle/movie/trouble-man/">Trouble Man</a> · <a href="/detalle/movie/%e9%81%8a%e6%88%b2%e8%a6%8f%e5%89%87/">遊戲規則</a> · <a href="/detalle/movie/rastreado/">Rastreado</a> · <a href="/detalle/movie/final-girl/">Final Girl</a></p>
-</article>
-</noscript></body>
+<amp-consent id="googlefc" layout="nodisplay" type="googlefc"><script type="application/json">{"clientConfig":{"publisherIdentifier":"pub-6095359188442879"}}</script></amp-consent>
+</body>
 </html>

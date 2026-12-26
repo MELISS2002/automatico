@@ -1,63 +1,76 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-
 <meta property="og:type" content="video.movie">
-<meta property="og:site_name" content="UltimoLive">
+<meta property="og:site_name" content="PelisLatinoHD">
 <meta property="og:title" content="Regreso a Cold Mountain">
 <meta property="og:description" content="Adaptación de una novela de Charles Frazier. A punto de terminar la Guerra Civil americana (1861-1865), Inman (Jude Law), un soldado confederado herido, vive una auténtica odisea para regresar a su casa en Cold Mountain (Carolina del Norte…">
 <meta property="og:image" content="https://image.tmdb.org/t/p/w780/xjJz025MAPrSeNj18LPjcyu4xFM.jpg">
-<meta property="og:url" content="https://automatico.pages.dev/detalle/movie/regreso-a-cold-mountain/">
+<meta property="og:url" content="https://pelis.plisplus.workers.dev/detalle/movie/regreso-a-cold-mountain/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Regreso a Cold Mountain">
 <meta name="twitter:description" content="Adaptación de una novela de Charles Frazier. A punto de terminar la Guerra Civil americana (1861-1865), Inman (Jude Law), un soldado confederado herido, vive una auténtica odisea para regresar a su casa en Cold Mountain (Carolina del Norte…">
 <meta name="twitter:image" content="https://image.tmdb.org/t/p/w780/xjJz025MAPrSeNj18LPjcyu4xFM.jpg">
+<!-- Raíz del despliegue: "/" en dominio propio y "/pelis/" en GitHub Pages
+     (project site). Se deduce del primer segmento conocido de la ruta y se
+     aplica antes de pedir CSS/JS, de modo que los assets resuelvan en ambos
+     despliegues. Debe ejecutarse antes de cualquier recurso. -->
 <script>
 (function () {
-  var host = location.hostname;
-  // Standalone deploy (pelis.plisplus.workers.dev or any host with "pelis") uses root base.
-  // Integrated deploy under the main site uses /pelis/ base.
-  var base = (host === 'localhost' || host === '127.0.0.1')
-    ? '/pelis/'
-    : (host.indexOf('pelis') !== -1 ? '/' : '/pelis/');
-  document.write('<base href="' + base + '">');
+  var ROUTE = /^(detalle|peliculas|series|episodios|genero|pais|tag|animes|tendencias|estrenos|imdb|home|privacidad|terminos|cookies|contacto|legal|css|js|data|index\.html)$/i;
+  var parts = location.pathname.split("/").filter(Boolean);
+  var root = null;
+  for (var i = 0; i < parts.length; i++) {
+    if (ROUTE.test(parts[i])) {
+      root = i ? "/" + parts.slice(0, i).join("/") + "/" : "/";
+      break;
+    }
+  }
+  if (!root) {
+    if (!parts.length) root = "/";
+    else if (parts.length === 1) root = "/" + parts[0] + "/";          // raíz de un despliegue en subruta
+    else if (/\.github\.io$/i.test(location.hostname)) root = "/" + parts[0] + "/"; // URL inventada en Pages
+    else root = "/";
+  }
+  document.write('<base href="' + root + '">');
 })();
 </script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 <meta name="description" content="Adaptación de una novela de Charles Frazier. A punto de terminar la Guerra Civil americana (1861-1865), Inman (Jude Law), un soldado confederado herido, vive una auténtica odisea para regresar a su casa en Cold Mountain (Carolina del Norte…" />
-<title>Regreso a Cold Mountain - UltimoLive</title>
+<title>Regreso a Cold Mountain - PelisLatinoHD</title>
 <link rel="icon" href="https://image.tmdb.org/t/p/w500/aQOWdgUUtm2PpT7WFCak9g1MkSH.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/style.css" />
 <meta name="amp-consent-blocking" content="amp-ad"><script async custom-element="amp-consent" src="https://cdn.ampproject.org/v0/amp-consent-0.1.js"></script><script async custom-element="amp-iframe" src="https://cdn.ampproject.org/v0/amp-iframe-0.1.js"></script><script async custom-element="amp-ad" src="https://cdn.ampproject.org/v0/amp-ad-0.1.js"></script>
 <!-- SEO y Robots Tags -->
 <meta name="robots" content="index, follow" />
 <link rel="preconnect" href="https://youcefyakhoo.github.io/pelis/" />
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5634091835281348" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Movie", "name": "Regreso a Cold Mountain", "description": "Adaptación de una novela de Charles Frazier. A punto de terminar la Guerra Civil americana (1861-1865), Inman (Jude Law), un soldado confederado herido, vive una auténtica odisea para regresar a su casa en Cold Mountain (Carolina del Norte) y reunirse con su prometida Ada (Nicole Kidman), que lleva años esperándolo. En su ausencia, Ada tiene que afrontar enormes dificultades para sobrevivir, pero consigue sacar adelante la granja de su padre con la ayuda de Ruby (Zellwegger), una intrépida y voluntariosa joven.", "image": "https://image.tmdb.org/t/p/w780/xjJz025MAPrSeNj18LPjcyu4xFM.jpg", "url": "https://automatico.pages.dev/detalle/movie/regreso-a-cold-mountain/", "datePublished": "2003", "director": [{"@type": "Person", "name": "Anthony Minghella"}, {"@type": "Person", "name": "Steve E. Andrews"}, {"@type": "Person", "name": "Jennifer Leacey"}, {"@type": "Person", "name": "Christo Morse"}, {"@type": "Person", "name": "Richard Hewitt"}, {"@type": "Person", "name": "Derin Seale"}, {"@type": "Person", "name": "Heather Storr"}, {"@type": "Person", "name": "Dianne Dreyer"}], "actor": [{"@type": "Person", "name": "Jude Law"}, {"@type": "Person", "name": "Nicole Kidman"}, {"@type": "Person", "name": "Renée Zellweger"}, {"@type": "Person", "name": "Eileen Atkins"}, {"@type": "Person", "name": "Brendan Gleeson"}, {"@type": "Person", "name": "Philip Seymour Hoffman"}, {"@type": "Person", "name": "Natalie Portman"}, {"@type": "Person", "name": "Giovanni Ribisi"}], "genre": ["Aventura", "Bélica", "Historia", "Romance"], "aggregateRating": {"@type": "AggregateRating", "ratingValue": 6.943, "ratingCount": 1976, "bestRating": 10, "worstRating": 0}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://automatico.pages.dev/inicio"}, {"@type": "ListItem", "position": 2, "name": "Películas", "item": "https://automatico.pages.dev/peliculas"}, {"@type": "ListItem", "position": 3, "name": "Regreso a Cold Mountain", "item": "https://automatico.pages.dev/detalle/movie/regreso-a-cold-mountain/"}]}</script><link rel="canonical" href="https://automatico.pages.dev/detalle/movie/regreso-a-cold-mountain/" /><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿De qué trata Regreso a Cold Mountain?", "acceptedAnswer": {"@type": "Answer", "text": "Adaptación de una novela de Charles Frazier. A punto de terminar la Guerra Civil americana (1861-1865), Inman (Jude Law), un soldado confederado herido, vive una auténtica odisea para regresar a su casa en Cold Mountain (Carolina del Norte) y reunirse con su prometida Ada (Nicole Kidman), que lleva años esperándolo. En su ausencia, Ada tiene que afrontar enormes dificultades para sobrevivir, pero consigue sacar adelante la granja de su padre con la ayuda de Ruby (Zellwegger), una intrépida y voluntariosa joven."}}, {"@type": "Question", "name": "¿Quién dirige Regreso a Cold Mountain?", "acceptedAnswer": {"@type": "Answer", "text": "Regreso a Cold Mountain es dirigida por Anthony Minghella."}}, {"@type": "Question", "name": "¿En qué año se estrenó Regreso a Cold Mountain?", "acceptedAnswer": {"@type": "Answer", "text": "Regreso a Cold Mountain se estrenó en 2003."}}, {"@type": "Question", "name": "¿Qué género es Regreso a Cold Mountain?", "acceptedAnswer": {"@type": "Answer", "text": "Regreso a Cold Mountain pertenece a los géneros: Aventura, Bélica, Historia, Romance."}}, {"@type": "Question", "name": "¿Qué calificación tiene Regreso a Cold Mountain?", "acceptedAnswer": {"@type": "Answer", "text": "Regreso a Cold Mountain tiene una calificación de 6.943 sobre 10."}}, {"@type": "Question", "name": "¿Dónde ver Regreso a Cold Mountain online?", "acceptedAnswer": {"@type": "Answer", "text": "Puedes ver Regreso a Cold Mountain en UltimoLive: https://automatico.pages.dev/detalle/movie/regreso-a-cold-mountain/"}}]}</script></head>
+<script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
+</head>
 <body>
 <div id="app">
   <header id="header" class="main">
     <div class="hbox">
       <div class="mob-bars" id="mob-bars" aria-label="Menú"><span></span><span></span><span></span></div>
       <div class="logo">
-        <a href="/"><h1 class="text">Ultimo<span class="hl">Live</span></h1></a>
+        <a href="./"><h1 class="text">Pelis<span class="hl">Latino</span>HD</h1></a>
       </div>
       <div class="head-main-nav">
         <ul class="main-header">
           <li class="search-mob"><form id="searchform-mob"><input type="text" id="s-mob" placeholder="Buscar..." /><button type="submit" class="search-button"><span class="fas fa-search"></span></button></form></li>
-          <li><a href="/tendencias">Tendencias</a></li>
-          <li><a href="/peliculas" data-route="peliculas">Películas</a></li>
+          <li><a href="tendencias">Tendencias</a></li>
+          <li><a href="estrenos">Estrenos</a></li>
+          <li><a href="peliculas" data-route="peliculas">Películas</a></li>
           <li class="has-sub">
-            <a href="/series" data-route="series">Series <span class="caret">&#9662;</span></a>
+            <a href="series" data-route="series">Series <span class="caret">&#9662;</span></a>
             <ul class="sub-menu">
-              <li><a href="/series">Temporadas</a></li>
+              <li><a href="series">Temporadas</a></li>
             </ul>
           </li>
-          <li><a href="/animes">Animes</a></li>
+          <li><a href="animes">Animes</a></li>
           <li class="has-sub">
             <a href="javascript:void(0)">Géneros <span class="caret">&#9662;</span></a>
             <ul class="sub-menu" id="genres-menu"></ul>
@@ -66,7 +79,7 @@
             <a href="javascript:void(0)">País <span class="caret">&#9662;</span></a>
             <ul class="sub-menu" id="countries-menu"></ul>
           </li>
-          <li><a href="/episodios">Episodios</a></li>
+          <li><a href="episodios">Episodios</a></li>
         </ul>
       </div>
       <div class="search">
@@ -85,22 +98,13 @@
 
   <footer class="main">
     <div class="fbox">
-      <p>© 2026 UltimoLive. Todos los derechos reservados. <a href="/privacy-policy">Privacidad</a> · <a href="/terms">Términos</a> · <a href="/contact">Contacto</a></p>
+      <p>PelisLatinoHD — Réplica estática de demo. Este proyecto no aloja ni transmite contenido.</p>
     </div>
   </footer>
 </div>
 <div class="ad-slot ad-sticky-mobile" id="div-gpt-ad-mobile"></div>
-
+<script src="js/gam.js"></script>
 <script src="js/app.js"></script>
-<amp-consent id="googlefc" layout="nodisplay" type="googlefc"><script type="application/json">{"clientConfig":{"publisherIdentifier":"pub-5634091835281348"}}</script></amp-consent>
-<noscript class="seo-static-noscript">
-<article>
-<h1>Regreso a Cold Mountain</h1>
-<p>Adaptación de una novela de Charles Frazier. A punto de terminar la Guerra Civil americana (1861-1865), Inman (Jude Law), un soldado confederado herido, vive una auténtica odisea para regresar a su casa en Cold Mountain (Carolina del Norte) y reunirse con su prometida Ada (Nicole Kidman), que lleva años esperándolo. En su ausencia, Ada tiene que afrontar enormes dificultades para sobrevivir, pero consigue sacar adelante la granja de su padre con la ayuda de Ruby (Zellwegger), una intrépida y voluntariosa joven.</p>
-<p><strong>Director:</strong> Anthony Minghella · <strong>Año:</strong> 2003 · <strong>Géneros:</strong> Aventura, Bélica, Historia, Romance</p>
-<p><strong>Reparto:</strong> Jude Law, Nicole Kidman, Renée Zellweger, Eileen Atkins, Brendan Gleeson, Philip Seymour Hoffman</p>
-<p><a href="/peliculas">Ver más Películas</a></p>
-<p><strong>También te puede interesar:</strong> <a href="/detalle/movie/wormtown/">Wormtown</a> · <a href="/detalle/movie/pinocho-4/">Pinocho</a> · <a href="/detalle/movie/enola-holmes-3/">Enola Holmes 3</a> · <a href="/detalle/movie/xeno-amistad-desde-el-mas-alla/">Xeno: Amistad Desde el Más Allá</a> · <a href="/detalle/movie/toy-story-5/">Toy Story 5</a> · <a href="/detalle/movie/perdido-en-accion-3/">Perdido en acción 3</a></p>
-</article>
-</noscript></body>
+<amp-consent id="googlefc" layout="nodisplay" type="googlefc"><script type="application/json">{"clientConfig":{"publisherIdentifier":"pub-6095359188442879"}}</script></amp-consent>
+</body>
 </html>

@@ -1,63 +1,76 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-
 <meta property="og:type" content="video.movie">
-<meta property="og:site_name" content="UltimoLive">
+<meta property="og:site_name" content="PelisLatinoHD">
 <meta property="og:title" content="Triunfos Robados: Enfrentamiento mundial">
 <meta property="og:description" content="Vivica A. Fox hace su debut como Bring It On como Cheer Goddess, el popular «Cheer-lebrity» de Internet. Cuando Destiny (Prosperi), capitán de los tres campeones nacionales «The Rebels», es desafiado a un enfrentamiento global por un nuevo…">
 <meta property="og:image" content="https://image.tmdb.org/t/p/w780/pPnpN7kFw8fN97mtW27VTq798Nh.jpg">
-<meta property="og:url" content="https://automatico.pages.dev/detalle/movie/triunfos-robados-enfrentamiento-mundial/">
+<meta property="og:url" content="https://pelis.plisplus.workers.dev/detalle/movie/triunfos-robados-enfrentamiento-mundial/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Triunfos Robados: Enfrentamiento mundial">
 <meta name="twitter:description" content="Vivica A. Fox hace su debut como Bring It On como Cheer Goddess, el popular «Cheer-lebrity» de Internet. Cuando Destiny (Prosperi), capitán de los tres campeones nacionales «The Rebels», es desafiado a un enfrentamiento global por un nuevo…">
 <meta name="twitter:image" content="https://image.tmdb.org/t/p/w780/pPnpN7kFw8fN97mtW27VTq798Nh.jpg">
+<!-- Raíz del despliegue: "/" en dominio propio y "/pelis/" en GitHub Pages
+     (project site). Se deduce del primer segmento conocido de la ruta y se
+     aplica antes de pedir CSS/JS, de modo que los assets resuelvan en ambos
+     despliegues. Debe ejecutarse antes de cualquier recurso. -->
 <script>
 (function () {
-  var host = location.hostname;
-  // Standalone deploy (pelis.plisplus.workers.dev or any host with "pelis") uses root base.
-  // Integrated deploy under the main site uses /pelis/ base.
-  var base = (host === 'localhost' || host === '127.0.0.1')
-    ? '/pelis/'
-    : (host.indexOf('pelis') !== -1 ? '/' : '/pelis/');
-  document.write('<base href="' + base + '">');
+  var ROUTE = /^(detalle|peliculas|series|episodios|genero|pais|tag|animes|tendencias|estrenos|imdb|home|privacidad|terminos|cookies|contacto|legal|css|js|data|index\.html)$/i;
+  var parts = location.pathname.split("/").filter(Boolean);
+  var root = null;
+  for (var i = 0; i < parts.length; i++) {
+    if (ROUTE.test(parts[i])) {
+      root = i ? "/" + parts.slice(0, i).join("/") + "/" : "/";
+      break;
+    }
+  }
+  if (!root) {
+    if (!parts.length) root = "/";
+    else if (parts.length === 1) root = "/" + parts[0] + "/";          // raíz de un despliegue en subruta
+    else if (/\.github\.io$/i.test(location.hostname)) root = "/" + parts[0] + "/"; // URL inventada en Pages
+    else root = "/";
+  }
+  document.write('<base href="' + root + '">');
 })();
 </script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 <meta name="description" content="Vivica A. Fox hace su debut como Bring It On como Cheer Goddess, el popular «Cheer-lebrity» de Internet. Cuando Destiny (Prosperi), capitán de los tres campeones nacionales «The Rebels», es desafiado a un enfrentamiento global por un nuevo…" />
-<title>Triunfos Robados: Enfrentamiento mundial - UltimoLive</title>
+<title>Triunfos Robados: Enfrentamiento mundial - PelisLatinoHD</title>
 <link rel="icon" href="https://image.tmdb.org/t/p/w500/aQOWdgUUtm2PpT7WFCak9g1MkSH.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/style.css" />
 <meta name="amp-consent-blocking" content="amp-ad"><script async custom-element="amp-consent" src="https://cdn.ampproject.org/v0/amp-consent-0.1.js"></script><script async custom-element="amp-iframe" src="https://cdn.ampproject.org/v0/amp-iframe-0.1.js"></script><script async custom-element="amp-ad" src="https://cdn.ampproject.org/v0/amp-ad-0.1.js"></script>
 <!-- SEO y Robots Tags -->
 <meta name="robots" content="index, follow" />
 <link rel="preconnect" href="https://youcefyakhoo.github.io/pelis/" />
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5634091835281348" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Movie", "name": "Triunfos Robados: Enfrentamiento mundial", "description": "Vivica A. Fox hace su debut como Bring It On como Cheer Goddess, el popular «Cheer-lebrity» de Internet. Cuando Destiny (Prosperi), capitán de los tres campeones nacionales «The Rebels», es desafiado a un enfrentamiento global por un nuevo equipo llamado «The Truth», la diosa Cheer organiza una batalla virtual para escuadras de todo el mundo . Parece que el mundo entero quiere derribar a Destiny ya su equipo, y ellos podrían tener éxito, a menos que Destiny pueda resistir el desafío, dejar su ego aparte y averiguar quiénes son sus verdaderos amigos.", "image": "https://image.tmdb.org/t/p/w780/pPnpN7kFw8fN97mtW27VTq798Nh.jpg", "url": "https://automatico.pages.dev/detalle/movie/triunfos-robados-enfrentamiento-mundial/", "datePublished": "2017", "director": [{"@type": "Person", "name": "Jon-Luke Lourens"}, {"@type": "Person", "name": "Andile Vuyolwethu Pakade"}, {"@type": "Person", "name": "Erin Cloete"}, {"@type": "Person", "name": "Joy Hoes"}, {"@type": "Person", "name": "Tamarin Kotze"}, {"@type": "Person", "name": "Robert Adetuyi"}], "actor": [{"@type": "Person", "name": "Cristine Prosperi"}, {"@type": "Person", "name": "Jordan Rodrigues"}, {"@type": "Person", "name": "Gia Lodge-O'Meally"}, {"@type": "Person", "name": "Sophie Vavasseur"}, {"@type": "Person", "name": "Sven Ruygrok"}, {"@type": "Person", "name": "Stephan Lee Benson"}, {"@type": "Person", "name": "Natalie Walsh"}, {"@type": "Person", "name": "Vivica A. Fox"}], "genre": ["Comedia"], "aggregateRating": {"@type": "AggregateRating", "ratingValue": 5.924, "ratingCount": 255, "bestRating": 10, "worstRating": 0}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://automatico.pages.dev/inicio"}, {"@type": "ListItem", "position": 2, "name": "Películas", "item": "https://automatico.pages.dev/peliculas"}, {"@type": "ListItem", "position": 3, "name": "Triunfos Robados: Enfrentamiento mundial", "item": "https://automatico.pages.dev/detalle/movie/triunfos-robados-enfrentamiento-mundial/"}]}</script><link rel="canonical" href="https://automatico.pages.dev/detalle/movie/triunfos-robados-enfrentamiento-mundial/" /><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿De qué trata Triunfos Robados: Enfrentamiento mundial?", "acceptedAnswer": {"@type": "Answer", "text": "Vivica A. Fox hace su debut como Bring It On como Cheer Goddess, el popular «Cheer-lebrity» de Internet. Cuando Destiny (Prosperi), capitán de los tres campeones nacionales «The Rebels», es desafiado a un enfrentamiento global por un nuevo equipo llamado «The Truth», la diosa Cheer organiza una batalla virtual para escuadras de todo el mundo . Parece que el mundo entero quiere derribar a Destiny ya su equipo, y ellos podrían tener éxito, a menos que Destiny pueda resistir el desafío, dejar su ego aparte y averiguar quiénes son sus verdaderos amigos."}}, {"@type": "Question", "name": "¿Quién dirige Triunfos Robados: Enfrentamiento mundial?", "acceptedAnswer": {"@type": "Answer", "text": "Triunfos Robados: Enfrentamiento mundial es dirigida por Jon-Luke Lourens."}}, {"@type": "Question", "name": "¿En qué año se estrenó Triunfos Robados: Enfrentamiento mundial?", "acceptedAnswer": {"@type": "Answer", "text": "Triunfos Robados: Enfrentamiento mundial se estrenó en 2017."}}, {"@type": "Question", "name": "¿Qué género es Triunfos Robados: Enfrentamiento mundial?", "acceptedAnswer": {"@type": "Answer", "text": "Triunfos Robados: Enfrentamiento mundial pertenece a los géneros: Comedia."}}, {"@type": "Question", "name": "¿Qué calificación tiene Triunfos Robados: Enfrentamiento mundial?", "acceptedAnswer": {"@type": "Answer", "text": "Triunfos Robados: Enfrentamiento mundial tiene una calificación de 5.924 sobre 10."}}, {"@type": "Question", "name": "¿Dónde ver Triunfos Robados: Enfrentamiento mundial online?", "acceptedAnswer": {"@type": "Answer", "text": "Puedes ver Triunfos Robados: Enfrentamiento mundial en UltimoLive: https://automatico.pages.dev/detalle/movie/triunfos-robados-enfrentamiento-mundial/"}}]}</script></head>
+<script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
+</head>
 <body>
 <div id="app">
   <header id="header" class="main">
     <div class="hbox">
       <div class="mob-bars" id="mob-bars" aria-label="Menú"><span></span><span></span><span></span></div>
       <div class="logo">
-        <a href="/"><h1 class="text">Ultimo<span class="hl">Live</span></h1></a>
+        <a href="./"><h1 class="text">Pelis<span class="hl">Latino</span>HD</h1></a>
       </div>
       <div class="head-main-nav">
         <ul class="main-header">
           <li class="search-mob"><form id="searchform-mob"><input type="text" id="s-mob" placeholder="Buscar..." /><button type="submit" class="search-button"><span class="fas fa-search"></span></button></form></li>
-          <li><a href="/tendencias">Tendencias</a></li>
-          <li><a href="/peliculas" data-route="peliculas">Películas</a></li>
+          <li><a href="tendencias">Tendencias</a></li>
+          <li><a href="estrenos">Estrenos</a></li>
+          <li><a href="peliculas" data-route="peliculas">Películas</a></li>
           <li class="has-sub">
-            <a href="/series" data-route="series">Series <span class="caret">&#9662;</span></a>
+            <a href="series" data-route="series">Series <span class="caret">&#9662;</span></a>
             <ul class="sub-menu">
-              <li><a href="/series">Temporadas</a></li>
+              <li><a href="series">Temporadas</a></li>
             </ul>
           </li>
-          <li><a href="/animes">Animes</a></li>
+          <li><a href="animes">Animes</a></li>
           <li class="has-sub">
             <a href="javascript:void(0)">Géneros <span class="caret">&#9662;</span></a>
             <ul class="sub-menu" id="genres-menu"></ul>
@@ -66,7 +79,7 @@
             <a href="javascript:void(0)">País <span class="caret">&#9662;</span></a>
             <ul class="sub-menu" id="countries-menu"></ul>
           </li>
-          <li><a href="/episodios">Episodios</a></li>
+          <li><a href="episodios">Episodios</a></li>
         </ul>
       </div>
       <div class="search">
@@ -85,22 +98,13 @@
 
   <footer class="main">
     <div class="fbox">
-      <p>© 2026 UltimoLive. Todos los derechos reservados. <a href="/privacy-policy">Privacidad</a> · <a href="/terms">Términos</a> · <a href="/contact">Contacto</a></p>
+      <p>PelisLatinoHD — Réplica estática de demo. Este proyecto no aloja ni transmite contenido.</p>
     </div>
   </footer>
 </div>
 <div class="ad-slot ad-sticky-mobile" id="div-gpt-ad-mobile"></div>
-
+<script src="js/gam.js"></script>
 <script src="js/app.js"></script>
-<amp-consent id="googlefc" layout="nodisplay" type="googlefc"><script type="application/json">{"clientConfig":{"publisherIdentifier":"pub-5634091835281348"}}</script></amp-consent>
-<noscript class="seo-static-noscript">
-<article>
-<h1>Triunfos Robados: Enfrentamiento mundial</h1>
-<p>Vivica A. Fox hace su debut como Bring It On como Cheer Goddess, el popular «Cheer-lebrity» de Internet. Cuando Destiny (Prosperi), capitán de los tres campeones nacionales «The Rebels», es desafiado a un enfrentamiento global por un nuevo equipo llamado «The Truth», la diosa Cheer organiza una batalla virtual para escuadras de todo el mundo . Parece que el mundo entero quiere derribar a Destiny ya su equipo, y ellos podrían tener éxito, a menos que Destiny pueda resistir el desafío, dejar su ego aparte y averiguar quiénes son sus verdaderos amigos.</p>
-<p><strong>Director:</strong> Jon-Luke Lourens · <strong>Año:</strong> 2017 · <strong>Géneros:</strong> Comedia</p>
-<p><strong>Reparto:</strong> Cristine Prosperi, Jordan Rodrigues, Gia Lodge-O&#x27;Meally, Sophie Vavasseur, Sven Ruygrok, Stephan Lee Benson</p>
-<p><a href="/peliculas">Ver más Películas</a></p>
-<p><strong>También te puede interesar:</strong> <a href="/detalle/movie/super-agente-86-contra-la-bomba-que-desnuda/">Súper agente 86 contra la bomba que desnuda</a> · <a href="/detalle/movie/wish-you-were-here/">Wish You Were Here</a> · <a href="/detalle/movie/swindle/">Swindle</a> · <a href="/detalle/movie/el-rey-perdido/">El rey perdido</a> · <a href="/detalle/movie/cannibal-mukbang/">Cannibal Mukbang</a> · <a href="/detalle/movie/song-daeng-taeng-phi-el-sobre-rojo/">Song Daeng Taeng Phi - El Sobre Rojo</a></p>
-</article>
-</noscript></body>
+<amp-consent id="googlefc" layout="nodisplay" type="googlefc"><script type="application/json">{"clientConfig":{"publisherIdentifier":"pub-6095359188442879"}}</script></amp-consent>
+</body>
 </html>

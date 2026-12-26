@@ -1,63 +1,76 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-
 <meta property="og:type" content="video.movie">
-<meta property="og:site_name" content="UltimoLive">
+<meta property="og:site_name" content="PelisLatinoHD">
 <meta property="og:title" content="Amor en Costa Rica">
 <meta property="og:description" content="Como dama de honor, Emily, una joven propensa a los accidentes, quiere superar su reputación de torpe y asegurarse de que todo salga perfecto en la boda de su mejor amiga en Costa Rica. Pero cuando un mono le roba el bolso y los anillos de…">
 <meta property="og:image" content="https://image.tmdb.org/t/p/w780/yC6lxF30s9IA7X0Vx1ZKFo6Tni6.jpg">
-<meta property="og:url" content="https://automatico.pages.dev/detalle/movie/amor-en-costa-rica/">
+<meta property="og:url" content="https://pelis.plisplus.workers.dev/detalle/movie/amor-en-costa-rica/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Amor en Costa Rica">
 <meta name="twitter:description" content="Como dama de honor, Emily, una joven propensa a los accidentes, quiere superar su reputación de torpe y asegurarse de que todo salga perfecto en la boda de su mejor amiga en Costa Rica. Pero cuando un mono le roba el bolso y los anillos de…">
 <meta name="twitter:image" content="https://image.tmdb.org/t/p/w780/yC6lxF30s9IA7X0Vx1ZKFo6Tni6.jpg">
+<!-- Raíz del despliegue: "/" en dominio propio y "/pelis/" en GitHub Pages
+     (project site). Se deduce del primer segmento conocido de la ruta y se
+     aplica antes de pedir CSS/JS, de modo que los assets resuelvan en ambos
+     despliegues. Debe ejecutarse antes de cualquier recurso. -->
 <script>
 (function () {
-  var host = location.hostname;
-  // Standalone deploy (pelis.plisplus.workers.dev or any host with "pelis") uses root base.
-  // Integrated deploy under the main site uses /pelis/ base.
-  var base = (host === 'localhost' || host === '127.0.0.1')
-    ? '/pelis/'
-    : (host.indexOf('pelis') !== -1 ? '/' : '/pelis/');
-  document.write('<base href="' + base + '">');
+  var ROUTE = /^(detalle|peliculas|series|episodios|genero|pais|tag|animes|tendencias|estrenos|imdb|home|privacidad|terminos|cookies|contacto|legal|css|js|data|index\.html)$/i;
+  var parts = location.pathname.split("/").filter(Boolean);
+  var root = null;
+  for (var i = 0; i < parts.length; i++) {
+    if (ROUTE.test(parts[i])) {
+      root = i ? "/" + parts.slice(0, i).join("/") + "/" : "/";
+      break;
+    }
+  }
+  if (!root) {
+    if (!parts.length) root = "/";
+    else if (parts.length === 1) root = "/" + parts[0] + "/";          // raíz de un despliegue en subruta
+    else if (/\.github\.io$/i.test(location.hostname)) root = "/" + parts[0] + "/"; // URL inventada en Pages
+    else root = "/";
+  }
+  document.write('<base href="' + root + '">');
 })();
 </script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 <meta name="description" content="Como dama de honor, Emily, una joven propensa a los accidentes, quiere superar su reputación de torpe y asegurarse de que todo salga perfecto en la boda de su mejor amiga en Costa Rica. Pero cuando un mono le roba el bolso y los anillos de…" />
-<title>Amor en Costa Rica - UltimoLive</title>
+<title>Amor en Costa Rica - PelisLatinoHD</title>
 <link rel="icon" href="https://image.tmdb.org/t/p/w500/aQOWdgUUtm2PpT7WFCak9g1MkSH.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/style.css" />
 <meta name="amp-consent-blocking" content="amp-ad"><script async custom-element="amp-consent" src="https://cdn.ampproject.org/v0/amp-consent-0.1.js"></script><script async custom-element="amp-iframe" src="https://cdn.ampproject.org/v0/amp-iframe-0.1.js"></script><script async custom-element="amp-ad" src="https://cdn.ampproject.org/v0/amp-ad-0.1.js"></script>
 <!-- SEO y Robots Tags -->
 <meta name="robots" content="index, follow" />
 <link rel="preconnect" href="https://youcefyakhoo.github.io/pelis/" />
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5634091835281348" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Movie", "name": "Amor en Costa Rica", "description": "Como dama de honor, Emily, una joven propensa a los accidentes, quiere superar su reputación de torpe y asegurarse de que todo salga perfecto en la boda de su mejor amiga en Costa Rica. Pero cuando un mono le roba el bolso y los anillos de boda personalizados que le han confiado, Con la ayuda de Ryan, guía turístico local, Emily no se detendrá ante nada para intentar recuperarlos.", "image": "https://image.tmdb.org/t/p/w780/yC6lxF30s9IA7X0Vx1ZKFo6Tni6.jpg", "url": "https://automatico.pages.dev/detalle/movie/amor-en-costa-rica/", "datePublished": "2025", "director": [{"@type": "Person", "name": "Colin Theys"}], "actor": [{"@type": "Person", "name": "Rhiannon Fish"}, {"@type": "Person", "name": "Christopher Russell"}, {"@type": "Person", "name": "Brittany Carel"}, {"@type": "Person", "name": "Cj Hammond"}, {"@type": "Person", "name": "Kourtney George"}, {"@type": "Person", "name": "Maureen Kedes"}, {"@type": "Person", "name": "Gregory M. Mitchell"}, {"@type": "Person", "name": "Jon Briddell"}], "genre": ["Aventura", "Comedia", "Romance"], "aggregateRating": {"@type": "AggregateRating", "ratingValue": 6.8, "ratingCount": 13, "bestRating": 10, "worstRating": 0}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://automatico.pages.dev/inicio"}, {"@type": "ListItem", "position": 2, "name": "Películas", "item": "https://automatico.pages.dev/peliculas"}, {"@type": "ListItem", "position": 3, "name": "Amor en Costa Rica", "item": "https://automatico.pages.dev/detalle/movie/amor-en-costa-rica/"}]}</script><link rel="canonical" href="https://automatico.pages.dev/detalle/movie/amor-en-costa-rica/" /><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿De qué trata Amor en Costa Rica?", "acceptedAnswer": {"@type": "Answer", "text": "Como dama de honor, Emily, una joven propensa a los accidentes, quiere superar su reputación de torpe y asegurarse de que todo salga perfecto en la boda de su mejor amiga en Costa Rica. Pero cuando un mono le roba el bolso y los anillos de boda personalizados que le han confiado, Con la ayuda de Ryan, guía turístico local, Emily no se detendrá ante nada para intentar recuperarlos."}}, {"@type": "Question", "name": "¿Quién dirige Amor en Costa Rica?", "acceptedAnswer": {"@type": "Answer", "text": "Amor en Costa Rica es dirigida por Colin Theys."}}, {"@type": "Question", "name": "¿En qué año se estrenó Amor en Costa Rica?", "acceptedAnswer": {"@type": "Answer", "text": "Amor en Costa Rica se estrenó en 2025."}}, {"@type": "Question", "name": "¿Qué género es Amor en Costa Rica?", "acceptedAnswer": {"@type": "Answer", "text": "Amor en Costa Rica pertenece a los géneros: Aventura, Comedia, Romance."}}, {"@type": "Question", "name": "¿Qué calificación tiene Amor en Costa Rica?", "acceptedAnswer": {"@type": "Answer", "text": "Amor en Costa Rica tiene una calificación de 6.8 sobre 10."}}, {"@type": "Question", "name": "¿Dónde ver Amor en Costa Rica online?", "acceptedAnswer": {"@type": "Answer", "text": "Puedes ver Amor en Costa Rica en UltimoLive: https://automatico.pages.dev/detalle/movie/amor-en-costa-rica/"}}]}</script></head>
+<script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
+</head>
 <body>
 <div id="app">
   <header id="header" class="main">
     <div class="hbox">
       <div class="mob-bars" id="mob-bars" aria-label="Menú"><span></span><span></span><span></span></div>
       <div class="logo">
-        <a href="/"><h1 class="text">Ultimo<span class="hl">Live</span></h1></a>
+        <a href="./"><h1 class="text">Pelis<span class="hl">Latino</span>HD</h1></a>
       </div>
       <div class="head-main-nav">
         <ul class="main-header">
           <li class="search-mob"><form id="searchform-mob"><input type="text" id="s-mob" placeholder="Buscar..." /><button type="submit" class="search-button"><span class="fas fa-search"></span></button></form></li>
-          <li><a href="/tendencias">Tendencias</a></li>
-          <li><a href="/peliculas" data-route="peliculas">Películas</a></li>
+          <li><a href="tendencias">Tendencias</a></li>
+          <li><a href="estrenos">Estrenos</a></li>
+          <li><a href="peliculas" data-route="peliculas">Películas</a></li>
           <li class="has-sub">
-            <a href="/series" data-route="series">Series <span class="caret">&#9662;</span></a>
+            <a href="series" data-route="series">Series <span class="caret">&#9662;</span></a>
             <ul class="sub-menu">
-              <li><a href="/series">Temporadas</a></li>
+              <li><a href="series">Temporadas</a></li>
             </ul>
           </li>
-          <li><a href="/animes">Animes</a></li>
+          <li><a href="animes">Animes</a></li>
           <li class="has-sub">
             <a href="javascript:void(0)">Géneros <span class="caret">&#9662;</span></a>
             <ul class="sub-menu" id="genres-menu"></ul>
@@ -66,7 +79,7 @@
             <a href="javascript:void(0)">País <span class="caret">&#9662;</span></a>
             <ul class="sub-menu" id="countries-menu"></ul>
           </li>
-          <li><a href="/episodios">Episodios</a></li>
+          <li><a href="episodios">Episodios</a></li>
         </ul>
       </div>
       <div class="search">
@@ -85,22 +98,13 @@
 
   <footer class="main">
     <div class="fbox">
-      <p>© 2026 UltimoLive. Todos los derechos reservados. <a href="/privacy-policy">Privacidad</a> · <a href="/terms">Términos</a> · <a href="/contact">Contacto</a></p>
+      <p>PelisLatinoHD — Réplica estática de demo. Este proyecto no aloja ni transmite contenido.</p>
     </div>
   </footer>
 </div>
 <div class="ad-slot ad-sticky-mobile" id="div-gpt-ad-mobile"></div>
-
+<script src="js/gam.js"></script>
 <script src="js/app.js"></script>
-<amp-consent id="googlefc" layout="nodisplay" type="googlefc"><script type="application/json">{"clientConfig":{"publisherIdentifier":"pub-5634091835281348"}}</script></amp-consent>
-<noscript class="seo-static-noscript">
-<article>
-<h1>Amor en Costa Rica</h1>
-<p>Como dama de honor, Emily, una joven propensa a los accidentes, quiere superar su reputación de torpe y asegurarse de que todo salga perfecto en la boda de su mejor amiga en Costa Rica. Pero cuando un mono le roba el bolso y los anillos de boda personalizados que le han confiado, Con la ayuda de Ryan, guía turístico local, Emily no se detendrá ante nada para intentar recuperarlos.</p>
-<p><strong>Director:</strong> Colin Theys · <strong>Año:</strong> 2025 · <strong>Géneros:</strong> Aventura, Comedia, Romance</p>
-<p><strong>Reparto:</strong> Rhiannon Fish, Christopher Russell, Brittany Carel, Cj Hammond, Kourtney George, Maureen Kedes</p>
-<p><a href="/peliculas">Ver más Películas</a></p>
-<p><strong>También te puede interesar:</strong> <a href="/detalle/movie/wormtown/">Wormtown</a> · <a href="/detalle/movie/pinocho-4/">Pinocho</a> · <a href="/detalle/movie/enola-holmes-3/">Enola Holmes 3</a> · <a href="/detalle/movie/xeno-amistad-desde-el-mas-alla/">Xeno: Amistad Desde el Más Allá</a> · <a href="/detalle/movie/toy-story-5/">Toy Story 5</a> · <a href="/detalle/movie/perdido-en-accion-3/">Perdido en acción 3</a></p>
-</article>
-</noscript></body>
+<amp-consent id="googlefc" layout="nodisplay" type="googlefc"><script type="application/json">{"clientConfig":{"publisherIdentifier":"pub-6095359188442879"}}</script></amp-consent>
+</body>
 </html>

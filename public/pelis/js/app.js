@@ -1,4 +1,4 @@
-// UltimoLive clone - static SPA (hash router)
+// PelisLatinoHD clone - static SPA (hash router)
 // Replicates the real site: home slider + modules, paginated listings,
 // genre/country/tag pages, series episodes, inline players, responsive menus.
 
@@ -6,22 +6,22 @@ const PER_PAGE = 28;              // items per listing page (grid)
 const HOME_ITEMS = 14;            // per home module
 const SLIDER_ITEMS = 10;          // recommendation slides
 
-// ------------- Reproductores (URLs de películas y series) -------------
-// Mismas fuentes que https://pelislatinohd.pages.dev/ : se construyen con los
-// ids que el catálogo YA trae (IMDb para películas, TMDB para series), así que
-// no se hace ninguna petición de red para montar el selector.
-// Comprobado en vivo: vidsrc.sh responde 200 en película y en episodio;
-// embed69 responde 200 en película (en series devuelve {"error":"No folders found"}).
+// ------------- Selector de servidores de ev.pelislatinohd.com -------------
+// Todo se resuelve con los ids que el catálogo YA trae, así que no se hace
+// ninguna petición de red para montar el selector.
 
 // Contexto de un título del catálogo.
+// También se guardan imdb y tmdb: los usan los reproductores directos de
+// ev.pelislatinohd.com, que se resuelven con ellos.
 function cvCtx(item) {
   if (!item || !item.slug) return null;
-  // En este catálogo las películas llevan IMDb (tt…) en `embeddedId` y su id
-  // TMDB en `tmdb`; las series llevan el id TMDB en `embeddedId`.
-  const ext = String(item.externalId || item.embeddedId || "").trim();
+  // En el catálogo las películas llevan IMDb (tt…) y las series TMDB, pero las
+  // dos usan el campo externalId. Se normaliza aquí para no acabar con un
+  // número donde debería ir un tt… (el respaldo lo exige para funcionar).
+  const ext = String(item.externalId || "").trim();
   const ids = {
     imdb: /^tt\d+$/i.test(ext) ? ext : "",
-    tmdb: String(item.tmdb || (/^\d+$/.test(ext) ? ext : "") || "").trim(),
+    tmdb: item.tmdb || (/^\d+$/.test(ext) ? ext : ""),
   };
   if (item.type === "series") {
     return {
@@ -30,9 +30,24 @@ function cvCtx(item) {
       temporada: item.temporada || 1,
       episodio: item.episodio || 1,
       ...ids,
+      ...playerCtx(item),
     };
   }
-  return { slug: item.slug, tipo: "movie", ...ids };
+  return { slug: item.slug, tipo: "movie", ...ids, ...playerCtx(item) };
+}
+
+// Reproductor propio de la fuente (PeliCineHD): el id y el embed público que
+// devuelve su envoltorio (voe, filemoon, streamwish...), nunca la URL del vídeo.
+function playerCtx(item) {
+  const p = item && item.player;
+  if (!p || !p.trid) return {};
+  return {
+    trid: p.trid,
+    trtype: p.trtype || 1,
+    trembed: p.trembed || 0,
+    embed: p.embed || "",
+    server: p.server || "",
+  };
 }
 
 // Atributos data-* del botón que abre el selector de servidores.
@@ -43,13 +58,21 @@ function cvAttrs(ctx, nombre) {
     `data-cv-tipo="${esc(ctx.tipo || "movie")}"`,
     ctx.temporada != null ? `data-cv-temporada="${esc(ctx.temporada)}"` : "",
     ctx.episodio != null ? `data-cv-episodio="${esc(ctx.episodio)}"` : "",
+    // Los ids viajan en el botón para que el respaldo de ev.pelislatinohd.com
+    // funcione también desde las tarjetas de episodios y de portada.
     ctx.imdb ? `data-cv-imdb="${esc(ctx.imdb)}"` : "",
     ctx.tmdb ? `data-cv-tmdb="${esc(ctx.tmdb)}"` : "",
+    ctx.trid ? `data-cv-trid="${esc(ctx.trid)}"` : "",
+    ctx.trid ? `data-cv-trtype="${esc(ctx.trtype || 1)}"` : "",
+    ctx.trid ? `data-cv-trembed="${esc(ctx.trembed || 0)}"` : "",
+    ctx.embed ? `data-cv-embed="${esc(ctx.embed)}"` : "",
+    ctx.server ? `data-cv-server="${esc(ctx.server)}"` : "",
     nombre ? `data-cv-nombre="${esc(nombre)}"` : "",
   ].filter(Boolean).join(" ");
 }
 
-// Selector de servidores abierto (para cambiar de pestaña sin recargar).
+// Selector de servidores abierto. Se guarda para poder cambiar de pestaña de
+// idioma sin volver a bajarse la página.
 let cvEstado = null;
 
 // Pinta las pestañas de idioma y los servidores del idioma activo.
@@ -63,7 +86,11 @@ function cvPintar(wrap, grupos, nombre) {
     .join("");
 
   const servidores = grupo.servidores
-    .map((s) => `<button type="button" class="cv-srv" data-cv-url="${esc(s.url)}" data-cv-nombre="${esc(nombre + " · " + s.nombre)}"><span class="cv-play">&#9654;</span>${esc(s.nombre)}</button>`)
+    .map((s) =>
+      s.externo
+        ? `<a class="cv-srv" href="${esc(s.url)}" target="_blank" rel="noopener" data-cv-nombre="${esc(nombre + " · " + s.nombre)}"><span class="cv-play">&#9654;</span>${esc(s.nombre)}</a>`
+        : `<button type="button" class="cv-srv" data-cv-url="${esc(s.url)}" data-cv-nombre="${esc(nombre + " · " + s.nombre)}"><span class="cv-play">&#9654;</span>${esc(s.nombre)}</button>`
+    )
     .join("");
 
   wrap.innerHTML = `
@@ -73,13 +100,49 @@ function cvPintar(wrap, grupos, nombre) {
     </div>`;
 }
 
-// Reproductores directos. Devuelve una lista de {nombre, url} o vacía.
+// Reproductores directos de ev.pelislatinohd.com. VAN PRIMERO.
+//
+// El reproductor público de ese sitio acaba publicando estos dos embeds, y los
+// dos se construyen con el id que el catálogo YA trae: no se hace NINGUNA
+// petición de red, así que no pueden fallar por culpa de un servidor caído ni
+// por rate-limiting. Son siempre la primera opción.
+//
+// Comprobado en vivo (2026-11-03) contra títulos reales:
+//   - vidsrc.sh  → 200 con página propia, en película Y en episodio.
+//                  Películas por IMDb, episodios por TMDB: en el catálogo las
+//                  películas llevan IMDb (externalId = tt…) y las series TMDB.
+//   - embed69    → 200 con el título correcto, PERO SOLO en película. Con
+//                  series devuelve {"error":"No folders found"}.
+//
+// Devuelve una lista de {nombre, url}, o vacía si no hay con qué.
 function cvDirectos(ctx) {
   if (!ctx) return [];
   const imdb = String(ctx.imdb || "").trim();
   const tmdb = String(ctx.tmdb || "").trim();
   const esEpisodio = ctx.tipo === "series" && ctx.temporada != null && ctx.episodio != null;
   const salida = [];
+
+  // Reproductor real de PeliCineHD (embed directo: voe, filemoon, streamwish...).
+  // Va primero porque vidsrc/embed69 no tienen muchos títulos nuevos y este
+  // sí se puede incrustar. El envoltorio de pelicinehd.com NO se puede
+  // incrustar (Cloudflare 403 a iframes de otro dominio), así que queda como
+  // enlace de respaldo en pestaña nueva.
+  if (ctx.embed) {
+    salida.push({
+      nombre: ctx.server ? `PeliCineHD · ${ctx.server}` : "PeliCineHD",
+      url: ctx.embed,
+    });
+  }
+  if (ctx.trid) {
+    salida.push({
+      nombre: "PeliCineHD (pestaña nueva)",
+      externo: true,
+      url:
+        `https://pelicinehd.com/?trembed=${encodeURIComponent(ctx.trembed || 0)}` +
+        `&trid=${encodeURIComponent(ctx.trid)}` +
+        `&trtype=${encodeURIComponent(ctx.trtype || 1)}`,
+    });
+  }
 
   if (esEpisodio) {
     if (/^\d+$/.test(tmdb)) {
@@ -94,19 +157,25 @@ function cvDirectos(ctx) {
   }
 
   if (/^tt\d+$/.test(imdb)) {
-    salida.push({
-      nombre: "VidSrc (Español)",
-      url: `https://vidsrc.sh/embed/movie?imdb=${encodeURIComponent(imdb)}&ds_lang=es`,
-    });
+    // Embed69 cubre casi todo el catálogo (96% en muestra) y no falla en
+    // títulos recientes donde vidsrc devuelve 404, así que va antes.
     salida.push({
       nombre: "Embed69",
       url: `https://embed69.org/f/${encodeURIComponent(imdb)}/`,
+    });
+    salida.push({
+      nombre: "VidSrc (Español)",
+      url: `https://vidsrc.sh/embed/movie?imdb=${encodeURIComponent(imdb)}&ds_lang=es`,
     });
   }
   return salida;
 }
 
-// Abre el selector de servidores dentro del slot del reproductor.
+// Abre el selector de servidores de ev.pelislatinohd.com.
+//
+// Los embeds se pintan al instante porque se construyen con los ids del
+// catálogo: cero peticiones de red, así que no dependen de que ningún servidor
+// esté en línea ni del rate-limiting.
 function cvAbrir(wrap, ctx, nombre) {
   if (!wrap || !ctx || !ctx.slug) return;
   wrap.classList.add("active");
@@ -129,6 +198,83 @@ function cvReproducir(wrap, url, nombre) {
   if (nombre) wrap.setAttribute("data-name", nombre);
   wrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
+
+// [player-sources:start]
+// Funciones puras (sin DOM); también las usa scripts/check-player-sources.mjs.
+function playerValues(ctx) {
+  const c = ctx || {};
+  const text = (v) => String(v == null ? "" : v).trim();
+  const enc = (v) => encodeURIComponent(text(v));
+  const type = text(c.type) === "series" ? "series" : "movie";
+  const query = enc([text(c.title), text(c.year)].filter(Boolean).join(" ")).replace(/%20/g, "+");
+  return {
+    type: enc(type),
+    media: enc(type === "series" ? "tv" : "movie"),
+    title: enc(c.title),
+    query,
+    year: enc(c.year),
+    tmdb: enc(c.tmdb),
+    imdb: enc(c.imdb),
+    slug: enc(c.slug),
+    season: enc(c.season),
+    episode: enc(c.episode),
+    trailerKey: enc(c.trailerKey),
+    episodeLabel: enc(c.season && c.episode ? `T${text(c.season)}E${text(c.episode)}` : ""),
+  };
+}
+
+function playerFill(template, values) {
+  if (!template) return null;
+  let missing = false;
+  const out = String(template).replace(/\{([a-zA-Z]+)\}/g, (m, key) => {
+    const val = values[key];
+    if (!val) { missing = true; return ""; }
+    return val;
+  });
+  return missing ? null : out;
+}
+
+// Resuelve data/servers.json para un título. Una fuente puede ser:
+//   kind "embed"   → URL que se incrusta tal cual en un iframe
+//   kind "link"    → enlace externo (tráiler, fichas…)
+function resolvePlayerSources(config, ctx) {
+  const cfg = config || {};
+  const type = ctx && ctx.type === "series" ? "series" : "movie";
+  const values = playerValues(ctx);
+  const isEpisode = Boolean(values.season && values.episode);
+  const result = { embeds: [], links: [], providers: [] };
+  const byOrder = (a, b) => a.order - b.order;
+
+  for (const src of cfg.sources || []) {
+    if (!src || src.enabled === false) continue;
+    const applies = Array.isArray(src.appliesTo) && src.appliesTo.length ? src.appliesTo : ["movie", "series"];
+    if (!applies.includes(type)) continue;
+    const template = isEpisode && src.episodeUrl ? src.episodeUrl : src.url;
+    const url = playerFill(template, values);
+    if (!url) continue;
+    const entry = {
+      id: src.id,
+      name: src.name || src.id,
+      icon: src.icon || "",
+      url,
+      primary: Boolean(src.primary),
+      order: Number(src.order) || 100,
+    };
+    (src.kind === "embed" ? result.embeds : result.links).push(entry);
+  }
+
+  for (const p of cfg.providers || []) {
+    if (!p || p.enabled === false) continue;
+    const url = playerFill(p.url, values);
+    if (url) result.providers.push({ id: p.id, name: p.name || p.id, url, order: Number(p.order) || 100 });
+  }
+
+  result.embeds.sort(byOrder);
+  result.links.sort(byOrder);
+  result.providers.sort(byOrder);
+  return result;
+}
+// [player-sources:end]
 
 const el = (html) => {
   const t = document.createElement("template");
@@ -166,20 +312,15 @@ const header = document.querySelector("header.main");
 function getRouteParts() {
   // Admite temporalmente los enlaces antiguos con hash.
   // Cuando todos los enlaces hayan sido migrados, se puede eliminar el fallback.
-  // En el despliegue integrado el sitio de pelis se sirve bajo /pelis/, por lo
-  // que la ruta puede incluir ese prefijo: se descarta para que el router
-  // resuelva las rutas internas (detalle, peliculas, ...) correctamente.
   const cleanPath = window.location.pathname
     .replace(/^\/+|\/+$/g, "");
 
-  let parts = cleanPath ? cleanPath.split("/").filter(Boolean) : window.location.hash
+  if (cleanPath) return cleanPath.split("/").filter(Boolean);
+
+  return window.location.hash
     .replace(/^#\/?/, "")
     .split("/")
     .filter(Boolean);
-
-  if (parts.length && parts[0] === "pelis") parts = parts.slice(1);
-
-  return parts;
 }
 
 function routeUrl(path) {
@@ -265,20 +406,17 @@ function episodeHomeCard(ep) {
     : routeUrl("episodios/");
   const label = `T${ep.season} E${ep.episode}`;
   const poster = serie ? serie.poster : null;
-  const ctx = serie
-    ? cvCtx({
-        slug: serie.slug,
-        type: "series",
-        temporada: ep.season,
-        episodio: ep.episode,
-        externalId: serie.externalId,
-        embeddedId: serie.embeddedId,
-        tmdb: serie.tmdb,
-      })
-    : null;
+  const ctx = cvCtx({
+    slug: serie && serie.slug,
+    type: "series",
+    temporada: ep.season,
+    episodio: ep.episode,
+    externalId: serie && serie.externalId,
+    tmdb: serie && serie.tmdb,
+  });
   return `
   <div class="episode-card" ${cvAttrs(ctx, `${ep.serie} - ${label}`)}>
-    ${poster ? `<img fetchpriority="high" decoding="async" src="${esc(poster)}" alt="" style="width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:6px;margin-bottom:8px;"/>` : ""}
+    ${poster ? `<img src="${esc(poster)}" alt="" style="width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:6px;margin-bottom:8px;"/>` : ""}
     <div class="ep-title">${esc(ep.serie)}</div>
     <div class="ep-meta">${esc(ep.title)} &middot; <b>${label}</b></div>
   </div>`;
@@ -403,17 +541,13 @@ async function route() {
     case "series": return renderListing("Series", CATALOG.series, parts[1], "/series");
     case "episodios": return renderEpisodesPage(parts[1]);
     case "tendencias": return renderTendencias(parts[1]);
+    case "estrenos": return renderEstrenos(parts[1]);
     case "imdb": return renderIMDb(parts[1]);
     case "animes": return renderTag("anime", parts[1]);
     case "tag": return parts[1] ? renderTagByName(parts[1], parts[2]) : renderHome();
     case "genero": return parts[1] ? renderGenre(parts[1], parts[2], parts[3]) : renderHome();
     case "pais": return parts[1] ? renderCountry(parts[1], parts[2], parts[3]) : renderHome();
     case "detalle": return parts[1] && parts[2] ? renderDetail(parts[1], parts[2]) : renderHome();
-    case "buscar": {
-      const qs = window.location.search || "";
-      history.replaceState({}, "", "/" + (qs || ""));
-      return renderHome();
-    }
     case "privacidad": return renderLegalPage("privacidad");
     case "terminos": return renderLegalPage("terminos");
     case "cookies": return renderLegalPage("cookies");
@@ -424,17 +558,6 @@ async function route() {
 
 // ------------- Home -------------
 function renderHome() {
-  const params = getQueryParams();
-  const qText = (params.q || "").trim();
-  const tipo = (params.tipo || "").trim();
-  const genero = (params.genero || "").trim();
-  const anio = (params.anio || params.year || "").trim();
-  const hasFilter = !!(qText || tipo || genero || anio);
-
-  if (hasFilter) {
-    return renderBuscar({ basePath: "/", title: "Películas y Series" });
-  }
-
   const movies = CATALOG.movies;
   const series = CATALOG.series;
 
@@ -450,7 +573,6 @@ function renderHome() {
   let html = "";
   html += renderSlider("", recommended);
   html += ad468x60Home;
-  html += buildFilterBlock({ q: "", tipo: "", genero: "", anio: "" }, "/");
   html += renderModule("Películas Latino HD", movies.slice(0, HOME_ITEMS), "/peliculas", `<span class="fas fa-film"></span>`, true);
   html += `
     <section class="module">
@@ -470,7 +592,6 @@ function renderHome() {
   root.innerHTML = html;
   initSlider();
   adMount();
-  bindFilterForm("/");
 }
 
 // ------------- Listing (paged grid) -------------
@@ -528,6 +649,19 @@ function renderTendencias(pageStr) {
     <h1 class="page-title">Tendencias</h1>
     <p class="count-results">${items.length} títulos</p>
     ${paginatedList(items, page, "/tendencias")}`;
+  adMount();
+}
+
+function renderEstrenos(pageStr) {
+  const page = parseInt(pageStr, 10) || 1;
+  const thisYear = new Date().getFullYear();
+  const items = allItems()
+    .filter((x) => Number(x.year) >= thisYear - 1)
+    .sort((a, b) => (b.year || 0) - (a.year || 0) || String(b.date || "").localeCompare(String(a.date || "")));
+  root.innerHTML = `
+    <h1 class="page-title"><span class="fas fa-clapperboard"></span> Estrenos</h1>
+    <p class="count-results">${items.length} títulos de ${thisYear - 1} y ${thisYear}</p>
+    ${paginatedList(items, page, "/estrenos")}`;
   adMount();
 }
 
@@ -624,20 +758,20 @@ function renderCountry(slug, seg2, seg3) {
 function updateLegalSEO(kind) {
   const seo = {
     privacidad: {
-      title: "Política de Privacidad | UltimoLive",
-      description: "Conoce cómo UltimoLive puede procesar datos técnicos, utilizar servicios de terceros y proteger la privacidad de sus visitantes."
+      title: "Política de Privacidad | PelisLatinoHD",
+      description: "Conoce cómo PelisLatinoHD puede procesar datos técnicos, utilizar servicios de terceros y proteger la privacidad de sus visitantes."
     },
     terminos: {
-      title: "Términos de Uso | UltimoLive",
-      description: "Consulta las condiciones de uso de UltimoLive, el alcance del sitio, los enlaces externos, la publicidad y las responsabilidades del visitante."
+      title: "Términos de Uso | PelisLatinoHD",
+      description: "Consulta las condiciones de uso de PelisLatinoHD, el alcance del sitio, los enlaces externos, la publicidad y las responsabilidades del visitante."
     },
     cookies: {
-      title: "Política de Cookies | UltimoLive",
-      description: "Conoce qué son las cookies, cómo pueden utilizarse en UltimoLive y cómo gestionar tus preferencias desde el navegador."
+      title: "Política de Cookies | PelisLatinoHD",
+      description: "Conoce qué son las cookies, cómo pueden utilizarse en PelisLatinoHD y cómo gestionar tus preferencias desde el navegador."
     },
     contacto: {
-      title: "Contacto | UltimoLive",
-      description: "Encuentra el correo de contacto de UltimoLive para consultas sobre privacidad, derechos de autor, publicidad y funcionamiento del sitio."
+      title: "Contacto | PelisLatinoHD",
+      description: "Encuentra el correo de contacto de PelisLatinoHD para consultas sobre privacidad, derechos de autor, publicidad y funcionamiento del sitio."
     }
   };
   const data = seo[kind] || seo.privacidad;
@@ -771,7 +905,7 @@ function renderDetail(type, slug) {
     <section class="module">
       <div class="detail-head">
         <div class="poster-big">
-          <img loading="lazy" decoding="async" src="${esc(item.poster)}" alt="${esc(item.title)}" onerror="this.style.display='none'"/>
+          <img src="${esc(item.poster)}" alt="${esc(item.title)}" onerror="this.style.display='none'"/>
         </div>
         <div class="detail-info">
           <h1>${esc(item.title)}</h1>
@@ -810,7 +944,7 @@ function renderDetail(type, slug) {
 function peopleBlock(title, people, showRoles) {
   const chips = people.map((p) => `
     <div class="person">
-      ${p.photo && !p.photo.endsWith("/null") ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.style.display='none'"/>` : `<div class="person-avatar">${esc((p.name || "?").charAt(0))}</div>`}
+      ${p.photo && !p.photo.endsWith("/null") ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none'"/>` : `<div class="person-avatar">${esc((p.name || "?").charAt(0))}</div>`}
       <div class="person-meta">
         <span class="person-name">${esc(p.name)}</span>
         ${showRoles && p.role ? `<span class="person-role">${esc(p.role)}</span>` : ""}
@@ -851,7 +985,7 @@ function renderEpisodes(show) {
         ${seasons.map((s, i) => {
           const eps = bySeason[s].map((ep) => `
             <li>
-              <a href="javascript:void(0)" ${cvAttrs(cvCtx({ slug: show.slug, type: "series", temporada: ep.season, episodio: ep.episode, externalId: show.externalId, embeddedId: show.embeddedId, tmdb: show.tmdb }), `${show.title} - T${ep.season} E${ep.episode}`)}>
+              <a href="javascript:void(0)" ${cvAttrs(cvCtx({ slug: show.slug, type: "series", temporada: ep.season, episodio: ep.episode, externalId: show.externalId, tmdb: show.tmdb, player: ep.player }), `${show.title} - T${ep.season} E${ep.episode}`)}>
                 <span class="num">T${ep.season} E${ep.episode}</span>
                 <span class="episode-title">${esc(ep.title || `Episodio ${ep.episode}`)}</span>
                 ${ep.date ? `<span class="ep-date">${esc(ep.date)}</span>` : ""}
@@ -884,9 +1018,9 @@ function bindSeasonAccordion() {
   });
 }
 
-// Delegación de clics del selector de servidores. Va en document (no en root)
-// porque el selector se pinta dentro de .player-wrap, que está fuera del
-// contenedor que se reemplaza en cada navegación.
+// Delegación de clics del selector de servidores. Va en document
+// (no en root) porque el selector se pinta dentro de .player-wrap, que está
+// fuera del contenedor que se reemplaza en cada navegación.
 document.addEventListener("click", (e) => {
   // pestaña de idioma
   const tab = e.target.closest(".cv-tab[data-cv-idioma]");
@@ -904,20 +1038,10 @@ document.addEventListener("click", (e) => {
   // botón que abre el selector (Reproducir, episodios, tarjetas de portada)
   const abrir = e.target.closest("[data-cv-slug]");
   if (abrir) {
-    let wrap =
+    const wrap =
       document.getElementById(abrir.dataset.cvPlayer) ||
       abrir.closest(".player-wrap") ||
       document.getElementById("show-player");
-    if (!wrap) {
-      // Sin slot en esta vista (p. ej. tarjetas de episodios del inicio):
-      // se crea uno junto a la cabecera de la ficha, nunca al principio.
-      wrap = document.createElement("div");
-      wrap.className = "player-wrap";
-      wrap.id = "show-player";
-      const head = root.querySelector(".detail-head");
-      if (head) head.after(wrap);
-      else root.insertBefore(wrap, root.firstChild);
-    }
     cvAbrir(
       wrap,
       {
@@ -927,18 +1051,16 @@ document.addEventListener("click", (e) => {
         episodio: abrir.dataset.cvEpisodio,
         imdb: abrir.dataset.cvImdb || "",
         tmdb: abrir.dataset.cvTmdb || "",
+        trid: abrir.dataset.cvTrid || "",
+        trtype: abrir.dataset.cvTrtype || "",
+        trembed: abrir.dataset.cvTrembed || "",
+        embed: abrir.dataset.cvEmbed || "",
+        server: abrir.dataset.cvServer || "",
       },
       abrir.dataset.cvNombre || ""
     );
   }
 });
-
-function navigateTo(href) {
-  history.pushState({}, "", href);
-  window.scrollTo(0, 0);
-  route();
-  highlightNav();
-}
 
 // Internal clean-route navigation. The static host only serves real files
 // (detalle/... and the section pages), so /peliculas, /series, /genero/...,
@@ -956,7 +1078,10 @@ document.addEventListener("click", (e) => {
   if (href.startsWith("/detalle/")) return;
   if (link.target && link.target !== "_self") return;
   e.preventDefault();
-  navigateTo(href);
+  history.pushState({}, "", href);
+  window.scrollTo(0, 0);
+  route();
+  highlightNav();
 });
 
 window.addEventListener("popstate", () => {
@@ -1013,174 +1138,6 @@ function highlightNav() {
   });
 }
 
-// ------------- Buscar / Filtros -------------
-function getQueryParams() {
-  const out = {};
-  const src = window.location.search || (window.location.hash.includes("?") ? window.location.hash.slice(window.location.hash.indexOf("?")) : "");
-  const sp = new URLSearchParams(src.replace(/^\?/, ""));
-  sp.forEach((v, k) => { out[k] = v; });
-  return out;
-}
-
-function normalizeText(s) {
-  return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-}
-
-function filterOptionsData(selected) {
-  const genero = selected.genero || "";
-  const anio = selected.anio || "";
-  const tipo = selected.tipo || "";
-  const yearsSet = new Set();
-  allItems().forEach((it) => { if (it.year) yearsSet.add(String(it.year)); });
-  const years = Array.from(yearsSet).sort((a, b) => Number(b) - Number(a));
-  const genres = (CATALOG.genresList || []).slice().sort((a, b) => String(a.name).localeCompare(String(b.name), "es"));
-
-  const genreOptions = ['<option value="">Todos los géneros</option>']
-    .concat(genres.map((g) => `<option value="${esc(g.slug || g.id)}" ${String(genero) === String(g.slug) || String(genero) === String(g.id) ? "selected" : ""}>${esc(g.name)}</option>`))
-    .join("");
-  const yearOptions = ['<option value="">Todos los años</option>']
-    .concat(years.map((y) => `<option value="${esc(y)}" ${String(anio) === String(y) ? "selected" : ""}>${esc(y)}</option>`))
-    .join("");
-  const tipoOptions = [
-    { v: "", l: "Películas y series" },
-    { v: "movie", l: "Solo películas" },
-    { v: "series", l: "Solo series" },
-  ].map((o) => `<option value="${o.v}" ${tipo === o.v ? "selected" : ""}>${o.l}</option>`).join("");
-  return { genres, genreOptions, yearOptions, tipoOptions };
-}
-
-function buildFilterBlock(selected, basePath) {
-  const { genreOptions, yearOptions, tipoOptions } = filterOptionsData(selected);
-  const clearHref = basePath || "/";
-  return `
-    <form id="buscar-form" class="buscar-filtros">
-      <div class="bf-field bf-q">
-        <label for="bf-q">Nombre</label>
-        <input id="bf-q" name="q" type="text" placeholder="Ej: Avatar, Batman..." value="${esc(selected.q || "")}" />
-      </div>
-      <div class="bf-field">
-        <label for="bf-tipo">Tipo</label>
-        <select id="bf-tipo" name="tipo">${tipoOptions}</select>
-      </div>
-      <div class="bf-field">
-        <label for="bf-genero">Género</label>
-        <select id="bf-genero" name="genero">${genreOptions}</select>
-      </div>
-      <div class="bf-field">
-        <label for="bf-anio">Año</label>
-        <select id="bf-anio" name="anio">${yearOptions}</select>
-      </div>
-      <div class="bf-field bf-actions">
-        <button type="submit" class="bf-btn">Filtrar</button>
-        <a class="bf-clear" href="${esc(clearHref)}">Limpiar</a>
-      </div>
-    </form>`;
-}
-
-function bindFilterForm(basePath) {
-  const form = document.getElementById("buscar-form");
-  if (!form) return;
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const fd = new FormData(form);
-    const params = {
-      q: (fd.get("q") || "").toString().trim(),
-      tipo: (fd.get("tipo") || "").toString().trim(),
-      genero: (fd.get("genero") || "").toString().trim(),
-      anio: (fd.get("anio") || "").toString().trim(),
-    };
-    const qs = buildBuscarQuery(params);
-    navigateTo((basePath || "/") + qs);
-  });
-}
-
-function renderBuscar(opts) {
-  const basePath = (opts && opts.basePath) || "/buscar";
-  const title = (opts && opts.title) || "Buscar";
-  const q = getQueryParams();
-  const qText = (q.q || "").trim();
-  const tipo = (q.tipo || "").trim(); // movie | series | ''
-  const genero = (q.genero || "").trim();
-  const anio = (q.anio || q.year || "").trim();
-  const page = parseInt(q.page, 10) || 1;
-
-  const { genres } = filterOptionsData({ genero, anio, tipo });
-
-  // filtrar
-  let items = tipo === "movie" ? [...CATALOG.movies] : tipo === "series" ? [...CATALOG.series] : allItems();
-  if (qText) {
-    const nq = normalizeText(qText);
-    items = items.filter((x) => normalizeText(x.title).includes(nq) || normalizeText(x.originalTitle || "").includes(nq));
-  }
-  if (genero) {
-    const gMatch = genres.find((g) => String(g.slug) === String(genero) || String(g.id) === String(genero) || normalizeText(g.name) === normalizeText(genero));
-    if (gMatch) {
-      items = items.filter((x) => (x.genres || []).map(String).includes(String(gMatch.id)));
-    } else {
-      const ng = normalizeText(genero);
-      items = items.filter((x) => (x.genres || []).some((id) => normalizeText(genreName(id)).includes(ng)));
-    }
-  }
-  if (anio) {
-    items = items.filter((x) => String(x.year || "") === String(anio));
-  }
-  items.sort((a, b) => (b.year || 0) - (a.year || 0) || (b.rating || 0) - (a.rating || 0));
-
-  const pages = Math.max(1, Math.ceil(items.length / PER_PAGE));
-  const p = Math.min(Math.max(1, page), pages);
-  const slice = items.slice((p - 1) * PER_PAGE, p * PER_PAGE);
-  const grid = items.length
-    ? `<div class="items">${withGridAds(slice.map(card))}</div>${paginationBuscar(items.length, p, { q: qText, tipo, genero, anio }, basePath)}`
-    : `<div class="empty">Sin resultados. Prueba con otro año, género o nombre.</div>`;
-
-  const resumen = [
-    tipo === "movie" ? "Películas" : tipo === "series" ? "Series" : "Películas y series",
-    genero ? (genres.find((g) => String(g.slug) === String(genero) || String(g.id) === String(genero))?.name || genero) : null,
-    anio || null,
-    qText ? `"${qText}"` : null,
-  ].filter(Boolean).join(" · ");
-
-  root.innerHTML = `
-    <h1 class="page-title"><span class="fas fa-filter"></span> ${esc(title)}</h1>
-    <p class="count-results">${items.length} títulos${resumen ? ` · ${esc(resumen)}` : ""}</p>
-    ${buildFilterBlock({ q: qText, tipo, genero, anio }, basePath)}
-    ${grid}`;
-  adMount();
-  bindFilterForm(basePath);
-}
-
-function buildBuscarQuery({ q, tipo, genero, anio, page }) {
-  const sp = new URLSearchParams();
-  if (q) sp.set("q", q);
-  if (tipo) sp.set("tipo", tipo);
-  if (genero) sp.set("genero", genero);
-  if (anio) sp.set("anio", anio);
-  if (page && Number(page) > 1) sp.set("page", String(page));
-  const s = sp.toString();
-  return s ? `?${s}` : "";
-}
-
-function paginationBuscar(total, current, params, basePath) {
-  const base = basePath || "/";
-  const pages = Math.max(1, Math.ceil(total / PER_PAGE));
-  if (pages <= 1) return "";
-  const mk = (p, label, cls = "") => {
-    const href = base + buildBuscarQuery({ ...params, page: p });
-    const active = p === current ? " class=\"active\"" : "";
-    return `<li${active}><a class="${cls}" href="${href}" data-page="${p}">${label}</a></li>`;
-  };
-  const out = [];
-  if (current > 1) out.push(mk(current - 1, "« Anterior", "prev"));
-  const windowSize = 2;
-  const from = Math.max(1, current - windowSize);
-  const to = Math.min(pages, current + windowSize);
-  if (from > 1) { out.push(mk(1, "1")); if (from > 2) out.push('<li class="dots"><span>...</span></li>'); }
-  for (let p = from; p <= to; p++) out.push(mk(p, String(p)));
-  if (to < pages) { if (to < pages - 1) out.push('<li class="dots"><span>...</span></li>'); out.push(mk(pages, String(pages))); }
-  if (current < pages) out.push(mk(current + 1, "Siguiente »", "next"));
-  return `<ul class="pagination">${out.join("")}</ul>`;
-}
-
 // ------------- Search -------------
 function initSearch() {
   const form = document.getElementById("searchform");
@@ -1188,12 +1145,20 @@ function initSearch() {
   const s = document.getElementById("s");
 
   const doSearch = (q) => {
-    q = (q || "").trim();
+    q = q.trim().toLowerCase();
     if (!q) {
-      navigateTo("/buscar");
+      history.pushState({}, "", "/");
+      route();
       return;
     }
-    navigateTo("/buscar" + buildBuscarQuery({ q }));
+    const res = allItems().filter(
+      (x) => x.title.toLowerCase().includes(q) || (x.originalTitle || "").toLowerCase().includes(q)
+    );
+    root.innerHTML = `
+      <h1 class="page-title">Resultados para "${esc(q)}"</h1>
+      <p class="count-results">${res.length} títulos</p>
+      ${res.length ? `<div class="items">${res.map(card).join("")}</div>` : `<div class="empty">Sin resultados.</div>`}`;
+    highlightNav();
   };
 
   if (form) form.addEventListener("submit", (e) => { e.preventDefault(); doSearch(s.value); });

@@ -1,63 +1,76 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-
 <meta property="og:type" content="video.movie">
-<meta property="og:site_name" content="UltimoLive">
+<meta property="og:site_name" content="PelisLatinoHD">
 <meta property="og:title" content="Shocker: 10.000 voltios de terror">
 <meta property="og:description" content="Cuando el despiadado asesino en masa Horace Pinker es electrocutado por sus horribles crímenes, un pacto con el diablo le transforma en algo incluso más aterrador, un demonio sobrecargado capaz de poseer el cuerpo y la mente de los demás&amp;#…">
 <meta property="og:image" content="https://image.tmdb.org/t/p/w780/1F5OOV5gipfGbfSJgQdV29xlNi.jpg">
-<meta property="og:url" content="https://automatico.pages.dev/detalle/movie/shocker-10-000-voltios-de-terror/">
+<meta property="og:url" content="https://pelis.plisplus.workers.dev/detalle/movie/shocker-10-000-voltios-de-terror/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Shocker: 10.000 voltios de terror">
 <meta name="twitter:description" content="Cuando el despiadado asesino en masa Horace Pinker es electrocutado por sus horribles crímenes, un pacto con el diablo le transforma en algo incluso más aterrador, un demonio sobrecargado capaz de poseer el cuerpo y la mente de los demás&amp;#…">
 <meta name="twitter:image" content="https://image.tmdb.org/t/p/w780/1F5OOV5gipfGbfSJgQdV29xlNi.jpg">
+<!-- Raíz del despliegue: "/" en dominio propio y "/pelis/" en GitHub Pages
+     (project site). Se deduce del primer segmento conocido de la ruta y se
+     aplica antes de pedir CSS/JS, de modo que los assets resuelvan en ambos
+     despliegues. Debe ejecutarse antes de cualquier recurso. -->
 <script>
 (function () {
-  var host = location.hostname;
-  // Standalone deploy (pelis.plisplus.workers.dev or any host with "pelis") uses root base.
-  // Integrated deploy under the main site uses /pelis/ base.
-  var base = (host === 'localhost' || host === '127.0.0.1')
-    ? '/pelis/'
-    : (host.indexOf('pelis') !== -1 ? '/' : '/pelis/');
-  document.write('<base href="' + base + '">');
+  var ROUTE = /^(detalle|peliculas|series|episodios|genero|pais|tag|animes|tendencias|estrenos|imdb|home|privacidad|terminos|cookies|contacto|legal|css|js|data|index\.html)$/i;
+  var parts = location.pathname.split("/").filter(Boolean);
+  var root = null;
+  for (var i = 0; i < parts.length; i++) {
+    if (ROUTE.test(parts[i])) {
+      root = i ? "/" + parts.slice(0, i).join("/") + "/" : "/";
+      break;
+    }
+  }
+  if (!root) {
+    if (!parts.length) root = "/";
+    else if (parts.length === 1) root = "/" + parts[0] + "/";          // raíz de un despliegue en subruta
+    else if (/\.github\.io$/i.test(location.hostname)) root = "/" + parts[0] + "/"; // URL inventada en Pages
+    else root = "/";
+  }
+  document.write('<base href="' + root + '">');
 })();
 </script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 <meta name="description" content="Cuando el despiadado asesino en masa Horace Pinker es electrocutado por sus horribles crímenes, un pacto con el diablo le transforma en algo incluso más aterrador, un demonio sobrecargado capaz de poseer el cuerpo y la mente de los demás&amp;#…" />
-<title>Shocker: 10.000 voltios de terror - UltimoLive</title>
+<title>Shocker: 10.000 voltios de terror - PelisLatinoHD</title>
 <link rel="icon" href="https://image.tmdb.org/t/p/w500/aQOWdgUUtm2PpT7WFCak9g1MkSH.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/style.css" />
 <meta name="amp-consent-blocking" content="amp-ad"><script async custom-element="amp-consent" src="https://cdn.ampproject.org/v0/amp-consent-0.1.js"></script><script async custom-element="amp-iframe" src="https://cdn.ampproject.org/v0/amp-iframe-0.1.js"></script><script async custom-element="amp-ad" src="https://cdn.ampproject.org/v0/amp-ad-0.1.js"></script>
 <!-- SEO y Robots Tags -->
 <meta name="robots" content="index, follow" />
 <link rel="preconnect" href="https://youcefyakhoo.github.io/pelis/" />
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5634091835281348" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Movie", "name": "Shocker: 10.000 voltios de terror", "description": "Cuando el despiadado asesino en masa Horace Pinker es electrocutado por sus horribles crímenes, un pacto con el diablo le transforma en algo incluso más aterrador, un demonio sobrecargado capaz de poseer el cuerpo y la mente de los demás&#8230; y está decidido a seguir con su escalada de violencia.", "image": "https://image.tmdb.org/t/p/w780/1F5OOV5gipfGbfSJgQdV29xlNi.jpg", "url": "https://automatico.pages.dev/detalle/movie/shocker-10-000-voltios-de-terror/", "datePublished": "1989", "director": [{"@type": "Person", "name": "Wes Craven"}, {"@type": "Person", "name": "Lori Gerson"}, {"@type": "Person", "name": "Susan Bierbaum"}], "actor": [{"@type": "Person", "name": "Michael Murphy"}, {"@type": "Person", "name": "Mitch Pileggi"}, {"@type": "Person", "name": "Peter Berg"}, {"@type": "Person", "name": "Camille Cooper"}, {"@type": "Person", "name": "Sam Scarber"}, {"@type": "Person", "name": "Richard Brooks"}, {"@type": "Person", "name": "Vincent Guastaferro"}, {"@type": "Person", "name": "Ted Raimi"}], "genre": ["Comedia", "Suspense", "Terror"], "aggregateRating": {"@type": "AggregateRating", "ratingValue": 5.589, "ratingCount": 461, "bestRating": 10, "worstRating": 0}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://automatico.pages.dev/inicio"}, {"@type": "ListItem", "position": 2, "name": "Películas", "item": "https://automatico.pages.dev/peliculas"}, {"@type": "ListItem", "position": 3, "name": "Shocker: 10.000 voltios de terror", "item": "https://automatico.pages.dev/detalle/movie/shocker-10-000-voltios-de-terror/"}]}</script><link rel="canonical" href="https://automatico.pages.dev/detalle/movie/shocker-10-000-voltios-de-terror/" /><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿De qué trata Shocker: 10.000 voltios de terror?", "acceptedAnswer": {"@type": "Answer", "text": "Cuando el despiadado asesino en masa Horace Pinker es electrocutado por sus horribles crímenes, un pacto con el diablo le transforma en algo incluso más aterrador, un demonio sobrecargado capaz de poseer el cuerpo y la mente de los demás&#8230; y está decidido a seguir con su escalada de violencia."}}, {"@type": "Question", "name": "¿Quién dirige Shocker: 10.000 voltios de terror?", "acceptedAnswer": {"@type": "Answer", "text": "Shocker: 10.000 voltios de terror es dirigida por Wes Craven."}}, {"@type": "Question", "name": "¿En qué año se estrenó Shocker: 10.000 voltios de terror?", "acceptedAnswer": {"@type": "Answer", "text": "Shocker: 10.000 voltios de terror se estrenó en 1989."}}, {"@type": "Question", "name": "¿Qué género es Shocker: 10.000 voltios de terror?", "acceptedAnswer": {"@type": "Answer", "text": "Shocker: 10.000 voltios de terror pertenece a los géneros: Comedia, Suspense, Terror."}}, {"@type": "Question", "name": "¿Qué calificación tiene Shocker: 10.000 voltios de terror?", "acceptedAnswer": {"@type": "Answer", "text": "Shocker: 10.000 voltios de terror tiene una calificación de 5.589 sobre 10."}}, {"@type": "Question", "name": "¿Dónde ver Shocker: 10.000 voltios de terror online?", "acceptedAnswer": {"@type": "Answer", "text": "Puedes ver Shocker: 10.000 voltios de terror en UltimoLive: https://automatico.pages.dev/detalle/movie/shocker-10-000-voltios-de-terror/"}}]}</script></head>
+<script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
+</head>
 <body>
 <div id="app">
   <header id="header" class="main">
     <div class="hbox">
       <div class="mob-bars" id="mob-bars" aria-label="Menú"><span></span><span></span><span></span></div>
       <div class="logo">
-        <a href="/"><h1 class="text">Ultimo<span class="hl">Live</span></h1></a>
+        <a href="./"><h1 class="text">Pelis<span class="hl">Latino</span>HD</h1></a>
       </div>
       <div class="head-main-nav">
         <ul class="main-header">
           <li class="search-mob"><form id="searchform-mob"><input type="text" id="s-mob" placeholder="Buscar..." /><button type="submit" class="search-button"><span class="fas fa-search"></span></button></form></li>
-          <li><a href="/tendencias">Tendencias</a></li>
-          <li><a href="/peliculas" data-route="peliculas">Películas</a></li>
+          <li><a href="tendencias">Tendencias</a></li>
+          <li><a href="estrenos">Estrenos</a></li>
+          <li><a href="peliculas" data-route="peliculas">Películas</a></li>
           <li class="has-sub">
-            <a href="/series" data-route="series">Series <span class="caret">&#9662;</span></a>
+            <a href="series" data-route="series">Series <span class="caret">&#9662;</span></a>
             <ul class="sub-menu">
-              <li><a href="/series">Temporadas</a></li>
+              <li><a href="series">Temporadas</a></li>
             </ul>
           </li>
-          <li><a href="/animes">Animes</a></li>
+          <li><a href="animes">Animes</a></li>
           <li class="has-sub">
             <a href="javascript:void(0)">Géneros <span class="caret">&#9662;</span></a>
             <ul class="sub-menu" id="genres-menu"></ul>
@@ -66,7 +79,7 @@
             <a href="javascript:void(0)">País <span class="caret">&#9662;</span></a>
             <ul class="sub-menu" id="countries-menu"></ul>
           </li>
-          <li><a href="/episodios">Episodios</a></li>
+          <li><a href="episodios">Episodios</a></li>
         </ul>
       </div>
       <div class="search">
@@ -85,22 +98,13 @@
 
   <footer class="main">
     <div class="fbox">
-      <p>© 2026 UltimoLive. Todos los derechos reservados. <a href="/privacy-policy">Privacidad</a> · <a href="/terms">Términos</a> · <a href="/contact">Contacto</a></p>
+      <p>PelisLatinoHD — Réplica estática de demo. Este proyecto no aloja ni transmite contenido.</p>
     </div>
   </footer>
 </div>
 <div class="ad-slot ad-sticky-mobile" id="div-gpt-ad-mobile"></div>
-
+<script src="js/gam.js"></script>
 <script src="js/app.js"></script>
-<amp-consent id="googlefc" layout="nodisplay" type="googlefc"><script type="application/json">{"clientConfig":{"publisherIdentifier":"pub-5634091835281348"}}</script></amp-consent>
-<noscript class="seo-static-noscript">
-<article>
-<h1>Shocker: 10.000 voltios de terror</h1>
-<p>Cuando el despiadado asesino en masa Horace Pinker es electrocutado por sus horribles crímenes, un pacto con el diablo le transforma en algo incluso más aterrador, un demonio sobrecargado capaz de poseer el cuerpo y la mente de los demás&amp;#8230; y está decidido a seguir con su escalada de violencia.</p>
-<p><strong>Director:</strong> Wes Craven · <strong>Año:</strong> 1989 · <strong>Géneros:</strong> Comedia, Suspense, Terror</p>
-<p><strong>Reparto:</strong> Michael Murphy, Mitch Pileggi, Peter Berg, Camille Cooper, Sam Scarber, Richard Brooks</p>
-<p><a href="/peliculas">Ver más Películas</a></p>
-<p><strong>También te puede interesar:</strong> <a href="/detalle/movie/super-agente-86-contra-la-bomba-que-desnuda/">Súper agente 86 contra la bomba que desnuda</a> · <a href="/detalle/movie/wish-you-were-here/">Wish You Were Here</a> · <a href="/detalle/movie/swindle/">Swindle</a> · <a href="/detalle/movie/el-rey-perdido/">El rey perdido</a> · <a href="/detalle/movie/cannibal-mukbang/">Cannibal Mukbang</a> · <a href="/detalle/movie/song-daeng-taeng-phi-el-sobre-rojo/">Song Daeng Taeng Phi - El Sobre Rojo</a></p>
-</article>
-</noscript></body>
+<amp-consent id="googlefc" layout="nodisplay" type="googlefc"><script type="application/json">{"clientConfig":{"publisherIdentifier":"pub-6095359188442879"}}</script></amp-consent>
+</body>
 </html>

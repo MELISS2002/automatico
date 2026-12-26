@@ -1,14 +1,14 @@
-/* UltimoLive clone - DooPlay-ish dark theme, responsive */
+/* PelisLatinoHD clone - DooPlay-ish dark theme, responsive */
 :root {
-  --primary: #F87171;
-  --bg: #0F1117;
-  --bg-dark: #171A21;
-  --bg-darkest: #0F1117;
-  --card: #171A21;
-  --text: #E5E7EB;
-  --muted: #9CA3AF;
-  --border: #262B36;
-  --red: #F87171;
+  --primary: #005199;
+  --bg: #242424;
+  --bg-dark: #1b1b1b;
+  --bg-darkest: #141414;
+  --card: #2b2b2b;
+  --text: #fff;
+  --muted: #9ca3af;
+  --border: #3a3a3a;
+  --red: #cd2026;
   --radius: 10px;
 }
 
@@ -17,17 +17,12 @@
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: "Source Serif 4", Georgia, serif;
+  font-family: "Rubik", "Segoe UI", sans-serif;
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
   font-size: 15px;
   overflow-x: hidden;
-  line-height: 1.65;
-}
-
-h1, h2, h3, h4, .logo, .logo h1 {
-  font-family: "Archivo", "Segoe UI", sans-serif;
 }
 
 a { text-decoration: none; color: inherit; }
@@ -401,6 +396,8 @@ header.main .hbox {
   gap: 12px;
 }
 .episode-card {
+  display: block;
+  color: inherit;
   flex: 1 1 210px;
   max-width: 260px;
   min-width: 170px;
@@ -487,6 +484,107 @@ header.main .hbox {
 }
 .player-wrap.active { display: block; }
 .player-wrap iframe { width: 100%; height: 100%; border: 0; }
+
+/* ---------- Player source panel (data/servers.json) ---------- */
+.player-wrap.panel-mode {
+  aspect-ratio: auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.pp-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.pp-kicker {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: 11px;
+  color: var(--muted);
+}
+.pp-title h3 { font-size: 17px; font-weight: 600; margin-top: 2px; line-height: 1.35; }
+.pp-close {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+.pp-close:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.pp-body { padding: 18px 20px 22px; }
+.pp-note { color: var(--muted); font-size: 12.5px; line-height: 1.5; margin-bottom: 14px; }
+.pp-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.pp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-darkest);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: .2s;
+}
+.pp-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+.pp-btn.pp-primary { background: var(--primary); border-color: var(--primary); font-weight: 600; }
+.pp-btn.pp-primary:hover { filter: brightness(1.15); }
+.pp-ico { font-size: 12px; }
+.pp-providers { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+.pp-label {
+  display: block;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: 11px;
+  color: var(--muted);
+}
+.pp-provider-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.pp-provider {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-darkest);
+  color: var(--text);
+  font-size: 13px;
+  transition: .2s;
+}
+.pp-provider:hover { border-color: var(--primary); color: #fff; }
+.pp-provider-real { display: inline-flex; align-items: center; gap: 8px; }
+.pp-provider-real img { border-radius: 4px; object-fit: cover; }
+.pp-provider-type {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+  border-left: 1px solid var(--border);
+  padding-left: 8px;
+}
+.pp-provider-real:hover .pp-provider-type { color: rgba(255, 255, 255, .75); }
+.pp-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.pp-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.pp-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 20px 0; }
+.pp-tab {
+  background: var(--bg-darkest);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.pp-tab.active, .pp-tab:hover { color: #fff; border-color: var(--primary); }
+.pp-loading { padding: 26px 20px; color: var(--muted); font-size: 14px; }
+.pp-empty { color: var(--muted); font-size: 13.5px; }
+.pp-body code { font-size: 12px; background: var(--bg-darkest); padding: 1px 5px; border-radius: 4px; }
 
 /* series episodes - season accordion */
 .seasons-block { margin-top: 26px; }
@@ -881,13 +979,6 @@ footer.main {
 @media (max-width: 820px) {
   .items .item.ad-box { display: none !important; }
 }
-/* CWV: reduce rendering cost */
-.item { content-visibility: auto; contain-intrinsic-size: 0 260px; }
-
-
-.item img { aspect-ratio: 2/3; object-fit: cover; width: 100%; height: auto; }
-
-
 /* ---------- Selector de servidores (por idioma) ---------- */
 /* Se pinta dentro de .player-wrap, que es negro y con aspect-ratio 16/9. */
 .cv-caja {
@@ -946,16 +1037,3 @@ footer.main {
 .cv-srv:hover .cv-play { color: #fff; }
 .cv-nota { color: var(--muted); padding: 6px 2px; }
 .cv-nota.cv-error { color: #ff8b8b; }
-
-/* --- Buscador / filtros --- */
-.buscar-filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;background:#121a2a;border:1px solid #22304a;border-radius:10px;padding:14px 16px;margin:14px 0 18px}
-.buscar-filtros .bf-field{display:flex;flex-direction:column;gap:6px;min-width:160px;flex:1 1 160px}
-.buscar-filtros .bf-field.bf-q{flex:2 1 240px}
-.buscar-filtros .bf-field.bf-actions{flex:0 0 auto;flex-direction:row;align-items:center;gap:10px;min-width:auto}
-.buscar-filtros label{font-size:12px;color:#9fb0c9;font-weight:600}
-.buscar-filtros input,.buscar-filtros select{background:#0b1220;color:#e8eef7;border:1px solid #2a3a58;border-radius:8px;padding:10px 12px;font-size:14px;outline:none;width:100%}
-.buscar-filtros input:focus,.buscar-filtros select:focus{border-color:#4ea1ff}
-.buscar-filtros .bf-btn{background:#e50914;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:700;cursor:pointer;font-size:14px}
-.buscar-filtros .bf-btn:hover{background:#ff1a27}
-.buscar-filtros .bf-clear{color:#9fb0c9;font-size:13px;text-decoration:underline}
-@media (max-width:700px){.buscar-filtros{padding:12px}.buscar-filtros .bf-field{flex:1 1 100%}.buscar-filtros .bf-field.bf-actions{flex-direction:row}}
