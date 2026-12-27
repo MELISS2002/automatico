@@ -1,4 +1,4 @@
-﻿// UltimoLive clone - static SPA (hash router)
+// UltimoLive clone - static SPA (hash router)
 // Replicates the real site: home slider + modules, paginated listings,
 // genre/country/tag pages, series episodes, inline players, responsive menus.
 
@@ -7,17 +7,17 @@ const HOME_ITEMS = 14;            // per home module
 const SLIDER_ITEMS = 10;          // recommendation slides
 
 // ------------- Selector de servidores de ev.pelislatinohd.com -------------
-// Todo se resuelve con los ids que el catÃ¡logo YA trae, asÃ­ que no se hace
-// ninguna peticiÃ³n de red para montar el selector.
+// Todo se resuelve con los ids que el catálogo YA trae, así que no se hace
+// ninguna petición de red para montar el selector.
 
-// Contexto de un tÃ­tulo del catÃ¡logo.
-// TambiÃ©n se guardan imdb y tmdb: los usan los reproductores directos de
+// Contexto de un título del catálogo.
+// También se guardan imdb y tmdb: los usan los reproductores directos de
 // ev.pelislatinohd.com, que se resuelven con ellos.
 function cvCtx(item) {
   if (!item || !item.slug) return null;
-  // En el catÃ¡logo las pelÃ­culas llevan IMDb (ttâ€¦) y las series TMDB, pero las
-  // dos usan el campo externalId. Se normaliza aquÃ­ para no acabar con un
-  // nÃºmero donde deberÃ­a ir un ttâ€¦ (el respaldo lo exige para funcionar).
+  // En el catálogo las películas llevan IMDb (tt…) y las series TMDB, pero las
+  // dos usan el campo externalId. Se normaliza aquí para no acabar con un
+  // número donde debería ir un tt… (el respaldo lo exige para funcionar).
   const ext = String(item.externalId || "").trim();
   const ids = {
     imdb: /^tt\d+$/i.test(ext) ? ext : "",
@@ -36,8 +36,8 @@ function cvCtx(item) {
   return { slug: item.slug, tipo: "movie", ...ids, ...playerCtx(item) };
 }
 
-// Reproductor propio de la fuente (PeliCineHD): el id y el embed pÃºblico que
-// devuelve su envoltorio (voe, filemoon, streamwish...), nunca la URL del vÃ­deo.
+// Reproductor propio de la fuente (PeliCineHD): el id y el embed público que
+// devuelve su envoltorio (voe, filemoon, streamwish...), nunca la URL del vídeo.
 function playerCtx(item) {
   const p = item && item.player;
   if (!p || !p.trid) return {};
@@ -50,7 +50,7 @@ function playerCtx(item) {
   };
 }
 
-// Atributos data-* del botÃ³n que abre el selector de servidores.
+// Atributos data-* del botón que abre el selector de servidores.
 function cvAttrs(ctx, nombre) {
   if (!ctx) return "";
   return [
@@ -58,8 +58,8 @@ function cvAttrs(ctx, nombre) {
     `data-cv-tipo="${esc(ctx.tipo || "movie")}"`,
     ctx.temporada != null ? `data-cv-temporada="${esc(ctx.temporada)}"` : "",
     ctx.episodio != null ? `data-cv-episodio="${esc(ctx.episodio)}"` : "",
-    // Los ids viajan en el botÃ³n para que el respaldo de ev.pelislatinohd.com
-    // funcione tambiÃ©n desde las tarjetas de episodios y de portada.
+    // Los ids viajan en el botón para que el respaldo de ev.pelislatinohd.com
+    // funcione también desde las tarjetas de episodios y de portada.
     ctx.imdb ? `data-cv-imdb="${esc(ctx.imdb)}"` : "",
     ctx.tmdb ? `data-cv-tmdb="${esc(ctx.tmdb)}"` : "",
     ctx.trid ? `data-cv-trid="${esc(ctx.trid)}"` : "",
@@ -71,11 +71,11 @@ function cvAttrs(ctx, nombre) {
   ].filter(Boolean).join(" ");
 }
 
-// Selector de servidores abierto. Se guarda para poder cambiar de pestaÃ±a de
-// idioma sin volver a bajarse la pÃ¡gina.
+// Selector de servidores abierto. Se guarda para poder cambiar de pestaña de
+// idioma sin volver a bajarse la página.
 let cvEstado = null;
 
-// Pinta las pestaÃ±as de idioma y los servidores del idioma activo.
+// Pinta las pestañas de idioma y los servidores del idioma activo.
 function cvPintar(wrap, grupos, nombre) {
   const activo = cvEstado.idioma || (grupos[0] && grupos[0].idioma);
   cvEstado.idioma = activo;
@@ -88,8 +88,8 @@ function cvPintar(wrap, grupos, nombre) {
   const servidores = grupo.servidores
     .map((s) =>
       s.externo
-        ? `<a class="cv-srv" href="${esc(s.url)}" target="_blank" rel="noopener" data-cv-nombre="${esc(nombre + " Â· " + s.nombre)}"><span class="cv-play">&#9654;</span>${esc(s.nombre)}</a>`
-        : `<button type="button" class="cv-srv" data-cv-url="${esc(s.url)}" data-cv-nombre="${esc(nombre + " Â· " + s.nombre)}"><span class="cv-play">&#9654;</span>${esc(s.nombre)}</button>`
+        ? `<a class="cv-srv" href="${esc(s.url)}" target="_blank" rel="noopener" data-cv-nombre="${esc(nombre + " · " + s.nombre)}"><span class="cv-play">&#9654;</span>${esc(s.nombre)}</a>`
+        : `<button type="button" class="cv-srv" data-cv-url="${esc(s.url)}" data-cv-nombre="${esc(nombre + " · " + s.nombre)}"><span class="cv-play">&#9654;</span>${esc(s.nombre)}</button>`
     )
     .join("");
 
@@ -102,19 +102,19 @@ function cvPintar(wrap, grupos, nombre) {
 
 // Reproductores directos de ev.pelislatinohd.com. VAN PRIMERO.
 //
-// El reproductor pÃºblico de ese sitio acaba publicando estos dos embeds, y los
-// dos se construyen con el id que el catÃ¡logo YA trae: no se hace NINGUNA
-// peticiÃ³n de red, asÃ­ que no pueden fallar por culpa de un servidor caÃ­do ni
-// por rate-limiting. Son siempre la primera opciÃ³n.
+// El reproductor público de ese sitio acaba publicando estos dos embeds, y los
+// dos se construyen con el id que el catálogo YA trae: no se hace NINGUNA
+// petición de red, así que no pueden fallar por culpa de un servidor caído ni
+// por rate-limiting. Son siempre la primera opción.
 //
-// Comprobado en vivo (2026-11-03) contra tÃ­tulos reales:
-//   - vidsrc.sh  â†’ 200 con pÃ¡gina propia, en pelÃ­cula Y en episodio.
-//                  PelÃ­culas por IMDb, episodios por TMDB: en el catÃ¡logo las
-//                  pelÃ­culas llevan IMDb (externalId = ttâ€¦) y las series TMDB.
-//   - embed69    â†’ 200 con el tÃ­tulo correcto, PERO SOLO en pelÃ­cula. Con
+// Comprobado en vivo (2026-11-03) contra títulos reales:
+//   - vidsrc.sh  → 200 con página propia, en película Y en episodio.
+//                  Películas por IMDb, episodios por TMDB: en el catálogo las
+//                  películas llevan IMDb (externalId = tt…) y las series TMDB.
+//   - embed69    → 200 con el título correcto, PERO SOLO en película. Con
 //                  series devuelve {"error":"No folders found"}.
 //
-// Devuelve una lista de {nombre, url}, o vacÃ­a si no hay con quÃ©.
+// Devuelve una lista de {nombre, url}, o vacía si no hay con qué.
 function cvDirectos(ctx) {
   if (!ctx) return [];
   const imdb = String(ctx.imdb || "").trim();
@@ -123,19 +123,19 @@ function cvDirectos(ctx) {
   const salida = [];
 
   // Reproductor real de PeliCineHD (embed directo: voe, filemoon, streamwish...).
-  // Va primero porque vidsrc/embed69 no tienen muchos tÃ­tulos nuevos y este
-  // sÃ­ se puede incrustar. El envoltorio de pelicinehd.com NO se puede
-  // incrustar (Cloudflare 403 a iframes de otro dominio), asÃ­ que queda como
-  // enlace de respaldo en pestaÃ±a nueva.
+  // Va primero porque vidsrc/embed69 no tienen muchos títulos nuevos y este
+  // sí se puede incrustar. El envoltorio de pelicinehd.com NO se puede
+  // incrustar (Cloudflare 403 a iframes de otro dominio), así que queda como
+  // enlace de respaldo en pestaña nueva.
   if (ctx.embed) {
     salida.push({
-      nombre: ctx.server ? `PeliCineHD Â· ${ctx.server}` : "PeliCineHD",
+      nombre: ctx.server ? `PeliCineHD · ${ctx.server}` : "PeliCineHD",
       url: ctx.embed,
     });
   }
   if (ctx.trid) {
     salida.push({
-      nombre: "PeliCineHD (pestaÃ±a nueva)",
+      nombre: "PeliCineHD (pestaña nueva)",
       externo: true,
       url:
         `https://pelicinehd.com/?trembed=${encodeURIComponent(ctx.trembed || 0)}` +
@@ -147,7 +147,7 @@ function cvDirectos(ctx) {
   if (esEpisodio) {
     if (/^\d+$/.test(tmdb)) {
       salida.push({
-        nombre: "VidSrc (EspaÃ±ol)",
+        nombre: "VidSrc (Español)",
         url: `https://vidsrc.sh/embed/tv?tmdb=${encodeURIComponent(tmdb)}` +
              `&season=${encodeURIComponent(ctx.temporada)}` +
              `&episode=${encodeURIComponent(ctx.episodio)}&ds_lang=es`,
@@ -157,44 +157,44 @@ function cvDirectos(ctx) {
   }
 
   if (/^tt\d+$/.test(imdb)) {
-    // Embed69 cubre casi todo el catÃ¡logo (96% en muestra) y no falla en
-    // tÃ­tulos recientes donde vidsrc devuelve 404, asÃ­ que va antes.
+    // Embed69 cubre casi todo el catálogo (96% en muestra) y no falla en
+    // títulos recientes donde vidsrc devuelve 404, así que va antes.
     salida.push({
       nombre: "Embed69",
       url: `https://embed69.org/f/${encodeURIComponent(imdb)}/`,
     });
     salida.push({
-      nombre: "VidSrc (EspaÃ±ol)",
+      nombre: "VidSrc (Español)",
       url: `https://vidsrc.sh/embed/movie?imdb=${encodeURIComponent(imdb)}&ds_lang=es`,
     });
   }
   return numerarServidores(salida);
 }
 
-// Nombres neutros y numerados: "Servidor 1", "Servidor 2 (pestaÃ±a nueva)"...
+// Nombres neutros y numerados: "Servidor 1", "Servidor 2 (pestaña nueva)"...
 function numerarServidores(lista) {
   return lista.map((s, i) => ({
     ...s,
-    nombre: `Servidor ${i + 1}${s.externo ? " (pestaÃ±a nueva)" : ""}`,
+    nombre: `Servidor ${i + 1}${s.externo ? " (pestaña nueva)" : ""}`,
   }));
 }
 
 // Abre el selector de servidores de ev.pelislatinohd.com.
 //
 // Los embeds se pintan al instante porque se construyen con los ids del
-// catÃ¡logo: cero peticiones de red, asÃ­ que no dependen de que ningÃºn servidor
-// estÃ© en lÃ­nea ni del rate-limiting.
+// catálogo: cero peticiones de red, así que no dependen de que ningún servidor
+// esté en línea ni del rate-limiting.
 function cvAbrir(wrap, ctx, nombre) {
   if (!wrap || !ctx || !ctx.slug) return;
   wrap.classList.add("active");
 
   const directos = cvDirectos(ctx);
   if (!directos.length) {
-    wrap.innerHTML = `<div class="cv-caja"><p class="cv-nota cv-error">Este tÃ­tulo no tiene identificadores para los reproductores.</p></div>`;
+    wrap.innerHTML = `<div class="cv-caja"><p class="cv-nota cv-error">Este título no tiene identificadores para los reproductores.</p></div>`;
     return;
   }
-  const grupos = [{ idioma: "EspaÃ±ol", servidores: directos }];
-  cvEstado = { wrap, ctx, nombre: nombre || "", grupos, idioma: "EspaÃ±ol", directos };
+  const grupos = [{ idioma: "Español", servidores: directos }];
+  cvEstado = { wrap, ctx, nombre: nombre || "", grupos, idioma: "Español", directos };
   cvPintar(wrap, grupos, nombre || "");
 }
 
@@ -208,7 +208,7 @@ function cvReproducir(wrap, url, nombre) {
 }
 
 // [player-sources:start]
-// Funciones puras (sin DOM); tambiÃ©n las usa scripts/check-player-sources.mjs.
+// Funciones puras (sin DOM); también las usa scripts/check-player-sources.mjs.
 function playerValues(ctx) {
   const c = ctx || {};
   const text = (v) => String(v == null ? "" : v).trim();
@@ -242,9 +242,9 @@ function playerFill(template, values) {
   return missing ? null : out;
 }
 
-// Resuelve data/servers.json para un tÃ­tulo. Una fuente puede ser:
-//   kind "embed"   â†’ URL que se incrusta tal cual en un iframe
-//   kind "link"    â†’ enlace externo (trÃ¡iler, fichasâ€¦)
+// Resuelve data/servers.json para un título. Una fuente puede ser:
+//   kind "embed"   → URL que se incrusta tal cual en un iframe
+//   kind "link"    → enlace externo (tráiler, fichas…)
 function resolvePlayerSources(config, ctx) {
   const cfg = config || {};
   const type = ctx && ctx.type === "series" ? "series" : "movie";
@@ -348,7 +348,7 @@ async function loadData() {
     CATALOG = await res.json();
     loaded = true;
   } catch (e) {
-    root.innerHTML = `<div class="empty">No se pudo cargar el catÃ¡logo (data/catalog.json).<br>Ejecuta primero: <code>node scraper/scrape.mjs</code></div>`;
+    root.innerHTML = `<div class="empty">No se pudo cargar el catálogo (data/catalog.json).<br>Ejecuta primero: <code>node scraper/scrape.mjs</code></div>`;
   }
 }
 
@@ -388,102 +388,149 @@ function resolveSlugs(slugs, type) {
 }
 
 // ------------- UI renderers -------------
-function card(item, featured) {
-  const typeLabel = item.type === "movie" ? "Pel?cula" : "Serie";
+function card(item) {
+  const typeLabel = item.type === "movie" ? "Película" : "Serie";
   const href = routeUrl(`detalle/${item.type}/${item.slug}/`);
-  const img = item.backdrop || item.poster || "";
-  const year = item.year ? `<span>${esc(item.year)}</span>` : "";
-  const rating = item.rating > 0 ? `<span class="rating-star">? ${Number(item.rating).toFixed(1)}</span>` : "";
-  const genres = (item.genres || []).map(genreName).filter(Boolean).slice(0, 3);
-  const synopsis = esc((item.synopsis || "").slice(0, featured ? 180 : 120) + ((item.synopsis || "").length > (featured ? 180 : 120) ? "?" : ""));
+  const rating = item.rating > 0 ? `<span class="rating-c">★ ${item.rating.toFixed(1)}</span>` : "";
+  const year = item.year ? `<span class="year">${esc(item.year)}</span>` : "";
+  const genres = (item.genres || []).map(genreName).filter(Boolean).slice(0, 3).join(", ");
   return `
-  <li class="post-card ${featured ? "post-card--featured" : ""}">
-    <a class="post-card__link" href="${href}">
-      <img class="post-card__cover" src="${esc(img)}" alt="${esc(item.title)}" loading="lazy" onerror="this.style.display='none'">
-      <div class="post-card__body">
-        <div class="post-card__meta">
-          <span class="badge badge--type">${typeLabel}</span>
-          ${year}
-          ${rating ? `<span aria-hidden="true">?</span>${rating}` : ""}
-        </div>
-        <h3>${esc(item.title)}</h3>
-        ${synopsis ? `<p>${synopsis}</p>` : ""}
-        <div class="post-card__meta">${genres.map(g => `<span class="tag">${esc(g)}</span>`).join("") || ""}</div>
-        <span class="post-card__more">Ver ${typeLabel.toLowerCase()} ?</span>
-      </div>
-    </a>
-  </li>`;
+  <article class="item ${item.type === "movie" ? "movies" : "tvshows"}">
+    <div class="poster">
+      <div class="rating">${rating}</div>
+      <img loading="lazy" src="${esc(item.poster)}" alt="${esc(item.title)}" onerror="this.style.display='none'"/>
+      <span class="item_quality">${typeLabel === "Película" ? "HD" : "SERIE"}</span>
+      ${year}
+      <a class="see" href="${href}" aria-label="${esc(item.title)}">
+        <svg class="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#005199"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg>
+      </a>
+    </div>
+    <div class="data">
+      <h3><a href="${href}">${esc(item.title)}</a></h3>
+      ${genres ? `<span class="genres">${esc(genres)}</span>` : ""}
+    </div>
+  </article>`;
 }
 
 function episodeHomeCard(ep) {
+  // find the serie to link detail
   const serie = CATALOG.series.find((s) => s.title.toLowerCase() === String(ep.serie || "").toLowerCase());
-  const href = serie ? routeUrl(`detalle/series/${serie.slug}/`) : routeUrl("episodios/");
+  const href = serie
+    ? routeUrl(`detalle/series/${serie.slug}/`)
+    : routeUrl("episodios/");
   const label = `T${ep.season} E${ep.episode}`;
-  const img = (serie && (serie.backdrop || serie.poster)) || "";
+  const poster = serie ? serie.poster : null;
+  const ctx = cvCtx({
+    slug: serie && serie.slug,
+    type: "series",
+    temporada: ep.season,
+    episodio: ep.episode,
+    externalId: serie && serie.externalId,
+    tmdb: serie && serie.tmdb,
+  });
   return `
-  <li class="post-card">
-    <a class="post-card__link" href="${href}">
-      ${img ? `<img class="post-card__cover" src="${esc(img)}" alt="${esc(ep.serie)}" loading="lazy" onerror="this.style.display='none'">` : ""}
-      <div class="post-card__body">
-        <div class="post-card__meta"><span class="badge badge--type">Episodio</span><span>${esc(label)}</span></div>
-        <h3>${esc(ep.serie)}</h3>
-        <p>${esc(ep.title || "")}</p>
-        <span class="post-card__more">Ver serie ?</span>
-      </div>
-    </a>
-  </li>`;
+  <div class="episode-card" ${cvAttrs(ctx, `${ep.serie} - ${label}`)}>
+    ${poster ? `<img src="${esc(poster)}" alt="" style="width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:6px;margin-bottom:8px;"/>` : ""}
+    <div class="ep-title">${esc(ep.serie)}</div>
+    <div class="ep-meta">${esc(ep.title)} &middot; <b>${label}</b></div>
+  </div>`;
 }
 
 function renderModule(title, items, link, icon, ads) {
-  const cards = items.map((it) => card(it, false)).join("");
   return `
-  <section class="section container home-articles">
-    <div class="section__head">
-      <h2>${esc(title)}</h2>
-      ${link ? `<a href="${link}">Ver todo ?</a>` : ""}
+  <section class="module">
+    <div class="content">
+      <header>
+        <h2>${icon || ""} ${esc(title)}</h2>
+        ${link ? `<a class="see-all" href="${link}">Ver todo <span class="fas fa-angle-right"></span></a>` : ""}
+      </header>
+      <div class="items">${ads ? withGridAds(items.map(card)) : items.map(card).join("")}</div>
     </div>
-    <ul class="post-grid">${cards}</ul>
   </section>`;
 }
 
+// ------------- Slider -------------
 function renderSlider(title, items) {
-  const featured = (items || []).filter((x) => x.backdrop || x.poster).slice(0, 3);
-  if (!featured.length) return "";
-  const cards = featured.map((it, idx) => card(it, idx === 0)).join("");
+  const valid = items.filter((x) => x.backdrop || x.poster).slice(0, SLIDER_ITEMS);
+  if (!valid.length) return "";
+  const slides = valid
+    .map((it, i) => {
+      const bg = it.backdrop || it.poster;
+      const bgStyle = `background-image:url('${esc(bg)}')`;
+      return `
+      <div class="slide" style="${bgStyle}" onclick="location.href='/detalle/${it.type}/${it.slug}/'">
+        <div class="bg"></div>
+        <div class="content">
+          <h2>${esc(it.title)}</h2>
+          <p class="sinopsis">${esc(it.synopsis || "")}</p>
+          <div class="chips">
+            ${it.rating ? `<span class="chip rate">★ ${it.rating.toFixed(1)}</span>` : ""}
+            ${it.year ? `<span class="chip">${esc(it.year)}</span>` : ""}
+            ${(it.genres || []).map(genreName).filter(Boolean).slice(0, 2).map((g) => `<span class="chip">${esc(g)}</span>`).join("")}
+            <span class="chip play-chip">▶ Ver ahora</span>
+          </div>
+        </div>
+      </div>`;
+    })
+    .join("");
+  const dots = valid.map((_, i) => `<button data-i="${i}" ${i === 0 ? 'class="active"' : ""}></button>`).join("");
   return `
-  <section class="section container home-articles">
-    <div class="section__head">
-      <h2>${esc(title || "Destacados")}</h2>
-      <a href="${routeUrl("tendencias")}">Ver tendencias ?</a>
+  <section class="slider-wrap">
+    <div class="slider" id="home-slider">${slides}</div>
+    <div class="slider-arrows">
+      <button class="arrow prev" id="slider-prev">&#10094;</button>
+      <button class="arrow next" id="slider-next">&#10095;</button>
     </div>
-    <ul class="post-grid">${cards}</ul>
+    <div class="slider-dots" id="slider-dots">${dots}</div>
   </section>`;
 }
 
-function initSlider() { /* no-op: slider replaced by featured cards */ }
+function initSlider() {
+  const track = document.getElementById("home-slider");
+  const prev = document.getElementById("slider-prev");
+  const next = document.getElementById("slider-next");
+  const dotsBox = document.getElementById("slider-dots");
+  if (!track) return;
+  const n = track.children.length;
+  let i = 0;
+  const go = (to) => {
+    i = (to + n) % n;
+    track.style.transform = `translateX(-${i * 100}%)`;
+    [...dotsBox.children].forEach((d, k) => d.classList.toggle("active", k === i));
+  };
+  next.onclick = () => go(i + 1);
+  prev.onclick = () => go(i - 1);
+  if (dotsBox) dotsBox.onclick = (e) => {
+    const b = e.target.closest("button");
+    if (b) go(Number(b.dataset.i));
+  };
+  setInterval(() => go(i + 1), 6000);
+}
 
 // ------------- Pagination -------------
 function pagination(total, page, base) {
   const pages = Math.max(1, Math.ceil(total / PER_PAGE));
   if (pages <= 1) return "";
   const p = Math.min(Math.max(1, page), pages);
-  const link = (label, href, cls, disabled) => disabled
-    ? `<li><span class="${cls||""}">${label}</span></li>`
-    : `<li class="${cls||""}"><a href="${href}">${label}</a></li>`;
+  const btn = (label, href, cls, disabled) => {
+    const h = href ? `href="${href}"` : "";
+    return `<a class="arrow_pag ${cls || ""} ${disabled ? "disabled" : ""}" ${h}>${label}</a>`;
+  };
   let nums = "";
   const start = Math.max(1, p - 2);
   const end = Math.min(pages, p + 2);
+  if (start > 1) { nums += `<a class="inactive" href="${base}/1">1</a>`; if (start > 2) nums += `<span class="dots">...</span>`; }
   for (let k = start; k <= end; k++) {
-    nums += `<li class="${k === p ? "active" : ""}"><a href="${base}/page/${k}/">${k}</a></li>`;
+    nums += k === p ? `<span class="current">${k}</span>` : `<a class="inactive" href="${base}/${k}">${k}</a>`;
   }
+  if (end < pages) { if (end < pages - 1) nums += `<span class="dots">...</span>`; nums += `<a class="inactive" href="${base}/${pages}">${pages}</a>`; }
   return `
-    <ul class="pagination">
-      ${p > 1 ? link("? Anterior", `${base}/page/${p - 1}/`, "prev", false) : ""}
-      ${start > 1 ? `<li><a href="${base}/page/1/">1</a></li>${start > 2 ? "<li><span>?</span></li>" : ""}` : ""}
-      ${nums}
-      ${end < pages ? `${end < pages - 1 ? "<li><span>?</span></li>" : ""}<li><a href="${base}/page/${pages}/">${pages}</a></li>` : ""}
-      ${p < pages ? link("Siguiente ?", `${base}/page/${p + 1}/`, "next", false) : ""}
-    </ul>`;
+  <div class="pagination">
+    <span class="total">Página ${p} de ${pages}</span>
+    ${btn("&#10094;", p > 1 ? `${base}/${p - 1}` : "", "prev", p <= 1)}
+    ${nums}
+    ${btn("&#10095;", p < pages ? `${base}/${p + 1}` : "", "next", p >= pages)}
+  </div>`;
 }
 
 function paginatedList(items, page, base) {
@@ -491,12 +538,11 @@ function paginatedList(items, page, base) {
   const p = Math.min(Math.max(1, page), pages);
   const slice = items.slice((p - 1) * PER_PAGE, p * PER_PAGE);
   return `
-    <ul class="post-grid">${slice.map((it) => card(it, false)).join("")}</ul>
-    ${pagination(items.length, p, base)}
-  `;
+    <div class="items">${withGridAds(slice.map(card))}</div>
+    ${pagination(items.length, p, base)}`;
 }
 
-
+// ------------- Router -------------
 async function route() {
   await loadData();
   const parts = getRouteParts();
@@ -507,27 +553,29 @@ async function route() {
     case "home": return renderHome();
     case "peliculas": return renderMovies(parts[1], parts[2]);
     case "series": return renderListing("Series", CATALOG.series, parts[1], "/series");
-    case "episodios": return renderListing("Episodios recientes", (CATALOG.recentEpisodes||[]).map(ep => {
-      const serie = CATALOG.series.find(s => (s.title||"").toLowerCase() === String(ep.serie||"").toLowerCase());
-      return serie ? { ...serie, _ep: ep } : null;
-    }).filter(Boolean), parts[1], "/episodios");
+    case "episodios": return renderEpisodesPage(parts[1]);
     case "tendencias": return renderTendencias(parts[1]);
-    case "imdb": return renderTendencias(parts[1]);
-    case "animes": return renderTag("anime", parts[1]);
-    case "tag": return parts[1] ? renderTagByName(parts[1], parts[2]) : renderHome();
-    case "genero": return parts[1] ? renderGenre(parts[1], parts[2], parts[3]) : renderHome();
-    case "pais": return parts[1] ? renderCountry(parts[1], parts[2], parts[3]) : renderHome();
-    case "detalle": return parts[1] && parts[2] ? renderDetail(parts[1], parts[2]) : renderHome();
     case "estrenos": return renderEstrenos(parts[1]);
     case "buscar": {
       const qs = window.location.search || "";
       history.replaceState({}, "", PELIS_BASE + "/" + (qs || ""));
       return renderHome();
     }
+    case "imdb": return renderIMDb(parts[1]);
+    case "animes": return renderTag("anime", parts[1]);
+    case "tag": return parts[1] ? renderTagByName(parts[1], parts[2]) : renderHome();
+    case "genero": return parts[1] ? renderGenre(parts[1], parts[2], parts[3]) : renderHome();
+    case "pais": return parts[1] ? renderCountry(parts[1], parts[2], parts[3]) : renderHome();
+    case "detalle": return parts[1] && parts[2] ? renderDetail(parts[1], parts[2]) : renderHome();
+    case "privacidad": return renderLegalPage("privacidad");
+    case "terminos": return renderLegalPage("terminos");
+    case "cookies": return renderLegalPage("cookies");
+    case "contacto": return renderLegalPage("contacto");
     default: return renderHome();
   }
 }
 
+// ------------- Home -------------
 function renderHome() {
   const params = getQueryParams();
   const qText = (params.q || "").trim();
@@ -537,82 +585,92 @@ function renderHome() {
   const hasFilter = !!(qText || tipo || genero || anio);
 
   if (hasFilter) {
-    return renderBuscar({ basePath: PELIS_BASE + "/", title: "Pel?culas y Series" });
+    return renderBuscar({ basePath: PELIS_BASE + "/", title: "Películas y Series" });
   }
 
   const movies = CATALOG.movies;
   const series = CATALOG.series;
-  const recommended = movies.filter((m) => m.rating >= 7.0).slice(0, 8);
-  const latestMovies = movies.slice(0, HOME_ITEMS);
-  const latestSeries = series.slice(0, HOME_ITEMS);
-  const latestEpisodes = (CATALOG.recentEpisodes || []).slice(0, 6);
 
-  root.innerHTML = `
-    <section class="hero">
-      <div class="container">
-        <p class="hero__eyebrow">Cat?logo en espa?ol</p>
-        <h1>Pel?culas y series, <em>para ver hoy.</em></h1>
-        <p class="hero__lead">Explora estrenos, tendencias y el cat?logo completo. Elige un t?tulo y mira en el servidor que mejor te funcione.</p>
-      </div>
-    </section>
+  // slider: top rated movies/series as "Recomendaciones"
+  const recommended = allItems().filter((x) => x.rating > 0).sort((a, b) => b.rating - a.rating);
 
-    <section class="section container home-articles" id="home-filters">
-      <div class="section__head">
-        <h2>Buscar en el cat?logo</h2>
-        <span class="filters__count"><span>${(CATALOG.movies||[]).length + (CATALOG.series||[]).length}</span> t?tulos</span>
-      </div>
-      ${buildFilterBlock({ q: "", tipo: "", genero: "", anio: "" }, PELIS_BASE + "/")}
-    </section>
+  const animeItems = resolveSlugs(CATALOG.tags.anime || [], null);
+  const superheroItems = resolveSlugs(CATALOG.tags.superhero || [], null);
+  const cartoonItems = resolveSlugs(CATALOG.tags.cartoon || [], null);
 
-    ${renderSlider("Destacados", recommended)}
-    ${renderModule("?ltimas pel?culas", latestMovies, routeUrl("peliculas"), "", false)}
-    ${renderModule("?ltimas series", latestSeries, routeUrl("series"), "", false)}
-    ${latestEpisodes.length ? `
-    <section class="section container home-articles">
-      <div class="section__head">
-        <h2>?ltimos episodios</h2>
-        <a href="${routeUrl("episodios")}">Ver todo ?</a>
+  const recentEpisodes = CATALOG.recentEpisodes || [];
+
+  let html = "";
+  html += renderSlider("", recommended);
+  html += ad468x60Home;
+  html += buildFilterBlock({ q: "", tipo: "", genero: "", anio: "" }, PELIS_BASE + "/");
+  html += renderModule("Películas Latino HD", movies.slice(0, HOME_ITEMS), "/peliculas", `<span class="fas fa-film"></span>`, true);
+  html += `
+    <section class="module">
+      <div class="content ad-fluid">
+        <div class="ad-fluid-main">
+          <header><h2><span class="fas fa-tv"></span> Nuevos Episodios</h2><a class="see-all" href="/episodios">Ver todo <span class="fas fa-angle-right"></span></a></header>
+          <div class="episodes-row" id="recent-episodes">${recentEpisodes.slice(0, 12).map(episodeHomeCard).join("")}</div>
+        </div>
+        <aside class="ad-skyscraper">${ad160x600Home}</aside>
       </div>
-      <ul class="post-grid">${latestEpisodes.map(episodeHomeCard).join("")}</ul>
-    </section>` : ""}
-  `;
+    </section>`;
+  html += renderModule("Series destacadas", series.slice(0, HOME_ITEMS), "/series", `<span class="fas fa-th-list"></span>`, true);
+  html += renderModule("Animes", animeItems.slice(0, HOME_ITEMS), "/animes", `<span class="fas fa-fire"></span>`, true);
+  html += renderModule("Superhéroes", superheroItems.slice(0, HOME_ITEMS), "/tag/superhero", `<span class="fas fa-bolt"></span>`, true);
+  html += renderModule("Animados", cartoonItems.slice(0, HOME_ITEMS), "/tag/cartoon", `<span class="fas fa-paint-brush"></span>`, true);
+
+  root.innerHTML = html;
   initSlider();
   adMount();
   bindFilterForm(PELIS_BASE + "/");
 }
 
+// ------------- Listing (paged grid) -------------
 function renderListing(title, items, pageStr, base) {
   const page = parseInt(pageStr, 10) || 1;
-  const total = items.length;
+  const sorted = [...items].sort((a, b) => (b.year || 0) - (a.year || 0));
   root.innerHTML = `
-    <section class="section container home-articles">
-      <div class="section__head">
-        <h1>${esc(title)}</h1>
-        <span class="filters__count"><span>${total}</span> t?tulos</span>
-      </div>
-      ${paginatedList(items, page, base)}
-    </section>`;
+    <h1 class="page-title">${esc(title)}</h1>
+    <p class="count-results">${items.length} títulos</p>
+    ${paginatedList(sorted, page, base)}
+    ${ad160x300Detail}`;
   adMount();
 }
 
-function renderMovies(pageStr, letter) {
+// Alphabet index (A-Z) used by the movies listing, like the original site.
+const LETTERS = "#ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+function alphaIndex(currentLetter) {
+  const norm = (s) => String(s || "").toUpperCase();
+  const items = [];
+  for (const ch of LETTERS) {
+    const letter = ch === "#" ? "#" : ch;
+    const active = currentLetter === letter;
+    items.push(active
+      ? `<li class="active"><span>${letter}</span></li>`
+      : `<li><a href="/peliculas/${letter === "#" ? "#" : letter}">${letter}</a></li>`);
+  }
+  return `<ul class="glossary">${items.join("")}</ul>`;
+}
+
+function firstLetter(item) {
+  const t = String(item.title || "").trim();
+  const ch = t.charAt(0).toUpperCase();
+  return /[A-Z]/.test(ch) ? ch : "#";
+}
+
+// Movies page: alphabetical glossary + paged grid, one letter at a time.
+function renderMovies(letter, pageStr) {
+  const key = letter !== undefined ? String(letter).toUpperCase() : null;
   const page = parseInt(pageStr, 10) || 1;
-  let items = CATALOG.movies;
-  let key = "";
-  let base = "/peliculas";
-  if (letter && /^[a-z]$/.test(letter)) { key = letter; base = `/peliculas/${letter}`; }
-  else if (pageStr && /^[a-z]$/.test(pageStr)) { key = pageStr; base = `/peliculas/${key}`; pageStr = null; }
-  const lettered = key ? items.filter((x) => String(x.title || "").trim().toLowerCase().startsWith(key)) : items;
-  const actualPage = (key && pageStr && /^[a-z]$/.test(pageStr)) ? 1 : page;
+  const all = [...CATALOG.movies].sort((a, b) => String(a.title || "").localeCompare(String(b.title || ""), "es"));
+  const lettered = key ? all.filter((x) => firstLetter(x) === key) : all;
+  const paged = paginatedList(lettered, page, `/peliculas/${key ? (key === "#" ? "#" : key) : "#"}`);
   root.innerHTML = `
-    <section class="section container home-articles">
-      <div class="section__head">
-        <h1>Pel?culas</h1>
-        <span class="filters__count"><span>${lettered.length}</span> t?tulos${key ? ` ? letra ${esc(key.toUpperCase())}` : ""}</span>
-      </div>
-      ${alphaIndex(key)}
-      ${paginatedList(lettered, actualPage, base)}
-    </section>`;
+    <h1 class="page-title">Películas</h1>
+    <p class="count-results">${lettered.length} títulos${key ? ` · letra ${esc(key)}` : ""}</p>
+    ${alphaIndex(key)}
+    ${paged}`;
   adMount();
 }
 
@@ -620,13 +678,9 @@ function renderTendencias(pageStr) {
   const page = parseInt(pageStr, 10) || 1;
   const items = allItems().filter((x) => x.rating > 0).sort((a, b) => b.rating - a.rating);
   root.innerHTML = `
-    <section class="section container home-articles">
-      <div class="section__head">
-        <h1>Tendencias</h1>
-        <span class="filters__count"><span>${items.length}</span> t?tulos</span>
-      </div>
-      ${paginatedList(items, page, "/tendencias")}
-    </section>`;
+    <h1 class="page-title">Tendencias</h1>
+    <p class="count-results">${items.length} títulos</p>
+    ${paginatedList(items, page, "/tendencias")}`;
   adMount();
 }
 
@@ -637,108 +691,222 @@ function renderEstrenos(pageStr) {
     .filter((x) => Number(x.year) >= thisYear - 1)
     .sort((a, b) => (b.year || 0) - (a.year || 0) || String(b.date || "").localeCompare(String(a.date || "")));
   root.innerHTML = `
-    <section class="section container home-articles">
-      <div class="section__head">
-        <h1>Estrenos</h1>
-        <span class="filters__count"><span>${items.length}</span> t?tulos</span>
-      </div>
-      ${paginatedList(items, page, "/estrenos")}
-    </section>`;
+    <h1 class="page-title"><span class="fas fa-clapperboard"></span> Estrenos</h1>
+    <p class="count-results">${items.length} títulos de ${thisYear - 1} y ${thisYear}</p>
+    ${paginatedList(items, page, "/estrenos")}`;
   adMount();
 }
 
-function renderTag(slug, pageStr) {
+function renderIMDb(pageStr) {
   const page = parseInt(pageStr, 10) || 1;
-  const items = (CATALOG.tags[slug] || []).map((id) => allItems().find((x) => x.id === id)).filter(Boolean);
+  const items = allItems().filter((x) => x.rating > 0).sort((a, b) => b.rating - a.rating);
   root.innerHTML = `
-    <section class="section container home-articles">
-      <div class="section__head">
-        <h1>${esc(slug.charAt(0).toUpperCase() + slug.slice(1))}</h1>
-        <span class="filters__count"><span>${items.length}</span> t?tulos</span>
-      </div>
-      ${items.length ? paginatedList(items, page, `/${slug}s`) : '<div class="empty">No hay contenido todav?a.</div>'}
-    </section>`;
+    <h1 class="page-title"><span class="fas fa-star"></span> Ranking IMDb</h1>
+    <p class="count-results">${items.length} títulos</p>
+    ${paginatedList(items, page, "/imdb")}`;
   adMount();
 }
 
+function renderEpisodesPage(pageStr) {
+  const page = parseInt(pageStr, 10) || 1;
+  const eps = CATALOG.recentEpisodes || [];
+  const pages = Math.max(1, Math.ceil(eps.length / PER_PAGE));
+  const p = Math.min(Math.max(1, page), pages);
+  const slice = eps.slice((p - 1) * PER_PAGE, p * PER_PAGE);
+  const grid = `
+    <div class="episodes-row" id="recent-episodes">
+      ${slice.map(episodeHomeCard).join("")}
+    </div>`;
+  root.innerHTML = `
+    <h1 class="page-title"><span class="fas fa-tv"></span> Nuevos Episodios</h1>
+    <p class="count-results">${eps.length} episodios</p>
+    ${grid}
+    ${pagination(eps.length, p, "/episodios")}`;
+}
+
+// ------------- Tag pages -------------
+function renderTag(slug, pageStr) {
+  return renderTagByName(slug, pageStr);
+}
 function renderTagByName(slug, pageStr) {
   const page = parseInt(pageStr, 10) || 1;
-  const tag = (CATALOG.tagsList || []).find((t) => t.slug === slug);
-  if (!tag) { root.innerHTML = '<section class="section container"><div class="empty">Etiqueta no encontrada.</div></section>'; return; }
-  const items = (tag.ids || []).map((id) => allItems().find((x) => x.id === id)).filter(Boolean);
+  const names = { anime: "Animes", superhero: "Superhéroes", cartoon: "Animados" };
+  const items = resolveSlugs(CATALOG.tags[slug] || [], null);
   root.innerHTML = `
-    <section class="section container home-articles">
-      <div class="section__head">
-        <h1>${esc(tag.name)}</h1>
-        <span class="filters__count"><span>${items.length}</span> t?tulos</span>
-      </div>
-      ${items.length ? paginatedList(items, page, `/tag/${slug}`) : '<div class="empty">No hay contenido todav?a.</div>'}
-    </section>`;
+    <h1 class="page-title">${esc(names[slug] || slug)}</h1>
+    <p class="count-results">${items.length} títulos</p>
+    ${paginatedList(items, page, `/tag/${slug}`)}`;
   adMount();
+}
+
+// Type-filter tabs used by genre/country pages (like the original site).
+function typeFilterTabs(base, type) {
+  const t = (label, val) => `<a class="${(!val && !type) || type === val ? "selected" : ""}" href="${base}${val ? `/${val}` : ""}">${esc(label)}</a>`;
+  return `<nav class="releases">${t("Añadido recientemente", "")}${t("Películas", "movies")}${t("Series", "tv")}</nav>`;
 }
 
 function renderGenre(slug, seg2, seg3) {
-  let key = slug;
-  let page = parseInt(seg2, 10) || 1;
-  if (seg2 === "page") page = parseInt(seg3, 10) || 1;
-  const g = (CATALOG.genresList || []).find((x) => x.slug === key || String(x.id) === String(key));
-  if (!g) { root.innerHTML = '<section class="section container"><div class="empty">G?nero no encontrado.</div></section>'; return; }
-  const items = allItems().filter((x) => (x.genres || []).includes(g.id));
+  // seg2 = "movies"|"tv"|<page number>|undefined ; seg3 = page (when seg2 is a type)
+  const type = seg2 === "movies" || seg2 === "tv" ? seg2 : null;
+  const page = parseInt(type ? seg3 : seg2, 10) || 1;
+  const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const target = (CATALOG.genresList || []).find((g) => g.slug === slug || String(g.id) === slug || norm(g.name) === norm(slug));
+  const gid = target ? target.id : Object.keys(CATALOG.genres).find((id) => norm(genreName(id)) === norm(slug));
+  const name = target ? target.name : (gid ? genreName(gid) : slug);
+  const base = gid ? `/genero/${genreSlug(gid)}` : `/genero/${slug}`;
+  const pool = type === "movies" ? CATALOG.movies : type === "tv" ? CATALOG.series : allItems();
+  const items = pool
+    .filter((x) => (x.genres || []).includes(gid ? Number(gid) : -1))
+    .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
   root.innerHTML = `
-    <section class="section container home-articles">
-      <div class="section__head">
-        <h1>G?nero: ${esc(g.name)}</h1>
-        <span class="filters__count"><span>${items.length}</span> t?tulos</span>
-      </div>
-      ${paginatedList(items, page, `/genero/${g.slug}`)}
-    </section>`;
+    <h1 class="page-title">Género: ${esc(name)}</h1>
+    ${typeFilterTabs(base, type)}
+    <p class="count-results">${items.length} títulos</p>
+    ${paginatedList(items, page, `${base}${type ? `/${type}` : ""}`)}`;
   adMount();
 }
 
 function renderCountry(slug, seg2, seg3) {
-  let key = slug;
-  let page = parseInt(seg2, 10) || 1;
-  if (seg2 === "page") page = parseInt(seg3, 10) || 1;
-  const c = (CATALOG.countriesList || []).find((x) => x.slug === key || String(x.id) === String(key));
-  if (!c) { root.innerHTML = '<section class="section container"><div class="empty">Pa?s no encontrado.</div></section>'; return; }
-  const items = allItems().filter((x) => (x.countries || []).includes(c.id));
+  const type = seg2 === "movies" || seg2 === "tv" ? seg2 : null;
+  const page = parseInt(type ? seg3 : seg2, 10) || 1;
+  const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const target = (CATALOG.countriesList || []).find((c) => c.slug === slug || String(c.id) === slug || norm(c.name) === norm(slug));
+  const cid = target ? target.id : Object.keys(CATALOG.countries).find((id) => norm(countryName(id)) === norm(slug));
+  const name = target ? target.name : (cid ? countryName(cid) : slug);
+  const base = cid ? `/pais/${countrySlug(cid)}` : `/pais/${slug}`;
+  const pool = type === "movies" ? CATALOG.movies : type === "tv" ? CATALOG.series : allItems();
+  const items = pool
+    .filter((x) => (x.countries || []).includes(cid ? Number(cid) : -1))
+    .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
   root.innerHTML = `
-    <section class="section container home-articles">
-      <div class="section__head">
-        <h1>Pa?s: ${esc(c.name)}</h1>
-        <span class="filters__count"><span>${items.length}</span> t?tulos</span>
-      </div>
-      ${paginatedList(items, page, `/pais/${c.slug}`)}
-    </section>`;
+    <h1 class="page-title">País: ${esc(name)}</h1>
+    ${typeFilterTabs(base, type)}
+    <p class="count-results">${items.length} títulos</p>
+    ${paginatedList(items, page, `${base}${type ? `/${type}` : ""}`)}`;
   adMount();
+}
+
+// ------------- Legal / information pages -------------
+function updateLegalSEO(kind) {
+  const seo = {
+    privacidad: {
+      title: "Política de Privacidad | UltimoLive",
+      description: "Conoce cómo UltimoLive puede procesar datos técnicos, utilizar servicios de terceros y proteger la privacidad de sus visitantes."
+    },
+    terminos: {
+      title: "Términos de Uso | UltimoLive",
+      description: "Consulta las condiciones de uso de UltimoLive, el alcance del sitio, los enlaces externos, la publicidad y las responsabilidades del visitante."
+    },
+    cookies: {
+      title: "Política de Cookies | UltimoLive",
+      description: "Conoce qué son las cookies, cómo pueden utilizarse en UltimoLive y cómo gestionar tus preferencias desde el navegador."
+    },
+    contacto: {
+      title: "Contacto | UltimoLive",
+      description: "Encuentra el correo de contacto de UltimoLive para consultas sobre privacidad, derechos de autor, publicidad y funcionamiento del sitio."
+    }
+  };
+  const data = seo[kind] || seo.privacidad;
+  const canonical = `${window.location.origin}/${kind}`;
+
+  document.title = data.title;
+  const setMeta = (selector, attribute, value) => {
+    let meta = document.head.querySelector(selector);
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.setAttribute(attribute.split("=")[0], attribute.split("=")[1]);
+      document.head.appendChild(meta);
+    }
+    meta.setAttribute("content", value);
+  };
+  setMeta('meta[name="description"]', "name=description", data.description);
+  setMeta('meta[name="robots"]', "name=robots", "index,follow");
+  setMeta('meta[property="og:type"]', "property=og:type", "website");
+  setMeta('meta[property="og:title"]', "property=og:title", data.title);
+  setMeta('meta[property="og:description"]', "property=og:description", data.description);
+  setMeta('meta[property="og:url"]', "property=og:url", canonical);
+  setMeta('meta[name="twitter:card"]', "name=twitter:card", "summary");
+  setMeta('meta[name="twitter:title"]', "name=twitter:title", data.title);
+  setMeta('meta[name="twitter:description"]', "name=twitter:description", data.description);
+
+  let link = document.head.querySelector('link[rel="canonical"]');
+  if (!link) {
+    link = document.createElement("link");
+    link.setAttribute("rel", "canonical");
+    document.head.appendChild(link);
+  }
+  link.setAttribute("href", canonical);
+}
+
+async function renderLegalPage(kind) {
+  const validKinds = ["privacidad", "terminos", "cookies", "contacto"];
+  const pageKind = validKinds.includes(kind) ? kind : "privacidad";
+  const url = `/legal/${pageKind}.html`;
+  updateLegalSEO(pageKind);
+
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const html = await res.text();
+    root.innerHTML = html;
+  } catch (error) {
+    console.error(`Error cargando ${url}:`, error);
+    root.innerHTML = `
+      <article class="legal-page">
+        <p class="legal-kicker">Información del sitio</p>
+        <h1 class="page-title">Error</h1>
+        <div class="legal-content">
+          <p>No se pudo cargar el contenido de esta página. Inténtalo de nuevo más tarde.</p>
+        </div>
+        <a class="back legal-back" href="/">&larr; Volver al inicio</a>
+      </article>`;
+  }
+}
+
+// ------------- Detail -------------
+// Social bar (compartir) del detalle
+function renderSocialBar(item) {
+  const url = encodeURIComponent(`${location.origin}${location.pathname}${location.search}`);
+  const t = encodeURIComponent(item.title);
+  return `
+  <div class="social-bar">
+    <span class="sb-label">Compartir:</span>
+    <a class="sb-btn sb-fb" rel="noopener" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=${url}" aria-label="Facebook">f</a>
+    <a class="sb-btn sb-x" rel="noopener" target="_blank" href="https://twitter.com/intent/tweet?url=${url}&text=${t}" aria-label="X">X</a>
+    <a class="sb-btn sb-wa" rel="noopener" target="_blank" href="https://api.whatsapp.com/send?text=${t}%20${url}" aria-label="WhatsApp">&#10003;</a>
+    <a class="sb-btn sb-tg" rel="noopener" target="_blank" href="https://t.me/share/url?url=${url}&text=${t}" aria-label="Telegram">&#9992;</a>
+  </div>`;
 }
 
 function renderDetail(type, slug) {
   const item = findBySlug(type, slug);
-  if (!item) { root.innerHTML = `<section class="section container"><div class="empty">No se encontr? el t?tulo.</div></section>`; return; }
+  if (!item) { root.innerHTML = `<div class="empty">No se encontró el título.</div>`; return; }
 
   const genres = (item.genres || [])
     .map((gid) => ({ name: genreName(gid), slug: genreSlug(gid) }))
     .filter((g) => g.name)
-    .map((g) => `<a class="tag" href="${routeUrl(`genero/${encodeURIComponent(g.slug || g.name)}/`)}">${esc(g.name)}</a>`)
+    .map((g) => `<a href="/genero/${encodeURIComponent(g.slug || g.name)}">${esc(g.name)}</a>`)
     .join("");
 
-  const metaLine = [
-    item.year ? `<span>${esc(item.year)}</span>` : "",
-    item.runtime ? `<span>${esc(item.runtime)} min</span>` : "",
-    item.country ? `<span>${esc(item.country)}</span>` : "",
-    item.rating ? `<span class="rating-star">? IMDb ${Number(item.rating).toFixed(1)}</span>` : "",
-    item.tmdbRating ? `<span class="rating-star">? TMDb ${Number(item.tmdbRating).toFixed(1)}</span>` : "",
-    item.seasons ? `<span>${esc(item.seasons)} temporada${item.seasons > 1 ? "s" : ""}</span>` : "",
-    item.episodesCount ? `<span>${esc(item.episodesCount)} episodios</span>` : "",
-  ].filter(Boolean).join('<span aria-hidden="true">?</span>');
+  const metaSpans = `
+    ${item.year ? `<span>${esc(item.year)}</span>` : ""}
+    ${item.runtime ? `<span>${esc(item.runtime)} min</span>` : ""}
+    ${item.country ? (() => { const cs = countrySlugByName(item.country); return `<span>${cs ? `<a href="/pais/${encodeURIComponent(cs)}">${esc(item.country)}</a>` : esc(item.country)}</span>`; })() : ""}
+    ${item.rated ? `<span>${esc(item.rated)}</span>` : ""}
+    ${item.rating ? `<span class="rate">★ IMDb ${item.rating.toFixed(1)}</span>` : ""}
+    ${item.tmdbRating ? `<span class="rate">★ TMDb ${item.tmdbRating.toFixed(1)}</span>` : ""}
+    ${item.seasons ? `<span>${esc(item.seasons)} temporada${item.seasons > 1 ? "s" : ""}</span>` : ""}
+    ${item.episodesCount ? `<span>${esc(item.episodesCount)} episodios</span>` : ""}
+  `;
+
+  const ratingsBlock = (item.rating || item.tmdbRating) ? `
+    <div class="ratings">
+      ${item.rating ? `<div class="rating-box"><span class="rb-val">★ ${item.rating.toFixed(1)}</span><span class="rb-label">IMDb</span>${item.imdbVotes ? `<span class="rb-votes">${esc(Number(item.imdbVotes).toLocaleString("es"))} votos</span>` : ""}</div>` : ""}
+      ${item.tmdbRating ? `<div class="rating-box"><span class="rb-val">★ ${item.tmdbRating.toFixed(1)}</span><span class="rb-label">TMDb</span>${item.tmdbVotes ? `<span class="rb-votes">${esc(Number(item.tmdbVotes).toLocaleString("es"))} votos</span>` : ""}</div>` : ""}
+    </div>` : "";
 
   const playBtn = item.type === "movie"
-    ? `<button class="btn-primary" id="play-main" ${cvAttrs(cvCtx(item), item.title)} data-cv-player="player-${item.slug}">? Reproducir</button>`
-    : "";
-
-  const trailerBtn = item.trailer
-    ? `<a class="btn-secondary" href="${esc(item.trailer)}" target="_blank" rel="noopener">Ver tr?iler</a>`
+    ? `<button class="play-btn" ${cvAttrs(cvCtx(item), item.title)} data-cv-player="player-${item.slug}"><span class="fas fa-play"></span> Reproducir</button>`
     : "";
 
   const episodeSection = item.type === "series" && item.episodes && item.episodes.length
@@ -750,44 +918,49 @@ function renderDetail(type, slug) {
     : (item.creator && item.creator.length ? peopleBlock("Creador", item.creator, false) : "");
 
   const castBlock = (item.cast && item.cast.length) ? peopleBlock("Reparto", item.cast, true) : "";
+
   const keywordsBlock = (item.keywords && item.keywords.length)
-    ? `<div class="detail-genres" style="margin-top:.6rem">${item.keywords.slice(0, 10).map((k) => `<span class="tag">${esc(k)}</span>`).join("")}</div>`
+    ? `<div class="keywords"><span class="kw-label">Etiquetas:</span>${item.keywords.slice(0, 10).map((k) => `<span class="kw">${esc(k)}</span>`).join("")}</div>`
     : "";
+
+  // The original shows a "Sinopsis" block whose body is the description, or the
+  // keywords when there is no description (some titles have no synopsis at all).
   const synopsisText = (item.synopsis || "").trim();
+  const synopsisBlock = synopsisText
+    ? `<p class="synopsis">${esc(synopsisText)}</p>`
+    : "";
+
   const relatedBlock = renderRelated(item);
 
   root.innerHTML = `
-    <section class="section container detail-hero">
-      <a class="back-link" href="javascript:history.back()">? Volver</a>
-      <div class="detail-layout">
-        <div class="detail-poster">
-          <img src="${esc(item.poster)}" alt="${esc(item.title)}" onerror="this.style.display='none'">
+    <a class="back" href="javascript:history.back()">&larr; Volver</a>
+    <section class="module">
+      <div class="detail-head">
+        <div class="poster-big">
+          <img src="${esc(item.poster)}" alt="${esc(item.title)}" onerror="this.style.display='none'"/>
         </div>
         <div class="detail-info">
-          <p class="hero__eyebrow">${item.type === "movie" ? "Pel?cula" : "Serie"}</p>
           <h1>${esc(item.title)}</h1>
-          ${item.originalTitle && item.originalTitle !== item.title ? `<p class="detail-meta" style="margin-top:-.4rem">${esc(item.originalTitle)}</p>` : ""}
-          <div class="detail-meta">${metaLine}</div>
-          ${synopsisText ? `<p class="detail-synopsis">${esc(synopsisText)}</p>` : ""}
-          ${genres ? `<div class="detail-genres">${genres}</div>` : ""}
-          <div class="detail-actions">
-            ${playBtn}
-            ${trailerBtn}
-          </div>
+          ${item.originalTitle && item.originalTitle !== item.title ? `<p class="original">${esc(item.originalTitle)}</p>` : ""}
+          <div class="meta">${metaSpans}</div>
+          ${ratingsBlock}
+          ${synopsisBlock}
           ${keywordsBlock}
+          ${genres ? `<div class="genres">${genres}</div>` : ""}
+          ${renderSocialBar(item)}
+          ${playBtn}
         </div>
       </div>
-
       <div class="player-wrap" id="player-${item.slug}"></div>
+      
       ${item.type === "series" ? `<div class="player-wrap" id="show-player"></div>` : ""}
-
       ${episodeSection}
       ${directorBlock}
       ${castBlock}
-    </section>
-    ${relatedBlock}`;
+      ${relatedBlock}
+    </section>`;
 
-  const btn = root.querySelector("#play-main");
+  const btn = root.querySelector(".play-btn");
   if (btn) {
     btn.addEventListener("click", () => {
       const wrap = document.getElementById(btn.dataset.cvPlayer);
@@ -801,37 +974,36 @@ function renderDetail(type, slug) {
 
 // Person/people block (Director, Creador, Reparto)
 function peopleBlock(title, people, showRoles) {
-  const chips = people.slice(0, 12).map((p) => `
-    <li class="post-card" style="max-width:220px">
-      <div class="post-card__link" style="cursor:default">
-        ${p.photo && !String(p.photo).endsWith("/null") ? `<img class="post-card__cover" style="height:220px;aspect-ratio:2/3" src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none'"/>` : `<div class="post-card__cover" style="height:120px;display:grid;place-items:center;font-size:1.6rem;color:var(--muted)">${esc((p.name||"?").charAt(0))}</div>`}
-        <div class="post-card__body" style="padding:1rem">
-          <h3 style="font-size:1rem">${esc(p.name)}</h3>
-          ${showRoles && p.role ? `<p>${esc(p.role)}</p>` : ""}
-        </div>
+  const chips = people.map((p) => `
+    <div class="person">
+      ${p.photo && !p.photo.endsWith("/null") ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none'"/>` : `<div class="person-avatar">${esc((p.name || "?").charAt(0))}</div>`}
+      <div class="person-meta">
+        <span class="person-name">${esc(p.name)}</span>
+        ${showRoles && p.role ? `<span class="person-role">${esc(p.role)}</span>` : ""}
       </div>
-    </li>`).join("");
-  return `<div class="episodes"><h2>${esc(title)}</h2><ul class="post-grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">${chips}</ul></div>`;
+    </div>`).join("");
+  return `<section class="people-section"><h2 class="sec-title">${esc(title)}</h2><div class="people">${chips}</div></section>`;
 }
 
+// "Títulos similares" - items sharing the most genres
 function renderRelated(item) {
   const myGenres = item.genres || [];
   const scored = allItems()
     .filter((x) => x.slug !== item.slug)
-    .map((x) => ({ x, overlap: (x.genres || []).filter((g) => myGenres.includes(g)).length }))
+    .map((x) => {
+      const overlap = (x.genres || []).filter((g) => myGenres.includes(g)).length;
+      return { x, overlap };
+    })
     .filter((o) => o.overlap > 0)
     .sort((a, b) => b.overlap - a.overlap || (b.x.rating || 0) - (a.x.rating || 0))
-    .slice(0, 8)
+    .slice(0, 12)
     .map((o) => o.x);
   if (!scored.length) return "";
-  return `
-  <section class="section container home-articles">
-    <div class="section__head"><h2>T?tulos similares</h2></div>
-    <ul class="post-grid">${scored.map((it) => card(it, false)).join("")}</ul>
-  </section>`;
+  return `<section class="module related-module"><div class="content"><header><h2><span class="fas fa-clapperboard"></span> Títulos similares</h2></header><div class="items">${withGridAds(scored.map(card))}</div></div></section>`;
 }
 
 function renderEpisodes(show) {
+  // group by season, keep original order
   const bySeason = {};
   for (const ep of show.episodes || []) {
     const s = ep.season || "1";
@@ -839,41 +1011,50 @@ function renderEpisodes(show) {
   }
   const seasons = Object.keys(bySeason).map(Number).sort((a, b) => a - b);
   return `
-    <div class="episodes">
-      <h2>Temporadas y episodios</h2>
-      ${seasons.map((s, i) => {
-        const eps = bySeason[s].map((ep) => `
-          <a class="episode" href="javascript:void(0)" ${cvAttrs(cvCtx({ slug: show.slug, type: "series", temporada: ep.season, episodio: ep.episode, externalId: show.externalId, tmdb: show.tmdb, player: ep.player }), `${show.title} - T${ep.season} E${ep.episode}`)}>
-            <span class="num">E${ep.episode}</span>
-            <span><strong>T${ep.season} E${ep.episode}</strong> ? ${esc(ep.title || `Episodio ${ep.episode}`)}${ep.date ? ` <span style="color:var(--muted)">(${esc(ep.date)})</span>` : ""}</span>
-          </a>`).join("");
-        const open = i === 0;
-        return `
-        <div class="season">
-          <div class="se-q season-header ${open ? "open" : ""}">
-            <span class="se-title">Temporada ${s}</span>
-            <span class="se-o">${open ? "?" : "+"}</span>
-          </div>
-          <div class="episode-list episodes-list ${open ? "open" : ""}" ${open ? "" : 'style="display:none;"'}>${eps}</div>
-        </div>`;
-      }).join("")}
+    <div class="seasons-block">
+      <h2 class="sec-title">Temporadas y episodios</h2>
+      <div class="seasons">
+        ${seasons.map((s, i) => {
+          const eps = bySeason[s].map((ep) => `
+            <li>
+              <a href="javascript:void(0)" ${cvAttrs(cvCtx({ slug: show.slug, type: "series", temporada: ep.season, episodio: ep.episode, externalId: show.externalId, tmdb: show.tmdb, player: ep.player }), `${show.title} - T${ep.season} E${ep.episode}`)}>
+                <span class="num">T${ep.season} E${ep.episode}</span>
+                <span class="episode-title">${esc(ep.title || `Episodio ${ep.episode}`)}</span>
+                ${ep.date ? `<span class="ep-date">${esc(ep.date)}</span>` : ""}
+              </a>
+            </li>`).join("");
+          // first season open by default (like the original shows most recent open)
+          const open = i === 0;
+          return `
+          <div class="se-c">
+            <div class="se-q ${open ? "open" : ""}">
+              <span class="se-t">${s}</span>
+              <span class="se-title">Temporada ${s}</span>
+              <span class="se-o"></span>
+            </div>
+            <ul class="episodes-list" ${open ? "" : 'style="display:none;"'}>${eps}</ul>
+          </div>`;
+        }).join("")}
+      </div>
     </div>`;
 }
 
+// accordion: click a season header to expand/collapse its episodes
 function bindSeasonAccordion() {
-  root.querySelectorAll(".se-q, .season-header").forEach((q) => {
+  root.querySelectorAll(".se-q").forEach((q) => {
     q.addEventListener("click", () => {
       const list = q.nextElementSibling;
       const open = q.classList.toggle("open");
-      if (list) { list.style.display = open ? "" : "none"; list.classList.toggle("open", open); }
-      const icon = q.querySelector(".se-o");
-      if (icon) icon.textContent = open ? "?" : "+";
+      if (list) list.style.display = open ? "" : "none";
     });
   });
 }
 
+// Delegación de clics del selector de servidores. Va en document
+// (no en root) porque el selector se pinta dentro de .player-wrap, que está
+// fuera del contenedor que se reemplaza en cada navegación.
 document.addEventListener("click", (e) => {
-  // pestaÃ±a de idioma
+  // pestaña de idioma
   const tab = e.target.closest(".cv-tab[data-cv-idioma]");
   if (tab && cvEstado && cvEstado.grupos) {
     cvEstado.idioma = tab.dataset.cvIdioma;
@@ -886,7 +1067,7 @@ document.addEventListener("click", (e) => {
     cvReproducir(cvEstado.wrap, srv.dataset.cvUrl, srv.dataset.cvNombre);
     return;
   }
-  // botÃ³n que abre el selector (Reproducir, episodios, tarjetas de portada)
+  // botón que abre el selector (Reproducir, episodios, tarjetas de portada)
   const abrir = e.target.closest("[data-cv-slug]");
   if (abrir) {
     const wrap =
@@ -952,7 +1133,7 @@ async function init() {
 }
 
 // ------------- Header menus -------------
-// Nombres de paÃ­ses que muestra el menÃº del original (43). Los otros del catÃ¡logo quedan
+// Nombres de países que muestra el menú del original (43). Los otros del catálogo quedan
 // accesibles solo por URL (#/pais/<slug>), igual que en el original.
 const HEADER_COUNTRIES = [
   "Argentina", "Australia", "Austria", "Belgium", "Brazil", "Bulgaria", "Canada", "Chile", "China",
@@ -1011,15 +1192,15 @@ function filterOptionsData(selected) {
   const years = Array.from(yearsSet).sort((a, b) => Number(b) - Number(a));
   const genres = (CATALOG.genresList || []).slice().sort((a, b) => String(a.name).localeCompare(String(b.name), "es"));
 
-  const genreOptions = ['<option value="">Todos los gÃ©neros</option>']
+  const genreOptions = ['<option value="">Todos los géneros</option>']
     .concat(genres.map((g) => `<option value="${esc(g.slug || g.id)}" ${String(genero) === String(g.slug) || String(genero) === String(g.id) ? "selected" : ""}>${esc(g.name)}</option>`))
     .join("");
-  const yearOptions = ['<option value="">Todos los aÃ±os</option>']
+  const yearOptions = ['<option value="">Todos los años</option>']
     .concat(years.map((y) => `<option value="${esc(y)}" ${String(anio) === String(y) ? "selected" : ""}>${esc(y)}</option>`))
     .join("");
   const tipoOptions = [
-    { v: "", l: "PelÃ­culas y series" },
-    { v: "movie", l: "Solo pelÃ­culas" },
+    { v: "", l: "Películas y series" },
+    { v: "movie", l: "Solo películas" },
     { v: "series", l: "Solo series" },
   ].map((o) => `<option value="${o.v}" ${tipo === o.v ? "selected" : ""}>${o.l}</option>`).join("");
   return { genres, genreOptions, yearOptions, tipoOptions };
@@ -1039,11 +1220,11 @@ function buildFilterBlock(selected, basePath) {
         <select id="bf-tipo" name="tipo">${tipoOptions}</select>
       </div>
       <div class="bf-field">
-        <label for="bf-genero">GÃ©nero</label>
+        <label for="bf-genero">Género</label>
         <select id="bf-genero" name="genero">${genreOptions}</select>
       </div>
       <div class="bf-field">
-        <label for="bf-anio">AÃ±o</label>
+        <label for="bf-anio">Año</label>
         <select id="bf-anio" name="anio">${yearOptions}</select>
       </div>
       <div class="bf-field bf-actions">
@@ -1075,55 +1256,54 @@ function renderBuscar(opts) {
   const title = (opts && opts.title) || "Buscar";
   const q = getQueryParams();
   const qText = (q.q || "").trim();
-  const tipo = (q.tipo || "all").trim();
-  const genero = (q.genero || q.genre || "").trim();
+  const tipo = (q.tipo || "").trim(); // movie | series | ''
+  const genero = (q.genero || "").trim();
   const anio = (q.anio || q.year || "").trim();
-  const page = Math.max(1, parseInt(q.page || "1", 10) || 1);
+  const page = parseInt(q.page, 10) || 1;
 
-  let items = allItems();
-  if (tipo === "movie") items = items.filter((x) => x.type === "movie");
-  if (tipo === "series") items = items.filter((x) => x.type === "series");
-  if (genero) {
-    items = items.filter((x) => (x.genres || []).some((g) => {
-      const name = genreName(g);
-      const slug = genreSlug(g);
-      return String(g) === String(genero) || String(slug) === String(genero) || normalizeText(name) === normalizeText(genero);
-    }));
-  }
-  if (anio) items = items.filter((x) => String(x.year || "") === String(anio));
+  const { genres } = filterOptionsData({ genero, anio, tipo });
+
+  // filtrar
+  let items = tipo === "movie" ? [...CATALOG.movies] : tipo === "series" ? [...CATALOG.series] : allItems();
   if (qText) {
     const nq = normalizeText(qText);
     items = items.filter((x) => normalizeText(x.title).includes(nq) || normalizeText(x.originalTitle || "").includes(nq));
   }
+  if (genero) {
+    const gMatch = genres.find((g) => String(g.slug) === String(genero) || String(g.id) === String(genero) || normalizeText(g.name) === normalizeText(genero));
+    if (gMatch) {
+      items = items.filter((x) => (x.genres || []).map(String).includes(String(gMatch.id)));
+    } else {
+      const ng = normalizeText(genero);
+      items = items.filter((x) => (x.genres || []).some((id) => normalizeText(genreName(id)).includes(ng)));
+    }
+  }
+  if (anio) {
+    items = items.filter((x) => String(x.year || "") === String(anio));
+  }
+  items.sort((a, b) => (b.year || 0) - (a.year || 0) || (b.rating || 0) - (a.rating || 0));
 
-  items = items.slice().sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.year || 0) - (a.year || 0));
-  const total = items.length;
-  const perPage = 28;
-  const totalPages = Math.max(1, Math.ceil(total / perPage));
-  const safePage = Math.min(page, totalPages);
-  const start = (safePage - 1) * perPage;
-  const pageItems = items.slice(start, start + perPage);
+  const pages = Math.max(1, Math.ceil(items.length / PER_PAGE));
+  const p = Math.min(Math.max(1, page), pages);
+  const slice = items.slice((p - 1) * PER_PAGE, p * PER_PAGE);
+  const grid = items.length
+    ? `<div class="items">${withGridAds(slice.map(card))}</div>${paginationBuscar(items.length, p, { q: qText, tipo, genero, anio }, basePath)}`
+    : `<div class="empty">Sin resultados. Prueba con otro año, género o nombre.</div>`;
 
-  const chips = [];
-  if (qText) chips.push(`"${esc(qText)}"`);
-  if (tipo === "movie") chips.push("Pel?culas");
-  if (tipo === "series") chips.push("Series");
-  if (genero) { const g = (CATALOG.genresList || []).find((x) => String(x.slug) === String(genero) || String(x.id) === String(genero)); chips.push(esc((g && g.name) || genero)); }
-  if (anio) chips.push(esc(anio));
+  const resumen = [
+    tipo === "movie" ? "Películas" : tipo === "series" ? "Series" : "Películas y series",
+    genero ? (genres.find((g) => String(g.slug) === String(genero) || String(g.id) === String(genero))?.name || genero) : null,
+    anio || null,
+    qText ? `"${qText}"` : null,
+  ].filter(Boolean).join(" · ");
 
   root.innerHTML = `
-    <section class="section container home-articles">
-      <div class="section__head">
-        <h1>${esc(title)}</h1>
-        <span class="filters__count"><span>${total}</span> t?tulos${chips.length ? " ? " + chips.join(" ? ") : ""}</span>
-      </div>
-      ${buildFilterBlock({ q: qText, tipo, genero, anio }, basePath)}
-      ${pageItems.length
-        ? `<ul class="post-grid">${pageItems.map((it) => card(it, false)).join("")}</ul>${paginationBuscar(total, safePage, { q: qText, tipo, genero, anio }, basePath)}`
-        : `<div class="empty">No se encontraron resultados con esos filtros.</div>`}
-    </section>`;
-  bindFilterForm(basePath);
+    <h1 class="page-title"><span class="fas fa-filter"></span> ${esc(title)}</h1>
+    <p class="count-results">${items.length} títulos${resumen ? ` · ${esc(resumen)}` : ""}</p>
+    ${buildFilterBlock({ q: qText, tipo, genero, anio }, basePath)}
+    ${grid}`;
   adMount();
+  bindFilterForm(basePath);
 }
 
 function buildBuscarQuery({ q, tipo, genero, anio, page }) {
@@ -1147,14 +1327,14 @@ function paginationBuscar(total, current, params, basePath) {
     return `<li${active}><a class="${cls}" href="${href}" data-page="${p}">${label}</a></li>`;
   };
   const out = [];
-  if (current > 1) out.push(mk(current - 1, "Â« Anterior", "prev"));
+  if (current > 1) out.push(mk(current - 1, "« Anterior", "prev"));
   const windowSize = 2;
   const from = Math.max(1, current - windowSize);
   const to = Math.min(pages, current + windowSize);
   if (from > 1) { out.push(mk(1, "1")); if (from > 2) out.push('<li class="dots"><span>...</span></li>'); }
   for (let p = from; p <= to; p++) out.push(mk(p, String(p)));
   if (to < pages) { if (to < pages - 1) out.push('<li class="dots"><span>...</span></li>'); out.push(mk(pages, String(pages))); }
-  if (current < pages) out.push(mk(current + 1, "Siguiente Â»", "next"));
+  if (current < pages) out.push(mk(current + 1, "Siguiente »", "next"));
   return `<ul class="pagination">${out.join("")}</ul>`;
 }
 
@@ -1195,7 +1375,7 @@ function initSearch() {
     if (existing) { existing.remove(); return; }
     const bar = document.createElement("div");
     bar.className = "search-mobile-bar";
-    bar.innerHTML = `<form><input type="text" id="s-mob-bar" placeholder="Buscar pelÃ­culas, series..." /><button type="submit" class="search-button"><span class="fas fa-search"></span></button></form>`;
+    bar.innerHTML = `<form><input type="text" id="s-mob-bar" placeholder="Buscar películas, series..." /><button type="submit" class="search-button"><span class="fas fa-search"></span></button></form>`;
     header.insertAdjacentElement("afterend", bar);
     bar.querySelector("form").addEventListener("submit", (e) => {
       e.preventDefault();

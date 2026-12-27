@@ -1,0 +1,326 @@
+/* ============================================================
+   UltimoLive · piel Salud Clara sobre /pelis/
+   Blanco, teal y tipografía liviana; respeta el reproductor y
+   todos los selectores existentes (se añade al final de style.css).
+   ============================================================ */
+:root {
+  --font-sans: "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --sc-bg: #ffffff;
+  --sc-surface: #ffffff;
+  --sc-surface-alt: #f6f6f6;
+  --sc-text: #111111;
+  --sc-muted: #4b4f54;
+  --sc-border: #e6e6e6;
+  --sc-accent: #00b2a9;
+  --sc-accent-strong: #008488;
+  --sc-accent-soft: #e6f7f6;
+  --sc-coral: #f05168;
+  --sc-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --sc-shadow-hover: 0 12px 28px rgba(0, 84, 82, 0.12);
+  --sc-radius: 10px;
+
+  --bg: var(--sc-bg);
+  --bg-dark: var(--sc-surface);
+  --bg-darkest: var(--sc-surface);
+  --card: var(--sc-surface);
+  --text: var(--sc-text);
+  --muted: var(--sc-muted);
+  --border: var(--sc-border);
+  --primary: var(--sc-accent-strong);
+  --red: var(--sc-accent);
+}
+
+:root[data-theme="dark"] {
+  --sc-bg: #0f1514;
+  --sc-surface: #16201f;
+  --sc-surface-alt: #16201f;
+  --sc-text: #f2f5f5;
+  --sc-muted: #9fafad;
+  --sc-border: #223330;
+  --sc-accent: #00d1c7;
+  --sc-accent-strong: #7fe9e3;
+  --sc-accent-soft: #12312e;
+  --sc-coral: #ff7a8d;
+  --sc-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  --sc-shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.4);
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--sc-bg);
+  color: var(--sc-text);
+  font-size: 15px;
+}
+
+a { color: inherit; }
+.muted { color: var(--sc-muted); }
+
+/* ---------- Cabecera ---------- */
+header.main {
+  background: var(--sc-surface);
+  border-bottom: 1px solid var(--sc-border);
+  box-shadow: var(--sc-shadow);
+}
+header.main .hbox {
+  max-width: 1120px;
+  min-height: 60px;
+  padding: 0 20px;
+  gap: 18px;
+}
+.logo h1 {
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  color: var(--sc-text);
+}
+.logo h1 .hl { color: var(--sc-accent-strong); }
+.logo a:hover .hl { color: var(--sc-accent); }
+.main-header > li > a {
+  color: var(--sc-muted);
+  font-weight: 400;
+  font-size: 0.9rem;
+  padding: 8px 11px;
+}
+.main-header > li > a:hover,
+.main-header > li.active > a {
+  color: var(--sc-accent-strong);
+  background: var(--sc-accent-soft);
+}
+.sub-menu {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  box-shadow: var(--sc-shadow-hover);
+}
+.sub-menu a { color: var(--sc-muted); }
+.sub-menu a:hover { color: var(--sc-accent-strong); background: var(--sc-accent-soft); }
+
+.search input,
+.buscar-filtros input,
+.buscar-filtros select,
+.search-mob input {
+  background: var(--sc-surface-alt);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-border);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+}
+.search input:focus,
+.buscar-filtros input:focus,
+.buscar-filtros select:focus { border-color: var(--sc-accent); }
+.buscar-filtros .bf-btn {
+  background: var(--sc-accent-strong);
+  border-radius: 999px;
+  font-weight: 600;
+}
+.buscar-filtros .bf-btn:hover { background: var(--sc-accent); filter: none; }
+.buscar-filtros .bf-clear:hover { color: var(--sc-accent-strong); }
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--sc-border);
+  background: var(--sc-surface-alt);
+  color: var(--sc-accent-strong);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* ---------- Hero / slider ---------- */
+.slider-wrap { max-width: 1120px; margin-inline: auto; }
+.slide .bg { background: rgba(15, 21, 20, 0.55) !important; }
+.slide .content { color: #fff; }
+.slide .content h1,
+.slide .content h2 { font-weight: 300; letter-spacing: -0.015em; }
+.chip {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.play-chip {
+  background: var(--sc-accent);
+  color: #fff;
+}
+.rate { color: #ffd700; }
+.slider-arrows .arrow,
+.slider-dots button {
+  background: var(--sc-surface);
+  color: var(--sc-accent-strong);
+  border: 1px solid var(--sc-border);
+}
+
+/* ---------- Módulos y tarjetas ---------- */
+.module,
+.detail-head,
+.seasons-block,
+.people-section,
+.related-module,
+.page-title,
+.buscar-filtros,
+.releases,
+.glossary {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+.module .see-all,
+.sec-title {
+  color: var(--sc-text);
+  font-weight: 400;
+}
+.module .see-all:hover { color: var(--sc-accent-strong); }
+.items { gap: 16px; }
+.item,
+.episode-card,
+.person,
+.releases li {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  box-shadow: var(--sc-shadow);
+  overflow: hidden;
+  color: var(--sc-text);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.item:hover,
+.episode-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--sc-accent);
+  box-shadow: var(--sc-shadow-hover);
+}
+.item .data { color: var(--sc-text); }
+.item .year,
+.item .genres,
+.ep-meta,
+.ep-date,
+.person-role,
+.count-results,
+.total,
+.rb-label,
+.rb-votes {
+  color: var(--sc-muted);
+}
+.item .rating-c { color: #b45309; }
+.item_quality,
+.ep_badge {
+  background: var(--sc-accent-soft);
+  color: var(--sc-accent-strong);
+}
+
+/* ---------- Detalle y reproductor ---------- */
+.detail-head {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  box-shadow: var(--sc-shadow);
+  padding: 20px;
+}
+.detail-info h1,
+.detail-info h2 {
+  font-weight: 300;
+  letter-spacing: -0.015em;
+  color: var(--sc-text);
+}
+.detail-info .original,
+.detail-info .meta { color: var(--sc-muted); }
+.detail-info .synopsis { color: var(--sc-text); line-height: 1.7; }
+.detail-info .synopsis p { color: var(--sc-muted); }
+.detail-info .genres .kw,
+.keywords .kw {
+  background: var(--sc-accent-soft);
+  color: var(--sc-accent-strong);
+  border: 1px solid transparent;
+}
+.play-btn {
+  background: var(--sc-accent);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.play-btn:hover { background: var(--sc-accent-strong); }
+.player-wrap {
+  background: #000;
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  overflow: hidden;
+  box-shadow: var(--sc-shadow);
+}
+.player-wrap iframe { display: block; }
+.panel-mode {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  box-shadow: var(--sc-shadow-hover);
+  color: var(--sc-text);
+}
+.pp-head { border-bottom: 1px solid var(--sc-border); }
+.pp-title,
+.pp-kicker { color: var(--sc-text); }
+.pp-note,
+.pp-label,
+.pp-provider-type { color: var(--sc-muted); }
+.pp-btn,
+.pp-provider,
+.pp-tab {
+  background: var(--sc-surface-alt);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-border);
+}
+.pp-btn:hover,
+.pp-provider:hover,
+.pp-tab.open { border-color: var(--sc-accent); color: var(--sc-accent-strong); }
+.pp-primary { background: var(--sc-accent-strong); border-color: var(--sc-accent-strong); color: #fff; }
+.seasons .se-c {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  border-radius: 8px;
+}
+.seasons .se-q {
+  background: var(--sc-surface-alt);
+  color: var(--sc-text);
+  border: 1px solid var(--sc-border);
+}
+.seasons .se-q.open,
+.episodes-list li.selected { background: var(--sc-accent-soft); border-color: var(--sc-accent); color: var(--sc-accent-strong); }
+.episodes-list li { border-bottom: 1px solid var(--sc-border); color: var(--sc-text); }
+.episodes-list li:hover { background: var(--sc-surface-alt); }
+.episodes-list .num,
+.episodes-list .ep-date { color: var(--sc-muted); }
+.rating-box,
+.person {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius);
+}
+.rb-val { color: var(--sc-accent-strong); }
+.person-name { color: var(--sc-text); }
+.pagination a,
+.pagination .arrow_pag {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  color: var(--sc-muted);
+}
+.pagination li.active a,
+.pagination a:hover {
+  background: var(--sc-accent-strong);
+  border-color: var(--sc-accent-strong);
+  color: #fff;
+}
+.back,
+.sb-btn {
+  background: var(--sc-surface-alt);
+  border: 1px solid var(--sc-border);
+  color: var(--sc-accent-strong);
+}
+.back:hover,
+.sb-btn:hover { border-color: var(--sc-accent); }
+
+/* ---------- Pie ---------- */
+footer.main {
+  background: var(--sc-surface-alt);
+  border-top: 1px solid var(--sc-border);
+  color: var(--sc-muted);
+}
+footer.main .fbox { max-width: 1120px; margin-inline: auto; }

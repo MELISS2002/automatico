@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta property="og:type" content="video.movie">
@@ -11,11 +11,7 @@
 <meta name="twitter:title" content="The Wailer">
 <meta name="twitter:description" content="En su camino a México, seis estudiantes se encuentran atrapados en una pequeña ciudad donde años antes una tragedia tuvo lugar. Los estudiantes encuentran alojamiento en una pequeña cabaña donde cosas inexplicables comienzan a ocurrir dura…">
 <meta name="twitter:image" content="https://image.tmdb.org/t/p/w780/ojUcopHB8HUJXs1VrynZcxrk3Sd.jpg">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Wailer - UltimoLive</title>
-<meta name="description" content="En su camino a México, seis estudiantes se encuentran atrapados en una pequeña ciudad donde años antes una tragedia tuvo lugar. Los estudiantes encuentran alojamiento en una pequeña cabaña donde cosas inexplicables comienzan a ocurrir dura…" />
-<!-- Ra?z del despliegue: "/" en dominio propio y "/pelis/" en GitHub Pages
+<!-- Raíz del despliegue: "/" en dominio propio y "/pelis/" en GitHub Pages
      (project site). Se deduce del primer segmento conocido de la ruta y se
      aplica antes de pedir CSS/JS, de modo que los assets resuelvan en ambos
      despliegues. Debe ejecutarse antes de cualquier recurso. -->
@@ -23,84 +19,93 @@
 (function () {
   var ROUTE = /^(detalle|peliculas|series|episodios|genero|pais|tag|animes|tendencias|estrenos|buscar|imdb|home|privacidad|terminos|cookies|contacto|legal|css|js|data|index\.html)$/i;
   var parts = location.pathname.split("/").filter(Boolean);
-  var i = 0; while (i < parts.length && !ROUTE.test(parts[i])) i++;
-  var root = i ? "/" + parts.slice(0, i).join("/") + "/" : "/";
-  var base = document.createElement("base");
-  base.href = root;
-  document.head.appendChild(base);
-  window.__ROOT__ = root;
+  var root = null;
+  for (var i = 0; i < parts.length; i++) {
+    if (ROUTE.test(parts[i])) {
+      root = i ? "/" + parts.slice(0, i).join("/") + "/" : "/";
+      break;
+    }
+  }
+  if (!root) {
+    if (!parts.length) root = "/";
+    else if (parts.length === 1) root = "/" + parts[0] + "/";          // raíz de un despliegue en subruta
+    else if (/\.github\.io$/i.test(location.hostname)) root = "/" + parts[0] + "/"; // URL inventada en Pages
+    else root = "/";
+  }
+  document.write('<base href="' + root + '">');
 })();
 </script>
-<meta name="theme-color" content="#0f7a5c">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="UltimoLive">
-<meta property="og:title" content="UltimoLive - Pel?culas y Series Online">
-<meta property="og:description" content="Pel?culas y series online en UltimoLive. Estrenos, tendencias y cat?logo completo.">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css">
-<script>
-  try {
-    const stored = localStorage.getItem('theme');
-    const preferred = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.dataset.theme = stored || preferred;
-  } catch (e) {}
-</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7120528236246998" crossorigin="anonymous"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<meta name="description" content="En su camino a México, seis estudiantes se encuentran atrapados en una pequeña ciudad donde años antes una tragedia tuvo lugar. Los estudiantes encuentran alojamiento en una pequeña cabaña donde cosas inexplicables comienzan a ocurrir dura…" />
+<title>The Wailer - UltimoLive</title>
+<link rel="icon" href="https://image.tmdb.org/t/p/w500/aQOWdgUUtm2PpT7WFCak9g1MkSH.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<meta name="amp-consent-blocking" content="amp-ad"><script async custom-element="amp-consent" src="https://cdn.ampproject.org/v0/amp-consent-0.1.js"></script><script async custom-element="amp-iframe" src="https://cdn.ampproject.org/v0/amp-iframe-0.1.js"></script><script async custom-element="amp-ad" src="https://cdn.ampproject.org/v0/amp-ad-0.1.js"></script>
+<!-- SEO y Robots Tags -->
+<meta name="robots" content="index, follow" />
+<link rel="preconnect" href="https://youcefyakhoo.github.io/pelis/" />
+<script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a class="brand" href="./">
-        <span class="brand__logo" aria-hidden="true" style="display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-strong);border-radius:8px;font-weight:700;">UL</span>
-        UltimoLive
-      </a>
-      <nav class="nav" aria-label="Principal">
-        <a href="./">Inicio</a>
-        <a href="peliculas">Pel?culas</a>
-        <a href="series">Series</a>
-        <a href="tendencias">Tendencias</a>
-        <a href="estrenos">Estrenos</a>
-        <a href="peliculas">Pel?culas</a>
-        <a href="series">Series</a>
-        <a href="episodios">Episodios</a>
-        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Cambiar tema">?</button>
-      </nav>
+<div id="app">
+  <header id="header" class="main">
+    <div class="hbox">
+      <div class="mob-bars" id="mob-bars" aria-label="Menú"><span></span><span></span><span></span></div>
+      <div class="logo">
+        <a href="./"><h1 class="text">Ultimo<span class="hl">Live</span></h1></a>
+      </div>
+      <div class="head-main-nav">
+        <ul class="main-header">
+          <li class="search-mob"><form id="searchform-mob"><input type="text" id="s-mob" placeholder="Buscar..." /><button type="submit" class="search-button"><span class="fas fa-search"></span></button></form></li>
+          <li><a href="tendencias">Tendencias</a></li>
+          <li><a href="./"><span class="fas fa-filter"></span> Buscar</a></li>
+          <li><a href="estrenos">Estrenos</a></li>
+          <li><a href="peliculas" data-route="peliculas">Películas</a></li>
+          <li class="has-sub">
+            <a href="series" data-route="series">Series <span class="caret">&#9662;</span></a>
+            <ul class="sub-menu">
+              <li><a href="series">Temporadas</a></li>
+            </ul>
+          </li>
+          <li><a href="animes">Animes</a></li>
+          <li class="has-sub">
+            <a href="javascript:void(0)">Géneros <span class="caret">&#9662;</span></a>
+            <ul class="sub-menu" id="genres-menu"></ul>
+          </li>
+          <li class="has-sub">
+            <a href="javascript:void(0)">País <span class="caret">&#9662;</span></a>
+            <ul class="sub-menu" id="countries-menu"></ul>
+          </li>
+          <li><a href="episodios">Episodios</a></li>
+        </ul>
+      </div>
+      <div class="search">
+        <form id="searchform" autocomplete="off">
+          <input type="text" id="s" placeholder="Buscar..." />
+          <button type="submit" class="search-button" aria-label="Buscar"><span class="fas fa-search"></span></button>
+        </form>
+      </div>
+      <div class="search-resp" id="search-resp"><span class="fas fa-search"></span></div>
     </div>
   </header>
 
-  <main id="main-content">
-    <section class="hero">
-      <div class="container">
-        <p class="hero__eyebrow">Cat?logo en espa?ol</p>
-        <h1>Pel?culas y series, <em>sin enredos.</em></h1>
-        <p class="hero__lead">Explora estrenos, tendencias y el cat?logo completo. Elige un t?tulo y mira en el servidor que mejor te funcione.</p>
-      </div>
-    </section>
-    <section class="section container home-articles">
-      <div class="loading-msg">Cargando cat?logo?</div>
-    </section>
-  </main>
+  <div class="ad-slot ad-leader ad-desktop-only" id="div-gpt-ad-leader"></div>
 
-  <footer class="site-footer-pelis">
-    <div class="container">
-      <p><strong>UltimoLive</strong> ? Cat?logo de pel?culas y series.</p>
-      <p style="margin-top:.6rem">Este sitio no aloja ni transmite contenido. Los reproductores enlazan a servicios externos.</p>
+  <div id="main-content"></div>
+
+  <footer class="main">
+    <div class="fbox">
+      <p>UltimoLive — Réplica estática de demo. Este proyecto no aloja ni transmite contenido.</p>
     </div>
   </footer>
-
-  <script>
-    (function () {
-      var btn = document.getElementById('theme-toggle');
-      if (!btn) return;
-      btn.addEventListener('click', function () {
-        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        document.documentElement.dataset.theme = next;
-        try { localStorage.setItem('theme', next); } catch (e) {}
-      });
-    })();
-  </script>
-  <script src="js/gam.js"></script>
-  <script src="js/app.js"></script>
+</div>
+<div class="ad-slot ad-sticky-mobile" id="div-gpt-ad-mobile"></div>
+<script src="js/gam.js"></script>
+<script src="js/app.js"></script>
+<amp-consent id="googlefc" layout="nodisplay" type="googlefc"><script type="application/json">{"clientConfig":{"publisherIdentifier":"pub-6095359188442879"}}</script></amp-consent>
 </body>
 </html>

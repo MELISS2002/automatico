@@ -8,33 +8,32 @@ const NewsGrid = ({ articles = [], onRead }) => {
   };
 
   return (
-    <div className="news-grid">
+    <ul className="post-grid">
       {articles.map((article) => (
-        <article
-          key={article.slug}
-          className="news-card"
-          onClick={() => onRead && onRead(article)}
-        >
-          <div className="card-image">
-            <img
-              src={article.thumbnail}
-              alt={article.title}
-              className="article-thumbnail"
-              loading="lazy"
-            />
-          </div>
-          <div className="card-content">
-            <div className="meta-info">
-              <span className="author">{article.author}</span>
-              <time className="date">{formatDate(article.date)}</time>
+        <li className="post-card" key={article.slug}>
+          <button
+            type="button"
+            className="post-card__link"
+            style={{ background: 'none', border: 0, padding: 0, textAlign: 'left', cursor: 'pointer' }}
+            onClick={() => onRead && onRead(article)}
+          >
+            {article.thumbnail && (
+              <img className="post-card__cover" src={article.thumbnail} alt="" loading="lazy" />
+            )}
+            <div className="post-card__body">
+              <div className="post-card__meta">
+                <time dateTime={article.date}>{formatDate(article.date)}</time>
+                <span aria-hidden="true">·</span>
+                <span>{article.author}</span>
+              </div>
+              <h3>{article.title}</h3>
+              <p>{article.excerpt}</p>
+              <span className="post-card__more">Leer artículo →</span>
             </div>
-            <h3 className="card-title">{article.title}</h3>
-            <p className="excerpt">{article.excerpt}</p>
-            <span className="read-more">Leer artículo completo</span>
-          </div>
-        </article>
+          </button>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 };
 

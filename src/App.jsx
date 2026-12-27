@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import DOMPurify from 'dompurify';
 import NewsGrid from './components/NewsGrid';
@@ -6,12 +6,10 @@ import ShareButtons from './components/ShareButtons';
 import AdSlot from './components/AdSlot';
 import './App.css';
 
-const SITE_TITLE = 'UltimoLive - Noticias deportivas, resultados y transmisiones en vivo';
+const SITE_TITLE = 'UltimoLive - Noticias, películas y series en español';
 
-// Limpia el HTML de los posts: quita head/style/script/footer y el bloque hero
-// (duplica el titulo y meta que ya muestra el viewer) para que el articulo
-// use el design system del sitio en lugar del CSS propio del post.
-// Sanitiza y limpia el HTML de los posts usando DOMPurify
+// Limpia el HTML de los posts: sanitiza y conserva solo etiquetas editoriales
+// para que el artículo use el design system del sitio.
 const cleanArticleHTML = (raw) => {
   try {
     return DOMPurify.sanitize(raw, {
@@ -23,45 +21,115 @@ const cleanArticleHTML = (raw) => {
   }
 };
 
-// Estimacion de lectura: ~200 palabras/minuto
 const estimateReadTime = (html) => {
   const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   const words = text ? text.split(' ').length : 0;
   return Math.max(1, Math.round(words / 200));
 };
 
+const norm = (v) => (v || '')
+  .toLowerCase()
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '');
+
+const formatDate = (dateString) => {
+  const d = new Date(dateString);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+};
+
+// Mezcla artículos y películas/series en un solo feed (2 artículos por título)
+function interleave(articles, pelis) {
+  const out = [];
+  const count = Math.max(articles.length, pelis.length);
+  for (let i = 0; i < count; i++) {
+    if (articles[2 * i]) out.push(articles[2 * i]);
+    if (pelis[i]) out.push(pelis[i]);
+    if (articles[2 * i + 1]) out.push(articles[2 * i + 1]);
+  }
+  return out;
+}
+
+function FeedCard({ item, featured }) {
+  const inner = (
+    <>
+      {item.image && (
+        <img className="post-card__cover" src={item.image} alt="" loading="lazy" />
+      )}
+      <div className="post-card__body">
+        <div className="post-card__meta">
+          <span className={`post-card__badge ${item.kind === 'peli' ? 'post-card__badge--peli' : item.kind === 'serie' ? 'post-card__badge--serie' : ''}`}>
+            {item.badge}
+          </span>
+          {item.meta.filter(Boolean).map((m, idx) => (
+            <span key={idx} aria-hidden={idx === 0 ? undefined : 'true'}>{m}</span>
+          ))}
+        </div>
+        <h3>{item.title}</h3>
+        {item.synopsis && <p>{item.synopsis}</p>}
+        {item.tags.length > 0 && (
+          <div className="post-card__meta">
+            {item.tags.slice(0, 4).map((t) => <span className="tag" key={t}>{t}</span>)}
+          </div>
+        )}
+        <span className="post-card__more">{item.url ? 'Ver ahora →' : 'Leer artículo →'}</span>
+      </div>
+    </>
+  );
+
+  return (
+    <li
+      className={`post-card ${featured ? 'post-card--featured' : ''}`}
+      data-kind={item.kind}
+      data-search={item.search}
+      data-tags={item.tags.join('|')}
+    >
+      {item.url ? (
+        <a className="post-card__link" href={item.url}>{inner}</a>
+      ) : (
+        <button type="button" className="post-card__link post-card__link--btn" onClick={item.onRead}>
+          {inner}
+        </button>
+      )}
+    </li>
+  );
+}
+
 function App() {
   const [news, setNews] = useState([]);
+  const [pelisData, setPelisData] = useState({ genres: [], items: [] });
   const [isLoading, setIsLoading] = useState(true);
   const [selectedArticle, setSelectedArticle] = useState(null);
   const [articleContent, setArticleContent] = useState('');
   const [readTime, setReadTime] = useState(0);
   const [readingProgress, setReadingProgress] = useState(0);
   const [showTopBtn, setShowTopBtn] = useState(false);
+  const [query, setQuery] = useState('');
+  const [activeFilter, setActiveFilter] = useState('all');
 
-  // Metadatos SEO dinámicos
-  const pageTitle = selectedArticle ? `${selectedArticle.title} | UltimoLive` : 'UltimoLive - Noticias deportivas, resultados y transmisiones en vivo';
-  const pageDescription = selectedArticle?.excerpt || 'Últimas noticias deportivas, resultados en vivo y transmisiones en directo.';
-  const pageImage = selectedArticle?.thumbnail || selectedArticle?.image || '/logo-og.png';
-  const pageUrl = typeof window !== 'undefined' ? window.location.href : 'https://ultimolive.com';
+  const pageTitle = selectedArticle ? `${selectedArticle.title} | UltimoLive` : SITE_TITLE;
+  const pageDescription = selectedArticle?.excerpt || 'Noticias de actualidad, guías prácticas y catálogo de películas y series en español.';
+  const pageImage = selectedArticle?.thumbnail || selectedArticle?.image || '/dd.webp';
+  const pageUrl = typeof window !== 'undefined' ? window.location.href : 'https://automatico.pages.dev/inicio';
 
-  // Cargar noticias
   useEffect(() => {
-    const loadNews = async () => {
+    const load = async () => {
       try {
-        const response = await fetch('/posts/home.json');
-        const data = await response.json();
-        setNews(data);
+        const [newsRes, pelisRes] = await Promise.all([
+          fetch('/posts/home.json'),
+          fetch('/feed/pelis-destacadas.json').catch(() => null),
+        ]);
+        setNews(await newsRes.json());
+        if (pelisRes && pelisRes.ok) setPelisData(await pelisRes.json());
       } catch (err) {
-        console.error("Error loading news:", err);
+        console.error('Error loading feed:', err);
       } finally {
         setIsLoading(false);
       }
     };
-    loadNews();
+    load();
   }, []);
 
-  // Progreso de lectura + boton volver arriba
   useEffect(() => {
     const handleScroll = () => {
       const doc = document.documentElement;
@@ -72,15 +140,13 @@ function App() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [selectedArticle]);
 
   const loadHTMLContent = async (path) => {
     try {
       const response = await fetch(path);
       if (!response.ok) throw new Error('HTTP error ' + response.status);
       const raw = await response.text();
-      // El HTML del post ya trae su propio bloque de compartir; en la app se usa
-      // el componente ShareButtons, asi que se quita aqui para no duplicarlo.
       const sinShare = raw.replace(/<p class="share-label">Comparte este articulo<\/p>\s*<div class="share-row">[\s\S]*?<\/div>/gi, '');
       return cleanArticleHTML(sinShare);
     } catch (error) {
@@ -105,16 +171,6 @@ function App() {
     window.scrollTo(0, 0);
   };
 
-  const formatDate = (dateString) => {
-    const options = { year: 'numeric', month: 'long', day: 'numeric' };
-    return new Date(dateString).toLocaleDateString('es-ES', options);
-  };
-
-  const featured = news[0];
-  const secondary = news.slice(1, 5);
-  const rest = news.slice(5);
-
-  // Articulos relacionados: misma categoria, excluye el actual, max 3
   const related = selectedArticle
     ? news
         .filter((a) => a.slug !== selectedArticle.slug)
@@ -128,8 +184,67 @@ function App() {
 
   const categoryName = (cat) => {
     const map = { home: 'Inicio', gana: 'Gana', salud: 'Salud' };
-    return map[cat] || cat || 'Noticias';
+    return map[cat] || cat || 'Actualidad';
   };
+
+  const feed = useMemo(() => {
+    const articleItems = news.map((a) => ({
+      kind: 'articulo',
+      badge: 'Artículo',
+      slug: a.slug,
+      title: a.title,
+      synopsis: (a.excerpt || '').slice(0, 200) + ((a.excerpt || '').length > 200 ? '…' : ''),
+      image: a.thumbnail,
+      meta: [formatDate(a.date), a.author].filter(Boolean),
+      tags: [a.category || 'actualidad'],
+      search: `${a.title} ${a.excerpt || ''} ${a.author || ''} ${a.category || ''} artículo noticia`,
+      url: null,
+      onRead: () => handleReadArticle(a),
+    }));
+
+    const peliItems = (pelisData.items || []).map((p) => ({
+      kind: p.type === 'series' ? 'serie' : 'peli',
+      badge: p.type === 'series' ? 'Serie' : 'Película',
+      slug: `${p.type}-${p.slug}`,
+      title: p.title,
+      synopsis: (p.synopsis || '').slice(0, 180) + ((p.synopsis || '').length > 180 ? '…' : ''),
+      image: p.image,
+      meta: [p.year ? String(p.year) : '', p.rating > 0 ? `★ ${Number(p.rating).toFixed(1)}` : ''].filter(Boolean),
+      tags: p.genres || [],
+      search: `${p.title} ${p.synopsis || ''} ${(p.genres || []).join(' ')} ${p.year || ''} ${p.type === 'series' ? 'serie' : 'película'}`,
+      url: p.url,
+    }));
+
+    return interleave(articleItems, peliItems);
+  }, [news, pelisData]);
+
+  const pills = useMemo(() => {
+    const genres = (pelisData.genres || []).slice(0, 8);
+    return [
+      { key: 'all', label: 'Todos' },
+      { key: 'articulos', label: 'Artículos' },
+      { key: 'peliculas', label: 'Películas' },
+      { key: 'series', label: 'Series' },
+      { key: 'estrenos', label: 'Estrenos' },
+      ...genres.map((g) => ({ key: `genero:${norm(g)}`, label: g })),
+    ];
+  }, [pelisData.genres]);
+
+  const filtered = useMemo(() => {
+    const q = norm(query.trim());
+    return feed.filter((item) => {
+      const hay = norm(item.search);
+      const tags = norm(item.tags.join(' '));
+      const matchQ = !q || hay.includes(q);
+      let matchPill = true;
+      if (activeFilter === 'articulos') matchPill = item.kind === 'articulo';
+      else if (activeFilter === 'peliculas') matchPill = item.kind === 'peli';
+      else if (activeFilter === 'series') matchPill = item.kind === 'serie';
+      else if (activeFilter === 'estrenos') matchPill = (item.kind === 'peli' || item.kind === 'serie') && Number(item.meta[0]) >= new Date().getFullYear() - 1;
+      else if (activeFilter.startsWith('genero:')) matchPill = tags.includes(norm(activeFilter.slice(7)));
+      return matchQ && matchPill;
+    });
+  }, [feed, query, activeFilter]);
 
   return (
     <div className="app">
@@ -141,18 +256,15 @@ function App() {
         <meta property="og:image" content={pageImage} />
         <meta property="og:url" content={pageUrl} />
         <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="UltimoLive" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDescription} />
         <meta name="twitter:image" content={pageImage} />
         <link rel="canonical" href={pageUrl} />
       </Helmet>
-      {/* Barra de progreso de lectura (patron editorial profesional) */}
-      <div
-        className="reading-progress"
-        style={{ width: `${readingProgress}%` }}
-        aria-hidden="true"
-      ></div>
+
+      <div className="reading-progress" style={{ width: `${readingProgress}%` }} aria-hidden="true"></div>
 
       <main className="main-content">
         {selectedArticle ? (
@@ -170,20 +282,12 @@ function App() {
               <div className="article-meta">
                 <span className="author">Por {selectedArticle.author}</span>
                 <time className="date">{formatDate(selectedArticle.date)}</time>
-                {readTime > 0 && (
-                  <span className="read-time">{readTime} min de lectura</span>
-                )}
+                {readTime > 0 && <span className="read-time">{readTime} min de lectura</span>}
               </div>
             </div>
-            <div
-              className="html-content"
-              dangerouslySetInnerHTML={{ __html: articleContent }}
-            />
+            <div className="html-content" dangerouslySetInnerHTML={{ __html: articleContent }} />
             <AdSlot slot="5101762757" className="article-ad" />
-            <ShareButtons
-              slug={selectedArticle.slug}
-              title={selectedArticle.title}
-            />
+            <ShareButtons slug={selectedArticle.slug} title={selectedArticle.title} />
             {related.length > 0 && (
               <section className="related-section">
                 <h2 className="section-title">Sigue leyendo</h2>
@@ -193,74 +297,72 @@ function App() {
           </div>
         ) : (
           <>
-            {/* Hero: artículo destacado */}
-            {isLoading ? (
-              <div className="skeleton skeleton-hero"></div>
-            ) : featured ? (
-              <article className="hero-card" onClick={() => handleReadArticle(featured)}>
-                <div className="hero-image">
-                  <img src={featured.thumbnail} alt={featured.title} loading="lazy" />
-                </div>
-                <div className="hero-overlay">
-                  <span className="kicker">Destacado</span>
-                  <h1 className="hero-title">{featured.title}</h1>
-                  <p className="hero-excerpt">{featured.excerpt}</p>
-                  <div className="hero-meta">
-                    <span>{featured.author}</span>
-                    <time>{formatDate(featured.date)}</time>
-                  </div>
-                </div>
-              </article>
-            ) : null}
-
-            {/* Agenda deportiva (solo referencia de horarios y canales) */}
-            <section className="live-section">
-              <div className="live-panel">
-                <h3>Agenda deportiva</h3>
-                <div className="agenda-container">
-                  <iframe
-                    src="/agenda"
-                    title="Agenda Deportiva"
-                    loading="lazy"
-                  />
-                </div>
+            <section className="hero">
+              <div className="container">
+                <p className="hero__eyebrow">UltimoLive · Actualidad y entretenimiento</p>
+                <h1>Noticias, películas y series, <em>sin enredos.</em></h1>
+                <p className="hero__lead">
+                  Artículos de actualidad, guías prácticas y estrenos de cine y televisión en un solo lugar.
+                  Busca, filtra y elige qué leer o ver hoy.
+                </p>
               </div>
             </section>
 
-            {/* Secundarias */}
-            {secondary.length > 0 && (
-              <section className="news-section">
-                <h2 className="section-title">Más noticias</h2>
-                <NewsGrid articles={secondary} onRead={handleReadArticle} />
-              </section>
-            )}
+            <section className="section container home-articles" id="home-articles">
+              <div className="filters">
+                <div className="filters__top">
+                  <label className="search" aria-label="Buscar artículos, películas y series">
+                    <svg className="search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" />
+                    </svg>
+                    <input
+                      id="article-search"
+                      className="search__input"
+                      type="search"
+                      placeholder="Buscar artículos, películas y series..."
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                      autoComplete="off"
+                      spellCheck="false"
+                    />
+                  </label>
+                  <p className="filters__count"><span>{filtered.length}</span> publicaciones</p>
+                </div>
+                <div className="filters__tags" aria-label="Filtrar por sección o género">
+                  {pills.map((pill) => (
+                    <button
+                      key={pill.key}
+                      type="button"
+                      className={`filter-pill ${activeFilter === pill.key ? 'is-active' : ''}`}
+                      aria-pressed={activeFilter === pill.key}
+                      onClick={() => setActiveFilter(pill.key)}
+                    >
+                      {pill.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
 
-            {/* Resto de artículos */}
-            {rest.length > 0 && (
-              <section className="news-section">
-                <h2 className="section-title">Últimos artículos</h2>
-                <NewsGrid articles={rest} onRead={handleReadArticle} />
-              </section>
-            )}
-
-            {/* Banners internos */}
-            <section className="banners">
-              <a className="banner-card" href="/gana">
-                <h3>Trucos para Ganar</h3>
-                <p>Métodos prácticos para generar ingresos desde casa y aprovechar internet.</p>
-                <span className="read-more">Explorar la sección</span>
-              </a>
-              <a className="banner-card" href="/salud">
-                <h3>Salud Natural</h3>
-                <p>Guías de bienestar y remedios naturales respaldados por información clara.</p>
-                <span className="read-more">Explorar la sección</span>
-              </a>
+              {isLoading ? (
+                <p className="no-results">Cargando publicaciones…</p>
+              ) : (
+                <ul className="post-grid" id="posts-grid">
+                  {filtered.map((item, idx) => (
+                    <FeedCard key={item.kind + item.slug} item={item} featured={idx === 0 && !query && activeFilter === 'all'} />
+                  ))}
+                </ul>
+              )}
+              {!isLoading && filtered.length === 0 && (
+                <p className="no-results" id="no-results">No se encontraron publicaciones para esa búsqueda.</p>
+              )}
+              <p style={{ marginTop: '2.2rem', textAlign: 'center' }}>
+                <a className="button" href="/pelis/">Explorar el catálogo completo de películas y series →</a>
+              </p>
             </section>
           </>
         )}
       </main>
 
-      {/* Volver arriba */}
       {showTopBtn && (
         <button
           className="back-to-top"

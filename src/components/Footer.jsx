@@ -3,36 +3,34 @@ import './Footer.css';
 
 const Footer = () => {
   return (
-    <footer className="footer">
-      <div className="footer-content">
-        <div className="footer-section">
-          <div className="footer-logo">
-            <span className="logo-text"><span className="logo-highlight">Ultimo</span>Live</span>
-          </div>
-          <p>Tu fuente confiable para deportes en vivo, consejos para ganar y bienestar natural.</p>
+    <footer className="site-footer">
+      <div className="container footer__grid">
+        <div className="footer__brand">
+          <strong>UltimoLive</strong>
+          <p className="footer__eyebrow">Noticias, películas y series en un solo lugar</p>
+          <p className="footer__tagline">Lo que pasa hoy, para leer y ver sin enredos</p>
+          <p className="footer__desc">
+            Actualidad, guías prácticas y catálogo de películas y series en español.
+            Este sitio no aloja ni transmite contenido: los reproductores enlazan a servicios externos.
+          </p>
+          <span className="footer__legal">© {new Date().getFullYear()} UltimoLive · Contenido informativo.</span>
         </div>
-
-        <div className="footer-section">
-          <h4>Secciones</h4>
-          <ul className="footer-links">
-            <li><Link to="/inicio">Inicio</Link></li>
-            <li><Link to="/gana">Trucos para Ganar</Link></li>
-            <li><Link to="/salud">Salud Natural</Link></li>
+        <div className="footer__side">
+          <p className="hero__aside-label">Secciones</p>
+          <ul className="hero__topics">
+            <li>Actualidad</li><li>Salud</li><li>Trucos para ganar</li><li>Películas</li><li>Series</li><li>Estrenos</li>
           </ul>
+          <p className="hero__count"><strong>{new Date().getFullYear()}</strong> UltimoLive</p>
+          <nav aria-label="Pie de página" className="footer__nav">
+            <Link to="/inicio">Inicio</Link>
+            <Link to="/gana">Gana</Link>
+            <Link to="/salud">Salud</Link>
+            <a href="/pelis/">Catálogo de películas</a>
+            <Link to="/privacy-policy">Privacidad</Link>
+            <Link to="/terms">Términos</Link>
+            <Link to="/contact">Contacto</Link>
+          </nav>
         </div>
-
-        <div className="footer-section">
-          <h4>Legal</h4>
-          <ul className="footer-links">
-            <li><Link to="/privacy-policy">Política de Privacidad</Link></li>
-            <li><Link to="/terms">Términos de Servicio</Link></li>
-            <li><Link to="/contact">Contacto</Link></li>
-          </ul>
-        </div>
-      </div>
-
-      <div className="footer-bottom">
-        <p>© {new Date().getFullYear()} UltimoLive. Todos los derechos reservados.</p>
       </div>
     </footer>
   );

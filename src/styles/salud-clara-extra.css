@@ -1,0 +1,410 @@
+/* ============================================================
+   UltimoLive · adaptación del estilo Salud Clara
+   (películas, series y artículos mezclados en el mismo feed)
+   ============================================================ */
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-container > main,
+.app-container > .main-content {
+  flex: 1;
+}
+
+/* Marca UltimoLive con la misma geometría que el logo de Salud Clara */
+.brand__logo--ul {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  flex: 0 0 auto;
+}
+
+/* ---------- Feed mixto (artículos + películas/series) ---------- */
+
+.filters__tags .filter-pill.is-active,
+.filters__tags .filter-pill[aria-pressed="true"] {
+  color: var(--accent-strong);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+}
+
+.post-card__badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.post-card__badge--peli {
+  background: #fff3e8;
+  color: #b45309;
+}
+
+.post-card__badge--serie {
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+:root[data-theme="dark"] .post-card__badge--peli {
+  background: #3a2a1a;
+  color: #fbbf77;
+}
+
+:root[data-theme="dark"] .post-card__badge--serie {
+  background: #232646;
+  color: #a5b4fc;
+}
+
+.post-card__rating {
+  color: #d97706;
+  font-weight: 700;
+}
+
+.post-card__link--btn {
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.post-card__cover {
+  background: var(--surface-alt);
+}
+
+.post-card[data-kind="peli"] .post-card__cover,
+.post-card[data-kind="serie"] .post-card__cover {
+  height: 180px;
+}
+
+.post-card[data-kind="peli"] .post-card--featured .post-card__cover,
+.post-card--featured[data-kind="peli"] .post-card__cover {
+  height: 230px;
+}
+
+/* ---------- Visor de artículo ---------- */
+
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--accent);
+  z-index: 60;
+  transition: width 100ms linear;
+}
+
+.main-content {
+  width: 100%;
+}
+
+.article-viewer {
+  padding: 2.5rem 0 4rem;
+}
+
+.breadcrumbs {
+  max-width: var(--prose);
+  margin: 0 auto 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.crumb-link {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--accent-strong);
+  font: inherit;
+  cursor: pointer;
+}
+
+.crumb-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1.4rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.back-button:hover {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.article-header {
+  max-width: var(--prose);
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.article-header h1 {
+  font-weight: 300;
+  font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin: 0 0 1rem;
+  color: var(--text);
+}
+
+.article-meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+  display: flex;
+  gap: 0.7rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.html-content {
+  max-width: var(--prose);
+  margin-inline: auto;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.html-content h2 {
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  margin: 2.5rem 0 0.8rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--accent);
+}
+
+.html-content h3 {
+  font-weight: 600;
+  font-size: 1.18rem;
+  margin: 1.9rem 0 0.5rem;
+}
+
+.html-content img {
+  border-radius: var(--radius);
+}
+
+.html-content a {
+  color: var(--accent-strong);
+}
+
+.html-content blockquote {
+  margin: 1.8rem 0;
+  padding: 1.1rem 1.3rem;
+  border: 0;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--surface-alt);
+}
+
+.related-section {
+  max-width: var(--prose);
+  margin: 3rem auto 0;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--border);
+}
+
+.related-section h2,
+.section-title {
+  font-weight: 400;
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+  margin: 0 0 1.4rem;
+  color: var(--text);
+}
+
+/* Fallback para componentes antiguos que aún usan .news-grid / .news-card */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.news-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  box-shadow: var(--shadow-hover);
+}
+
+.card-image img {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.4rem;
+  flex: 1;
+}
+
+.meta-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.card-title {
+  font-weight: 500;
+  font-size: 1.2rem;
+  line-height: 1.28;
+  margin: 0;
+  color: var(--text);
+}
+
+.excerpt {
+  color: var(--muted);
+  font-size: 0.94rem;
+  margin: 0;
+}
+
+.read-more {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+/* ---------- Botón volver arriba / banners ---------- */
+
+.back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 40;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--accent-strong);
+  box-shadow: var(--shadow-hover);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.back-to-top:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.banners {
+  max-width: var(--prose);
+  margin: 2.5rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.banner-card {
+  display: block;
+  padding: 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.banner-card h3 {
+  margin: 0 0 0.5rem;
+  font-weight: 500;
+  font-size: 1.15rem;
+  color: var(--accent-strong);
+}
+
+.banner-card p {
+  margin: 0 0 0.7rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.banner-card .read-more {
+  display: inline-block;
+}
+
+/* ----------footer / share ---------- */
+
+.share-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.4rem 0;
+}
+
+.footer-brand-line {
+  color: var(--text);
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin: 0 0 0.4rem;
+}
+
+@media (max-width: 640px) {
+  .nav a {
+    padding: 0.4rem 0.55rem;
+    font-size: 0.86rem;
+  }
+  .article-header {
+    text-align: left;
+  }
+  .article-meta {
+    justify-content: flex-start;
+  }
+}

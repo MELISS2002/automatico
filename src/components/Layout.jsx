@@ -2,8 +2,7 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Header from './Header';
-import AppBanner from './AppBanner';
-import Footer from './Footer'; // Importa el Footer
+import Footer from './Footer';
 
 const Layout = () => {
   const { pathname } = useLocation();
@@ -16,9 +15,8 @@ const Layout = () => {
   return (
     <div className="app-container">
       <Header />
-      <AppBanner />
       <Outlet />
-      <Footer /> {/* Renderiza el Footer */}
+      <Footer />
     </div>
   );
 };
