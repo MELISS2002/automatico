@@ -31,5 +31,13 @@
 /legal/* /pelis/legal/:splat 200
 /detalle/* /pelis/detalle/:splat 200
 
+# Assets del SPA de /pelis/ cuando se entra por los alias de la raiz
+# (/detalle/..., /peliculas, /series, ...): el <base> de esos HTML apunta a "/",
+# por lo que css/, js/ y data/catalog.json se piden en la raiz y caerian al
+# fallback HTML de React. Se reescriben a /pelis/ sin cambiar la URL visible.
+/css/* /pelis/css/:splat 200
+/js/* /pelis/js/:splat 200
+/data/catalog.json /pelis/data/catalog.json 200
+
 # React SPA fallback (UltimoLive)
 /* /index.html 200
