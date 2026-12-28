@@ -297,17 +297,6 @@ function App() {
           </div>
         ) : (
           <>
-            <section className="hero">
-              <div className="container">
-                <p className="hero__eyebrow">UltimoLive · Actualidad y entretenimiento</p>
-                <h1>Noticias, películas y series, <em>sin enredos.</em></h1>
-                <p className="hero__lead">
-                  Artículos de actualidad, guías prácticas y estrenos de cine y televisión en un solo lugar.
-                  Busca, filtra y elige qué leer o ver hoy.
-                </p>
-              </div>
-            </section>
-
             <section className="section container home-articles" id="home-articles">
               <div className="filters">
                 <div className="filters__top">
