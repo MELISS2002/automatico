@@ -141,6 +141,33 @@ async function inyectarBanner(dir, esRaiz) {
 }
 await inyectarBanner(dist, true);
 
+// Anuncios automaticos AMP de AdSense en las paginas con componentes AMP (/pelis/).
+// Se inyecta en build (no en public/) para que sobreviva a la regeneracion del
+// catalogo y se aplique a los 9.448 HTML de detalle y listings. Idempotente.
+const AMP_ADS_SCRIPT =
+  '<script async custom-element="amp-auto-ads" src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js"></script>';
+const AMP_ADS_TAG =
+  '<amp-auto-ads type="adsense" data-ad-client="ca-pub-5634091835281348"></amp-auto-ads>';
+let paginasConAmpAutoAds = 0;
+async function inyectarAmpAutoAds(dir) {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      await inyectarAmpAutoAds(full);
+      continue;
+    }
+    if (!entry.name.endsWith('.html')) continue;
+    const original = await readFile(full, 'utf8');
+    if (!original.includes('amp-consent') || original.includes('amp-auto-ads')) continue;
+    let nuevo = original.replace('</head>', AMP_ADS_SCRIPT + '\n</head>');
+    nuevo = nuevo.replace(/<body[^>]*>/i, (m) => m + '\n' + AMP_ADS_TAG);
+    if (nuevo === original) continue;
+    await writeFile(full, nuevo, 'utf8');
+    paginasConAmpAutoAds++;
+  }
+}
+await inyectarAmpAutoAds(dist);
+
 // ---------------------------------------------------------------------------
 // Guarda anti-corrupcion de texto: un "?" ENTRE letras significa que se perdio
 // un acento/enie (el texto original se reemplazo por ASCII 0x3F). Ocurrio el
@@ -196,5 +223,6 @@ console.log(
   `[after-build] ${removidos} restos fuera | ${listiclesFuera} articulos de catalogo | ` +
   `${articulosLimpiados} articulos sin promo de pelis | ${rutasNormalizadas} JSON normalizados | ` +
   `${paginasConBanner} paginas con banner de la app | ` +
+  `${paginasConAmpAutoAds} paginas con amp-auto-ads | ` +
   `${(peso / 1024 / 1024).toFixed(1)} MB en ${archivos} archivos`
 );
