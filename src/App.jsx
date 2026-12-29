@@ -202,33 +202,16 @@ function App() {
       onRead: () => handleReadArticle(a),
     }));
 
-    const peliItems = (pelisData.items || []).map((p) => ({
-      kind: p.type === 'series' ? 'serie' : 'peli',
-      badge: p.type === 'series' ? 'Serie' : 'Película',
-      slug: `${p.type}-${p.slug}`,
-      title: p.title,
-      synopsis: (p.synopsis || '').slice(0, 180) + ((p.synopsis || '').length > 180 ? '…' : ''),
-      image: p.image,
-      meta: [p.year ? String(p.year) : '', p.rating > 0 ? `★ ${Number(p.rating).toFixed(1)}` : ''].filter(Boolean),
-      tags: p.genres || [],
-      search: `${p.title} ${p.synopsis || ''} ${(p.genres || []).join(' ')} ${p.year || ''} ${p.type === 'series' ? 'serie' : 'película'}`,
-      url: p.url,
-    }));
-
-    return interleave(articleItems, peliItems);
-  }, [news, pelisData]);
+    // Pel?culas/series: ocultas del home y men? (accesibles solo por enlace directo, p. ej. Facebook).
+    return articleItems;
+  }, [news]);
 
   const pills = useMemo(() => {
-    const genres = (pelisData.genres || []).slice(0, 8);
     return [
       { key: 'all', label: 'Todos' },
-      { key: 'articulos', label: 'Artículos' },
-      { key: 'peliculas', label: 'Películas' },
-      { key: 'series', label: 'Series' },
-      { key: 'estrenos', label: 'Estrenos' },
-      ...genres.map((g) => ({ key: `genero:${norm(g)}`, label: g })),
+      { key: 'articulos', label: 'Art?culos' },
     ];
-  }, [pelisData.genres]);
+  }, []);
 
   const filtered = useMemo(() => {
     const q = norm(query.trim());
@@ -236,12 +219,7 @@ function App() {
       const hay = norm(item.search);
       const tags = norm(item.tags.join(' '));
       const matchQ = !q || hay.includes(q);
-      let matchPill = true;
-      if (activeFilter === 'articulos') matchPill = item.kind === 'articulo';
-      else if (activeFilter === 'peliculas') matchPill = item.kind === 'peli';
-      else if (activeFilter === 'series') matchPill = item.kind === 'serie';
-      else if (activeFilter === 'estrenos') matchPill = (item.kind === 'peli' || item.kind === 'serie') && Number(item.meta[0]) >= new Date().getFullYear() - 1;
-      else if (activeFilter.startsWith('genero:')) matchPill = tags.includes(norm(activeFilter.slice(7)));
+      const matchPill = activeFilter === 'all' || item.kind === 'articulo';
       return matchQ && matchPill;
     });
   }, [feed, query, activeFilter]);
@@ -300,7 +278,7 @@ function App() {
             <section className="section container home-articles" id="home-articles">
               <div className="filters">
                 <div className="filters__top">
-                  <label className="search" aria-label="Buscar artículos, películas y series">
+                  <label className="search" aria-label="Buscar art?culos">
                     <svg className="search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" />
                     </svg>
@@ -308,7 +286,7 @@ function App() {
                       id="article-search"
                       className="search__input"
                       type="search"
-                      placeholder="Buscar artículos, películas y series..."
+                      placeholder="Buscar art?culos..."
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
                       autoComplete="off"
@@ -344,9 +322,6 @@ function App() {
               {!isLoading && filtered.length === 0 && (
                 <p className="no-results" id="no-results">No se encontraron publicaciones para esa búsqueda.</p>
               )}
-              <p style={{ marginTop: '2.2rem', textAlign: 'center' }}>
-                <a className="button" href="/pelis/">Explorar el catálogo completo de películas y series →</a>
-              </p>
             </section>
           </>
         )}
