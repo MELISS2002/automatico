@@ -453,8 +453,7 @@ body,
 .html-content img,
 .article-content img,
 .reader-content img,
-.news-card img,
-.post-card img {
+.news-card img {
   max-width: 100%;
   height: auto;
 }

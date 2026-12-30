@@ -38,7 +38,7 @@ const formatDate = (dateString) => {
   return d.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
 };
 
-function FeedCard({ item, featured }) {
+function FeedCard({ item }) {
   const inner = (
     <>
       {item.image && (
@@ -67,7 +67,7 @@ function FeedCard({ item, featured }) {
 
   return (
     <li
-      className={`post-card ${featured ? 'post-card--featured' : ''}`}
+      className="post-card"
       data-kind={item.kind}
       data-search={item.search}
       data-tags={item.tags.join('|')}
@@ -297,8 +297,8 @@ function App() {
                 <p className="no-results">Cargando publicaciones…</p>
               ) : (
                 <ul className="post-grid" id="posts-grid">
-                  {filtered.map((item, idx) => (
-                    <FeedCard key={item.kind + item.slug} item={item} featured={idx === 0 && !query && activeFilter === 'all'} />
+                  {filtered.map((item) => (
+                    <FeedCard key={item.kind + item.slug} item={item} />
                   ))}
                 </ul>
               )}
