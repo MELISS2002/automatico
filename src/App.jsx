@@ -193,7 +193,7 @@ function App() {
   const pills = useMemo(() => {
     return [
       { key: 'all', label: 'Todos' },
-      { key: 'articulos', label: 'Art?culos' },
+      { key: 'articulos', label: 'Artículos' },
     ];
   }, []);
 
@@ -261,7 +261,7 @@ function App() {
             <section className="section container home-articles" id="home-articles">
               <div className="filters">
                 <div className="filters__top">
-                  <label className="search" aria-label="Buscar art?culos">
+                  <label className="search" aria-label="Buscar artículos">
                     <svg className="search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" />
                     </svg>
@@ -269,7 +269,7 @@ function App() {
                       id="article-search"
                       className="search__input"
                       type="search"
-                      placeholder="Buscar art?culos..."
+                      placeholder="Buscar artículos..."
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
                       autoComplete="off"
