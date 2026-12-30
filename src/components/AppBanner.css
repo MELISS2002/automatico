@@ -1,0 +1,8 @@
+.app-banner{background:linear-gradient(135deg,#0f172a 0%,#14532d 100%);color:#fff;padding:14px 16px}
+.app-banner .download-banner{max-width:1200px;margin:0 auto}
+.app-banner .banner-content{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.app-banner .banner-text h3{margin:0 0 4px;font-size:1.1rem;line-height:1.2}
+.app-banner .banner-text p{margin:0;font-size:.92rem;opacity:.92}
+.app-banner .download-button{display:inline-block;background:#22c55e;color:#052e16;font-weight:700;padding:10px 18px;border-radius:10px;text-decoration:none;white-space:nowrap}
+.app-banner .download-button:hover{filter:brightness(1.05)}
+@media (max-width:640px){.app-banner .banner-content{flex-direction:column;align-items:flex-start}.app-banner .download-button{width:100%;text-align:center}}

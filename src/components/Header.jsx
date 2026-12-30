@@ -25,13 +25,14 @@ function Header() {
           <NavLink to="/inicio" end>Inicio</NavLink>
           <NavLink to="/gana">Gana</NavLink>
           <NavLink to="/salud">Salud</NavLink>
+          <a href="/agenda.html">Agenda</a>
           <button
             className="theme-toggle"
             type="button"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
           >
-            {theme === 'dark' ? '☀' : '◐'}
+            {theme === 'dark' ? '?' : '?'}
           </button>
         </nav>
       </div>
