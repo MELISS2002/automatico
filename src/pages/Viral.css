@@ -259,3 +259,252 @@
   .reader-content { font-size: 20px; }
   .reader-hero { height: 52vh; }
 }
+
+/* Integración del feed viral con el tema editorial del sitio */
+.viral-app {
+  min-height: 100vh;
+  padding-bottom: 2rem;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+.viral-top {
+  position: static;
+  width: min(100% - 2.5rem, var(--max));
+  margin: 0 auto;
+  padding: 2rem 0 1.25rem;
+  align-items: baseline;
+  background: transparent;
+  border-bottom: 1px solid var(--border);
+}
+
+.viral-top h1 {
+  background: none;
+  color: var(--text);
+  font-size: clamp(2rem, 4.5vw, 2.8rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  -webkit-text-fill-color: currentColor;
+}
+
+.viral-sub {
+  color: var(--muted);
+}
+
+.viral-loading,
+.viral-error {
+  color: var(--muted);
+}
+
+.viral-error {
+  color: var(--coral);
+}
+
+.viral-feed {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.2rem;
+  width: min(100% - 2.5rem, var(--max));
+  margin: 1.5rem auto 0;
+}
+
+.viral-card {
+  height: auto;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.viral-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  box-shadow: var(--shadow-hover);
+}
+
+.viral-card.first {
+  height: auto;
+  grid-column: span 2;
+}
+
+.viral-link {
+  position: relative;
+  inset: auto;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1200 / 420;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--surface-alt);
+}
+
+.viral-img {
+  position: absolute;
+  inset: 0;
+  background-color: var(--surface-alt);
+}
+
+.viral-shade {
+  display: none;
+}
+
+.viral-body {
+  position: static;
+  margin: 0;
+  padding: 1.35rem;
+  gap: 0.7rem;
+}
+
+.viral-meta,
+.viral-src,
+.viral-date {
+  color: var(--muted);
+}
+
+.viral-num {
+  min-width: 0;
+  height: auto;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.viral-title {
+  color: var(--text);
+  font-size: 1.28rem;
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+}
+
+.viral-title:hover {
+  color: var(--accent-strong);
+}
+
+.viral-summary {
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.viral-views,
+.viral-cta {
+  color: var(--accent-strong);
+}
+
+.viral-more,
+.viral-end {
+  color: var(--muted);
+}
+
+.reader {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.reader-top {
+  padding-inline: max(1.25rem, calc((100% - var(--max)) / 2));
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+
+.reader-back {
+  color: var(--accent-strong);
+}
+
+.reader-source,
+.reader-date,
+.reader-note {
+  color: var(--muted);
+}
+
+.reader-hero {
+  height: clamp(220px, 40vw, 420px);
+  min-height: 0;
+  background-color: var(--surface-alt);
+}
+
+.reader-shade {
+  background: linear-gradient(180deg, transparent 65%, var(--bg) 100%);
+}
+
+.reader-article {
+  max-width: var(--prose);
+}
+
+.reader-title {
+  color: var(--text);
+  font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+  font-weight: 300;
+  letter-spacing: -0.015em;
+}
+
+.reader-byline {
+  border-color: var(--border);
+}
+
+.reader-content {
+  color: var(--text);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.reader-note {
+  border-color: var(--border);
+}
+
+.reader-note a {
+  color: var(--accent-strong);
+}
+
+@media (max-width: 720px) {
+  .viral-top,
+  .viral-feed {
+    width: min(100% - 2rem, var(--max));
+  }
+
+  .viral-card.first {
+    grid-column: span 1;
+  }
+
+  .viral-body {
+    padding: 1.1rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .viral-top,
+  .viral-feed {
+    width: calc(100% - 1.25rem);
+  }
+
+  .viral-top {
+    display: block;
+  }
+
+  .viral-sub {
+    display: block;
+    margin-top: 0.2rem;
+  }
+
+  .reader-top {
+    padding-inline: 0.75rem;
+  }
+
+  .reader-source {
+    max-width: 45%;
+    text-align: right;
+  }
+
+  .reader-article {
+    padding-inline: 1.1rem;
+  }
+}

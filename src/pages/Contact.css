@@ -7,24 +7,25 @@
     border: 1px solid var(--border);
     border-radius: 8px;
     box-shadow: var(--shadow);
-  }
-  
-  .page-title {
+}
+
+.contact-page-container .page-title {
     font-size: 2rem;
     margin-bottom: 20px;
-  }
-  
-  .form-group {
+}
+
+.contact-page-container .form-group {
     margin-bottom: 15px;
-  }
-  
-  label {
+}
+
+.contact-page-container label {
     display: block;
     font-weight: bold;
     margin-bottom: 5px;
-  }
-  
-  input, textarea {
+}
+
+.contact-page-container input,
+.contact-page-container textarea {
     width: 100%;
     padding: 10px;
     font-size: 1rem;
@@ -32,24 +33,23 @@
     border-radius: 4px;
     background: var(--surface);
     color: var(--text);
-  }
-  
-  textarea {
+}
+
+.contact-page-container textarea {
     resize: vertical;
     height: 150px;
-  }
-  
-  button {
-    background-color: #007bff;
-    color: white;
+}
+
+.contact-page-container button {
+    background-color: var(--accent-soft);
+    color: var(--accent-strong);
     padding: 10px 20px;
     font-size: 1rem;
-    border: none;
-    border-radius: 4px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
     cursor: pointer;
-  }
-  
-  button:hover {
-    background-color: #0056b3;
-  }
-  
+}
+
+.contact-page-container button:hover {
+    background-color: color-mix(in srgb, var(--accent) 18%, var(--surface));
+}

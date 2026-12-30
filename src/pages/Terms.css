@@ -1,45 +1,43 @@
 .terms-page-container {
-    font-family: Arial, sans-serif;
-    margin: 20px;
-    color: #333;
-    line-height: 1.6;
-  }
-  
-  .page-title {
-    color: #0066cc;
-    font-size: 2.5em;
-    margin-top: 20px;
-  }
-  
-  .section-title {
-    text-align: center;
-    margin-top: 30px;
-    font-size: 2em;
-    color: #0066cc;
-  }
-  
-  ul {
-    margin-left: 20px;
-  }
-  
-  a {
-    color: #0066cc;
-  }
-  
-  a:hover {
-    text-decoration: underline;
-  }
-  
-  .back-link {
-    display: block;
-    margin-top: 30px;
-    text-align: center;
-    color: #0066cc;
-    font-size: 1.2em;
-    text-decoration: none;
-  }
-  
-  .back-link:hover {
-    text-decoration: underline;
-  }
-  
+  max-width: var(--prose);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+  color: var(--text);
+  line-height: 1.8;
+}
+
+.terms-page-container .page-title {
+  margin: 0 0 2rem;
+  color: var(--text);
+  font-size: clamp(2rem, 4.5vw, 2.8rem);
+  font-weight: 300;
+  line-height: 1.12;
+}
+
+.terms-page-container .section-title {
+  margin: 2rem 0 0.75rem;
+  color: var(--text);
+  text-align: left;
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.terms-page-container .section-title h2 {
+  margin: 0;
+  font: inherit;
+}
+
+.terms-page-container ul {
+  margin-left: 1.25rem;
+}
+
+.terms-page-container .back-link {
+  display: inline-flex;
+  margin-top: 1.5rem;
+  color: var(--accent-strong);
+  text-decoration: none;
+}
+
+.terms-page-container .back-link:hover {
+  text-decoration: underline;
+}

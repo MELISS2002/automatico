@@ -1,16 +1,18 @@
 /* gana.css — UltimoLive redesign editorial */
-.main-heading {
-  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-  font-weight: 900;
-  font-family: 'Archivo', 'Segoe UI', sans-serif;
-  color: var(--ink);
+.app .main-heading {
+  max-width: 20ch;
+  margin: 0 auto 1rem;
+  color: var(--text);
+  font-size: clamp(2rem, 4.8vw, 3.2rem);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   text-align: center;
-  margin: 0 0 1rem;
 }
 
-.intro-text {
+.app .intro-text {
   font-size: 1.05rem;
-  color: var(--ink-2);
+  color: var(--muted);
   margin-bottom: 2rem;
   line-height: 1.7;
   text-align: center;
@@ -19,55 +21,56 @@
   margin-right: auto;
 }
 
-.tip-block {
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--accent);
+.app .tip-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
   padding: 1.5rem;
   margin-bottom: 1.5rem;
-  border-radius: 10px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
-.tip-block h3 {
-  font-family: 'Archivo', 'Segoe UI', sans-serif;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 0.5rem;
+.app .tip-block h3 {
+  color: var(--text);
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 0.5rem;
 }
 
-.tip-block p {
+.app .tip-block p {
   font-size: 0.98rem;
-  color: var(--ink-2);
+  color: var(--muted);
   line-height: 1.7;
 }
 
-.call-to-action {
+.app .call-to-action {
   text-align: center;
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   padding: 1.25rem;
   font-weight: 600;
   margin-top: 2.5rem;
-  color: var(--ink-2);
+  color: var(--muted);
 }
 
-.section-title {
+.app .section-title {
   font-size: 0.95rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--ink-2);
+  color: var(--muted);
   margin: 2.5rem 0 1.25rem;
   padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--line);
+  border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   gap: 0.6rem;
 }
 
-.section-title::before {
+.app .section-title::before {
   content: '';
   width: 6px;
   height: 6px;
@@ -76,8 +79,8 @@
   flex-shrink: 0;
 }
 
-.loading-text {
+.app .loading-text {
   text-align: center;
   font-style: italic;
-  color: var(--ink-3);
+  color: var(--muted);
 }

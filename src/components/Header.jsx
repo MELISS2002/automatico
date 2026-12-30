@@ -31,7 +31,7 @@ function Header() {
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
           >
-            {theme === 'dark' ? '?' : '?'}
+            ◐
           </button>
         </nav>
       </div>

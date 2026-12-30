@@ -20,12 +20,13 @@
   height: 34px;
   display: grid;
   place-items: center;
-  border-radius: 8px;
-  background: var(--accent-soft);
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
   color: var(--accent-strong);
-  font-size: 0.78rem;
+  font-size: 0.68rem;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.04em;
   flex: 0 0 auto;
 }
 
@@ -464,16 +465,6 @@ body,
 }
 
 @media (max-width: 720px) {
-  .container,
-  .app > .main-content {
-    width: min(100% - 2rem, var(--max));
-  }
-
-  .post-grid,
-  .news-grid {
-    grid-template-columns: 1fr;
-  }
-
   .filters__top {
     align-items: stretch;
   }
@@ -519,26 +510,8 @@ body,
 }
 
 @media (max-width: 420px) {
-  .container,
-  .app > .main-content {
-    width: calc(100% - 1.25rem);
-  }
-
   .brand {
     max-width: calc(100% - 3.5rem);
-  }
-
-  .nav {
-    width: 100%;
-  }
-
-  .nav a {
-    flex: 1 1 auto;
-    text-align: center;
-  }
-
-  .theme-toggle {
-    margin-left: auto;
   }
 
   .tip-block,

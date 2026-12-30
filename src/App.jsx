@@ -276,7 +276,7 @@ function App() {
                       spellCheck="false"
                     />
                   </label>
-                  <p className="filters__count"><span>{filtered.length}</span> publicaciones</p>
+                  <p className="filters__count"><span>{filtered.length}</span> artículos</p>
                 </div>
                 <div className="filters__tags" aria-label="Filtrar por sección o género">
                   {pills.map((pill) => (
