@@ -1,9 +1,2 @@
 /* NewsGridsalud.css — los estilos editoriales viven en App.css (design system) */
-.news-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.75rem;
-}
-.news-card {
-  cursor: pointer;
-}
+/* Grid: mismos valores que .post-grid de Salud Clara (ver salud-clara-extra.css) */
