@@ -11,7 +11,7 @@ function AppBanner() {
           <div className="banner-text">
             <div>
               <h3>Descarga nuestra App</h3>
-              <p>Disfruta de todos los partidos en HD, sin cortes y con la mejor calidad. M?s pel?culas, series y animes.</p>
+              <p>Disfruta de todos los partidos en HD, sin cortes y con la mejor calidad. M&aacute;s pel&iacute;culas, series y animes.</p>
             </div>
           </div>
           <a
