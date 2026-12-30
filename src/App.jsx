@@ -258,7 +258,7 @@ function App() {
           </div>
         ) : (
           <>
-            <section className="section container home-articles" id="home-articles">
+            <section className="section home-articles" id="home-articles">
               <div className="filters">
                 <div className="filters__top">
                   <label className="search" aria-label="Buscar artículos">
