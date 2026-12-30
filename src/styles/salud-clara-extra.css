@@ -86,6 +86,26 @@
   cursor: pointer;
 }
 
+/* ---------- Grid compacto y uniforme ----------
+   Los titulares de noticias son mucho más largos que los de Salud Clara;
+   sin límite las tarjetas crecen 4-7 líneas y el grid se ve desordenado.
+   Con line-clamp quedan del mismo tamaño que las de salud-clara.pages.dev
+   (h3 ~3 líneas, excerpt ~3 líneas). */
+
+.post-card h3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.post-card p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .post-card__cover {
   background: var(--surface-alt);
 }
