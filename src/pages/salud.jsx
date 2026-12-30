@@ -11,6 +11,7 @@ function Salud() {
     const loadNews = async () => {
       try {
         const response = await fetch('/posts/salud.json');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
         setNews(data);
       } catch (err) {

@@ -3,7 +3,7 @@
 // con fallback a un mapa en memoria (no persiste entre instancias/redeploys).
 // GET  /api/viral-views/:id  -> lee el contador
 // POST /api/viral-views/:id  -> incrementa y lo devuelve
-const KV = typeof VIEWS_KV !== 'undefined' ? VIEWS_KV : null;
+const KV = typeof globalThis.VIEWS_KV !== 'undefined' ? globalThis.VIEWS_KV : null;
 
 // fallback en memoria por instancia
 const mem = new Map();

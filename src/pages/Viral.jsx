@@ -27,8 +27,17 @@ function Viral() {
         list.forEach((it) => (seed[it.id] = it.views || 0));
         setViews(seed);
       })
-      .catch((e) => setError('No se pudo cargar el feed viral'))
+      .catch(() => setError('No se pudo cargar el feed viral'))
       .finally(() => setLoading(false));
+  }, []);
+
+  const incView = useCallback((id) => {
+    setViews((v) => ({ ...v, [id]: (v[id] || 0) + 1 }));
+    try {
+      fetch(`${VIEWS_API}/${id}`, { method: 'POST', keepalive: true }).catch(() => undefined);
+    } catch {
+      // La vista puede contar localmente aunque la API no esté disponible.
+    }
   }, []);
 
   useEffect(() => {
@@ -37,14 +46,7 @@ function Viral() {
       pageLoadedRef.current[it.id] = true;
       incView(it.id);
     });
-  }, [items, visible]);
-
-  const incView = useCallback((id) => {
-    setViews((v) => ({ ...v, [id]: (v[id] || 0) + 1 }));
-    try {
-      fetch(`${VIEWS_API}/${id}`, { method: 'POST', keepalive: true }).catch(() => {});
-    } catch (e) {}
-  }, []);
+  }, [items, visible, incView]);
 
   useEffect(() => {
     const obs = new IntersectionObserver(
@@ -59,16 +61,16 @@ function Viral() {
 
   const fmtViews = (n) => (n > 999 ? (n / 1000).toFixed(1).replace('.0', '') + 'k' : String(n));
   const srcDomain = (url) => {
-    try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
+    try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; }
   };
   const fmtDate = (d) => {
-    try { return new Date(d).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; }
+    try { return new Date(d).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }); } catch { return ''; }
   };
 
   const openReader = (it) => {
     incView(it.id);
     setReader(it);
-    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch { /* El scroll no está disponible en todos los navegadores. */ }
   };
 
   const closeReader = () => setReader(null);

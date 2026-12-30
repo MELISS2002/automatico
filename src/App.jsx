@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { Helmet } from 'react-helmet-async';
 import DOMPurify from 'dompurify';
 import NewsGrid from './components/NewsGrid';
@@ -16,7 +16,7 @@ const cleanArticleHTML = (raw) => {
       ALLOWED_TAGS: ['p', 'br', 'strong', 'em', 'u', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'a', 'img', 'blockquote', 'pre', 'code', 'hr', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'div', 'span', 'section', 'article', 'header', 'footer', 'nav', 'main', 'aside', 'figure', 'figcaption', 'mark', 'small', 'sub', 'sup', 'time'],
       ALLOWED_ATTR: ['href', 'src', 'alt', 'title', 'class', 'id', 'style', 'target', 'rel', 'width', 'height', 'loading', 'role', 'aria-label']
     });
-  } catch (e) {
+  } catch {
     return raw;
   }
 };
@@ -37,18 +37,6 @@ const formatDate = (dateString) => {
   if (Number.isNaN(d.getTime())) return '';
   return d.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
 };
-
-// Mezcla artículos y películas/series en un solo feed (2 artículos por título)
-function interleave(articles, pelis) {
-  const out = [];
-  const count = Math.max(articles.length, pelis.length);
-  for (let i = 0; i < count; i++) {
-    if (articles[2 * i]) out.push(articles[2 * i]);
-    if (pelis[i]) out.push(pelis[i]);
-    if (articles[2 * i + 1]) out.push(articles[2 * i + 1]);
-  }
-  return out;
-}
 
 function FeedCard({ item, featured }) {
   const inner = (
@@ -97,7 +85,6 @@ function FeedCard({ item, featured }) {
 
 function App() {
   const [news, setNews] = useState([]);
-  const [pelisData, setPelisData] = useState({ genres: [], items: [] });
   const [isLoading, setIsLoading] = useState(true);
   const [selectedArticle, setSelectedArticle] = useState(null);
   const [articleContent, setArticleContent] = useState('');
@@ -115,12 +102,9 @@ function App() {
   useEffect(() => {
     const load = async () => {
       try {
-        const [newsRes, pelisRes] = await Promise.all([
-          fetch('/posts/home.json'),
-          fetch('/feed/pelis-destacadas.json').catch(() => null),
-        ]);
+        const newsRes = await fetch('/posts/home.json');
+        if (!newsRes.ok) throw new Error(`HTTP ${newsRes.status}`);
         setNews(await newsRes.json());
-        if (pelisRes && pelisRes.ok) setPelisData(await pelisRes.json());
       } catch (err) {
         console.error('Error loading feed:', err);
       } finally {
@@ -142,7 +126,7 @@ function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [selectedArticle]);
 
-  const loadHTMLContent = async (path) => {
+  const loadHTMLContent = useCallback(async (path) => {
     try {
       const response = await fetch(path);
       if (!response.ok) throw new Error('HTTP error ' + response.status);
@@ -153,16 +137,16 @@ function App() {
       console.error('Error cargando contenido:', error);
       return '<p>Error al cargar el artículo</p>';
     }
-  };
+  }, []);
 
-  const handleReadArticle = async (article) => {
+  const handleReadArticle = useCallback(async (article) => {
     const content = await loadHTMLContent(article.htmlPath);
     setArticleContent(content);
     setReadTime(estimateReadTime(content));
     setSelectedArticle(article);
     document.title = article.title;
     window.scrollTo(0, 0);
-  };
+  }, [loadHTMLContent]);
 
   const handleCloseArticle = () => {
     setSelectedArticle(null);
@@ -204,7 +188,7 @@ function App() {
 
     // Pel?culas/series: ocultas del home y men? (accesibles solo por enlace directo, p. ej. Facebook).
     return articleItems;
-  }, [news]);
+  }, [news, handleReadArticle]);
 
   const pills = useMemo(() => {
     return [
@@ -217,7 +201,6 @@ function App() {
     const q = norm(query.trim());
     return feed.filter((item) => {
       const hay = norm(item.search);
-      const tags = norm(item.tags.join(' '));
       const matchQ = !q || hay.includes(q);
       const matchPill = activeFilter === 'all' || item.kind === 'articulo';
       return matchQ && matchPill;

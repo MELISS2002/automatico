@@ -35,7 +35,7 @@ const ShareButtons = ({ slug, title }) => {
         ta.select();
         document.execCommand('copy');
         ta.remove();
-      } catch (e) {
+      } catch {
         // sin clipboard disponible
       }
       done();

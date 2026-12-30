@@ -10,7 +10,7 @@ function Header() {
   const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) { /* sin storage */ }
+    try { localStorage.setItem('theme', next); } catch { /* sin storage */ }
     setTheme(next);
   };
 

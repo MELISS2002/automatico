@@ -408,3 +408,154 @@
     justify-content: flex-start;
   }
 }
+
+/* Layout responsive compartido */
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.app > .main-content {
+  width: min(100% - 2.5rem, var(--max));
+  margin-inline: auto;
+}
+
+.app-container main,
+.app-container .main-content,
+.article-viewer,
+.viral-app,
+.contact-page-container,
+.tips-section,
+.news-section {
+  min-width: 0;
+}
+
+.html-content table,
+.article-content table,
+.reader-content table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.html-content pre,
+.article-content pre,
+.reader-content pre {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.html-content img,
+.article-content img,
+.reader-content img,
+.news-card img,
+.post-card img {
+  max-width: 100%;
+  height: auto;
+}
+
+.post-grid,
+.news-grid {
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  .container,
+  .app > .main-content {
+    width: min(100% - 2rem, var(--max));
+  }
+
+  .post-grid,
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filters__top {
+    align-items: stretch;
+  }
+
+  .search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .filters__count {
+    width: 100%;
+  }
+
+  .article-viewer {
+    padding: 1.25rem 0 3rem;
+  }
+
+  .article-header h1 {
+    font-size: clamp(1.55rem, 8vw, 2.2rem);
+  }
+
+  .html-content {
+    font-size: 1rem;
+    line-height: 1.72;
+  }
+
+  .html-content h2 {
+    font-size: 1.32rem;
+  }
+
+  .banners {
+    grid-template-columns: 1fr;
+  }
+
+  .back-to-top {
+    right: 0.75rem;
+    bottom: 0.75rem;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .container,
+  .app > .main-content {
+    width: calc(100% - 1.25rem);
+  }
+
+  .brand {
+    max-width: calc(100% - 3.5rem);
+  }
+
+  .nav {
+    width: 100%;
+  }
+
+  .nav a {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .theme-toggle {
+    margin-left: auto;
+  }
+
+  .tip-block,
+  .call-to-action {
+    padding: 1rem;
+  }
+
+  .intro-text {
+    text-align: left;
+  }
+
+  .share-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .share-btn {
+    text-align: center;
+  }
+}

@@ -207,88 +207,11 @@ function cvReproducir(wrap, url, nombre) {
   wrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
-// [player-sources:start]
-// Funciones puras (sin DOM); también las usa scripts/check-player-sources.mjs.
-function playerValues(ctx) {
-  const c = ctx || {};
-  const text = (v) => String(v == null ? "" : v).trim();
-  const enc = (v) => encodeURIComponent(text(v));
-  const type = text(c.type) === "series" ? "series" : "movie";
-  const query = enc([text(c.title), text(c.year)].filter(Boolean).join(" ")).replace(/%20/g, "+");
-  return {
-    type: enc(type),
-    media: enc(type === "series" ? "tv" : "movie"),
-    title: enc(c.title),
-    query,
-    year: enc(c.year),
-    tmdb: enc(c.tmdb),
-    imdb: enc(c.imdb),
-    slug: enc(c.slug),
-    season: enc(c.season),
-    episode: enc(c.episode),
-    trailerKey: enc(c.trailerKey),
-    episodeLabel: enc(c.season && c.episode ? `T${text(c.season)}E${text(c.episode)}` : ""),
-  };
-}
-
-function playerFill(template, values) {
-  if (!template) return null;
-  let missing = false;
-  const out = String(template).replace(/\{([a-zA-Z]+)\}/g, (m, key) => {
-    const val = values[key];
-    if (!val) { missing = true; return ""; }
-    return val;
-  });
-  return missing ? null : out;
-}
-
 // Resuelve data/servers.json para un título. Una fuente puede ser:
 //   kind "embed"   → URL que se incrusta tal cual en un iframe
 //   kind "link"    → enlace externo (tráiler, fichas…)
-function resolvePlayerSources(config, ctx) {
-  const cfg = config || {};
-  const type = ctx && ctx.type === "series" ? "series" : "movie";
-  const values = playerValues(ctx);
-  const isEpisode = Boolean(values.season && values.episode);
-  const result = { embeds: [], links: [], providers: [] };
-  const byOrder = (a, b) => a.order - b.order;
-
-  for (const src of cfg.sources || []) {
-    if (!src || src.enabled === false) continue;
-    const applies = Array.isArray(src.appliesTo) && src.appliesTo.length ? src.appliesTo : ["movie", "series"];
-    if (!applies.includes(type)) continue;
-    const template = isEpisode && src.episodeUrl ? src.episodeUrl : src.url;
-    const url = playerFill(template, values);
-    if (!url) continue;
-    const entry = {
-      id: src.id,
-      name: src.name || src.id,
-      icon: src.icon || "",
-      url,
-      primary: Boolean(src.primary),
-      order: Number(src.order) || 100,
-    };
-    (src.kind === "embed" ? result.embeds : result.links).push(entry);
-  }
-
-  for (const p of cfg.providers || []) {
-    if (!p || p.enabled === false) continue;
-    const url = playerFill(p.url, values);
-    if (url) result.providers.push({ id: p.id, name: p.name || p.id, url, order: Number(p.order) || 100 });
-  }
-
-  result.embeds.sort(byOrder);
-  result.links.sort(byOrder);
-  result.providers.sort(byOrder);
-  return result;
-}
 // [player-sources:end]
 
-const el = (html) => {
-  const t = document.createElement("template");
-  t.innerHTML = html.trim();
-  return t.content.firstChild;
-};
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -347,7 +270,7 @@ async function loadData() {
     const res = await fetch("data/catalog.json");
     CATALOG = await res.json();
     loaded = true;
-  } catch (e) {
+  } catch {
     root.innerHTML = `<div class="empty">No se pudo cargar el catálogo (data/catalog.json).<br>Ejecuta primero: <code>node scraper/scrape.mjs</code></div>`;
   }
 }
@@ -415,9 +338,6 @@ function card(item) {
 function episodeHomeCard(ep) {
   // find the serie to link detail
   const serie = CATALOG.series.find((s) => s.title.toLowerCase() === String(ep.serie || "").toLowerCase());
-  const href = serie
-    ? routeUrl(`detalle/series/${serie.slug}/`)
-    : routeUrl("episodios/");
   const label = `T${ep.season} E${ep.episode}`;
   const poster = serie ? serie.poster : null;
   const ctx = cvCtx({
@@ -454,7 +374,7 @@ function renderSlider(title, items) {
   const valid = items.filter((x) => x.backdrop || x.poster).slice(0, SLIDER_ITEMS);
   if (!valid.length) return "";
   const slides = valid
-    .map((it, i) => {
+    .map((it) => {
       const bg = it.backdrop || it.poster;
       const bgStyle = `background-image:url('${esc(bg)}')`;
       return `
@@ -641,7 +561,6 @@ function renderListing(title, items, pageStr, base) {
 // Alphabet index (A-Z) used by the movies listing, like the original site.
 const LETTERS = "#ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 function alphaIndex(currentLetter) {
-  const norm = (s) => String(s || "").toUpperCase();
   const items = [];
   for (const ch of LETTERS) {
     const letter = ch === "#" ? "#" : ch;

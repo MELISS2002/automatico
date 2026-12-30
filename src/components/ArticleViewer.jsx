@@ -38,8 +38,8 @@ const ArticleViewer = ({ article }) => {
       <article className="article-content">
         <ReactMarkdown
           components={{
-            p: ({ node, ...props }) => <p className="article-paragraph" {...props} />,
-            strong: ({ node, ...props }) => <strong className="article-bold" {...props} />
+            p: ({ ...props }) => <p className="article-paragraph" {...props} />,
+            strong: ({ ...props }) => <strong className="article-bold" {...props} />
           }}
         >
           {content}
