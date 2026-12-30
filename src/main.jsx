@@ -14,6 +14,7 @@ const Gana = lazy(() => import('./pages/gana'));
 const Salud = lazy(() => import('./pages/salud'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const Viral = lazy(() => import('./pages/Viral'));
+const Agenda = lazy(() => import('./pages/Agenda'));
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
@@ -38,6 +39,11 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             <Route path="salud" element={
               <Suspense fallback={<div className="text-center p-10">Cargando...</div>}>
                 <Salud />
+              </Suspense>
+            } />
+            <Route path="agenda" element={
+              <Suspense fallback={<div className="text-center p-10">Cargando...</div>}>
+                <Agenda />
               </Suspense>
             } />
             <Route path="about" element={
