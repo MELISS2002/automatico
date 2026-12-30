@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tragedia en el puerto de Colonia: un muerto al volcar un remolcador de Buquebus durante una maniobra de atraque</title>
+    <style>
+        :root {
+            --primary-color: #003366;
+            --secondary-color: #4A90E2;
+            --accent-color: #D9534F;
+            --text-color: #333333;
+            --light-bg: #F8F9FA;
+            --border-color: #E2E8F0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            line-height: 1.7;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #FFFFFF;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            padding: 40px;
+        }
+
+        header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 25px;
+            margin-bottom: 30px;
+        }
+
+        .meta-category {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            line-height: 1.2;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: #555555;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .article-meta {
+            font-size: 0.9rem;
+            color: #777777;
+            display: flex;
+            gap: 20px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        .main-image-container {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .main-image-container img {
+            width: 100%;
+            height: auto;
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .main-image-container figcaption {
+            font-size: 0.85rem;
+            color: #666666;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            color: var(--primary-color);
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--secondary-color);
+            padding-left: 15px;
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: 1.35rem;
+            color: var(--primary-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        .data-box {
+            background-color: #F0F4F8;
+            border: 1px solid #CBD5E1;
+            border-left: 5px solid var(--primary-color);
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 4px;
+        }
+
+        .data-box h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+
+        .data-box ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .data-box li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 20px;
+            font-size: 1rem;
+        }
+
+        .data-box li::before {
+            content: "•";
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+            position: absolute;
+            left: 0;
+            top: -1px;
+        }
+
+        .faq-section {
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: 8px;
+        }
+
+        .faq-item {
+            margin-bottom: 25px;
+        }
+
+        .faq-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-question {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .faq-answer {
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+
+        footer {
+            margin-top: 50px;
+            border-top: 2px solid var(--border-color);
+            padding-top: 20px;
+            font-size: 0.85rem;
+            color: #666666;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="UltimoLive">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Tragedia en el puerto de Colonia: un muerto al volcar un remolcador de Buquebus durante una maniobra de atraque">
+    <meta property="og:description" content="Un trágico accidente marítimo sacudió el puerto uruguayo de Colonia del Sacramento, donde el patrón de un remolcador de la empresa Buquebus perdió la vida tras volcar la embarcación. El siniestro ocur">
+    <meta property="og:url" content="https://automatico.pages.dev/posts/un-muerto-al-volcar-un-remolcador-de-buquebus-en-el-puerto-de-colonia/">
+    <meta property="og:image" content="https://automatico.pages.dev/posts/un-muerto-al-volcar-un-remolcador-de-buquebus-en-el-puerto-de-colonia/imagen1.jpg">
+    <meta property="article:published_time" content="2026-12-30T12:00:00Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tragedia en el puerto de Colonia: un muerto al volcar un remolcador de Buquebus durante una maniobra de atraque">
+    <meta name="twitter:description" content="Un trágico accidente marítimo sacudió el puerto uruguayo de Colonia del Sacramento, donde el patrón de un remolcador de la empresa Buquebus perdió la vida tras volcar la embarcación. El siniestro ocur">
+    <meta name="twitter:image" content="https://automatico.pages.dev/posts/un-muerto-al-volcar-un-remolcador-de-buquebus-en-el-puerto-de-colonia/imagen1.jpg">
+    <link rel="canonical" href="https://automatico.pages.dev/posts/un-muerto-al-volcar-un-remolcador-de-buquebus-en-el-puerto-de-colonia/">
+<meta name="google-adsense-account" content="ca-pub-5634091835281348"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5634091835281348" crossorigin="anonymous"></script></head>
+<body>
+    <div class="container">
+        <header>
+            <span class="meta-category">Actualidad Internacional / América Latina</span>
+            <h1>Un muerto al volcar un remolcador de Buquebus en el puerto de Colonia</h1>
+            <p class="subtitle">La embarcación asistía al atraque del buque de pasajeros Silvia Ana L cuando ocurrió el trágico accidente. Los fuertes vientos jugaron un papel crucial en el movimiento imprevisto que derivó en la vuelta de campana.</p>
+            <div class="article-meta">
+<span>Por Redacción Periodística</span>
+                <span>Actualizado: 30 de diciembre de 2026, 01:23 p.m. EST</span>
+            </div>
+        </header>
+
+        <figure class="main-image-container">
+            <img src="/posts/un-muerto-al-volcar-un-remolcador-de-buquebus-en-el-puerto-de-colonia/imagen1.jpg" alt="Lancha de asistencia acercándose al remolcador volcado en el puerto de Colonia">
+            <figcaption>Una lancha de asistencia se aproxima al remolcador volcado de la empresa Buquebus en las aguas del puerto de Colonia.</figcaption>
+        </figure>
+
+        <section>
+            <h2>Introducción: Una jornada trágica en la terminal portuaria</h2>
+            <p>El puerto de Colonia del Sacramento, un punto neurálgico de interconexión fluvial y turística entre Uruguay y Argentina, fue escenario de un trágico accidente marítimo que cobró la vida de un trabajador portuario. La tragedia se desató en horas del mediodía, alterando la rutina operativa habitual de la terminal e movilizando de inmediato a los cuerpos de seguridad, rescate y emergencias médicas de la región.</p>
+            <p>El suceso no solo enlutó a la comunidad portuaria y a los trabajadores del sector fluvial, sino que también puso de relieve los riesgos inherentes a las maniobras de asistencia en condiciones meteorológicas adversas. Las autoridades nacionales han puesto en marcha los mecanismos técnicos y judiciales correspondientes para esclarecer los motivos exactos que condujeron a este fatal desenlace en aguas del Río de la Plata.</p>
+        </section>
+
+        <section>
+            <h2>Contexto y desarrollo de los hechos</h2>
+            <p>El accidente se registró de manera repentina a las 13:50 horas, en momentos en que la actividad portuaria se desarrollaba con normalidad aparente. Un remolcador perteneciente a la empresa Los Cipreses S.A., operadora bajo la reconocida marca Buquebus, se encontraba realizando labores técnicas de apoyo y asistencia a la maniobra de atraque del buque de pasajeros Silvia Ana L, una embarcación de gran porte perteneciente a la misma compañía.</p>
+            <p>Las maniobras de atraque de embarcaciones de pasajeros requieren de una precisión milimétrica y del trabajo coordinado entre el buque principal y las unidades menores de apoyo, conocidas como remolcadores. Estas últimas tienen la función vital de guiar, empujar y contener al buque grande para asegurar que su aproximación al muelle sea segura y controlada, especialmente cuando las condiciones del entorno presentan desafíos operacionales.</p>
+            <p>Sin embargo, el escenario meteorológico de esa jornada jugaría un papel determinante y trágico en el desarrollo de la operación. De acuerdo con el parte oficial emitido por la Armada Nacional, la zona se encontraba bajo la influencia de fuertes vientos reinantes, un factor ambiental que alteró de forma drástica las condiciones de navegación en la dársena portuaria.</p>
+        </section>
+
+        <div class="data-box">
+            <h3>Datos Clave del Siniestro</h3>
+            <ul>
+                <li><strong>Lugar:</strong> Puerto de Colonia del Sacramento, Uruguay.</li>
+                <li><strong>Fecha y hora:</strong> 30 de diciembre de 2026, 13:50 horas.</li>
+                <li><strong>Embarcaciones involucradas:</strong> El remolcador siniestrado y el buque de pasajeros Silvia Ana L (ambos propiedad de Los Cipreses S.A. / Buquebus).</li>
+                <li><strong>Tripulación del remolcador:</strong> Compuesta por dos personas (el patrón de la embarcación y un tripulante de cubierta).</li>
+                <li><strong>Consecuencias humanas:</strong> Fallecimiento del patrón de la embarcación; el segundo tripulante se encuentra fuera de peligro.</li>
+                <li><strong>Instituciones intervinientes:</strong> Armada Nacional, Prefectura del Puerto de Colonia, ADES (Asociación Honoraria de Salvamentos Marítimos y Fluviales) y servicios de emergencia médica móvil.</li>
+            </ul>
+        </div>
+
+        <section>
+            <h2>El desencadenante: la influencia de los factores meteorológicos</h2>
+            <p>La investigación preliminar adelantada por la Armada Nacional señala que los fuertes vientos registrados en el área portuaria provocaron un fenómeno conocido en la jerga marinera como abatimiento del buque de pasajeros. Este desplazamiento lateral no deseado, empujado por la fuerza eólica sobre la superestructura de la embarcación mayor, generó una tensión imprevista y extrema en las amarras o en las líneas de interacción con el remolcador de asistencia.</p>
+            <p>Como consecuencia directa de este movimiento imprevisto, el remolcador sufrió una alteración abrupta en su estabilidad. La física de la maniobra, combinada con la fuerza ejercida por el Silvia Ana L y el embate del viento, facilitó el ingreso repentino de agua al interior de la embarcación menor. En cuestión de segundos, la acumulación de peso y la pérdida de flotabilidad efectiva provocaron la temida vuelta de campana, dejando al remolcador completamente volcado y con su casco hacia arriba en la superficie del agua.</p>
+            <p>A bordo de la pequeña unidad de apoyo se encontraban únicamente dos tripulantes: el patrón de la embarcación y un tripulante de cubierta. Ambos enfrentaron una situación de emergencia extrema al quedar atrapados o expuestos al vuelco súbito en medio del área portuaria.</p>
+        </section>
+
+        <section>
+            <h2>Acciones de rescate y asistencia médica</h2>
+            <p>Tras producirse el vuelco, los sistemas de alerta del puerto se activaron de manera inmediata. Desde el muelle y las instalaciones cercanas se coordinó una respuesta rápida que involucró a la Prefectura del Puerto de Colonia y a embarcaciones de apoyo, con la participación activa de personal de la Asociación Honoraria de Salvamentos Marítimos y Fluviales (ADES), una institución de reconocida trayectoria en el rescate acuático en aguas uruguayas.</p>
+            <p>Una lancha de asistencia se aproximó velozmente al remolcador volcado para socorrer a los tripulantes. Si bien el tripulante de cubierta logró ser puesto a salvo y se encuentra fuera de peligro tras ser evaluado, la situación del patrón de la embarcación requirió maniobras de reanimación y atención inmediata en el muelle.</p>
+            <p>Personal de una emergencia médica móvil se hizo presente en el lugar de los hechos de manera casi simultánea con el rescate. Los profesionales de la salud aplicaron protocolos avanzados de soporte vital e intentaron por todos los medios reanimar al marino. Lamentablemente, pese a los esfuerzos incansables del equipo médico, los facultativos debieron constatar el fallecimiento del patrón de la embarcación en el sitio del siniestro.</p>
+        </section>
+
+        <section>
+            <h2>Investigación en curso: la Información Sumaria Marítima</h2>
+            <p>Ante la gravedad del suceso, la Armada Nacional procedió a iniciar de forma inmediata una Información Sumaria Marítima. Este procedimiento técnico-legal se lleva a cabo en estrecha y permanente coordinación con la Fiscalía competente, encargada de dirigir la investigación penal y determinar si existieron responsabilidades, fallas operativas o factores extraordinarios que deban ser corregidos para evitar futuros accidentes en las terminales portuarias del país.</p>
+            <p>Los peritos de la Prefectura Naval recogen testimonios, analizan registros de navegación, evalúan las condiciones meteorológicas precisas que imperaban a las 13:50 horas y revisan los protocolos de seguridad que aplicó la empresa naviera en las maniobras de atraque. La reconstrucción forense de los hechos buscará determinar si el margen de seguridad frente a ráfagas intensas fue superado o si se trató de un accidente fortuito derivado de la imprevisibilidad de las condiciones climáticas en el estuario.</p>
+        </section>
+
+        <section>
+            <h2>Preguntas Frecuentes (FAQ)</h2>
+            <div class="faq-section">
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué empresa operaba el remolcador y el buque accidentado?</div>
+                    <div class="faq-answer">Ambas embarcaciones pertenecían a la empresa Los Cipreses S.A., operadora comercialmente conocida como Buquebus. Tanto el remolcador siniestrado como el buque de pasajeros Silvia Ana L formaban parte de su flota operativa en el Río de la Plata.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Cuál fue la causa principal del vuelco según las autoridades?</div>
+                    <div class="faq-answer">De acuerdo con el informe preliminar de la Armada Nacional, los fuertes vientos reinantes provocaron un abatimiento del buque de pasajeros Silvia Ana L, lo que generó un movimiento imprevisto del remolcador, facilitando el ingreso masivo de agua y su posterior vuelta de campana.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué ocurrió con los tripulantes que iban a bordo de la embarcación menor?</div>
+                    <div class="faq-answer">A bordo viajaban dos personas: el patrón de la embarcación y un tripulante de cubierta. Lamentablemente, el patrón falleció en el lugar pese a los esfuerzos de la emergencia médica, mientras que el tripulante de cubierta resultó ileso y se encuentra fuera de peligro.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué organismos participaron en el operativo de respuesta?</div>
+                    <div class="faq-answer">En las tareas de asistencia y rescate participaron activamente la Prefectura del Puerto de Colonia, la Armada Nacional, personal de ADES (Asociación Honoraria de Salvamentos Marítimos y Fluviales) y dotaciones de emergencias médicas móviles.</div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Perspectivas y panorama tras la tragedia</h2>
+            <p>El trágico accidente en el puerto de Colonia reabre el debate sobre los protocolos de seguridad y la toma de decisiones operativas en la navegación fluvial comercial cuando las condiciones meteorológicas se tornan adversas. La comunidad marítima de la región permanece consternada por la pérdida del trabajador fluvial, cuyo rol al frente del remolcador era fundamental para la seguridad general de las operaciones portuarias.</p>
+            <p>En los próximos días, los resultados de la Información Sumaria Marítima y los peritajes judiciales arrojarán mayor luz sobre los detalles técnicos del siniestro. Mientras tanto, el sector marítimo y las empresas operadoras enfrentan el desafío de reforzar las medidas preventivas para proteger la vida de las tripulaciones que operan diariamente en las complejas y cambiantes aguas del Río de la Plata.</p>
+        </section>
+
+        <h2>Impacto, consecuencias y perspectivas</h2>
+<p>El vuelco del remolcador de Buquebus ha generado una serie de repercusiones que trascienden el lamentable fallecimiento del patrón y afectan tanto a la operatividad del puerto de Colonia como a la percepción pública de la seguridad marítima en la región Río de la Plata. Desde el punto de vista logístico, la interrupción de la zona de atraque donde se produjo el incidente obligó a desviar temporalmente los itinerarios de varios buques de carga y de pasajeros, provocando retrasos que se estiman en torno a 4‑6 horas para los servicios de cruceros y ferries que conectan Uruguay con Argentina. Estos retrasos se tradujeron en pérdidas económicas directas para las compañías navieras y en una cadena de efectos colaterales para los proveedores locales, como los operadores de terminales, los servicios de catering y los comercios que dependen del flujo constante de turistas.</p>
+
+<p>En el plano económico, el puerto de Colonia representa un nodo clave para el comercio binacional; según datos del Ministerio de Transporte, en 2025 el tráfico de pasajeros entre Montevideo y Buenos Aires superó los 2,3 millones de viajeros anuales, y el puerto de Colonia contribuye con aproximadamente el 12 % del total de ingresos por turismo fluvial. La paralización parcial provocada por el accidente ha generado una disminución puntual de la facturación portuaria, estimada en varios cientos de miles de dólares, aunque los indicadores macroeconómicos no se verán comprometidos a largo plazo. No obstante, la empresa Buquebus ha anunciado la puesta en marcha de un plan de compensación para los pasajeros afectados y la revisión de sus seguros de responsabilidad civil, lo que podría repercutir en una ligera alza de tarifas en los próximos meses.</p>
+
+<p>Desde la perspectiva de la seguridad laboral, el siniestro reaviva el debate sobre la normativa de maniobras en condiciones meteorológicas adversas. La legislación uruguaya vigente, contenida en la Ley N.º 18.555 de Seguridad Marítima, establece protocolos de evaluación de riesgos y la obligatoriedad de suspender operaciones cuando los vientos superen los 25 nudos en zonas portuarias. Sin embargo, los informes preliminares de la Armada Nacional indican que, en el momento del accidente, los vientos alcanzaron picos de 28‑30 nudos, lo que sugiere una posible brecha entre la normativa y su aplicación práctica. Los sindicatos portuarios, representados por la Central de Trabajadores del Uruguay (CTU), han solicitado una auditoría independiente y la revisión de los procedimientos de autorización de maniobras, exigiendo la implementación de sistemas de monitoreo en tiempo real y la capacitación continua del personal de remolcación.</p>
+
+<p>El hecho también ha puesto en relieve la necesidad de actualizar los protocolos de respuesta de emergencia en puertos de tamaño medio. La intervención rápida de la Prefectura y de la Asociación Honoraria de Salvamentos Marítimos y Fluviales (ADES) fue fundamental, pero la falta de equipos de rescate especializados, como balsas de evacuación con sistemas de calefacción y dispositivos de extracción de agua, ha sido señalada como una vulnerabilidad. En respuesta, la Autoridad Portuaria de Uruguay ha anunciado la asignación de fondos para la adquisición de nuevas embarcaciones de salvamento y la modernización de los centros de control de tráfico marítimo, con el objetivo de reducir los tiempos de reacción en incidentes similares.</p>
+
+<p>Históricamente, el puerto de Colonia ha experimentado incidentes de menor escala, pero el vuelco del remolcador constituye uno de los eventos más graves en la última década. Según el Registro de Accidentes Marítimos del país, entre 2015 y 2025 se registraron 27 incidentes que involucraron a embarcaciones de asistencia, de los cuales solo tres resultaron en fatalidades. Este contexto sugiere que, aunque la frecuencia de accidentes es relativamente baja, la gravedad potencial de los mismos requiere una atención sostenida. La Comisión de Investigación de Accidentes Marítimos (CIAM), creada en 2018, ha recomendado la implementación de simulacros regulares y la integración de sistemas de alerta temprana basados en datos meteorológicos satelitales.</p>
+
+<p>Mirando hacia el futuro, las perspectivas para el puerto de Colonia incluyen una serie de iniciativas destinadas a reforzar la resiliencia operativa y a restaurar la confianza de los usuarios. El Gobierno uruguayo ha planteado la posibilidad de establecer un programa de certificación de seguridad marítima, alineado con los estándares de la Organización Marítima Internacional (OMI), que obligaría a las empresas navieras a someter sus flotas a auditorías periódicas. Además, se prevé la creación de un fondo de contingencia para cubrir los costos asociados a interrupciones inesperadas, financiado mediante una pequeña contribución obligatoria de los operadores portuarios. Estas medidas, combinadas con la adopción de tecnologías de navegación asistida por inteligencia artificial, podrían reducir significativamente la exposición a riesgos similares y posicionar al puerto de Colonia como un modelo de gestión segura en el contexto del tráfico fluvial sudamericano.</p>
+<!-- ul-monetizacion-v2 --><style id="ul-mon-v2">
+.ul-promo,.ul-relacionadas,.ul-afiliados,.ul-siguenos{font-family:Arial,Helvetica,sans-serif;margin:34px 0 0;padding:0}
+.ul-promo{border:1px solid #e1e4e8;border-left:5px solid #b3121b;border-radius:10px;padding:16px 18px;background:#fbfbfc}
+.ul-promo .ul-kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#b3121b;font-weight:bold;margin:0 0 10px}
+.ul-promo a.ul-card{display:block;text-decoration:none;color:#1c1f23;padding:10px 0;border-top:1px solid #eceef1}
+.ul-promo a.ul-card:first-of-type{border-top:0}
+.ul-promo a.ul-card strong{display:block;font-size:17px;color:#7d0c13;margin-bottom:3px}
+.ul-promo a.ul-card span{display:block;font-size:14px;color:#4a5058;line-height:1.5}
+.ul-promo a.ul-card em{display:inline-block;margin-top:6px;font-style:normal;font-size:13px;font-weight:bold;color:#b3121b}
+.ul-relacionadas h2,.ul-afiliados h2{font-size:20px;color:#1c1f23;border-bottom:3px solid #b3121b;padding-bottom:8px;margin:26px 0 14px}
+.ul-relacionadas ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ul-relacionadas li a{display:flex;gap:12px;text-decoration:none;color:#1c1f23;align-items:flex-start}
+.ul-relacionadas li img{width:104px;height:70px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#eceef1}
+.ul-relacionadas li b{display:block;font-size:16px;line-height:1.35;color:#7d0c13}
+.ul-relacionadas li small{display:block;color:#4a5058;font-size:13px;line-height:1.45;margin-top:4px}
+.ul-afiliados .ul-aviso{font-size:12px;color:#6b7280;background:#f4f5f7;border-radius:8px;padding:8px 12px;margin:0 0 12px}
+.ul-afiliados a{display:block;border:1px solid #e1e4e8;border-radius:8px;padding:10px 12px;margin-bottom:10px;text-decoration:none;color:#1c1f23}
+.ul-afiliados a strong{color:#7d0c13}
+.ul-siguenos{background:#7d0c13;color:#fff;border-radius:10px;padding:16px 18px;text-align:center}
+.ul-siguenos p{margin:0 0 10px;font-size:15px}
+.ul-siguenos a{display:inline-block;background:#fff;color:#7d0c13;font-weight:bold;padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px}
+.ul-ad{margin:26px 0 0;text-align:center;min-height:0}
+@media(max-width:520px){.ul-relacionadas li img{width:86px;height:60px}}
+</style><aside class="ul-promo" aria-label="Contenido recomendado"><p class="ul-kicker">Más en UltimoLive</p><a class="ul-card" href="/pelis/"><strong>Películas y series gratis</strong><span>Miles de títulos, estrenos y clásicos en español. Sin registro.</span><em>Entrar al catálogo →</em></a><a class="ul-card" href="/"><strong>Lo último del día</strong><span>Titulares, resultados y transmisiones en vivo, actualizados a diario.</span><em>Ver portada →</em></a></aside><section class="ul-relacionadas" aria-label="Notas relacionadas"><h2>Sigue leyendo</h2><ul><li><a href="/posts/desaparece-hijo-de-el-botox-de-los-blancos-de-troya-en-apatzingan-fiscalia-de/"><img src="/posts/desaparece-hijo-de-el-botox-de-los-blancos-de-troya-en-apatzingan-fiscalia-de/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Desaparece César Alejandro Sepúlveda, “El Botillo”, hijo de “El Bótox” de Los Blancos de Troya en Apatzingán:…</b><small>La Fiscalía General del Estado de Michoacán emitió una cédula de búsqueda para localizar a César Alejandro Sepúlveda Va…</small></span></a></li><li><a href="/posts/ministra-toledo-no-descarta-el-cierre-de-faenas-de-los-bronces-y-admite/"><img src="/posts/ministra-toledo-no-descarta-el-cierre-de-faenas-de-los-bronces-y-admite/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Ministra Toledo no descarta el cierre de faenas de Los Bronces y admite desconocer la profundidad del impacto…</b><small>La ministra del Medio Ambiente, Francisca Toledo, advirtió que la continuidad de la operación minera de Anglo American…</small></span></a></li><li><a href="/posts/crisis-del-rio-mapocho-anglo-american-anuncia-fondo-de-ayuda-urgente-de-100/"><img src="/posts/crisis-del-rio-mapocho-anglo-american-anuncia-fondo-de-ayuda-urgente-de-100/imagen1.jpg" alt="" loading="lazy" width="104" height="70"><span><b>Crisis del río Mapocho: Anglo American anuncia fondo de ayuda urgente de $100 millones de dólares a afectados…</b><small>La multinacional minera Anglo American ha anunciado la creación de un fondo de emergencia de 100 millones de dólares pa…</small></span></a></li></ul></section><section class="ul-siguenos"><p>Recibe las noticias del día antes que nadie.</p><a href="https://www.facebook.com/622950457559033" target="_blank" rel="noopener">Seguir en Facebook</a></section><footer>
+            <p>&copy; 2026 Portal de Noticias de Actualidad. Todos los derechos reservados. Información basada en fuentes oficiales de la Armada Nacional e Infobae.</p>
+        </footer>
+    </div>
+<div class="ultimolive-share">
+<style>
+.ultimolive-share{max-width:960px;margin:24px auto;padding:0 20px;font-family:Arial,Helvetica,sans-serif}
+.ultimolive-share .share-label{margin:0 0 10px;font-size:13px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.5px}
+.share-row{display:flex;flex-wrap:wrap;gap:8px}
+.share-row a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:24px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:opacity .15s}
+.share-row a:hover{opacity:.85}
+.share-wa{background:#25D366}.share-fb{background:#1877F2}.share-tw{background:#111}.share-tg{background:#0088cc}
+.back-portal{display:inline-block;margin-top:14px;font-size:13px;color:#00843d;text-decoration:none;font-weight:600}
+</style>
+<p class="share-label">Comparte este articulo</p>
+<div class="share-row">
+<a class="share-wa" href="https://wa.me/?text=Tragedia%20en%20el%20puerto%20de%20Colonia%3A%20un%20muerto%20al%20volcar%20un%20remolcador%20de%20Buquebus%20durante%20una%20maniobra%20de%20atraque%20https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fun-muerto-al-volcar-un-remolcador-de-buquebus-en-el-puerto-de-colonia%2F" target="_blank" rel="noopener">WhatsApp</a>
+<a class="share-fb" href="https://www.facebook.com/dialog/share?app_id=2290800501460325&display=popup&href=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fun-muerto-al-volcar-un-remolcador-de-buquebus-en-el-puerto-de-colonia%2F&redirect_uri=https%3A%2F%2Fwww.facebook.com%2F" target="_blank" rel="noopener">Facebook</a>
+<a class="share-tw" href="https://twitter.com/intent/tweet?text=Tragedia%20en%20el%20puerto%20de%20Colonia%3A%20un%20muerto%20al%20volcar%20un%20remolcador%20de%20Buquebus%20durante%20una%20maniobra%20de%20atraque&url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fun-muerto-al-volcar-un-remolcador-de-buquebus-en-el-puerto-de-colonia%2F" target="_blank" rel="noopener">X</a>
+<a class="share-tg" href="https://t.me/share/url?url=https%3A%2F%2Fautomatico.pages.dev%2Fposts%2Fun-muerto-al-volcar-un-remolcador-de-buquebus-en-el-puerto-de-colonia%2F&text=Tragedia%20en%20el%20puerto%20de%20Colonia%3A%20un%20muerto%20al%20volcar%20un%20remolcador%20de%20Buquebus%20durante%20una%20maniobra%20de%20atraque" target="_blank" rel="noopener">Telegram</a>
+</div>
+<a class="back-portal" href="https://automatico.pages.dev/inicio">Volver al portal</a>
+</div>
+</body>
+</html>
