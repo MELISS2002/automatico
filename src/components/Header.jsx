@@ -25,7 +25,6 @@ function Header() {
           <NavLink to="/inicio" end>Inicio</NavLink>
           <NavLink to="/gana">Gana</NavLink>
           <NavLink to="/salud">Salud</NavLink>
-          <NavLink to="/agenda">Agenda</NavLink>
           <button
             className="theme-toggle"
             type="button"

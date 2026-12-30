@@ -6,9 +6,6 @@
 # AI agent catalog (well-known + root)
 /.well-known/ai-catalog.json /ai-catalog.json 200
 
-# Agenda dentro del SPA (menu/footer)
-/agenda /index.html 200
-
 # Catalogo de pelis/series integrado (archivos estaticos en /pelis/)
 # El HTML de pelis usa enlaces absolutos (/tendencias, /series, ...) por eso los alias.
 /pelis /pelis/index.html 200
